@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=3000">
+  <title>KISHI BEAUTY SALON Logo - 600x3000</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 3000px; height: 600px; overflow: hidden; background: white; }
+    .logo-canvas {
+      width: 3000px;
+      height: 600px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-h {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+    .wing-img { width: 220px; flex-shrink: 0; }
+    .divider {
+      width: 2px; height: 230px;
+      background: #b8965a; opacity: 0.3; flex-shrink: 0;
+    }
+    .text-area { display: flex; flex-direction: column; }
+    .brand-tag {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 46px; color: #2a2a2a; letter-spacing: 10px; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .brand-tag span { color: #b8965a; }
+    .brand-line {
+      width: 100%; height: 2px; background: #b8965a; opacity: 0.3;
+      margin: 12px 0;
+    }
+    .brand-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 82px; color: #2a2a2a; letter-spacing: 18px; font-weight: 600;
+    }
+    .brand-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; color: #b8965a; letter-spacing: 20px;
+      margin-top: 4px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-canvas">
+    <div class="logo-h">
+      <img src="images/wing-logo.jpeg" alt="Wings" class="wing-img">
+      <div class="divider"></div>
+      <div class="text-area">
+        <div class="brand-tag">小顔 <span>×</span> 姿勢改善</div>
+        <div class="brand-line"></div>
+        <div class="brand-main">KISHI</div>
+        <div class="brand-sub">BEAUTY SALON</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

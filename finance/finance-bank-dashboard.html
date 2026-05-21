@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3銀行 費用ダッシュボード｜ALC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.7; }
+
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header-left h1 { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 900; color: #2a2a2a; }
+    .header-left p { font-size: 0.72rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .back-btn:hover { background: #2a2a2a; color: #fff; border-color: #2a2a2a; }
+
+    /* Tab */
+    .tab-wrap { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 0 20px; overflow-x: auto; }
+    .tabs { display: flex; gap: 2px; }
+    .tab { padding: 12px 24px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border: none; background: none; color: #999; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+    .tab:hover { color: #2a2a2a; }
+    .tab.active { color: #2a2a2a; border-bottom-color: #c9a227; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* Month view */
+    .month-view { display: none; }
+    .month-view.active { display: block; }
+
+    /* KPI Top */
+    .kpi-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+    .kpi { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 10px; padding: 18px 16px; text-align: center; }
+    .kpi-label { font-size: 0.68rem; color: #888; margin-bottom: 6px; }
+    .kpi-val { font-size: 1.3rem; font-weight: 900; }
+    .kpi-val.red { color: #c04040; }
+    .kpi-val.green { color: #3a6b4a; }
+    .kpi-val.blue { color: #3a5a8a; }
+    .kpi-val.gold { color: #b8860b; }
+    .kpi-sub { font-size: 0.6rem; color: #aaa; margin-top: 4px; }
+
+    /* Bank cards */
+    .bank-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+    .bank-card { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 10px; overflow: hidden; }
+    .bank-card-head { padding: 12px 16px; font-weight: 900; font-size: 0.82rem; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .bank-card-head.kansai { background: #3a6b4a; }
+    .bank-card-head.shiga { background: #2a5a8a; }
+    .bank-card-head.kyoshin { background: #8a5a2a; }
+    .bank-card-body { padding: 16px; }
+    .bank-stat { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.78rem; border-bottom: 1px solid #f0ebe3; }
+    .bank-stat:last-child { border-bottom: none; }
+    .bank-stat .label { color: #888; }
+    .bank-stat .val { font-weight: 700; }
+    .bank-stat .val.red { color: #c04040; }
+    .bank-stat .val.green { color: #3a6b4a; }
+    .bank-stat .val.blue { color: #3a5a8a; }
+
+    /* Section */
+    .section { margin-bottom: 28px; }
+    .section-title { font-family: 'Noto Serif JP', serif; font-size: 0.95rem; font-weight: 900; color: #fff; background: #3a3f4a; padding: 12px 20px; border-radius: 8px 8px 0 0; letter-spacing: 1px; }
+    .section-body { background: #fff; border: 1.5px solid #e8e2d8; border-top: none; border-radius: 0 0 8px 8px; overflow-x: auto; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    thead th { background: #faf7f2; padding: 10px 12px; font-weight: 700; color: #6a5a3a; border-bottom: 2px solid #e8e2d8; font-size: 0.68rem; white-space: nowrap; text-align: left; }
+    thead th.num { text-align: right; }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid #f0ebe3; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fdfcfa; }
+    .td-out { text-align: right; color: #c04040; font-weight: 700; }
+    .td-in { text-align: right; color: #3a6b4a; font-weight: 700; }
+    .td-bank { font-size: 0.65rem; padding: 2px 8px; border-radius: 4px; font-weight: 700; color: #fff; white-space: nowrap; }
+    .td-bank.kansai { background: #3a6b4a; }
+    .td-bank.shiga { background: #2a5a8a; }
+    .td-bank.kyoshin { background: #8a5a2a; }
+    .row-subtotal { background: #faf7f2; }
+    .row-subtotal td { font-weight: 900; border-top: 2px solid #e8e2d8; }
+
+    /* Category */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 20px; }
+    .cat-card { background: #faf7f2; border-radius: 8px; padding: 14px; border-left: 4px solid #e8e2d8; }
+    .cat-card.high { border-left-color: #c04040; }
+    .cat-card.mid { border-left-color: #e6a700; }
+    .cat-card.low { border-left-color: #3a6b4a; }
+    .cat-name { font-size: 0.78rem; font-weight: 700; color: #2a2a2a; margin-bottom: 4px; }
+    .cat-amount { font-size: 1rem; font-weight: 900; color: #c04040; }
+    .cat-detail { font-size: 0.62rem; color: #999; margin-top: 4px; line-height: 1.5; }
+
+    /* Chart bar */
+    .chart-bar-wrap { padding: 20px; }
+    .chart-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .chart-label { width: 140px; font-size: 0.72rem; font-weight: 700; text-align: right; flex-shrink: 0; }
+    .chart-bar-bg { flex: 1; background: #f0ebe3; border-radius: 4px; height: 24px; position: relative; overflow: hidden; }
+    .chart-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 0.65rem; font-weight: 700; color: #fff; min-width: 40px; transition: width 0.5s ease; }
+    .chart-bar.kansai { background: #3a6b4a; }
+    .chart-bar.shiga { background: #2a5a8a; }
+    .chart-bar.kyoshin { background: #8a5a2a; }
+
+    .note-box { background: #fffcf5; border: 1px solid #f0e8d4; border-radius: 6px; padding: 14px 18px; margin-top: 16px; font-size: 0.72rem; color: #8a7a5a; line-height: 1.8; }
+    .note-title { font-weight: 700; margin-bottom: 4px; }
+    .source-note { text-align: center; font-size: 0.65rem; color: #aaa; margin-top: 24px; }
+    .link-btn { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 6px 14px; border-radius: 6px; text-decoration: none; margin: 4px; transition: all 0.2s; }
+    .link-btn.kansai { background: rgba(58,107,74,0.1); color: #3a6b4a; border: 1px solid rgba(58,107,74,0.3); }
+    .link-btn.shiga { background: rgba(42,90,138,0.1); color: #2a5a8a; border: 1px solid rgba(42,90,138,0.3); }
+    .link-btn.kyoshin { background: rgba(138,90,42,0.1); color: #8a5a2a; border: 1px solid rgba(138,90,42,0.3); }
+    .link-btn:hover { opacity: 0.7; }
+
+    @media (max-width: 768px) {
+      .kpi-top { grid-template-columns: repeat(2, 1fr); }
+      .bank-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .chart-label { width: 100px; font-size: 0.65rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      .back-btn, .tab-wrap { display: none; }
+      .month-view { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>3銀行 費用ダッシュボード</h1>
+    <p>AI財務部｜関西みらい銀行 + 滋賀銀行 + 京都信用金庫</p>
+  </div>
+  <a href="../index.html" class="back-btn">&#8592; トップへ戻る</a>
+</div>
+
+<div class="tab-wrap">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="container">
+
+  <div style="margin-bottom: 20px;">
+    <a href="kansai-mirai-202603.html" class="link-btn kansai">関西みらい 詳細</a>
+    <a href="shigabank-202603.html" class="link-btn shiga">滋賀銀行 詳細</a>
+    <a href="finance-cost-analysis.html" class="link-btn kyoshin">固定費分析</a>
+    <a href="finance-pl.html" class="link-btn" style="background:rgba(0,0,0,0.05);color:#555;border:1px solid #ddd;">月次PL</a>
+  </div>
+
+  <div id="monthViews"></div>
+
+  <div class="note-box">
+    <div class="note-title">データソースと注意事項</div>
+    - 各銀行の通帳写真からの読み取りデータです。金額は原本と照合してください。<br>
+    - <strong>2025年4月〜12月</strong>：CC明細（finance-pl.html）のAMEX推定額のみ。通帳実データは未反映。<br>
+    - <strong>関西みらい銀行</strong>：3月（21日〜31日）・4月・5月初旬（通帳ページ11〜12）<br>
+    - <strong>滋賀銀行</strong>：1月〜5月初旬（口座番号 164580）。1〜2月はAMEX推定のみ。<br>
+    - <strong>京都信用金庫</strong>：1月22日〜3月16日（通帳ページ8〜9）<br>
+    - 京信3月分は月途中（16日まで）のデータ。22日以降の月次引落は次の通帳に記録。<br>
+    - 2025年分の「推定」データは、実通帳データが入手でき次第、順次置き換えます。<br>
+    - 京信1月・2月分は関西みらい・滋賀銀行のデータがないため京信のみ表示。
+  </div>
+
+  <div class="source-note">
+    出典：各銀行通帳写真より転記｜更新日：2026年5月5日｜AI財務部
+  </div>
+</div>
+
+<script>
+const fmt = n => n.toLocaleString('ja-JP');
+
+// ===== データ定義 =====
+// CC明細からのAMEX推定額（finance-pl.htmlより）
+// AMEX引落は前月のCC利用額が翌月10日に滋賀銀行から引落
+const ccTotals = {
+  '2025-03': 794114, '2025-04': 919206, '2025-05': 1383756,
+  '2025-06': 935262, '2025-07': 862350, '2025-08': 1812874,
+  '2025-09': 1187175, '2025-10': 1598325, '2025-11': 1237950,
+  '2025-12': 806307, '2026-01': 846598, '2026-02': 988950,
+  '2026-03': 1117266
+};
+
+// 売上データ（finance-pl.htmlより）
+const salesData = {
+  '2025-03': 3996725, '2025-04': 3870828, '2025-05': 3845140,
+  '2025-06': 4059378, '2025-07': 4403594, '2025-08': 4494700,
+  '2025-09': 4386240, '2025-10': 5075264, '2025-11': 4400580,
+  '2025-12': 4047780, '2026-01': 5786821, '2026-02': 4868633,
+  '2026-03': 3164919
+};
+
+// 2025年分は滋賀銀行AMEX推定のみ（通帳データなし）
+function genEstimatedMonth(yearMonth, label) {
+  const prevMonth = (() => {
+    const [y, m] = yearMonth.split('-').map(Number);
+    const pm = m === 1 ? 12 : m - 1;
+    const py = m === 1 ? y - 1 : y;
+    return `${py}-${String(pm).padStart(2,'0')}`;
+  })();
+  const amex = ccTotals[prevMonth] || 0;
+  const sales = salesData[yearMonth] || 0;
+  return {
+    label: label,
+    estimated: true,
+    sales: sales,
+    banks: {
+      kansai: { name: '関西みらい銀行', out: 0, in: 0, balance: null, note: '通帳データなし', items: [] },
+      shiga: { name: '滋賀銀行', out: amex, in: 0, balance: null, note: 'CC明細より推定', items: amex ? [
+        { date: yearMonth.slice(5) + '/10', name: 'クレジット AMEX（推定）', amount: amex, type: 'out', cat: 'AMEX引落' }
+      ] : [] },
+      kyoshin: { name: '京都信用金庫', out: 0, in: 0, balance: null, note: '通帳データなし', items: [] }
+    },
+    categories: amex ? [
+      { name: 'AMEX引落（推定）', amount: amex, level: 'high', detail: 'CC明細合計より推定｜売上: ¥' + amex.toLocaleString() }
+    ] : []
+  };
+}
+
+const data = {
+  '2025-04': genEstimatedMonth('2025-04', '2025年4月'),
+  '2025-05': genEstimatedMonth('2025-05', '2025年5月'),
+  '2025-06': genEstimatedMonth('2025-06', '2025年6月'),
+  '2025-07': genEstimatedMonth('2025-07', '2025年7月'),
+  '2025-08': genEstimatedMonth('2025-08', '2025年8月'),
+  '2025-09': genEstimatedMonth('2025-09', '2025年9月'),
+  '2025-10': genEstimatedMonth('2025-10', '2025年10月'),
+  '2025-11': genEstimatedMonth('2025-11', '2025年11月'),
+  '2025-12': genEstimatedMonth('2025-12', '2025年12月'),
+  '2026-01': {
+    label: '2026年1月',
+    banks: {
+      kansai: { name: '関西みらい銀行', out: 0, in: 0, balance: null, note: 'データなし（通帳対象外）', items: [] },
+      shiga: { name: '滋賀銀行', out: 806307, in: 0, balance: null, note: 'CC明細より推定', items: [
+        { date: '01/10', name: 'クレジット AMEX（推定）', amount: 806307, type: 'out', cat: 'AMEX引落' }
+      ] },
+      kyoshin: {
+        name: '京都信用金庫', out: 733322, in: 81220, balance: 327268, note: '01/22〜01/30',
+        items: [
+          { date: '01/22', name: 'NSSデイムモン', amount: 96797, type: 'out', cat: '不明（要確認）' },
+          { date: '01/23', name: 'SMBC(カビジョン)', amount: 9405, type: 'out', cat: '手数料' },
+          { date: '01/26', name: '振込 リクルート', amount: 15220, type: 'in', cat: 'HP経由入金' },
+          { date: '01/26', name: 'セイサクワコウコウ', amount: 48485, type: 'out', cat: 'クレカ引落' },
+          { date: '01/26', name: 'セイサクワコウコウ', amount: 37137, type: 'out', cat: 'クレカ引落' },
+          { date: '01/26', name: 'アラスト', amount: 7700, type: 'out', cat: '固定費' },
+          { date: '01/27', name: 'JCエイブル', amount: 59708, type: 'out', cat: '不動産関連' },
+          { date: '01/27', name: 'シャックス', amount: 12100, type: 'out', cat: '不明' },
+          { date: '01/27', name: 'シャックス', amount: 23400, type: 'out', cat: '不明' },
+          { date: '01/27', name: 'DF.ゼンホレンク', amount: 10330, type: 'out', cat: '全保連（保証）' },
+          { date: '01/27', name: 'DF.ゼンホレンク', amount: 112590, type: 'out', cat: '全保連（保証）' },
+          { date: '01/27', name: 'DF.ゼンホレンク', amount: 251570, type: 'out', cat: '全保連（保証）' },
+          { date: '01/27', name: 'APPプラス', amount: 30100, type: 'out', cat: 'アプラス（ローン）' },
+          { date: '01/27', name: 'カシクルート', amount: 34100, type: 'out', cat: '不明' },
+          { date: '01/30', name: '振込', amount: 66000, type: 'in', cat: '入金' },
+        ]
+      }
+    },
+    categories: [
+      { name: 'DF.ゼンホレンク（全保連）', amount: 374490, level: 'high', detail: '3件合計｜10,330 + 112,590 + 251,570' },
+      { name: 'NSSデイムモン', amount: 96797, level: 'high', detail: '毎月引落｜内容要確認' },
+      { name: 'セイサクワコウコウ', amount: 85622, level: 'mid', detail: '2件｜48,485 + 37,137' },
+      { name: 'JCエイブル', amount: 59708, level: 'mid', detail: '不動産関連？' },
+      { name: 'シャックス', amount: 35500, level: 'low', detail: '2件｜12,100 + 23,400' },
+      { name: 'カシクルート', amount: 34100, level: 'low', detail: '内容要確認' },
+      { name: 'APPプラス（アプラス）', amount: 30100, level: 'low', detail: 'ローン返済' },
+    ]
+  },
+  '2026-02': {
+    label: '2026年2月',
+    banks: {
+      kansai: { name: '関西みらい銀行', out: 0, in: 0, balance: null, note: 'データなし', items: [] },
+      shiga: { name: '滋賀銀行', out: 846598, in: 0, balance: null, note: 'CC明細より推定', items: [
+        { date: '02/10', name: 'クレジット AMEX（推定）', amount: 846598, type: 'out', cat: 'AMEX引落' }
+      ] },
+      kyoshin: {
+        name: '京都信用金庫', out: 921448, in: 1019788, balance: 491608, note: '02/02〜02/27',
+        items: [
+          { date: '02/02', name: '融資利息', amount: 3682, type: 'out', cat: '融資' },
+          { date: '02/02', name: '融資返済', amount: 88016, type: 'out', cat: '融資' },
+          { date: '02/02', name: 'DF.シセイカルテ（UTAGE）', amount: 21670, type: 'out', cat: 'システム費' },
+          { date: '02/02', name: 'ATMカード入金', amount: 730000, type: 'in', cat: '現金入金' },
+          { date: '02/03', name: 'PAYPAY入金', amount: 171758, type: 'in', cat: 'PayPay売上' },
+          { date: '02/12', name: 'ATM出金', amount: 33000, type: 'out', cat: '現金引出' },
+          { date: '02/17', name: '振込 カユイマール入金', amount: 109350, type: 'in', cat: 'ゆいまーる入金' },
+          { date: '02/24', name: 'SMBC(カビジョン)', amount: 9616, type: 'out', cat: '手数料' },
+          { date: '02/24', name: 'NSSデイムモン', amount: 76839, type: 'out', cat: '不明（要確認）' },
+          { date: '02/25', name: '振込 リクルート入金', amount: 8680, type: 'in', cat: 'HP経由入金' },
+          { date: '02/25', name: 'セイサクワコウコウ', amount: 59633, type: 'out', cat: 'クレカ引落' },
+          { date: '02/25', name: 'セイサクワコウコウ', amount: 48424, type: 'out', cat: 'クレカ引落' },
+          { date: '02/25', name: 'セイサクワコウコウ', amount: 37078, type: 'out', cat: 'クレカ引落' },
+          { date: '02/26', name: 'アラスト', amount: 7700, type: 'out', cat: '固定費' },
+          { date: '02/27', name: 'APPプラス（アプラス）', amount: 34100, type: 'out', cat: 'ローン返済' },
+          { date: '02/27', name: 'NSSサッツル', amount: 30100, type: 'out', cat: '不明' },
+          { date: '02/27', name: 'JCエイブル', amount: 61600, type: 'out', cat: '不動産関連' },
+          { date: '02/27', name: 'シャックス', amount: 12100, type: 'out', cat: '不明' },
+          { date: '02/27', name: 'DF.ゼンホレンク', amount: 23400, type: 'out', cat: '全保連（保証）' },
+          { date: '02/27', name: 'DF.ゼンホレンク', amount: 10330, type: 'out', cat: '全保連（保証）' },
+          { date: '02/27', name: 'DF.ゼンホレンク', amount: 112590, type: 'out', cat: '全保連（保証）' },
+          { date: '02/27', name: 'DF.ゼンホレンク', amount: 251570, type: 'out', cat: '全保連（保証）' },
+          { date: '02/27', name: 'ソンポジャパン', amount: 76615, type: 'out', cat: '損害保険' },
+        ]
+      }
+    },
+    categories: [
+      { name: 'AMEX引落（滋賀銀行・推定）', amount: 846598, level: 'high', detail: 'CC明細合計より推定（2026/01利用分）' },
+      { name: 'DF.ゼンホレンク（全保連）', amount: 397890, level: 'high', detail: '4件｜23,400 + 10,330 + 112,590 + 251,570' },
+      { name: 'セイサクワコウコウ', amount: 145135, level: 'high', detail: '3件｜59,633 + 48,424 + 37,078' },
+      { name: '融資利息＋返済', amount: 91698, level: 'mid', detail: '利息 3,682 + 返済 88,016' },
+      { name: 'NSSデイムモン', amount: 76839, level: 'mid', detail: '毎月引落' },
+      { name: 'ソンポジャパン（損害保険）', amount: 76615, level: 'mid', detail: '年払い or 月払い？' },
+      { name: 'JCエイブル', amount: 61600, level: 'mid', detail: '不動産関連？' },
+      { name: 'APPプラス（アプラス）', amount: 34100, level: 'low', detail: 'ローン返済' },
+      { name: 'NSSサッツル', amount: 30100, level: 'low', detail: '内容要確認' },
+      { name: 'DF.シセイカルテ（UTAGE）', amount: 21670, level: 'low', detail: 'システム月額' },
+    ]
+  },
+  '2026-03': {
+    label: '2026年3月',
+    banks: {
+      kansai: {
+        name: '関西みらい銀行', out: 877534, in: 400000, balance: 600835, note: '03/21〜03/31',
+        items: [
+          { date: '03/21', name: 'ATM引出し（瀬田駅前）', amount: 450000, type: 'out', cat: '現金引出' },
+          { date: '03/22', name: '振込送金', amount: 250000, type: 'out', cat: '振込（宛先不明）' },
+          { date: '03/30', name: '現金入金', amount: 400000, type: 'in', cat: '現金入金' },
+          { date: '03/31', name: '振込送金', amount: 67204, type: 'out', cat: '振込（宛先不明）' },
+          { date: '03/31', name: 'IB カノ リクルート', amount: 44000, type: 'out', cat: 'リクルート支払い' },
+          { date: '03/31', name: '手数料', amount: 165, type: 'out', cat: '手数料' },
+          { date: '03/31', name: 'IB カノ リクルート', amount: 66000, type: 'out', cat: 'リクルート支払い' },
+          { date: '03/31', name: '手数料', amount: 165, type: 'out', cat: '手数料' },
+        ]
+      },
+      shiga: {
+        name: '滋賀銀行', out: 1231893, in: 1200000, balance: 27069, note: '3月全取引',
+        items: [
+          { date: '03/06', name: '現金入金', amount: 1000000, type: 'in', cat: '現金入金' },
+          { date: '03/10', name: 'クレジット シガエステライフ', amount: 36546, type: 'out', cat: 'クレカ引落' },
+          { date: '03/10', name: 'クレジット AMEX', amount: 988950, type: 'out', cat: 'AMEX引落' },
+          { date: '03/12', name: '振替 PAYPAY', amount: 10000, type: 'out', cat: 'PayPay' },
+          { date: '03/16', name: '保険料 ケンミンキョウサイ', amount: 2000, type: 'out', cat: '保険' },
+          { date: '03/17', name: '振替 PAYPAY', amount: 10000, type: 'out', cat: 'PayPay' },
+          { date: '03/20', name: '振替 PAYPAY', amount: 10000, type: 'out', cat: 'PayPay' },
+          { date: '03/25', name: '現金入金', amount: 200000, type: 'in', cat: '現金入金' },
+          { date: '03/25', name: '電話料 KDDI', amount: 12594, type: 'out', cat: '通信費' },
+          { date: '03/27', name: 'AP ラクテンショウケン', amount: 24000, type: 'out', cat: '楽天証券' },
+          { date: '03/27', name: 'クレジット ラクテンカード', amount: 117803, type: 'out', cat: '楽天カード引落' },
+          { date: '03/27', name: '振替 PAYPAY', amount: 10000, type: 'out', cat: 'PayPay' },
+          { date: '03/31', name: '振替 PAYPAY', amount: 10000, type: 'out', cat: 'PayPay' },
+        ]
+      },
+      kyoshin: {
+        name: '京都信用金庫', out: 177704, in: 1429429, balance: 1743333, note: '03/02〜03/16（月途中）',
+        items: [
+          { date: '03/02', name: '振込入金', amount: 85413, type: 'in', cat: '振込入金' },
+          { date: '03/02', name: '振込入金', amount: 57780, type: 'in', cat: '振込入金' },
+          { date: '03/02', name: 'SBペイメントサービス', amount: 3945, type: 'out', cat: '決済手数料' },
+          { date: '03/02', name: 'ライフカード', amount: 88234, type: 'out', cat: 'クレカ引落' },
+          { date: '03/02', name: 'DF.シセイカルテ（UTAGE）', amount: 21670, type: 'out', cat: 'システム費' },
+          { date: '03/03', name: '振込入金', amount: 107360, type: 'in', cat: '売上入金' },
+          { date: '03/03', name: '振込入金', amount: 177744, type: 'in', cat: '売上入金' },
+          { date: '03/06', name: 'ATM入金', amount: 1000000, type: 'in', cat: '現金入金' },
+          { date: '03/06', name: '出金', amount: 33000, type: 'out', cat: '不明' },
+          { date: '03/13', name: 'カユイマール', amount: 30855, type: 'out', cat: 'ゆいまーる' },
+          { date: '03/16', name: '決算利息', amount: 1132, type: 'in', cat: '利息' },
+        ]
+      }
+    },
+    categories: [
+      { name: 'AMEX引落（滋賀銀行）', amount: 988950, level: 'high', detail: 'CC利用分の一括引落' },
+      { name: 'ATM引出し（関西みらい）', amount: 450000, level: 'high', detail: '瀬田駅前｜現金運転資金' },
+      { name: '振込送金（関西みらい）', amount: 317204, level: 'mid', detail: '250,000 + 67,204｜宛先不明' },
+      { name: '楽天カード（滋賀銀行）', amount: 141803, level: 'mid', detail: 'ラクテンカード 117,803 + ショウケン 24,000' },
+      { name: 'カノ リクルート', amount: 110000, level: 'mid', detail: '関西みらい 44,000 + 66,000' },
+      { name: 'ライフカード（京信）', amount: 88234, level: 'mid', detail: 'クレカ引落' },
+      { name: 'PayPay振替（滋賀銀行）', amount: 50000, level: 'low', detail: '10,000 x 5回' },
+      { name: 'シガエステライフ', amount: 36546, level: 'low', detail: 'クレカ引落' },
+      { name: 'カユイマール（京信）', amount: 30855, level: 'low', detail: 'ゆいまーる支払い' },
+      { name: 'DF.シセイカルテ（UTAGE）', amount: 21670, level: 'low', detail: 'システム月額' },
+    ]
+  },
+  '2026-04': {
+    label: '2026年4月',
+    banks: {
+      kansai: {
+        name: '関西みらい銀行', out: 3519939, in: 2960000, balance: 41199, note: '04/03〜04/30',
+        items: [
+          { date: '04/03', name: 'IB カノ リクルート', amount: 44000, type: 'out', cat: 'リクルート' },
+          { date: '04/03', name: 'IB カノ アイラッシュ', amount: 68640, type: 'out', cat: 'アイラッシュ' },
+          { date: '04/08', name: '振込送金', amount: 453763, type: 'out', cat: '振込' },
+          { date: '04/09', name: 'マレイカ入金', amount: 730000, type: 'in', cat: '売上入金' },
+          { date: '04/10', name: 'IB ATM引出し', amount: 500000, type: 'out', cat: '現金引出' },
+          { date: '04/14', name: '入金', amount: 750000, type: 'in', cat: '入金' },
+          { date: '04/14', name: 'カクラツ マセヒロ入金', amount: 450000, type: 'in', cat: '入金' },
+          { date: '04/15', name: 'IB 振込送金', amount: 203392, type: 'out', cat: '給与振込？' },
+          { date: '04/15', name: 'IB カノ ラシク', amount: 245192, type: 'out', cat: '外注費？' },
+          { date: '04/15', name: 'IB 振込送金', amount: 324797, type: 'out', cat: '給与振込？' },
+          { date: '04/15', name: 'IB オクムラ ウタケ', amount: 279207, type: 'out', cat: '給与？' },
+          { date: '04/15', name: 'IB キシ トモミ', amount: 100200, type: 'out', cat: '役員報酬？' },
+          { date: '04/17', name: 'IB オタナイ イリカ', amount: 83366, type: 'out', cat: '給与？' },
+          { date: '04/27', name: 'IB キシ コウキ', amount: 220000, type: 'out', cat: '代表報酬' },
+          { date: '04/28', name: '現金入金', amount: 830000, type: 'in', cat: '現金入金' },
+          { date: '04/28', name: 'カリアルエステ入金', amount: 200000, type: 'in', cat: '入金' },
+          { date: '04/29', name: '振込送金', amount: 615453, type: 'out', cat: '振込' },
+          { date: '04/30', name: 'IB カニュー キヤリア', amount: 330000, type: 'out', cat: '外注/コンサル？' },
+          { date: '04/30', name: 'ウエヤマ ミライ', amount: 49895, type: 'out', cat: '給与？' },
+        ]
+      },
+      shiga: {
+        name: '滋賀銀行', out: 1252341, in: 1250000, balance: 24728, note: '4月全取引',
+        items: [
+          { date: '04/02', name: '現金入金', amount: 750000, type: 'in', cat: '現金入金' },
+          { date: '04/10', name: 'クレジット シガエステライフ', amount: 34586, type: 'out', cat: 'クレカ引落' },
+          { date: '04/10', name: 'お振込 キシ ユウキ', amount: 500000, type: 'in', cat: '振込入金' },
+          { date: '04/10', name: 'クレジット AMEX', amount: 1117266, type: 'out', cat: 'AMEX引落' },
+          { date: '04/15', name: '保険料 ケンミンキョウサイ', amount: 2000, type: 'out', cat: '保険' },
+          { date: '04/15〜29', name: '振替 PAYPAY（6回+3,000）', amount: 63000, type: 'out', cat: 'PayPay' },
+          { date: '04/27', name: '電話料 KDDI', amount: 11489, type: 'out', cat: '通信費' },
+          { date: '04/27', name: 'AP ラクテンショウケン', amount: 24000, type: 'out', cat: '楽天証券' },
+        ]
+      },
+      kyoshin: {
+        name: '京都信用金庫', out: 0, in: 0, balance: null, note: 'データなし（次の通帳）',
+        items: []
+      }
+    },
+    categories: [
+      { name: 'AMEX引落（滋賀銀行）', amount: 1117266, level: 'high', detail: 'CC利用分の一括引落｜前月比+128,316' },
+      { name: '振込送金（関西みらい）', amount: 1069216, level: 'high', detail: '453,763 + 615,453（宛先確認が必要）' },
+      { name: '人件費（関西みらい）', amount: 1035854, level: 'high', detail: '推定｜ラシク245,192 + 送金324,797 + オクムラ279,207 + キシトモミ100,200 + オタナイ83,366 + ウエヤマ49,895 (6名分?)' },
+      { name: 'ATM引出し（関西みらい）', amount: 500000, level: 'high', detail: 'IB ATM引出し' },
+      { name: 'カニュー キヤリア', amount: 330000, level: 'mid', detail: '関西みらいIB｜外注 or コンサル？' },
+      { name: 'キシ コウキ（代表報酬）', amount: 220000, level: 'mid', detail: '関西みらいIB' },
+      { name: '楽天カード（滋賀銀行）', amount: 24000, level: 'low', detail: 'ラクテンショウケンのみ（カード本体は翌月？）' },
+      { name: 'PayPay振替（滋賀銀行）', amount: 63000, level: 'low', detail: '10,000 x 6回 + 3,000 x 1回' },
+      { name: 'カノ リクルート+アイラッシュ', amount: 112640, level: 'mid', detail: '関西みらい 44,000 + 68,640' },
+    ]
+  },
+  '2026-05': {
+    label: '2026年5月（途中）',
+    banks: {
+      kansai: {
+        name: '関西みらい銀行', out: 17764, in: 950000, balance: 973435, note: '05/01〜05/02（速報）',
+        items: [
+          { date: '05/01', name: '現金入金', amount: 950000, type: 'in', cat: '現金入金' },
+          { date: '05/02', name: 'カワツジカイン', amount: 17764, type: 'out', cat: '医療費？' },
+        ]
+      },
+      shiga: {
+        name: '滋賀銀行', out: 0, in: 930000, balance: 954728, note: '05/01（速報）',
+        items: [
+          { date: '05/01', name: '現金入金', amount: 930000, type: 'in', cat: '現金入金' },
+        ]
+      },
+      kyoshin: { name: '京都信用金庫', out: 0, in: 0, balance: null, note: 'データなし', items: [] }
+    },
+    categories: [
+      { name: '※5月はまだ月初データのみ', amount: 0, level: 'low', detail: '現金入金で残高補充済み。月中の引落はこれから反映' },
+    ]
+  }
+};
+
+// ===== 描画 =====
+const tabsEl = document.getElementById('tabs');
+const viewsEl = document.getElementById('monthViews');
+const monthKeys = Object.keys(data);
+
+monthKeys.forEach((key, i) => {
+  const m = data[key];
+
+  // Tab
+  const btn = document.createElement('button');
+  btn.className = 'tab' + (i === monthKeys.length - 1 ? ' active' : '');
+  btn.textContent = m.label;
+  btn.onclick = () => showMonth(key, btn);
+  tabsEl.appendChild(btn);
+
+  // Totals
+  const totalOut = m.banks.kansai.out + m.banks.shiga.out + m.banks.kyoshin.out;
+  const totalIn = m.banks.kansai.in + m.banks.shiga.in + m.banks.kyoshin.in;
+  const activeBanks = [m.banks.kansai, m.banks.shiga, m.banks.kyoshin].filter(b => b.out > 0 || b.in > 0);
+  const maxOut = Math.max(m.banks.kansai.out, m.banks.shiga.out, m.banks.kyoshin.out, 1);
+
+  // View
+  const div = document.createElement('div');
+  div.className = 'month-view' + (i === monthKeys.length - 1 ? ' active' : '');
+  div.id = 'view-' + key;
+
+  // All items merged & sorted
+  const allItems = [];
+  ['kansai', 'shiga', 'kyoshin'].forEach(bk => {
+    m.banks[bk].items.forEach(item => {
+      allItems.push({ ...item, bank: bk, bankName: m.banks[bk].name });
+    });
+  });
+
+  // Category cards
+  const catCards = (m.categories || []).map(c => `
+    <div class="cat-card ${c.level}">
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-amount">&yen;${fmt(c.amount)}</div>
+      <div class="cat-detail">${c.detail}</div>
+    </div>
+  `).join('');
+
+  // Transaction rows
+  const txRows = allItems.map(item => `
+    <tr class="${item.type === 'in' ? 'row-in' : ''}">
+      <td style="white-space:nowrap;color:#555;">${item.date}</td>
+      <td><span class="td-bank ${item.bank}">${item.bank === 'kansai' ? '関西' : item.bank === 'shiga' ? '滋賀' : '京信'}</span></td>
+      <td>${item.name}</td>
+      <td style="font-size:0.65rem;color:#999;">${item.cat}</td>
+      <td class="${item.type === 'out' ? 'td-out' : ''}" style="text-align:right;">${item.type === 'out' ? '&yen;' + fmt(item.amount) : ''}</td>
+      <td class="${item.type === 'in' ? 'td-in' : ''}" style="text-align:right;">${item.type === 'in' ? '&yen;' + fmt(item.amount) : ''}</td>
+    </tr>
+  `).join('');
+
+  div.innerHTML = `
+    <!-- KPI -->
+    <div class="kpi-top">
+      <div class="kpi">
+        <div class="kpi-label">3銀行 総出金</div>
+        <div class="kpi-val red">&yen;${fmt(totalOut)}</div>
+        <div class="kpi-sub">${activeBanks.length}銀行分</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">3銀行 総入金</div>
+        <div class="kpi-val green">&yen;${fmt(totalIn)}</div>
+        <div class="kpi-sub">現金入金・売上含む</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">収支差額</div>
+        <div class="kpi-val ${totalIn - totalOut >= 0 ? 'green' : 'red'}">${totalIn - totalOut >= 0 ? '+' : ''}&yen;${fmt(totalIn - totalOut)}</div>
+        <div class="kpi-sub">入金 - 出金</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">データ対象</div>
+        <div class="kpi-val blue">${activeBanks.length} / 3</div>
+        <div class="kpi-sub">銀行</div>
+      </div>
+    </div>
+
+    <!-- Bank cards -->
+    <div class="bank-grid">
+      ${['kansai', 'shiga', 'kyoshin'].map(bk => {
+        const b = m.banks[bk];
+        const bankLabel = bk === 'kansai' ? '関西みらい' : bk === 'shiga' ? '滋賀銀行' : '京都信用金庫';
+        return `
+        <div class="bank-card">
+          <div class="bank-card-head ${bk}">
+            <span>${bankLabel}</span>
+            <span style="font-size:0.65rem;opacity:0.8;">${b.note}</span>
+          </div>
+          <div class="bank-card-body">
+            <div class="bank-stat">
+              <span class="label">出金合計</span>
+              <span class="val red">${b.out ? '&yen;' + fmt(b.out) : '-'}</span>
+            </div>
+            <div class="bank-stat">
+              <span class="label">入金合計</span>
+              <span class="val green">${b.in ? '&yen;' + fmt(b.in) : '-'}</span>
+            </div>
+            <div class="bank-stat">
+              <span class="label">月末残高</span>
+              <span class="val blue">${b.balance !== null ? '&yen;' + fmt(b.balance) : '-'}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <!-- Chart -->
+    <div class="section">
+      <div class="section-title">銀行別 出金比較</div>
+      <div class="section-body">
+        <div class="chart-bar-wrap">
+          ${['kansai', 'shiga', 'kyoshin'].map(bk => {
+            const b = m.banks[bk];
+            const bankLabel = bk === 'kansai' ? '関西みらい' : bk === 'shiga' ? '滋賀銀行' : '京都信用金庫';
+            const pct = maxOut > 0 ? Math.max((b.out / maxOut) * 100, 0) : 0;
+            return `
+            <div class="chart-row">
+              <div class="chart-label">${bankLabel}</div>
+              <div class="chart-bar-bg">
+                <div class="chart-bar ${bk}" style="width:${pct}%;">${b.out ? '&yen;' + fmt(b.out) : '-'}</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section">
+      <div class="section-title">支出カテゴリ TOP（大きい順）</div>
+      <div class="section-body">
+        <div class="cat-grid">${catCards}</div>
+      </div>
+    </div>
+
+    <!-- All transactions -->
+    <div class="section">
+      <div class="section-title">全取引一覧（${m.label}）</div>
+      <div class="section-body">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>銀行</th>
+              <th>摘要</th>
+              <th>カテゴリ</th>
+              <th class="num">出金</th>
+              <th class="num">入金</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${txRows}
+            <tr class="row-subtotal">
+              <td colspan="4">合計</td>
+              <td class="td-out">&yen;${fmt(totalOut)}</td>
+              <td class="td-in">&yen;${fmt(totalIn)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  viewsEl.appendChild(div);
+});
+
+// Show latest month by default (already set above)
+
+function showMonth(id, btn) {
+  document.querySelectorAll('.month-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

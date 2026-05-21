@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2Cコンサル事業部｜ダイエットコンサル 集客・LINE部門</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #fdf5f2;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212,130,160,0.06) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(180,140,220,0.06) 0%, transparent 60%);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* ===== ヘッダー ===== */
+    .header {
+      background: linear-gradient(135deg, #c45585 0%, #8b3878 100%);
+      padding: 20px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 4px 20px rgba(139,56,120,0.25);
+    }
+    .header-left h1 { font-size: 1.3rem; font-weight: 900; color: white; letter-spacing: 1px; }
+    .header-left p  { font-size: 0.78rem; color: rgba(255,255,255,0.82); margin-top: 3px; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: white; padding: 8px 18px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.35); }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+
+    /* ===== ターゲット帯 ===== */
+    .target-band {
+      background: linear-gradient(135deg, #3d1428, #5a1e40);
+      border: 1.5px solid #c9748a; border-radius: 12px;
+      padding: 16px 24px; margin-bottom: 32px;
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      box-shadow: 0 4px 18px rgba(100,20,60,0.18);
+    }
+    .target-title { font-size: 0.72rem; font-weight: 900; color: #e8a8be; letter-spacing: 3px; white-space: nowrap; }
+    .target-tags  { display: flex; gap: 8px; flex-wrap: wrap; }
+    .target-tag {
+      background: rgba(212,130,160,0.2); border: 1px solid rgba(212,130,160,0.5);
+      color: #f8d8e8; font-size: 0.68rem; font-weight: 700; padding: 4px 12px; border-radius: 99px;
+    }
+    .target-copy { font-size: 0.68rem; color: #d4a0b8; font-style: italic; }
+
+    /* ===== 大項目アコーディオン ===== */
+    .major-section {
+      margin-bottom: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .major-header {
+      padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid;
+      border-radius: 16px;
+      user-select: none;
+    }
+    .major-header.open { border-radius: 16px 16px 0 0; }
+    .major-header:hover { filter: brightness(0.97); }
+    .major-header-left { display: flex; align-items: center; gap: 12px; }
+    .major-icon { font-size: 1.4rem; }
+    .major-title { font-family: 'Noto Serif JP', serif; font-size: 1.05rem; font-weight: 900; letter-spacing: 2px; }
+    .major-sub { font-size: 0.65rem; opacity: 0.7; margin-top: 2px; }
+    .major-toggle {
+      font-size: 1.1rem; font-weight: 900;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .major-toggle.open { transform: rotate(180deg); }
+    .major-body {
+      display: none;
+      border: 1.5px solid;
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      padding: 24px;
+    }
+    .major-body.open { display: block; }
+
+    /* 大項目カラー */
+    .major-map .major-header { background: linear-gradient(135deg, #f8f0f5, #fff); border-color: #d8b0c8; }
+    .major-map .major-title { color: #5a1e40; }
+    .major-map .major-toggle { color: #c45585; }
+    .major-map .major-body { background: #fff; border-color: #d8b0c8; }
+
+    .major-ig .major-header { background: linear-gradient(135deg, #fff5f8, #fce8ee); border-color: #e07898; }
+    .major-ig .major-title { color: #6a1e40; }
+    .major-ig .major-toggle { color: #e07898; }
+    .major-ig .major-body { background: #fffafb; border-color: #e07898; }
+
+    .major-line .major-header { background: linear-gradient(135deg, #f0faf5, #e8f5ec); border-color: #3dab72; }
+    .major-line .major-title { color: #1a4a30; }
+    .major-line .major-toggle { color: #3dab72; }
+    .major-line .major-body { background: #fafdf8; border-color: #3dab72; }
+
+    .major-zoom .major-header { background: linear-gradient(135deg, #f5f0ff, #ece4fa); border-color: #8b68c4; }
+    .major-zoom .major-title { color: #2a1060; }
+    .major-zoom .major-toggle { color: #8b68c4; }
+    .major-zoom .major-body { background: #fcfaff; border-color: #8b68c4; }
+
+    /* ===== 中項目 ===== */
+    .mid-section {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .mid-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .mid-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .mid-label {
+      font-size: 0.68rem; font-weight: 900; letter-spacing: 2px;
+      padding: 3px 10px; border-radius: 99px; color: #fff;
+      flex-shrink: 0;
+    }
+    .mid-name { font-size: 0.88rem; font-weight: 900; letter-spacing: 1px; }
+    .mid-kpi { font-size: 0.58rem; opacity: 0.7; margin-left: auto; }
+
+    /* 中項目カラー */
+    .mid-ig { background: rgba(224,120,152,0.06); }
+    .mid-ig .mid-label { background: #c45585; }
+    .mid-ig .mid-name { color: #6a1e40; }
+    .mid-line { background: rgba(61,171,114,0.06); }
+    .mid-line .mid-label { background: #3dab72; }
+    .mid-line .mid-name { color: #1a4a30; }
+    .mid-zoom { background: rgba(139,104,196,0.06); }
+    .mid-zoom .mid-label { background: #8b68c4; }
+    .mid-zoom .mid-name { color: #2a1060; }
+    .mid-sales { background: rgba(74,120,196,0.06); }
+    .mid-sales .mid-label { background: #4a78c4; }
+    .mid-sales .mid-name { color: #1a2a7a; }
+
+    /* ===== 小項目カード ===== */
+    .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+    .item-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: 10px; border: 1.5px solid;
+      text-decoration: none; transition: all 0.15s;
+    }
+    .item-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+    .item-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .item-name { font-size: 0.78rem; font-weight: 700; line-height: 1.3; }
+    .item-desc { font-size: 0.62rem; opacity: 0.7; margin-top: 2px; }
+
+    .item-card.ic-ig { background: #fff5f8; border-color: #f0b0c8; }
+    .item-card.ic-ig .item-name { color: #5a1838; }
+    .item-card.ic-line { background: #f3fbf6; border-color: #90deb4; }
+    .item-card.ic-line .item-name { color: #1a4830; }
+    .item-card.ic-zoom { background: #f5f2fc; border-color: #c0a8f0; }
+    .item-card.ic-zoom .item-name { color: #2a1060; }
+    .item-card.ic-strategy { background: #f0f4ff; border-color: #b0c4f0; }
+    .item-card.ic-strategy .item-name { color: #1a2a7a; }
+    .item-card.ic-sales { background: #fff8f0; border-color: #f0c898; }
+    .item-card.ic-sales .item-name { color: #5a2808; }
+
+    /* ===== ツリー（大項目1用） ===== */
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem; font-weight: 900; color: #5a1e40;
+      letter-spacing: 4px; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before, .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, #c9748a, transparent);
+    }
+    .level-header { display: flex; margin-bottom: 12px; gap: 0; }
+    .lh-cell {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+      text-align: center; padding: 8px 10px; border-radius: 6px; line-height: 1.5;
+    }
+    .lh-abstract { width: 172px; background: rgba(40,20,0,0.07); color: #4a3020; flex-shrink: 0; }
+    .lh-gap1     { width: 60px; flex-shrink: 0; }
+    .lh-mid      { width: 184px; background: rgba(196,162,39,0.12); color: #6a4800; flex-shrink: 0; }
+    .lh-gap2     { width: 60px; flex-shrink: 0; }
+    .lh-concrete { flex: 1; background: rgba(74,108,196,0.08); color: #2a3a7a; }
+
+    .tree-outer { display: flex; align-items: stretch; overflow-x: auto; }
+    .root-col { width: 172px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .root-node {
+      width: 160px;
+      background: linear-gradient(145deg, #3d1428, #5a1e40);
+      border: 2px solid #c9748a; border-radius: 12px;
+      padding: 14px 12px; text-align: center;
+      box-shadow: 0 6px 20px rgba(100,20,60,0.25);
+    }
+    .root-dept { font-size: 0.88rem; font-weight: 900; color: #f8e0ea; letter-spacing: 2px; line-height: 1.3; margin-bottom: 5px; }
+    .root-goal { font-size: 0.58rem; color: #d4a0b8; line-height: 1.6; }
+    .root-target { font-size: 0.55rem; color: #e8a8be; margin-top: 6px; background: rgba(212,130,160,0.2); padding: 2px 6px; border-radius: 3px; font-weight: 700; }
+    .root-svg { flex-shrink: 0; }
+    .right-side { display: flex; flex-direction: column; gap: 0; flex: 1; }
+    .section-gap { height: 36px; flex-shrink: 0; }
+    .sec-row { display: flex; align-items: center; }
+    .mid-wrap { display: flex; align-items: center; }
+    .mid-node {
+      width: 184px; border: 2px solid; border-radius: 12px;
+      padding: 14px 12px; text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .mid-node.instagram { background: linear-gradient(145deg, #fef0f5, #fce4ee); border-color: #e07898; }
+    .mid-node.line-dep  { background: linear-gradient(145deg, #f0faf5, #e2f5ea); border-color: #3dab72; }
+    .mid-node.zoom      { background: linear-gradient(145deg, #f2eefa, #e8e0f8); border-color: #8b68c4; }
+    .tree-mid-name { font-size: 0.9rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 4px; }
+    .tree-mid-sub  { font-size: 0.6rem; line-height: 1.55; opacity: 0.85; }
+    .kpi-badge { display: inline-block; margin-top: 8px; font-size: 0.56rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+    .instagram .tree-mid-name { color: #6a1e40; }
+    .instagram .tree-mid-sub  { color: #a05070; }
+    .instagram .kpi-badge { background: rgba(224,120,152,0.15); color: #8a2050; }
+    .line-dep .tree-mid-name  { color: #1a4a30; }
+    .line-dep .tree-mid-sub   { color: #3a7058; }
+    .line-dep .kpi-badge  { background: rgba(61,171,114,0.14); color: #1a5030; }
+    .zoom .tree-mid-name  { color: #2a1060; }
+    .zoom .tree-mid-sub   { color: #6050a0; }
+    .zoom .kpi-badge  { background: rgba(139,104,196,0.14); color: #361880; }
+    .sec-svg { flex-shrink: 0; }
+    .concrete-col { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+
+    .con-node {
+      border: 1.5px solid; border-radius: 10px; padding: 12px 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06); position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .con-node.has-link { cursor: pointer; text-decoration: none; display: block; color: inherit; }
+    .con-node.has-link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    .con-node.instagram { background: #fff5f8; border-color: #f0b0c8; }
+    .con-node.line-dep  { background: #f3fbf6; border-color: #90deb4; }
+    .con-node.zoom      { background: #f5f2fc; border-color: #c0a8f0; }
+    .con-title  { font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+    .con-detail { font-size: 0.68rem; line-height: 1.75; opacity: 0.88; }
+    .instagram .con-title  { color: #5a1838; }
+    .instagram .con-detail { color: #8a4060; }
+    .line-dep .con-title   { color: #1a4830; }
+    .line-dep .con-detail  { color: #3a6850; }
+    .zoom .con-title       { color: #2a1060; }
+    .zoom .con-detail      { color: #5040a0; }
+    .link-badge {
+      position: absolute; top: 8px; right: 8px;
+      font-size: 0.55rem; font-weight: 700; padding: 2px 7px;
+      border-radius: 99px; color: #fff; letter-spacing: 0.5px;
+    }
+    .instagram .link-badge { background: #c45585; }
+    .line-dep  .link-badge { background: #3dab72; }
+    .zoom      .link-badge { background: #8b68c4; }
+
+    /* ===== リールネタ ===== */
+    .reel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .reel-card {
+      background: linear-gradient(145deg, #fff5f8, #fde8f0);
+      border: 1.5px solid #e8a8c0; border-radius: 8px; padding: 10px 12px;
+      box-shadow: 0 2px 8px rgba(180,60,100,0.07); transition: transform 0.15s;
+      text-decoration: none;
+    }
+    .reel-card:hover { transform: translateY(-2px); }
+    .reel-no   { font-size: 0.58rem; color: #b06080; margin-bottom: 4px; font-weight: 600; letter-spacing: 1px; }
+    .reel-text { font-size: 0.73rem; font-weight: 700; color: #4a1830; line-height: 1.4; }
+
+    /* ===== 3大プレゼント バナー ===== */
+    .gift-banner-section {
+      margin-top: 14px;
+      padding: 16px;
+      background: linear-gradient(135deg, #f0faf5 0%, #f8f5ff 50%, #fff5f8 100%);
+      border: 1.5px solid #c0e0d0;
+      border-radius: 14px;
+    }
+    .gift-banner-label {
+      font-size: 0.6rem; font-weight: 900; letter-spacing: 2px;
+      color: #3dab72; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .gift-banner-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, #90deb4, transparent);
+    }
+    .gift-banner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 700px) { .gift-banner-grid { grid-template-columns: 1fr; } }
+    .gift-banner-card {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 16px 14px; border-radius: 12px;
+      text-decoration: none; transition: all 0.2s;
+      position: relative; overflow: hidden; border: 1.5px solid;
+    }
+    .gift-banner-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .gift-banner-card .gb-num { font-size: 0.5rem; font-weight: 900; letter-spacing: 3px; margin-bottom: 4px; opacity: 0.7; }
+    .gift-banner-card .gb-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .gift-banner-card .gb-title { font-size: 0.72rem; font-weight: 900; text-align: center; line-height: 1.45; margin-bottom: 6px; }
+    .gift-banner-card .gb-desc { font-size: 0.58rem; text-align: center; line-height: 1.6; opacity: 0.75; }
+    .gift-banner-card .gb-badge {
+      position: absolute; top: 0; right: 0;
+      font-size: 0.5rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 0 10px 0 8px; color: #fff;
+    }
+    .gb-card-01 { background: linear-gradient(145deg, #fdf8f0, #fff); border-color: #e8d0b8; }
+    .gb-card-01 .gb-num { color: #c9956b; } .gb-card-01 .gb-title { color: #8a6040; }
+    .gb-card-01 .gb-desc { color: #a08060; } .gb-card-01 .gb-badge { background: #c9956b; }
+    .gb-card-02 { background: linear-gradient(145deg, #eef8f2, #fff); border-color: #b0d8c0; }
+    .gb-card-02 .gb-num { color: #5ba88c; } .gb-card-02 .gb-title { color: #2a6a4a; }
+    .gb-card-02 .gb-desc { color: #4a8a6a; } .gb-card-02 .gb-badge { background: #5ba88c; }
+    .gb-card-03 { background: linear-gradient(145deg, #fef5f8, #fff); border-color: #e8c0d4; }
+    .gb-card-03 .gb-num { color: #c45585; } .gb-card-03 .gb-title { color: #8a3060; }
+    .gb-card-03 .gb-desc { color: #a05070; } .gb-card-03 .gb-badge { background: #c45585; }
+
+    /* ===== クロージング法バナー ===== */
+    .closing-banner-section {
+      margin-top: 14px;
+      padding: 16px;
+      background: linear-gradient(135deg, #f5f0ff 0%, #fff0f5 50%, #fef8f0 100%);
+      border: 1.5px solid #c0a8e0;
+      border-radius: 14px;
+    }
+    .closing-banner-label {
+      font-size: 0.6rem; font-weight: 900; letter-spacing: 2px;
+      color: #7c4dba; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .closing-banner-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, #b090d8, transparent);
+    }
+    .closing-banner-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 700px) { .closing-banner-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 400px) { .closing-banner-grid { grid-template-columns: 1fr; } }
+    .closing-phase-label {
+      grid-column: 1 / -1;
+      font-size: 0.6rem; font-weight: 900; letter-spacing: 1px;
+      padding: 6px 12px; border-radius: 6px; margin-top: 6px;
+    }
+    .closing-phase-label.cpl-1 { background: rgba(90,48,144,0.08); color: #5a3090; }
+    .closing-phase-label.cpl-mid { background: rgba(201,149,107,0.12); color: #8a5a20; }
+    .closing-phase-label.cpl-2 { background: rgba(196,85,133,0.08); color: #a04070; }
+    .closing-phase-label.cpl-cs { background: rgba(61,171,114,0.08); color: #1a7a4a; }
+    .closing-banner-card {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 16px 10px; border-radius: 12px;
+      text-decoration: none; transition: all 0.2s;
+      position: relative; overflow: hidden; border: 1.5px solid;
+    }
+    .closing-banner-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+    .closing-banner-card .cb-step { font-size: 0.48rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 4px; opacity: 0.7; }
+    .closing-banner-card .cb-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .closing-banner-card .cb-title { font-size: 0.68rem; font-weight: 900; text-align: center; line-height: 1.45; margin-bottom: 6px; }
+    .closing-banner-card .cb-desc { font-size: 0.54rem; text-align: center; line-height: 1.6; opacity: 0.75; }
+    .closing-banner-card .cb-badge {
+      position: absolute; top: 0; right: 0;
+      font-size: 0.48rem; font-weight: 700; padding: 3px 8px;
+      border-radius: 0 10px 0 8px; color: #fff;
+    }
+    .cb-card-01 { background: linear-gradient(145deg, #f5f0ff, #fff); border-color: #c8b0e8; }
+    .cb-card-01 .cb-step { color: #7c4dba; } .cb-card-01 .cb-title { color: #4a2080; }
+    .cb-card-01 .cb-desc { color: #6a40a0; } .cb-card-01 .cb-badge { background: #7c4dba; }
+    .cb-card-02 { background: linear-gradient(145deg, #f0f8f5, #fff); border-color: #a0d8b8; }
+    .cb-card-02 .cb-step { color: #3dab72; } .cb-card-02 .cb-title { color: #1a6a40; }
+    .cb-card-02 .cb-desc { color: #3a8a5a; } .cb-card-02 .cb-badge { background: #3dab72; }
+    .cb-card-03 { background: linear-gradient(145deg, #fff8f0, #fff); border-color: #e8c8a0; }
+    .cb-card-03 .cb-step { color: #c9956b; } .cb-card-03 .cb-title { color: #7a5030; }
+    .cb-card-03 .cb-desc { color: #9a7050; } .cb-card-03 .cb-badge { background: #c9956b; }
+    .cb-card-04 { background: linear-gradient(145deg, #fff0f5, #fff); border-color: #e8b0c8; }
+    .cb-card-04 .cb-step { color: #c45585; } .cb-card-04 .cb-title { color: #8a2050; }
+    .cb-card-04 .cb-desc { color: #a84070; } .cb-card-04 .cb-badge { background: #c45585; }
+    .cb-card-05 { background: linear-gradient(145deg, #f0f0ff, #fff); border-color: #a8a8e8; }
+    .cb-card-05 .cb-step { color: #5a5ab0; } .cb-card-05 .cb-title { color: #2a2a80; }
+    .cb-card-05 .cb-desc { color: #5050a0; } .cb-card-05 .cb-badge { background: #5a5ab0; }
+    .cb-card-mid { background: linear-gradient(145deg, #fef8f0, #fff); border-color: #e8c8a0; }
+    .cb-card-mid .cb-step { color: #c9956b; } .cb-card-mid .cb-title { color: #7a5030; }
+    .cb-card-mid .cb-desc { color: #9a7050; } .cb-card-mid .cb-badge { background: #c9956b; }
+    .cb-card-2a { background: linear-gradient(145deg, #fef5f8, #fff); border-color: #e8b0c8; }
+    .cb-card-2a .cb-step { color: #c45585; } .cb-card-2a .cb-title { color: #8a2050; }
+    .cb-card-2a .cb-desc { color: #a84070; } .cb-card-2a .cb-badge { background: #c45585; }
+    .cb-card-cs { background: linear-gradient(145deg, #f0faf5, #fff); border-color: #a0d8b8; }
+    .cb-card-cs .cb-step { color: #3dab72; } .cb-card-cs .cb-title { color: #1a6a40; }
+    .cb-card-cs .cb-desc { color: #3a8a5a; } .cb-card-cs .cb-badge { background: #3dab72; }
+    .closing-mind-bar {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #5a3090, #8b3878);
+      border-radius: 10px; padding: 14px 18px; text-align: center;
+    }
+    .closing-mind-bar .cmb-label { font-size: 0.55rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; font-weight: 700; }
+    .closing-mind-bar .cmb-text { font-size: 0.85rem; color: #fff; font-weight: 900; margin-top: 4px; letter-spacing: 1px; }
+
+    /* ===== ストーリーバナー ===== */
+    .story-banners {
+      margin: 10px 0 4px;
+      border: 1.5px solid #f0e0e8;
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .story-banners-header {
+      background: linear-gradient(135deg, rgba(196,85,133,0.08), rgba(196,85,133,0.03));
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer;
+      border-bottom: 1px solid #f0e0e8;
+    }
+    .story-banners-header:hover { background: rgba(196,85,133,0.1); }
+    .sb-title { font-size: 0.72rem; font-weight: 900; color: #5a1838; letter-spacing: 1px; }
+    .sb-toggle { font-size: 0.9rem; color: #c45585; font-weight: 900; transition: transform 0.3s; }
+    .sb-toggle.open { transform: rotate(180deg); }
+    .sb-body { display: none; padding: 10px; }
+    .sb-body.open { display: block; }
+    .sb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .sb-card {
+      border: 1.5px solid #f0e0e8; border-radius: 10px;
+      padding: 10px 12px; cursor: pointer;
+      transition: all 0.15s; background: #fff;
+    }
+    .sb-card:hover { border-color: #c45585; box-shadow: 0 3px 10px rgba(196,85,133,0.1); transform: translateY(-1px); }
+    .sb-card-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .sb-tag {
+      font-size: 0.5rem; font-weight: 900; padding: 2px 7px;
+      border-radius: 99px; color: #fff; flex-shrink: 0;
+    }
+    .sb-tag.human { background: #c45585; }
+    .sb-tag.value { background: #8b68c4; }
+    .sb-tag.expert { background: #4a78c4; }
+    .sb-tag.cta { background: #3dab72; }
+    .sb-card-title { font-size: 0.7rem; font-weight: 700; color: #2a2a2a; }
+    .sb-card-preview { font-size: 0.62rem; color: #888; line-height: 1.6; }
+    .sb-card-arrow { font-size: 0.6rem; color: #c45585; font-weight: 900; margin-top: 4px; }
+    .sb-detail {
+      display: none; grid-column: 1 / -1;
+      background: #fef8fa; border: 1.5px solid #f0d0dc;
+      border-radius: 10px; padding: 16px; margin-top: -4px;
+    }
+    .sb-detail.open { display: block; }
+    .sb-story-frame {
+      background: #fff; border: 1px solid #f0e8ec;
+      border-radius: 12px; padding: 14px; margin: 8px 0; position: relative;
+    }
+    .sb-story-frame::before {
+      content: 'STORY'; position: absolute; top: -7px; left: 12px;
+      font-size: 0.45rem; font-weight: 900; letter-spacing: 2px;
+      background: #fff; padding: 0 6px; color: #c45585;
+    }
+    .sb-story-visual { font-size: 0.58rem; color: #bbb; font-style: italic; margin-bottom: 6px; }
+    .sb-story-text { font-size: 0.72rem; line-height: 1.85; color: #2a2a2a; white-space: pre-line; }
+    .sb-story-note { font-size: 0.55rem; color: #aaa; margin-top: 8px; padding-top: 6px; border-top: 1px solid #f0e8ec; }
+    .sb-close {
+      display: block; margin: 8px auto 0; padding: 4px 16px;
+      border-radius: 6px; border: 1px solid #e0c0d0;
+      background: #fff; color: #c45585; font-size: 0.6rem;
+      font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .sb-close:hover { background: #fef5f8; }
+
+    /* ===== URL関連 ===== */
+    .url-banner-card {
+      background: #fff5f8; border: 1.5px solid #f0b0c8;
+      border-radius: 12px; padding: 14px 16px;
+      cursor: pointer; transition: all 0.25s ease;
+      position: relative; overflow: hidden;
+    }
+    .url-banner-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(196,85,133,0.15); border-color: #e090a8; }
+    .url-banner-card:active { transform: scale(0.98); }
+    .url-banner-card .con-title { color: #5a1838 !important; font-size: 0.82rem; margin-bottom: 6px; }
+    .url-banner-card .con-detail { color: #8a4060 !important; font-size: 0.65rem; }
+    .url-banner-card .link-badge { background: #c45585 !important; }
+    .url-reveal {
+      margin-top: 10px; background: rgba(196,85,133,0.08);
+      border: 1px solid rgba(196,85,133,0.15);
+      border-radius: 8px; padding: 10px 14px;
+      display: none; align-items: center; gap: 10px;
+    }
+    .url-reveal.show { display: flex; }
+    .url-reveal-text {
+      flex: 1; font-size: 0.78rem; font-weight: 700;
+      color: #7c2d5a; word-break: break-all; cursor: pointer; letter-spacing: 0.3px;
+    }
+    .url-reveal-text:hover { color: #5a1838; }
+    .url-copy-btn {
+      flex-shrink: 0; background: rgba(196,85,133,0.12);
+      border: 1px solid rgba(196,85,133,0.3);
+      color: #9a3d6a; font-size: 0.62rem; font-weight: 700;
+      padding: 5px 12px; border-radius: 6px;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .url-copy-btn:hover { background: rgba(196,85,133,0.22); color: #5a1838; }
+    .url-copy-btn.copied { background: rgba(34,197,94,0.15); border-color: rgba(34,197,94,0.4); color: #16a34a; }
+
+    /* ===== 下部ナビ ===== */
+    .dept-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(135deg, #c45585 0%, #8b3878 100%);
+      display: flex; justify-content: center;
+      z-index: 50; border-top: 1.5px solid rgba(255,255,255,0.25);
+      box-shadow: 0 -4px 16px rgba(100,20,60,0.2);
+    }
+    .dept-nav-btn {
+      flex: 1; max-width: 220px; padding: 12px 8px;
+      text-align: center; color: rgba(255,255,255,0.72);
+      font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; border: none; background: none; transition: all 0.2s;
+      border-right: 1px solid rgba(255,255,255,0.18);
+    }
+    .dept-nav-btn:last-child { border-right: none; }
+    .dept-nav-btn.active { background: rgba(255,255,255,0.18); color: white; }
+    .dept-nav-btn:hover   { background: rgba(255,255,255,0.13); color: white; }
+
+    /* ===== 提案書バッジ ===== */
+    .proposal-badge {
+      cursor: pointer; position: absolute; top: 6px; right: 8px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff; font-size: 10px; padding: 2px 10px; border-radius: 12px;
+      font-weight: 600; letter-spacing: .3px;
+      box-shadow: 0 2px 6px rgba(102,126,234,.35); z-index: 2;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <h1>B2Cコンサル事業部</h1>
+    <p>ダイエットコンサル｜集客・LINE部門 構造マップ</p>
+  </div>
+  <a href="../index.html" class="back-btn">← トップへ戻る</a>
+</header>
+
+<div class="container">
+
+  <!-- ターゲット帯 -->
+  <div class="target-band">
+    <div class="target-title">TARGET</div>
+    <div class="target-tags">
+      <span class="target-tag">35〜50歳女性</span>
+      <span class="target-tag">美容・健康意識あり</span>
+      <span class="target-tag">Instagram経由</span>
+    </div>
+    <div class="target-copy">「今さら」「無理しない」「変われた」に反応する層</div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 大項目1: 集客ファネル 全体マップ -->
+  <!-- ============================================ -->
+  <div class="major-section major-map">
+    <div class="major-header open" onclick="toggleMajor(this)">
+      <div class="major-header-left">
+        <span class="major-icon">🗺️</span>
+        <div>
+          <div class="major-title">集客ファネル 全体マップ</div>
+          <div class="major-sub">Instagram → LINE → Zoom の全体構造ツリー</div>
+        </div>
+      </div>
+      <span class="major-toggle open">▼</span>
+    </div>
+    <div class="major-body open">
+
+      <div class="section-title">集客・LINE部門 構造ツリー</div>
+
+      <div class="level-header">
+        <div class="lh-cell lh-abstract">抽象レベル<br>（ゴール）</div>
+        <div class="lh-gap1"></div>
+        <div class="lh-cell lh-mid">中間レベル<br>（施策）</div>
+        <div class="lh-gap2"></div>
+        <div class="lh-cell lh-concrete">具体レベル<br>（アクション）<span style="font-size:0.55rem; opacity:0.7; margin-left:6px;">※各ノードをクリックで資料を開く</span></div>
+      </div>
+
+      <div class="tree-outer">
+        <div class="root-col">
+          <div class="root-node">
+            <div class="root-dept">集客・LINE<br>部門</div>
+            <div class="root-goal">「痩せたい人」を<br>LINEに集め<br>Zoom相談へ繋ぐ</div>
+            <div class="root-target">35〜50歳女性</div>
+          </div>
+        </div>
+
+        <svg class="root-svg" width="60" height="620" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0"  y1="310" x2="30" y2="310" stroke="#c9748a" stroke-width="2"/>
+          <line x1="30" y1="80"  x2="30" y2="540" stroke="#c9748a" stroke-width="2"/>
+          <line x1="30" y1="80"  x2="60" y2="80"  stroke="#c9748a" stroke-width="2"/>
+          <line x1="30" y1="310" x2="60" y2="310" stroke="#c9748a" stroke-width="2"/>
+          <line x1="30" y1="540" x2="60" y2="540" stroke="#c9748a" stroke-width="2"/>
+        </svg>
+
+        <div class="right-side">
+          <!-- Instagram -->
+          <div class="sec-row">
+            <div class="mid-wrap">
+              <div class="mid-node instagram">
+                <div class="tree-mid-name">📸 Instagram集客</div>
+                <div class="tree-mid-sub">認知拡大 ＋ LINE登録誘導</div>
+                <div class="kpi-badge">KPI: 再生数｜プロフィールPV</div>
+              </div>
+            </div>
+            <svg class="sec-svg" width="60" height="160" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0"  y1="80" x2="30" y2="80" stroke="#e07898" stroke-width="2"/>
+              <line x1="30" y1="30" x2="30" y2="130" stroke="#e07898" stroke-width="2"/>
+              <line x1="30" y1="30" x2="60" y2="30" stroke="#e07898" stroke-width="2"/>
+              <line x1="30" y1="80" x2="60" y2="80" stroke="#e07898" stroke-width="2"/>
+              <line x1="30" y1="130" x2="60" y2="130" stroke="#e07898" stroke-width="2"/>
+            </svg>
+            <div class="concrete-col">
+              <div class="con-node instagram" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">🎬 リール投稿（週3〜5本）</div>
+              </div>
+              <div class="con-node instagram" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">📖 ストーリー投稿（毎日）</div>
+              </div>
+              <div class="con-node instagram" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">👤 プロフィール最適化 + LINE誘導</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-gap"></div>
+
+          <!-- LINE育成 -->
+          <div class="sec-row">
+            <div class="mid-wrap">
+              <div class="mid-node line-dep">
+                <div class="tree-mid-name">💬 LINE育成</div>
+                <div class="tree-mid-sub">信頼構築 → Zoom相談誘導</div>
+                <div class="kpi-badge">KPI: 開封率｜返信率｜予約数</div>
+              </div>
+            </div>
+            <svg class="sec-svg" width="60" height="160" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0"  y1="80" x2="30" y2="80" stroke="#3dab72" stroke-width="2"/>
+              <line x1="30" y1="30" x2="30" y2="130" stroke="#3dab72" stroke-width="2"/>
+              <line x1="30" y1="30" x2="60" y2="30" stroke="#3dab72" stroke-width="2"/>
+              <line x1="30" y1="80" x2="60" y2="80" stroke="#3dab72" stroke-width="2"/>
+              <line x1="30" y1="130" x2="60" y2="130" stroke="#3dab72" stroke-width="2"/>
+            </svg>
+            <div class="concrete-col">
+              <div class="con-node line-dep" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">🎁 3大特典プレゼント</div>
+              </div>
+              <div class="con-node line-dep" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">✉️ 7日間ステップ配信</div>
+              </div>
+              <div class="con-node line-dep" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">📊 見込み温度管理</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-gap"></div>
+
+          <!-- Zoom誘導 -->
+          <div class="sec-row">
+            <div class="mid-wrap">
+              <div class="mid-node zoom">
+                <div class="tree-mid-name">🎥 Zoom誘導</div>
+                <div class="tree-mid-sub">本気度確認 → セールス引継</div>
+                <div class="kpi-badge">KPI: 相談予約数｜参加率</div>
+              </div>
+            </div>
+            <svg class="sec-svg" width="60" height="160" xmlns="http://www.w3.org/2000/svg">
+              <line x1="0"  y1="80" x2="30" y2="80" stroke="#8b68c4" stroke-width="2"/>
+              <line x1="30" y1="30" x2="30" y2="130" stroke="#8b68c4" stroke-width="2"/>
+              <line x1="30" y1="30" x2="60" y2="30" stroke="#8b68c4" stroke-width="2"/>
+              <line x1="30" y1="80" x2="60" y2="80" stroke="#8b68c4" stroke-width="2"/>
+              <line x1="30" y1="130" x2="60" y2="130" stroke="#8b68c4" stroke-width="2"/>
+            </svg>
+            <div class="concrete-col">
+              <div class="con-node zoom" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">📢 CTA文言 + 申込フォーム</div>
+              </div>
+              <div class="con-node zoom" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">🎯 2回クロージング法</div>
+              </div>
+              <div class="con-node zoom" style="height:40px;display:flex;align-items:center;">
+                <div class="con-title" style="margin:0;">🤝 セールス部門へ引継</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 大項目2: Instagram集客 -->
+  <!-- ============================================ -->
+  <div class="major-section major-ig">
+    <div class="major-header" onclick="toggleMajor(this)">
+      <div class="major-header-left">
+        <span class="major-icon">📸</span>
+        <div>
+          <div class="major-title">Instagram集客</div>
+          <div class="major-sub">リール・ストーリー・プロフィール・リールネタ10本</div>
+        </div>
+      </div>
+      <span class="major-toggle">▼</span>
+    </div>
+    <div class="major-body">
+
+      <!-- 中項目: リール投稿 -->
+      <div class="mid-section">
+        <div class="mid-header mid-ig">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">🎬 リール投稿（週3〜5本）</span>
+        </div>
+        <div class="item-grid">
+          <a class="item-card ic-ig" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+            <div class="item-icon">🎬</div>
+            <div>
+              <div class="item-name">リール台本4パターン</div>
+              <div class="item-desc">週間プラン / キャプション</div>
+            </div>
+          </a>
+          <a class="item-card ic-ig" href="../strategy/strategy-01-funnel.html" target="_blank">
+            <div class="item-icon">🗺️</div>
+            <div>
+              <div class="item-name">全体設計・ファネル</div>
+              <div class="item-desc">PHASE1〜4 / KPI目安</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- リールネタ10本 -->
+        <div style="margin-top: 16px;">
+          <div style="font-size:0.7rem; font-weight:900; color:#6a1e40; letter-spacing:1px; margin-bottom:10px;">
+            リールネタ10本（35〜50歳女性向け）
+            <span style="font-size:0.58rem; opacity:0.6; margin-left:8px;">型①共感→解決 / 型②ビフォーアフター / 型③常識破壊 / 型④How To</span>
+          </div>
+          <div class="reel-grid">
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.1 ｜ 型①共感→解決</div>
+              <div class="reel-text">「頑張っているのに変わらない本当の理由、知ってる？」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.2 ｜ 型①共感→解決</div>
+              <div class="reel-text">「更年期太りは○○を整えるだけ」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.3 ｜ 型②ビフォーアフター</div>
+              <div class="reel-text">「50代から始めて−10kg落とした人の習慣」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.4 ｜ 型②ビフォーアフター</div>
+              <div class="reel-text">「運動嫌いな私が痩せた唯一の方法」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.5 ｜ 型①共感→解決</div>
+              <div class="reel-text">「食べてないのに太る人の特徴3つ」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.6 ｜ 型④ How To</div>
+              <div class="reel-text">「朝これやるだけで代謝が上がります」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.7 ｜ 型③常識破壊</div>
+              <div class="reel-text">「実はマッサージだけじゃ小顔にならない」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.8 ｜ 型①共感→解決</div>
+              <div class="reel-text">「ダイエット成功者がやめた3つのこと」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.9 ｜ 型③常識破壊</div>
+              <div class="reel-text">「食事制限より先に整えるべきもの」</div>
+            </a>
+            <a class="reel-card" href="../strategy/strategy-05-reel-scripts.html" target="_blank">
+              <div class="reel-no">No.10 ｜ 型①インパクト系</div>
+              <div class="reel-text">「痩せたいなら絶対やめて」</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中項目: ストーリー投稿 -->
+      <div class="mid-section">
+        <div class="mid-header mid-ig">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">📖 ストーリー投稿（毎日）</span>
+          <span class="mid-kpi">人間味40% / 価値観25% / 専門20% / LINE誘導15%</span>
+        </div>
+        <div class="item-grid" style="margin-bottom:12px;">
+          <a class="item-card ic-ig" href="../strategy/strategy-06-story-fan.html" target="_blank">
+            <div class="item-icon">📖</div>
+            <div>
+              <div class="item-name">ストーリー ファン化戦略</div>
+              <div class="item-desc">週間カレンダー / テンプレ集 / LINE誘導</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- ストーリーテンプレート -->
+        <div class="story-banners">
+          <div class="story-banners-header" onclick="toggleStoryBanners()">
+            <span class="sb-title">ストーリーテンプレート（8パターン）</span>
+            <span class="sb-toggle" id="sbToggle">▼</span>
+          </div>
+          <div class="sb-body" id="sbBody">
+            <div class="sb-grid" id="sbGrid">
+              <div class="sb-card" onclick="openStoryDetail('sd1',this)">
+                <div class="sb-card-head"><span class="sb-tag human">人間味</span><span class="sb-card-title">朝ルーティン</span></div>
+                <div class="sb-card-preview">ストレッチ風景 +「おはよう」</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+              <div class="sb-card" onclick="openStoryDetail('sd2',this)">
+                <div class="sb-card-head"><span class="sb-tag human">人間味</span><span class="sb-card-title">施術の合間</span></div>
+                <div class="sb-card-preview">お客様の声 × 自分の気持ち</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+              <div class="sb-card" onclick="openStoryDetail('sd3',this)">
+                <div class="sb-card-head"><span class="sb-tag value">価値観</span><span class="sb-card-title">パリコレへの想い</span></div>
+                <div class="sb-card-preview">夢の進捗を小出しに見せる</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+              <div class="sb-card" onclick="openStoryDetail('sd4',this)">
+                <div class="sb-card-head"><span class="sb-tag value">価値観</span><span class="sb-card-title">AILE = 翼</span></div>
+                <div class="sb-card-preview">ブランドの根幹ストーリー</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+              <div class="sb-card" onclick="openStoryDetail('sd5',this)">
+                <div class="sb-card-head"><span class="sb-tag value">価値観</span><span class="sb-card-title">揉むな、動かせ</span></div>
+                <div class="sb-card-preview">業界の常識に切り込むスタンス</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+              <div class="sb-card" onclick="openStoryDetail('sd6',this)">
+                <div class="sb-card-head"><span class="sb-tag expert">専門知識</span><span class="sb-card-title">体の豆知識</span></div>
+                <div class="sb-card-preview">数字で衝撃 → 次の投稿へ導線</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+              <div class="sb-card" onclick="openStoryDetail('sd7',this)">
+                <div class="sb-card-head"><span class="sb-tag cta">LINE誘導</span><span class="sb-card-title">質問BOX → 特典</span></div>
+                <div class="sb-card-preview">アンケート → タイプ診断 → LINE</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+              <div class="sb-card" onclick="openStoryDetail('sd8',this)">
+                <div class="sb-card-head"><span class="sb-tag cta">LINE誘導</span><span class="sb-card-title">お客様の声 → 特典</span></div>
+                <div class="sb-card-preview">実話のフック → LINE登録</div>
+                <div class="sb-card-arrow">▶ タップで台本を見る</div>
+              </div>
+
+              <!-- 展開エリア -->
+              <div class="sb-detail" id="sd1">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ 朝のストレッチ or 院の入口の写真 ]</div>
+                  <div class="sb-story-text">おはようございます
+
+今日も朝イチで
+肩甲骨回しから始めました
+
+お客様に「毎日やって」って
+言ってる手前
+自分がサボるわけにはいかない
+
+滋賀の朝、空気がうまい</div>
+                  <div class="sb-story-note">ポイント: 飾らない日常。「サボるわけにはいかない」で人間味と誠実さ</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd1')">閉じる</button>
+              </div>
+              <div class="sb-detail" id="sd2">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ 院内 or コーヒーの写真 ]</div>
+                  <div class="sb-story-text">午前の施術終わり
+
+今日来てくれたお客様が
+「最近、鏡見るの楽しくなってきた」
+って言ってくれた
+
+この一言のために
+仕事してるんだよなぁ</div>
+                  <div class="sb-story-note">ポイント: お客様のリアルな声 × きし先生の感情。「仕事してるんだよなぁ」の独り言感</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd2')">閉じる</button>
+              </div>
+              <div class="sb-detail" id="sd3">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ 夜の自宅 or シンプルな黒背景 ]</div>
+                  <div class="sb-story-text">夜、パリコレの映像を見ながら
+勉強してた
+
+あの舞台に立つモデルの体を
+裏方として支える整体師になる
+
+そのために今日も
+目の前の一人を本気で変える
+
+まだまだ道の途中です</div>
+                  <div class="sb-story-note">ポイント: 夢を語りすぎない。「まだ途中」感が応援したくなるポイント</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd3')">閉じる</button>
+              </div>
+              <div class="sb-detail" id="sd4">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ 院のロゴ or 空の写真 ]</div>
+                  <div class="sb-story-text">うちの院の名前「AILE」は
+フランス語で「翼」
+
+来てくれたお客様に
+翼を渡したい
+
+体が変わると自信が変わる
+自信が変わると人生が変わる
+
+そういう場所でありたいと
+思ってやってます</div>
+                  <div class="sb-story-note">ポイント: ブランドの根幹。たまに出すから刺さる。月1回くらいがベスト</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd4')">閉じる</button>
+              </div>
+              <div class="sb-detail" id="sd5">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ テキストのみ / 白背景 ]</div>
+                  <div class="sb-story-text">正直に言います
+
+肩こりを「揉んで治す」のは
+もう古いです
+
+揉むと筋肉は防御反応で
+余計に硬くなる
+
+大事なのは
+「揉む」じゃなくて「動かす」
+
+これだけで変わる人
+めちゃくちゃ多いです</div>
+                  <div class="sb-story-note">ポイント: 「正直に言います」で引きつける。業界の常識に切り込む姿勢がファンを生む</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd5')">閉じる</button>
+              </div>
+              <div class="sb-detail" id="sd6">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ 施術写真 or セルフケア動画 ]</div>
+                  <div class="sb-story-text">知ってた？
+
+35歳を過ぎると
+筋肉は年に1%ずつ減っていく
+
+10年で10%
+
+「同じ量食べてるのに太る」
+のは気のせいじゃない
+
+でも対策はちゃんとある
+明日の投稿で詳しく話します</div>
+                  <div class="sb-story-note">ポイント: 数字で衝撃を与える → 「対策はある」で安心させる → 次の投稿への導線</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd6')">閉じる</button>
+              </div>
+              <div class="sb-detail" id="sd7">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ 1枚目: アンケート機能 ]</div>
+                  <div class="sb-story-text">ぶっちゃけ聞きたいんですけど…
+
+お腹とヒップ、
+どっちが気になりますか？
+
+[ アンケート ]
+□ お腹まわり
+□ ヒップライン</div>
+                </div>
+                <div class="sb-story-frame" style="margin-top:8px;">
+                  <div class="sb-story-visual">[ 2枚目: リンクスタンプ付き ]</div>
+                  <div class="sb-story-text">実はどっちも
+「原因タイプ」があるんです
+
+自分のタイプがわかると
+ケアの仕方が全然変わります
+
+LINEで無料の
+「原因タイプ診断」やってます
+
+▼ ここからどうぞ
+[ リンクスタンプ: LINE登録URL ]</div>
+                  <div class="sb-story-note">ポイント: 1枚目で参加させる → 2枚目で「自分ごと化」→ LINEへ自然な流れ</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd7')">閉じる</button>
+              </div>
+              <div class="sb-detail" id="sd8">
+                <div class="sb-story-frame">
+                  <div class="sb-story-visual">[ 1枚目 ]</div>
+                  <div class="sb-story-text">40代のお客様から
+こんなメッセージが届きました
+
+「友達に痩せた？って
+ 聞かれるようになりました」
+
+体重は変わってないんです
+変わったのは"姿勢"と"循環"</div>
+                </div>
+                <div class="sb-story-frame" style="margin-top:8px;">
+                  <div class="sb-story-visual">[ 2枚目: リンクスタンプ付き ]</div>
+                  <div class="sb-story-text">この方がやったのは
+たった2つのセルフケアだけ
+
+自分のタイプに合ったケアを
+知ってるかどうかで
+結果が全然違います
+
+LINEで無料タイプ診断やってます
+
+▼ まずは自分のタイプを知る
+[ リンクスタンプ: LINE登録URL ]</div>
+                  <div class="sb-story-note">ポイント: 実話の力。「体重変わってないのに痩せた？と言われた」は最高のフック</div>
+                </div>
+                <button class="sb-close" onclick="closeStoryDetail('sd8')">閉じる</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中項目: プロフィール最適化 -->
+      <div class="mid-section">
+        <div class="mid-header mid-ig">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">👤 プロフィール最適化 + LINE誘導</span>
+        </div>
+        <div class="item-grid">
+          <a class="item-card ic-ig" href="../strategy/strategy-04-profile.html" target="_blank">
+            <div class="item-icon">👤</div>
+            <div>
+              <div class="item-name">プロフィール最適化</div>
+              <div class="item-desc">3案 / ABテスト指針</div>
+            </div>
+          </a>
+          <div class="item-card ic-ig" style="cursor:pointer; position:relative;" onclick="toggleUrlReveal(this)">
+            <div class="item-icon">📱</div>
+            <div>
+              <div class="item-name">プロフィールリンク一覧</div>
+              <div class="item-desc">LINE登録CTA / リンク集ページ</div>
+              <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+                <a href="../instagram/profile-links.html" target="_blank" class="url-copy-btn" onclick="event.stopPropagation();" style="text-decoration:none;text-align:center;font-size:0.58rem;padding:4px 10px;">ページを開く</a>
+                <button class="url-copy-btn" onclick="event.stopPropagation(); toggleUrlReveal(this.closest('.item-card'));" style="font-size:0.58rem;padding:4px 10px;">公開URLをコピー</button>
+                <a href="https://lin.ee/z9HlNR8" target="_blank" class="url-copy-btn" onclick="event.stopPropagation();" style="text-decoration:none;text-align:center;font-size:0.58rem;padding:4px 10px;background:rgba(6,199,85,0.12);border-color:rgba(6,199,85,0.3);color:#059a45;">💬 きし先生LINE</a>
+              </div>
+              <div class="url-reveal" id="urlReveal1">
+                <span class="url-reveal-text" onclick="event.stopPropagation(); copyPublicUrl(this)">https://kishi-sensei-links.netlify.app</span>
+                <button class="url-copy-btn" onclick="event.stopPropagation(); copyPublicUrl(this)">コピー</button>
+              </div>
+            </div>
+          </div>
+          <a class="item-card ic-ig" href="../instagram/ig-line-banner-3panel.html" target="_blank">
+            <div class="item-icon">📸</div>
+            <div>
+              <div class="item-name">LINE登録誘導バナー</div>
+              <div class="item-desc">3パネル投稿 / 特典訴求</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 大項目3: LINE育成 -->
+  <!-- ============================================ -->
+  <div class="major-section major-line">
+    <div class="major-header" onclick="toggleMajor(this)">
+      <div class="major-header-left">
+        <span class="major-icon">💬</span>
+        <div>
+          <div class="major-title">LINE育成</div>
+          <div class="major-sub">3大特典・ステップ配信・見込み温度管理</div>
+        </div>
+      </div>
+      <span class="major-toggle">▼</span>
+    </div>
+    <div class="major-body">
+
+      <!-- 中項目: 3大特典プレゼント -->
+      <div class="mid-section">
+        <div class="mid-header mid-line">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">🎁 3大特典プレゼント</span>
+        </div>
+        <div class="item-grid" style="margin-bottom:12px;">
+          <div style="position:relative;">
+            <a class="item-card ic-line" href="../line-tokuten/gifts/present-3tokuten-lp.html" target="_blank">
+              <div class="item-icon">🎁</div>
+              <div>
+                <div class="item-name">3大特典ページ（LP）</div>
+                <div class="item-desc">LINE登録LP / 動画3本</div>
+              </div>
+            </a>
+            <span class="proposal-badge" onclick="event.stopPropagation();window.open('line-funnel-proposal.html','_blank')">📋 提案書</span>
+          </div>
+          <a class="item-card ic-line" href="../line-tokuten/strategy/strategy-line-tokuten.html" target="_blank">
+            <div class="item-icon">🎞️</div>
+            <div>
+              <div class="item-name">LINE特典 動画構成案</div>
+              <div class="item-desc">3本の台本 / 撮影チェックリスト</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 3大プレゼント実物バナー -->
+        <div class="gift-banner-section">
+          <div class="gift-banner-label">🎁 3大プレゼント（実物）— LINE登録者に届く特典コンテンツ</div>
+          <div class="gift-banner-grid">
+            <a class="gift-banner-card gb-card-01" href="../line-tokuten/gifts/gift-01-type-shindan.html" target="_blank">
+              <span class="gb-badge">GIFT 01</span>
+              <div class="gb-icon">🔍</div>
+              <div class="gb-num">特典①</div>
+              <div class="gb-title">ヒップ・お腹がたるむ<br>原因タイプ診断</div>
+              <div class="gb-desc">6問のYes/No診断<br>3タイプに自動判定</div>
+            </a>
+            <a class="gift-banner-card gb-card-02" href="../line-tokuten/gifts/gift-02-type-habits.html" target="_blank">
+              <span class="gb-badge">GIFT 02</span>
+              <div class="gb-icon">💪</div>
+              <div class="gb-num">特典②</div>
+              <div class="gb-title">タイプ別｜ヒップ・お腹を<br>変える3つの習慣</div>
+              <div class="gb-desc">朝・日中・夜の習慣<br>タイプ別に3つずつ</div>
+            </a>
+            <a class="gift-banner-card gb-card-03" href="../line-tokuten/gifts/gift-03-7day-program.html" target="_blank">
+              <span class="gb-badge">GIFT 03</span>
+              <div class="gb-icon">📅</div>
+              <div class="gb-num">特典③</div>
+              <div class="gb-title">ヒップ・お腹が変わる<br>7日間プログラム</div>
+              <div class="gb-desc">チェック式で進捗管理<br>個別FB付き</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中項目: ステップ配信 -->
+      <div class="mid-section">
+        <div class="mid-header mid-line">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">✉️ 7日間ステップ配信</span>
+        </div>
+        <div class="item-grid">
+          <a class="item-card ic-line" href="../strategy/strategy-03-step-delivery.html" target="_blank">
+            <div class="item-icon">✉️</div>
+            <div>
+              <div class="item-name">Day0〜7：信頼構築ステップ配信</div>
+              <div class="item-desc">ウェルカム / 動画案内 / Tips / 橋渡し</div>
+            </div>
+          </a>
+          <a class="item-card ic-line" href="../strategy/strategy-03-step-delivery.html#day5" target="_blank">
+            <div class="item-icon">📩</div>
+            <div>
+              <div class="item-name">Day5〜10：相談誘導フォロー</div>
+              <div class="item-desc">お客様の声・Zoom相談案内・最終リマインド</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 中項目: 見込み温度管理 -->
+      <div class="mid-section">
+        <div class="mid-header mid-line">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">📊 見込み温度管理</span>
+        </div>
+        <div class="item-grid">
+          <a class="item-card ic-line" href="../line-tokuten/strategy/strategy-line-tokuten.html" target="_blank">
+            <div class="item-icon">📊</div>
+            <div>
+              <div class="item-name">見込み温度管理</div>
+              <div class="item-desc">🔥返信あり ｜ 🌤開封あり ｜ ❄️反応なし</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 大項目4: Zoom誘導・セールス -->
+  <!-- ============================================ -->
+  <div class="major-section major-zoom">
+    <div class="major-header" onclick="toggleMajor(this)">
+      <div class="major-header-left">
+        <span class="major-icon">🎥</span>
+        <div>
+          <div class="major-title">Zoom誘導・セールス</div>
+          <div class="major-sub">CTA・クロージング法・営業資料・6ヶ月プログラム</div>
+        </div>
+      </div>
+      <span class="major-toggle">▼</span>
+    </div>
+    <div class="major-body">
+
+      <!-- 中項目: CTA・申込 -->
+      <div class="mid-section">
+        <div class="mid-header mid-zoom">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">📢 CTA・申込フォーム</span>
+        </div>
+        <div class="item-grid">
+          <a class="item-card ic-zoom" href="talk-script.html" target="_blank">
+            <div class="item-icon">📢</div>
+            <div>
+              <div class="item-name">CTA文言（LINE配信）</div>
+              <div class="item-desc">「無料で30分Zoom体型診断します」限定性・締切</div>
+            </div>
+          </a>
+          <a class="item-card ic-zoom" href="talk-script.html" target="_blank">
+            <div class="item-icon">📋</div>
+            <div>
+              <div class="item-name">申込フォーム＋カレンダー予約</div>
+              <div class="item-desc">Googleフォーム or LINE内フォーム → Calendly</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 中項目: 2回クロージング法 -->
+      <div class="mid-section">
+        <div class="mid-header mid-zoom">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">🎯 2回クロージング法（こうすけさんZoom）</span>
+        </div>
+        <div class="item-grid" style="margin-bottom:12px;">
+          <a class="item-card ic-zoom" href="closing-method-kosuke.html" target="_blank">
+            <div class="item-icon">🎯</div>
+            <div>
+              <div class="item-name">2回クロージング法</div>
+              <div class="item-desc">イエス取り・ストーリー・ティーアップ</div>
+            </div>
+          </a>
+          <a class="item-card ic-zoom" href="talk-script.html" target="_blank">
+            <div class="item-icon">📝</div>
+            <div>
+              <div class="item-name">トークスクリプト</div>
+              <div class="item-desc">Phase1〜6 / NG集</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- クロージング法 詳細バナー -->
+        <div class="closing-banner-section">
+          <div class="closing-banner-label">🎯 2回クロージング法 — 全体フロー</div>
+          <div class="closing-banner-grid">
+            <div class="closing-phase-label cpl-1">1回目｜ヒアリング＋信頼構築</div>
+            <a class="closing-banner-card cb-card-01" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 1</span>
+              <div class="cb-icon">✅</div>
+              <div class="cb-step">STEP 1</div>
+              <div class="cb-title">イエス取り<br>（15個のイエス）</div>
+              <div class="cb-desc">小さな「はい」を積み重ね<br>心理的ハードルを下げる</div>
+            </a>
+            <a class="closing-banner-card cb-card-02" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 2</span>
+              <div class="cb-icon">👑</div>
+              <div class="cb-step">STEP 2</div>
+              <div class="cb-title">角度をつける</div>
+              <div class="cb-desc">すごい人と話している<br>感覚にさせる</div>
+            </a>
+            <a class="closing-banner-card cb-card-01" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 3</span>
+              <div class="cb-icon">📋</div>
+              <div class="cb-step">STEP 3</div>
+              <div class="cb-title">ヒアリング<br>（チェックシート）</div>
+              <div class="cb-desc">悩み・変化のきっかけ<br>相手に話させる</div>
+            </a>
+            <a class="closing-banner-card cb-card-03" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 4</span>
+              <div class="cb-icon">💬</div>
+              <div class="cb-step">STEP 4</div>
+              <div class="cb-title">ストーリー<br>（共感）</div>
+              <div class="cb-desc">自分も同じ体験・<br>同じ悩みがあった</div>
+            </a>
+            <a class="closing-banner-card cb-card-04" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 5</span>
+              <div class="cb-icon">🔄</div>
+              <div class="cb-step">STEP 5</div>
+              <div class="cb-title">変化<br>（ビフォーアフター）</div>
+              <div class="cb-desc">自分がどう変わったか<br>具体的プロセスを伝える</div>
+            </a>
+            <a class="closing-banner-card cb-card-05" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 6</span>
+              <div class="cb-icon">🎯</div>
+              <div class="cb-step">STEP 6</div>
+              <div class="cb-title">ティーアップ<br>（商品の前振り）</div>
+              <div class="cb-desc">「もっと聞きたい」を<br>引き出す（3日で気持ち切れ）</div>
+            </a>
+
+            <div class="closing-phase-label cpl-mid">中間｜1回目〜2回目の間</div>
+            <a class="closing-banner-card cb-card-mid" href="closing-method-kosuke.html" target="_blank" style="grid-column: span 2;">
+              <span class="cb-badge">BRIDGE</span>
+              <div class="cb-icon">🎁</div>
+              <div class="cb-step">中間アクション</div>
+              <div class="cb-title">無料プレゼント配布</div>
+              <div class="cb-desc">気持ちの維持は3日が限界。価値を先に提供し信頼を積み上げる</div>
+            </a>
+
+            <div class="closing-phase-label cpl-2">2回目｜振り返り＋金額説明＋クロージング</div>
+            <a class="closing-banner-card cb-card-2a" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 1</span>
+              <div class="cb-icon">🔁</div>
+              <div class="cb-step">2回目 STEP 1</div>
+              <div class="cb-title">前回の振り返り</div>
+              <div class="cb-desc">認識ズレがないように<br>悩み・理想を再確認</div>
+            </a>
+            <a class="closing-banner-card cb-card-2a" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">STEP 2</span>
+              <div class="cb-icon">💰</div>
+              <div class="cb-step">2回目 STEP 2</div>
+              <div class="cb-title">金額説明</div>
+              <div class="cb-desc">今限定での料金<br>価値→金額の順番</div>
+            </a>
+
+            <div class="closing-phase-label cpl-cs">カスタマーサポート｜50万円の価値</div>
+            <a class="closing-banner-card cb-card-cs" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">VALUE</span>
+              <div class="cb-icon">💎</div>
+              <div class="cb-step">価値の明確化</div>
+              <div class="cb-title">50万円の価値</div>
+              <div class="cb-desc">結果の明確化・成果地点<br>セルフケア・食事・トレーニング</div>
+            </a>
+            <a class="closing-banner-card cb-card-cs" href="closing-method-kosuke.html" target="_blank">
+              <span class="cb-badge">MIND</span>
+              <div class="cb-icon">🧠</div>
+              <div class="cb-step">マインドセット</div>
+              <div class="cb-title">期待値の調整</div>
+              <div class="cb-desc">背中は押せる<br>でもやるのはあなた</div>
+            </a>
+          </div>
+          <div class="closing-mind-bar">
+            <div class="cmb-label">MOST IMPORTANT</div>
+            <div class="cmb-text">自分自身が「安い」と思える内容であるべき！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中項目: 営業資料・プログラム -->
+      <div class="mid-section">
+        <div class="mid-header mid-sales">
+          <span class="mid-label">中項目</span>
+          <span class="mid-name">🤝 営業資料・プログラム</span>
+        </div>
+        <div class="item-grid">
+          <a class="item-card ic-sales" href="../company-pamphlet/sales-document.html" target="_blank">
+            <div class="item-icon">📊</div>
+            <div>
+              <div class="item-name">営業資料（スライド）</div>
+              <div class="item-desc">Zoom相談で見せる全13枚</div>
+            </div>
+          </a>
+          <a class="item-card ic-sales" href="../care-proposal/program-detail.html" target="_blank">
+            <div class="item-icon">📋</div>
+            <div>
+              <div class="item-name">6ヶ月プログラム詳細</div>
+              <div class="item-desc">カリキュラム / 食事・セルフケア</div>
+            </div>
+          </a>
+          <a class="item-card ic-sales" href="../sns-growth/reel-cover-generator.html" target="_blank">
+            <div class="item-icon">🎬</div>
+            <div>
+              <div class="item-name">リールカバー生成ツール</div>
+              <div class="item-desc">テンプレ4種 / 1クリック生成・DL</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<nav class="dept-nav">
+  <button class="dept-nav-btn active">📣 集客・LINE部門</button>
+  <button class="dept-nav-btn">💼 セールス部門</button>
+  <button class="dept-nav-btn">📚 カリキュラム部門</button>
+</nav>
+
+<script>
+function toggleMajor(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.major-toggle');
+  header.classList.toggle('open');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+
+function toggleUrlReveal(card) {
+  const reveal = card.querySelector('.url-reveal');
+  if (reveal) reveal.classList.toggle('show');
+}
+
+function copyPublicUrl(el) {
+  const url = 'https://kishi-sensei-links.netlify.app';
+  navigator.clipboard.writeText(url).then(() => {
+    showCopyFeedback(el);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showCopyFeedback(el);
+  });
+}
+
+function toggleStoryBanners() {
+  document.getElementById('sbBody').classList.toggle('open');
+  document.getElementById('sbToggle').classList.toggle('open');
+}
+
+function openStoryDetail(id, card) {
+  document.querySelectorAll('.sb-detail.open').forEach(el => el.classList.remove('open'));
+  document.getElementById(id).classList.add('open');
+  card.after(document.getElementById(id));
+}
+
+function closeStoryDetail(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function showCopyFeedback(el) {
+  const btn = el.closest('.url-reveal').querySelector('.url-copy-btn');
+  const orig = btn.textContent;
+  btn.textContent = 'コピー完了';
+  btn.classList.add('copied');
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.classList.remove('copied');
+  }, 2000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ヒップ・お腹が変わる7日間プログラム｜LINE登録特典</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c45585;
+      --primary-light: #f8e8ef;
+      --primary-soft: #e8a0bf;
+      --primary-dark: #a63d6e;
+      --accent-gold: #c9956b;
+      --accent-gold-light: #fdf5ee;
+      --accent-gold-soft: #e4c9a8;
+      --accent-green: #5ba88c;
+      --accent-green-light: #edf7f3;
+      --accent-green-soft: #a3d4c0;
+      --bg-cream: #fdfaf7;
+      --bg-white: #ffffff;
+      --text-dark: #3a2a2e;
+      --text-mid: #6b555a;
+      --text-light: #9a848a;
+      --border-soft: #f0e0e6;
+      --shadow-soft: 0 4px 20px rgba(196,85,133,0.08);
+      --shadow-card: 0 2px 16px rgba(0,0,0,0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --line-green: #06c755;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.85;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== COVER ===== */
+    .cover {
+      background: linear-gradient(180deg, #fff8f0 0%, #fff 50%, var(--bg-cream) 100%);
+      padding: 60px 24px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-gold-soft), var(--primary), var(--accent-green-soft));
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      top: -60%; left: -20%; right: -20%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(196,85,133,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cover-inner { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+
+    .cover-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;
+      padding: 7px 22px; border-radius: 99px; margin-bottom: 28px;
+      box-shadow: 0 3px 12px rgba(196,85,133,0.25);
+    }
+
+    .cover-subtitle {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+
+    .cover h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.7rem, 6vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.4;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    .cover h1 .hl { color: var(--primary); }
+
+    .cover-tagline {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+
+    .cover-tags {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: 28px;
+    }
+    .cover-tag {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      color: var(--text-dark);
+      font-size: 0.82rem; font-weight: 500;
+      padding: 8px 18px; border-radius: 99px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .cover-credit {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      background: rgba(255,255,255,0.7);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      line-height: 1.7;
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 52px 0;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 36px;
+    }
+
+    .divider {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--primary-soft), var(--accent-gold-soft));
+      margin: 0 auto 36px;
+      border-radius: 2px;
+    }
+
+    /* ===== HOW TO USE ===== */
+    .how-to-use {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 40px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .how-card {
+      background: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      padding: 24px 18px;
+      text-align: center;
+      border: 1px solid rgba(240,224,230,0.5);
+    }
+    .how-num {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; font-weight: 700; font-size: 0.85rem;
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .how-card h4 {
+      font-size: 0.92rem; font-weight: 700;
+      margin-bottom: 6px; color: var(--text-dark);
+    }
+    .how-card p {
+      font-size: 0.78rem; color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ===== TYPE SELECTOR ===== */
+    .type-selector-wrap {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      box-shadow: var(--shadow-soft);
+      margin-top: 8px;
+    }
+    .type-tabs {
+      display: flex; gap: 8px; margin-bottom: 28px;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .type-tab {
+      padding: 12px 20px;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-white);
+      cursor: pointer;
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--text-mid);
+      transition: all 0.3s ease;
+      text-align: center;
+      min-width: 140px;
+    }
+    .type-tab:hover {
+      border-color: var(--primary-soft);
+      background: var(--primary-light);
+    }
+    .type-tab.active-a {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-light);
+      color: var(--accent-gold);
+      box-shadow: 0 2px 12px rgba(201,149,107,0.15);
+    }
+    .type-tab.active-b {
+      border-color: var(--accent-green);
+      background: var(--accent-green-light);
+      color: var(--accent-green);
+      box-shadow: 0 2px 12px rgba(91,168,140,0.15);
+    }
+    .type-tab.active-c {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      box-shadow: 0 2px 12px rgba(196,85,133,0.15);
+    }
+    .type-tab-label { display: block; font-size: 0.72rem; color: var(--text-light); margin-bottom: 3px; font-weight: 400; }
+    .type-tab.active-a .type-tab-label { color: var(--accent-gold); }
+    .type-tab.active-b .type-tab-label { color: var(--accent-green); }
+    .type-tab.active-c .type-tab-label { color: var(--primary); }
+
+    .type-prompt {
+      text-align: center; padding: 36px 16px;
+      color: var(--text-light); font-size: 0.88rem;
+    }
+    .type-prompt-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+    .type-content { display: none; }
+    .type-content.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== DAY CARDS ===== */
+    .day-card {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 0;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .day-card-header {
+      padding: 20px 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .day-badge {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; font-weight: 900; flex-shrink: 0;
+    }
+    .day-badge-label { font-size: 0.6rem; letter-spacing: 1px; opacity: 0.9; }
+    .day-badge-num { font-size: 1.4rem; line-height: 1; margin-top: 1px; }
+    .day-card-header h3 {
+      font-size: 1.05rem; font-weight: 700;
+      line-height: 1.4;
+    }
+    .day-card-header .important-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: #fff; font-size: 0.65rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px;
+      margin-left: 8px; vertical-align: middle;
+    }
+
+    .day-card-body { padding: 0 24px 24px; }
+
+    .day-description {
+      font-size: 0.88rem; color: var(--text-mid);
+      margin-bottom: 20px; line-height: 1.8;
+    }
+
+    .day-detail {
+      background: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .day-detail-item {
+      display: flex; gap: 10px; margin-bottom: 12px;
+      font-size: 0.85rem; line-height: 1.7;
+    }
+    .day-detail-item:last-child { margin-bottom: 0; }
+    .day-detail-label {
+      flex-shrink: 0; font-weight: 700; font-size: 0.78rem;
+      padding: 2px 10px; border-radius: 6px;
+      height: fit-content; white-space: nowrap;
+    }
+
+    /* Theme: Gold (Type A) */
+    .theme-gold .day-badge { background: linear-gradient(135deg, var(--accent-gold), #b8844f); }
+    .theme-gold .day-card-header { background: linear-gradient(135deg, var(--accent-gold-light), #fff); }
+    .theme-gold .day-detail-label { background: var(--accent-gold-light); color: var(--accent-gold); }
+    .theme-gold .day-card { border-left: 3px solid var(--accent-gold); }
+
+    /* Theme: Green (Type B) */
+    .theme-green .day-badge { background: linear-gradient(135deg, var(--accent-green), #4a9178); }
+    .theme-green .day-card-header { background: linear-gradient(135deg, var(--accent-green-light), #fff); }
+    .theme-green .day-detail-label { background: var(--accent-green-light); color: var(--accent-green); }
+    .theme-green .day-card { border-left: 3px solid var(--accent-green); }
+
+    /* Theme: Pink (Type C) */
+    .theme-pink .day-badge { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+    .theme-pink .day-card-header { background: linear-gradient(135deg, var(--primary-light), #fff); }
+    .theme-pink .day-detail-label { background: var(--primary-light); color: var(--primary); }
+    .theme-pink .day-card { border-left: 3px solid var(--primary); }
+
+    /* Theme: Common (Day1) */
+    .theme-common .day-badge { background: linear-gradient(135deg, var(--text-dark), #5a4a4e); }
+    .theme-common .day-card-header { background: linear-gradient(180deg, #f9f5f0, #fff); }
+    .theme-common .day-detail-label { background: #f0ebe6; color: var(--text-dark); }
+    .theme-common .day-card { border-left: 3px solid var(--text-dark); }
+
+    .day-change {
+      background: linear-gradient(135deg, rgba(196,85,133,0.06), rgba(201,149,107,0.06));
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      border-left: 3px solid var(--primary-soft);
+    }
+    .day-change-title {
+      font-size: 0.78rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .day-change p {
+      font-size: 0.85rem; color: var(--text-mid); line-height: 1.7;
+    }
+
+    .day-quote {
+      text-align: center; padding: 20px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.9rem; color: var(--text-mid);
+      font-style: italic; line-height: 1.9;
+      background: rgba(255,255,255,0.5);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .day-cta-btn {
+      display: block; width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; text-align: center;
+      font-size: 0.92rem; font-weight: 700;
+      padding: 16px 24px; border-radius: var(--radius-sm);
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(196,85,133,0.25);
+      transition: all 0.3s ease;
+      margin-bottom: 16px;
+    }
+    .day-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(196,85,133,0.35);
+    }
+
+    /* ===== CHECKBOX ===== */
+    .day-checkbox-wrap {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-cream);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      border: 2px solid transparent;
+    }
+    .day-checkbox-wrap:hover { border-color: var(--primary-soft); }
+    .day-checkbox-wrap.checked {
+      background: linear-gradient(135deg, var(--primary-light), #fff5f8);
+      border-color: var(--primary-soft);
+    }
+    .day-checkbox {
+      width: 28px; height: 28px; flex-shrink: 0;
+      border: 2px solid var(--border-soft);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+    .day-checkbox-wrap.checked .day-checkbox {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .day-checkbox svg { width: 16px; height: 16px; opacity: 0; transition: opacity 0.2s; }
+    .day-checkbox-wrap.checked .day-checkbox svg { opacity: 1; }
+    .day-checkbox-text { font-size: 0.88rem; font-weight: 500; color: var(--text-mid); }
+    .day-checkbox-wrap.checked .day-checkbox-text { color: var(--primary); font-weight: 700; }
+
+    /* ===== PROGRESS TRACKER ===== */
+    .progress-section {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .progress-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem; font-weight: 900;
+      margin-bottom: 24px;
+    }
+    .progress-circles {
+      display: flex; justify-content: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .progress-circle {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700;
+      color: var(--text-light);
+      transition: all 0.4s ease;
+      background: #fff;
+    }
+    .progress-circle.completed {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(196,85,133,0.3);
+    }
+    .progress-bar-wrap {
+      background: var(--bg-cream);
+      border-radius: 99px; height: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-soft), var(--primary));
+      border-radius: 99px;
+      transition: width 0.6s ease;
+      width: 0;
+    }
+    .progress-counter {
+      font-size: 0.92rem; font-weight: 700; color: var(--primary);
+    }
+    .progress-complete {
+      display: none;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary-light), #fff5f0);
+      border-radius: var(--radius-sm);
+      margin-top: 16px;
+      font-weight: 700; color: var(--primary);
+    }
+
+    /* ===== BEFORE AFTER ===== */
+    .ba-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .ba-card {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .ba-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .ba-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .ba-card p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.7; }
+
+    /* ===== RISK WARNING ===== */
+    .risk-section {
+      background: linear-gradient(180deg, #fff8f0, var(--bg-white));
+      border-radius: var(--radius);
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .risk-section h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem; font-weight: 900;
+      margin-bottom: 24px; color: var(--text-dark);
+    }
+    .risk-section p {
+      font-size: 0.9rem; color: var(--text-mid);
+      margin-bottom: 12px; line-height: 1.9;
+    }
+    .risk-section .risk-highlight {
+      font-weight: 700; color: var(--primary);
+      font-size: 1rem;
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+      background: linear-gradient(180deg, var(--bg-white), #fff8f0);
+      border-radius: var(--radius);
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+    .cta-section h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem; font-weight: 900;
+      margin-bottom: 20px; color: var(--text-dark);
+      line-height: 1.5;
+    }
+    .cta-section p {
+      font-size: 0.88rem; color: var(--text-mid);
+      margin-bottom: 14px; line-height: 1.85;
+    }
+    .cta-big-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--line-green), #05a848);
+      color: #fff; font-weight: 700; font-size: 1rem;
+      padding: 18px 40px; border-radius: var(--radius-sm);
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(6,199,85,0.3);
+      margin: 24px 0 16px;
+      transition: all 0.3s ease;
+    }
+    .cta-big-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(6,199,85,0.4);
+    }
+    .cta-note {
+      font-size: 0.78rem; color: var(--text-light);
+    }
+
+    /* ===== FEEDBACK CTA ===== */
+    .feedback-section {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      border: 2px dashed var(--border-soft);
+    }
+    .feedback-section h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem; font-weight: 900;
+      margin-bottom: 16px; color: var(--text-dark);
+    }
+    .feedback-section p {
+      font-size: 0.85rem; color: var(--text-mid); line-height: 1.85;
+      margin-bottom: 10px;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      text-align: center; padding: 36px 24px;
+      font-size: 0.72rem; color: var(--text-light);
+      border-top: 1px solid var(--border-soft);
+      margin-top: 20px;
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      body { background: #fff; }
+      .type-tabs, .type-prompt { display: none !important; }
+      .type-content { display: block !important; }
+      .day-checkbox-wrap { border: 1px solid #ccc; }
+      .day-checkbox { border: 2px solid #999; }
+      .day-checkbox-wrap.checked .day-checkbox::after {
+        content: ''; display: block; width: 10px; height: 10px;
+      }
+      .cover::before, .day-cta-btn, .cta-big-btn { box-shadow: none; }
+      .section { break-inside: avoid; }
+      .day-card { break-inside: avoid; }
+      .progress-section { break-inside: avoid; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .cover { padding: 48px 18px 40px; }
+      .how-to-use { padding: 28px 18px; }
+      .how-grid { gap: 12px; }
+      .how-card { padding: 18px 14px; }
+      .type-selector-wrap { padding: 24px 16px; }
+      .type-tab { min-width: 100px; padding: 10px 14px; font-size: 0.78rem; }
+      .day-card-body { padding: 0 18px 18px; }
+      .day-card-header { padding: 16px 18px; }
+      .ba-grid { grid-template-columns: 1fr; }
+      .risk-section, .cta-section, .feedback-section { padding: 32px 20px; }
+      .progress-section { padding: 28px 18px; }
+      .progress-circles { gap: 8px; }
+      .progress-circle { width: 38px; height: 38px; font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="cover-inner">
+      <span class="cover-badge">LINE登録 特典 03</span>
+      <p class="cover-subtitle">— 1日1分で体が変わる —</p>
+      <h1><span class="hl">ヒップ・お腹</span>が変わる<br>7日間プログラム</h1>
+      <div class="cover-tags">
+        <span class="cover-tag">パンツのラインが変わる</span>
+        <span class="cover-tag">横からのシルエットが変わる</span>
+        <span class="cover-tag">鏡を見るのが楽しくなる</span>
+      </div>
+      <p class="cover-credit">整骨院12店舗・数千人の施術で<br>実際に使っている内容をベースに設計</p>
+    </div>
+  </section>
+
+  <!-- HOW TO USE -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">このプログラムの使い方</h2>
+      <div class="divider"></div>
+      <div class="how-to-use">
+        <div class="how-grid">
+          <div class="how-card">
+            <span class="how-num">1</span>
+            <h4>1日1つやるだけ</h4>
+            <p>全部やらなくてOK</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">2</span>
+            <h4>たった1分でOK</h4>
+            <p>30秒でも十分です</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">3</span>
+            <h4>チェックするだけ</h4>
+            <p>やったら印をつける</p>
+          </div>
+          <div class="how-card">
+            <span class="how-num">4</span>
+            <h4>難しいことゼロ</h4>
+            <p>道具もジムも不要</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPE SELECTOR -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <h2 class="section-title">あなたのタイプを選んでください</h2>
+      <p class="section-subtitle">特典02の診断結果を確認してタイプを選択</p>
+      <div class="type-selector-wrap">
+        <div class="type-tabs">
+          <button class="type-tab" data-type="a" onclick="selectType('a')">
+            <span class="type-tab-label">TYPE A</span>
+            姿勢くずれタイプ
+          </button>
+          <button class="type-tab" data-type="b" onclick="selectType('b')">
+            <span class="type-tab-label">TYPE B</span>
+            眠り筋タイプ
+          </button>
+          <button class="type-tab" data-type="c" onclick="selectType('c')">
+            <span class="type-tab-label">TYPE C</span>
+            めぐり停滞タイプ
+          </button>
+        </div>
+        <div class="type-prompt" id="typePrompt">
+          <span class="type-prompt-icon">👆</span>
+          上のボタンから、あなたのタイプを選んでください。<br>
+          <span style="font-size:0.78rem;">タイプに合わせた Day2〜7 のメニューが表示されます。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 1 — COMMON -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="theme-common">
+        <div class="day-card">
+          <div class="day-card-header">
+            <div class="day-badge">
+              <span class="day-badge-label">DAY</span>
+              <span class="day-badge-num">1</span>
+            </div>
+            <h3>姿勢リセット（全タイプ共通）<span class="important-tag">MOST IMPORTANT</span></h3>
+          </div>
+          <div class="day-card-body">
+            <p class="day-description">30秒で「ヒップの位置が変わる」を体感してください。</p>
+            <div class="day-detail">
+              <div class="day-detail-item">
+                <span class="day-detail-label">やること</span>
+                <span>壁に「かかと・お尻・背中・後頭部」の4点をつけて30秒立つ。そのまま、お腹をへこませるように軽く力を入れる。</span>
+              </div>
+              <div class="day-detail-item">
+                <span class="day-detail-label">タイミング</span>
+                <span>今すぐ。読んだら壁に立ってください。</span>
+              </div>
+              <div class="day-detail-item">
+                <span class="day-detail-label">時間</span>
+                <span>たった30秒。</span>
+              </div>
+            </div>
+            <div class="day-change">
+              <div class="day-change-title">期待できる変化</div>
+              <p>壁から離れた後、お尻がキュッと上がった感覚がわかります。横から見たお腹のラインも、少し引き締まったシルエットになります。</p>
+            </div>
+            <div class="day-quote">
+              これが「正しい姿勢の力」です。<br>
+              これを7日間続けるだけで、<br>
+              体は確実に変わりはじめます。
+            </div>
+            <button class="day-cta-btn">今すぐ壁に立って、30秒やってみてください</button>
+            <div class="day-checkbox-wrap" data-day="1" onclick="toggleCheck(this)">
+              <div class="day-checkbox">
+                <svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="day-checkbox-text">Day1 やりました！</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPE A: Day 2-7 -->
+  <section class="section type-content" id="typeA" style="padding-top: 0;">
+    <div class="container theme-gold">
+
+      <!-- Day 2 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">2</span></div>
+          <h3>座りながらお腹スイッチ</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>椅子に座り、おへそを背骨に近づけるように凹ませて5秒キープ×6回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>日中どこでも</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>30秒</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>お腹に力が入る感覚が戻りはじめ、ぽっこり感が減りはじめます。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="a2" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day2 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">3</span></div>
+          <h3>寝る前の骨盤ゆらし</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>仰向けで両ひざを立て、ゆっくり左右に倒す。各5回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>寝る前・布団の上で</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>翌朝、腰まわりがスッキリ軽い。骨盤が正しい位置に戻りやすくなります。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="a3" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day3 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">4</span></div>
+          <h3>壁ぴた＋お腹スイッチ（復習）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>Day1の壁ぴた30秒 → そのままDay2のお腹スイッチ6回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>朝</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>2つの組み合わせで姿勢の記憶が定着。お腹のラインがさらにスッキリ。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="a4" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day4 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">5</span></div>
+          <h3>立ちながらヒップ締め</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>立った状態でお尻をキュッと5秒締める×6回。信号待ちや歯磨き中に</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>日中いつでも</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>30秒</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>ヒップの位置が上がりはじめ、後ろ姿のラインが変わりはじめます。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="a5" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day5 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">6</span></div>
+          <h3>骨盤ゆらし＋ヒップ締め（復習）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>Day3の骨盤ゆらし → Day5のヒップ締めを連続で</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>寝る前</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分半</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>骨盤＋ヒップを同時にケアすることで、パンツのラインが変わる実感が出てきます。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="a6" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day6 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">7</span></div>
+          <h3>全メニュー通し（仕上げ）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>朝：壁ぴた＋お腹スイッチ → 日中：ヒップ締め → 夜：骨盤ゆらし</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>朝・日中・夜</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>合計3分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>1週間の集大成。鏡で横から見てください。お腹とヒップのシルエットが変わっています。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="a7" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day7 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TYPE B: Day 2-7 -->
+  <section class="section type-content" id="typeB" style="padding-top: 0;">
+    <div class="container theme-green">
+
+      <!-- Day 2 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">2</span></div>
+          <h3>お尻キュッと目覚めスクワット</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>足を肩幅に開き、お尻を後ろに引いて腰を落とす。立つときお尻をキュッと締める×10回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>朝・顔を洗った後に</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>40秒</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>お尻の筋肉に「使うよ」の信号が入り、日中の歩行でもお尻が使われやすくなります。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="b2" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day2 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">3</span></div>
+          <h3>立ちながらヒップリフト</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>立った状態で片足を後ろに5cm持ち上げ、お尻の収縮を感じて3秒キープ。左右5回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>料理中・歯磨き中に</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>ヒップの位置が上がりはじめ、後ろ姿のシルエットが変わります。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="b3" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day3 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">4</span></div>
+          <h3>仰向けお尻上げ（ヒップブリッジ）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>仰向けで両ひざを立て、お尻を持ち上げて3秒キープ。床ギリギリで止める×8回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>寝る前・布団の上で</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>お尻の丸みが戻りはじめます。ヒップと体幹を同時に鍛える最も効率のいい動き。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="b4" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day4 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">5</span></div>
+          <h3>スクワット＋ヒップリフト（復習）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>Day2のスクワット10回 → Day3のヒップリフト左右5回を連続で</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>朝</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分半</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>お尻の筋肉が「起きている状態」を長く保てるようになります。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="b5" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day5 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">6</span></div>
+          <h3>お尻上げ片足バージョン</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>Day4のお尻上げの姿勢で、片足を天井に伸ばして3秒キープ。左右4回ずつ</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>寝る前</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>片足にすることで左右のバランスが整い、ヒップのシルエットに丸みが出ます。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="b6" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day6 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">7</span></div>
+          <h3>全メニュー通し（仕上げ）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>朝：スクワット10回 → 日中：ヒップリフト左右5回 → 夜：お尻上げ8回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>朝・日中・夜</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>合計3分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>パンツを履いて横から見てください。ヒップの高さとお腹のラインが確実に変わっています。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="b7" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day7 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TYPE C: Day 2-7 -->
+  <section class="section type-content" id="typeC" style="padding-top: 0;">
+    <div class="container theme-pink">
+
+      <!-- Day 2 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">2</span></div>
+          <h3>朝イチの白湯＋お腹マッサージ</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>白湯をコップ1杯。飲みながらおへそのまわりを時計回りに10周さする</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>起床後すぐ</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>3日目から朝のお腹のスッキリ感が変わります。体温UP・お通じ改善・むくみ予防に。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="c2" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day2 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">3</span></div>
+          <h3>座ったまま足首ポンプ</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>椅子に座り、つま先を上げる→下げるを繰り返す。ふくらはぎを意識して20回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>デスクワーク中・テレビ中に</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>30秒</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>夕方の脚のむくみ・だるさが明らかに軽くなります。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="c3" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day3 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">4</span></div>
+          <h3>鼠径部リンパ流し</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>お風呂上がりに太もものつけ根を内側→外側にやさしく10回さする。左右</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>お風呂上がり</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>翌朝、脚がスッキリ軽い感覚に。お腹まわりもスッキリしやすくなります。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="c4" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day4 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">5</span></div>
+          <h3>白湯＋足首ポンプ（復習）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>朝の白湯＋お腹マッサージ → 日中に足首ポンプ20回を連続で</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>朝＋日中</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分半</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>「朝の温め」と「日中の流し」のダブル効果で1日中巡りが良い状態をキープ。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="c5" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day5 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">6</span></div>
+          <h3>お腹ねじりストレッチ</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>仰向けで両ひざを立て、揃えたまま左右にゆっくり倒す。お腹のねじれを感じて各5回</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>寝る前</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>1分</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>お腹まわりの血流が一気に良くなり、内臓の動きが活発に。お腹のハリ感が軽くなります。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="c6" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day6 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card">
+        <div class="day-card-header">
+          <div class="day-badge"><span class="day-badge-label">DAY</span><span class="day-badge-num">7</span></div>
+          <h3>全メニュー通し（仕上げ）</h3>
+        </div>
+        <div class="day-card-body">
+          <div class="day-detail">
+            <div class="day-detail-item">
+              <span class="day-detail-label">やり方</span>
+              <span>朝：白湯＋お腹マッサージ → 日中：足首ポンプ → 夜：リンパ流し＋お腹ねじり</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">タイミング</span>
+              <span>朝・日中・夜</span>
+            </div>
+            <div class="day-detail-item">
+              <span class="day-detail-label">時間</span>
+              <span>合計3分半</span>
+            </div>
+          </div>
+          <div class="day-change">
+            <div class="day-change-title">期待できる変化</div>
+            <p>1週間の集大成。体が軽くなり、下半身のスッキリ感が明らかに違います。</p>
+          </div>
+          <div class="day-checkbox-wrap" data-day="c7" onclick="toggleCheck(this)">
+            <div class="day-checkbox"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="day-checkbox-text">Day7 やりました！</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROGRESS TRACKER -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="progress-section" id="progressSection">
+        <h3 class="progress-title">7日間の進捗</h3>
+        <div class="progress-circles" id="progressCircles">
+          <div class="progress-circle" data-pday="1">1</div>
+          <div class="progress-circle" data-pday="2">2</div>
+          <div class="progress-circle" data-pday="3">3</div>
+          <div class="progress-circle" data-pday="4">4</div>
+          <div class="progress-circle" data-pday="5">5</div>
+          <div class="progress-circle" data-pday="6">6</div>
+          <div class="progress-circle" data-pday="7">7</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-counter" id="progressCounter">あと7日で完了！</div>
+        <div class="progress-complete" id="progressComplete">
+          7日間コンプリート！おめでとうございます！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER CHECK POINTS -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <h2 class="section-title">Before / After チェックポイント</h2>
+      <p class="section-subtitle">7日間を終えたら、この2つを確認してください</p>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <span class="ba-icon">👖</span>
+          <h4>パンツのライン</h4>
+          <p>ヒップの位置が変わるとパンツのシルエットが変わる</p>
+        </div>
+        <div class="ba-card">
+          <span class="ba-icon">🪞</span>
+          <h4>横からのシルエット</h4>
+          <p>お腹の出方とヒップの高さを横から確認してみて</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RISK WARNING -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="risk-section">
+        <h3>ひとつだけ、知っておいてほしいこと。</h3>
+        <p>ヒップは、何もしなければ年々下がり続けます。</p>
+        <p>お腹のたるみも、年齢とともに落ちにくくなる一方です。</p>
+        <p style="margin-bottom: 24px;">でも——</p>
+        <p class="risk-highlight">正しい習慣を始めた人から、体は変わっていきます。</p>
+        <p>7日間で「きっかけ」を作ることが、何より大切です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING + ZOOM CTA -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-section">
+        <h3>7日間やりきった方へ。<br>ここからがスタートです。</h3>
+        <p>7日間で感じた変化は、本物の第一歩です。</p>
+        <p>多くの方が、ここで「もっと変わりたい」と感じます。</p>
+        <p>ただ、ここからさらに変わるには、あなたの体に合った<br>「順番」と「やり方」が必要です。</p>
+        <p style="margin-top: 20px;">「しっかり変えたい」と思った方は、ぜひ一度、<br>無料のZoom体型診断でお話ししましょう。</p>
+        <p><strong>あなた専用の<br>「次に何をすべきか」のロードマップをお渡しします。</strong></p>
+        <a href="https://kishi-gifts.vercel.app/zoom-consultation.html" class="cta-big-btn">無料Zoom体型診断に申し込む</a>
+        <p class="cta-note">※ 完全無料・売り込みなし・カメラOFFでOK</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDIVIDUAL FEEDBACK CTA -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="feedback-section">
+        <h3>7日間の記録を送ってくれた方へ</h3>
+        <p>チェックシートの写真をLINEで送ってください。<br>あなたの結果を見て、個別フィードバックをお返しします。</p>
+        <p>「ここが良くなっている」「次はこれをやるといい」など、<br>プロの視点であなた専用のアドバイスをお伝えします。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>ヒップ・お腹が変わる7日間プログラム<br>LINE登録特典 03</p>
+  </footer>
+
+  <script>
+    // === STATE ===
+    const STORAGE_KEY = 'gift03_7day_program';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : { type: null, checks: {} };
+      } catch(e) {
+        return { type: null, checks: {} };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    }
+
+    // === TYPE SELECTOR ===
+    function selectType(type) {
+      state.type = type;
+      saveState();
+      renderType();
+    }
+
+    function renderType() {
+      const type = state.type;
+
+      // Reset tabs
+      document.querySelectorAll('.type-tab').forEach(t => {
+        t.classList.remove('active-a', 'active-b', 'active-c');
+      });
+
+      // Hide all type content
+      document.querySelectorAll('.type-content').forEach(c => c.classList.remove('active'));
+
+      // Hide prompt
+      const prompt = document.getElementById('typePrompt');
+
+      if (!type) {
+        prompt.style.display = 'block';
+        return;
+      }
+
+      prompt.style.display = 'none';
+
+      // Activate tab
+      const tab = document.querySelector(`.type-tab[data-type="${type}"]`);
+      if (tab) tab.classList.add('active-' + type);
+
+      // Show content
+      const content = document.getElementById('type' + type.toUpperCase());
+      if (content) content.classList.add('active');
+
+      updateProgress();
+    }
+
+    // === CHECKBOX ===
+    function toggleCheck(el) {
+      const day = el.dataset.day;
+      if (state.checks[day]) {
+        delete state.checks[day];
+        el.classList.remove('checked');
+      } else {
+        state.checks[day] = true;
+        el.classList.add('checked');
+      }
+      saveState();
+      updateProgress();
+    }
+
+    function restoreChecks() {
+      document.querySelectorAll('.day-checkbox-wrap').forEach(el => {
+        const day = el.dataset.day;
+        if (state.checks[day]) {
+          el.classList.add('checked');
+        }
+      });
+    }
+
+    // === PROGRESS ===
+    function updateProgress() {
+      const type = state.type;
+      if (!type) return;
+
+      const prefix = type;
+      let completed = 0;
+      const dayMap = {};
+
+      // Day 1 is always common
+      if (state.checks['1']) {
+        completed++;
+        dayMap[1] = true;
+      }
+
+      // Day 2-7 for selected type
+      for (let d = 2; d <= 7; d++) {
+        const key = prefix + d;
+        if (state.checks[key]) {
+          completed++;
+          dayMap[d] = true;
+        }
+      }
+
+      // Update circles
+      document.querySelectorAll('.progress-circle').forEach(c => {
+        const pday = parseInt(c.dataset.pday);
+        if (dayMap[pday]) {
+          c.classList.add('completed');
+        } else {
+          c.classList.remove('completed');
+        }
+      });
+
+      // Update bar
+      const pct = (completed / 7) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+
+      // Update counter
+      const remaining = 7 - completed;
+      const counter = document.getElementById('progressCounter');
+      const complete = document.getElementById('progressComplete');
+
+      if (remaining === 0) {
+        counter.style.display = 'none';
+        complete.style.display = 'block';
+      } else {
+        counter.style.display = 'block';
+        complete.style.display = 'none';
+        counter.textContent = `あと${remaining}日で完了！`;
+      }
+    }
+
+    // === INIT ===
+    document.addEventListener('DOMContentLoaded', function() {
+      restoreChecks();
+      renderType();
+    });
+  </script>
+
+</body>
+</html>

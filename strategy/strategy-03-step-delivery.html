@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料3｜3日間ステップ配信シナリオ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f3eef8; color: #1e1030; line-height: 1.7; }
+
+    header {
+      background: linear-gradient(135deg, #7a48c4 0%, #4a1e8a 100%);
+      color: #fff; padding: 32px 24px 28px; text-align: center;
+    }
+    header .label { font-size: 0.72rem; letter-spacing: 3px; opacity: 0.8; margin-bottom: 6px; }
+    header h1 { font-size: 1.5rem; font-weight: 900; line-height: 1.4; }
+    header .sub { font-size: 0.8rem; opacity: 0.85; margin-top: 8px; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    /* 全体マップ */
+    .timeline-map {
+      display: flex; gap: 0; overflow-x: auto;
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #c8b0e0; padding: 18px 20px;
+      margin-bottom: 36px; justify-content: center;
+    }
+    .tl-item {
+      display: flex; flex-direction: column; align-items: center;
+      min-width: 100px; text-align: center;
+    }
+    .tl-dot {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 900; color: #fff; margin-bottom: 5px;
+    }
+    .tl-day { font-size: 0.6rem; font-weight: 700; color: #7a48c4; margin-bottom: 3px; }
+    .tl-name { font-size: 0.6rem; color: #5a3880; line-height: 1.3; }
+    .tl-arrow { align-self: center; color: #c8b0e0; font-size: 1rem; margin: 0 2px; padding-bottom: 20px; }
+    .d0 { background: #7a48c4; }
+    .d1 { background: #5a78c4; }
+    .d2 { background: #3aab72; }
+    .d3 { background: #c45585; }
+
+    .sec-title {
+      font-size: 1rem; font-weight: 900; color: #5a28a4;
+      border-left: 4px solid #7a48c4; padding-left: 12px;
+      margin: 36px 0 18px;
+    }
+
+    /* 配信カード */
+    .delivery-card {
+      border-radius: 14px; padding: 22px 22px;
+      margin-bottom: 20px; border: 2px solid;
+    }
+    .delivery-card.dc0 { background: #f8f0ff; border-color: #9a68d4; }
+    .delivery-card.dc1 { background: #f0f4ff; border-color: #5a78c4; }
+    .delivery-card.dc2 { background: #f0fdf4; border-color: #3aab72; }
+    .delivery-card.dc3 { background: #fff0f6; border-color: #c45585; }
+
+    .delivery-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .delivery-badge {
+      padding: 4px 14px; border-radius: 99px; color: #fff;
+      font-size: 0.72rem; font-weight: 900; flex-shrink: 0;
+    }
+    .dc0 .delivery-badge { background: #9a68d4; }
+    .dc1 .delivery-badge { background: #5a78c4; }
+    .dc2 .delivery-badge { background: #3aab72; }
+    .dc3 .delivery-badge { background: #c45585; }
+
+    .delivery-title { font-size: 0.88rem; font-weight: 900; }
+    .delivery-time  { font-size: 0.66rem; opacity: 0.65; }
+
+    .msg-box {
+      background: #fff;
+      border-radius: 10px; border: 1px solid rgba(0,0,0,0.08);
+      padding: 16px 18px; font-size: 0.78rem; line-height: 1.9;
+      white-space: pre-wrap; margin-bottom: 12px;
+      color: #1a1020;
+    }
+
+    .point-row {
+      display: flex; gap: 8px; align-items: flex-start;
+      font-size: 0.74rem; color: #4a2880;
+      background: rgba(122,72,196,0.08);
+      border-radius: 8px; padding: 10px 14px;
+    }
+    .point-row .ico { font-size: 0.85rem; flex-shrink: 0; }
+
+    /* 配信スケジュール表 */
+    .schedule-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.76rem; margin-top: 12px;
+    }
+    .schedule-table th {
+      background: linear-gradient(135deg, #7a48c4 0%, #4a1e8a 100%);
+      color: #fff; padding: 10px 12px; text-align: left;
+      font-weight: 700; font-size: 0.72rem;
+    }
+    .schedule-table td {
+      padding: 10px 12px; border-bottom: 1px solid #e0d4f0;
+      background: #fff;
+    }
+    .schedule-table tr:last-child td { border-bottom: none; }
+    .schedule-table tbody tr:nth-child(even) td { background: #f8f4fc; }
+
+    /* なぜ3日間セクション */
+    .reason-section {
+      background: #fff; border-radius: 14px;
+      border: 2px solid #c8b0e0; padding: 24px 22px;
+      margin-top: 12px;
+    }
+    .reason-item {
+      margin-bottom: 16px; padding-bottom: 16px;
+      border-bottom: 1px solid #e8ddf4;
+    }
+    .reason-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .reason-num {
+      display: inline-block; background: #7a48c4; color: #fff;
+      width: 24px; height: 24px; border-radius: 50%;
+      text-align: center; line-height: 24px;
+      font-size: 0.7rem; font-weight: 900; margin-right: 8px;
+    }
+    .reason-title { font-size: 0.82rem; font-weight: 900; color: #4a1e8a; display: inline; }
+    .reason-desc { font-size: 0.76rem; color: #5a3880; margin-top: 6px; line-height: 1.7; }
+
+    footer { text-align: center; padding: 30px; font-size: 0.7rem; color: #8a70a0; }
+
+    @media print {
+      body { background: #fff; }
+      .container { padding: 16px; }
+      .delivery-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">資料 3 / 5</div>
+  <h1>3日間ステップ配信シナリオ</h1>
+  <div class="sub">LINE登録から無料相談申し込みまで 全メッセージ文</div>
+</header>
+
+<div class="container">
+
+  <!-- タイムラインマップ -->
+  <div class="timeline-map">
+    <div class="tl-item"><div class="tl-dot d0">Day0</div><div class="tl-day">登録直後</div><div class="tl-name">ウェルカム<br>＋3大特典</div></div>
+    <div class="tl-arrow">→</div>
+    <div class="tl-item"><div class="tl-dot d1">Day1</div><div class="tl-day">翌日 20:00</div><div class="tl-name">信頼構築<br>＋社会的証明</div></div>
+    <div class="tl-arrow">→</div>
+    <div class="tl-item"><div class="tl-dot d2">Day2</div><div class="tl-day">2日後 12:00</div><div class="tl-name">相談誘導<br>（メイン）</div></div>
+    <div class="tl-arrow">→</div>
+    <div class="tl-item"><div class="tl-dot d3">Day3</div><div class="tl-day">3日後 20:00</div><div class="tl-name">最終<br>リマインド</div></div>
+  </div>
+
+  <div class="sec-title">📩 全メッセージ一覧</div>
+
+  <!-- Day 0 -->
+  <div class="delivery-card dc0">
+    <div class="delivery-head">
+      <span class="delivery-badge">Day 0｜登録直後</span>
+      <div>
+        <div class="delivery-title">ウェルカム＋3大特典配布</div>
+        <div class="delivery-time">📌 登録後すぐに自動配信</div>
+      </div>
+    </div>
+    <div class="msg-box">はじめまして！
+登録ありがとうございます😊✨
+
+10歳若返り整体のきしです💐
+12店舗の整骨院で副代表をしながら、
+これまで数千人の体と向き合ってきました。
+
+正直に言います💬
+
+頑張ってるのに体が変わらないのは、
+やり方がズレてる可能性が高いです⚠️
+
+・お腹だけ落ちない😢
+・ヒップが下がってきた
+・昔より痩せにくい
+
+👉 これ、努力不足じゃないんです。
+"自分のタイプ"を知らないまま
+頑張ってることが原因です。
+
+━━━━━━━━━━━━
+🎁 LINE登録3大特典 🎁
+━━━━━━━━━━━━
+
+✅ 特典① たるみ原因タイプ診断（6問・1分）
+✅ 特典② タイプ別｜体が変わる3つの習慣
+✅ 特典③ 7日間チェックシート＋個別FB
+
+▼ まずは特典①から👇
+https://kishi-gifts.vercel.app/gift-01-type-shindan.html
+
+⏰ たった1分で終わります
+※ここを間違えると、
+　どれだけ頑張っても遠回りです💦
+
+診断が終わったら、
+あなた専用の習慣をお届けしますね😊✨</div>
+    <div class="point-row"><div class="ico">💡</div>登録した興奮が冷めないうちに即座に3大特典を届ける。「まず診断をやってみて」という1つの行動指示に絞ることで、迷わず動ける導線にする。</div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="delivery-card dc1">
+    <div class="delivery-head">
+      <span class="delivery-badge">Day 1｜翌日 20:00</span>
+      <div>
+        <div class="delivery-title">信頼構築＋社会的証明</div>
+        <div class="delivery-time">📌 夜20時配信（夕食後のリラックスタイム）</div>
+      </div>
+    </div>
+    <div class="msg-box">10歳若返り整体のきしです😊
+
+昨日の診断、やってみましたか？✨
+
+「私このタイプだったんだ…！」
+そう感じてもらえたら嬉しいです☺️
+
+タイプがわかったら、
+次は特典②を見てみてください👇
+
+▼ タイプ別｜体が変わる3つの習慣🌿
+https://kishi-gifts.vercel.app/gift-02-type-habits.html
+
+全部やらなくて大丈夫です🙆‍♀️
+あなたのタイプに合った習慣を
+1つだけ、今夜やってみてください🌙
+
+それだけで、
+明日の朝、体が少し違うはずです✨
+
+━━━━━━━━━━━━
+
+ちなみに、特典③の
+「7日間チェックシート」も
+ぜひ明日から始めてみてください💪
+
+やった記録をLINEで送ってくれた方には、
+私から個別フィードバックもお返ししてます📩
+
+━━━━━━━━━━━━
+
+これまでサポートした方からの声👇💌
+
+💬 Aさん（43歳・主婦）
+「半年で−6kg。
+でもそれ以上に、
+体が軽くなって毎朝起きるのが
+楽しくなりました✨」
+
+💬 Bさん（47歳・会社員）
+「食事制限なしで体が変わるとは
+思ってなかった。
+一番変わったのは"考え方"かも」
+
+━━━━━━━━━━━━
+
+この方たちも最初は
+「本当に変わるのかな…」
+と半信半疑でした。
+
+でも、自分のタイプに合った方法を知って、
+正しい順番で取り組んだだけ。
+
+あなたにも、
+同じことが起きるかもしれません😊</div>
+    <div class="point-row"><div class="ico">💡</div>特典②への誘導＋お客様の声で「自分も変われるかも」という期待を作る。「1つだけ今夜やってみて」という小さなアクションで行動のハードルを下げる。</div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="delivery-card dc2">
+    <div class="delivery-head">
+      <span class="delivery-badge">Day 2｜2日後 12:00</span>
+      <div>
+        <div class="delivery-title">相談誘導（メインCTA）</div>
+        <div class="delivery-time">📌 昼12時配信（ランチタイムに読んでもらう）</div>
+      </div>
+    </div>
+    <div class="msg-box">10歳若返り整体のきしです☀️
+
+特典、活用できてますか？😊
+
+今日は特典③のプレゼントと、
+大事な話をさせてください💬
+
+━━━━━━━━━━━━
+🎁 特典③ 7日間チェックシート
+━━━━━━━━━━━━
+
+毎日1分、チェックをつけるだけで
+体の変化を実感できるプログラムです💪
+
+▼ 特典③はこちら👇
+https://kishi-gifts.vercel.app/gift-03-7day-program.html
+
+チェックシートの写真を
+LINEで送ってくれた方には、
+私から個別フィードバックもお返しします📩
+
+━━━━━━━━━━━━
+
+さて、ここからが大事な話です。
+
+正直に言います。
+
+特典でお伝えした習慣だけでも、
+体は変わりはじめます✨
+
+でも——
+
+1人で続けるのが難しい理由が
+3つあるんです。
+
+❶「合ってるかわからない」不安😥
+→ 自分のやり方が正しいか判断できない
+
+❷「変化に気づけない」問題
+→ 毎日見てるから、変化を見逃す
+
+❸「次に何をすべきか」がわからない
+→ 習慣の後、次のステップが見えない
+
+この3つを解決するには、
+プロに一度見てもらうのが最短です💡
+
+━━━━━━━━━━━━
+
+そこで、本気で変わりたい方へ
+【無料Zoom体型診断】をご用意しました🎁
+
+📋 30分で、あなた専用の
+「次に何をすべきか」をお伝えします
+
+✅ 完全無料（費用は一切かかりません）
+✅ 売り込みなし（合わなければそれでOK）
+✅ カメラOFFでOK（顔出し不要）
+
+▼ 無料Zoom体型診断はこちら
+【申し込みフォームURL】
+
+今月は残り5名のみ受付中🙏
+
+「ちょっと話聞いてみようかな」
+くらいの気持ちで大丈夫です😊</div>
+    <div class="point-row"><div class="ico">💡</div>「1人で続ける限界」を3つの具体的な理由で提示し、「だからプロに見てもらう必要がある」という論理展開で相談誘導。ハードルを徹底的に下げる（無料・売り込みなし・カメラOFF）。</div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="delivery-card dc3">
+    <div class="delivery-head">
+      <span class="delivery-badge">Day 3｜3日後 20:00</span>
+      <div>
+        <div class="delivery-title">最終リマインド</div>
+        <div class="delivery-time">📌 夜20時配信（クロージング）</div>
+      </div>
+    </div>
+    <div class="msg-box">10歳若返り整体のきしです😊
+
+特典をお届けしてから3日🌸
+
+少しでも「やってみた」
+「気づきがあった」という方が
+いてくれたら嬉しいです☺️
+
+今日はひとつだけ、
+知っておいてほしいことがあります💬
+
+━━━━━━━━━━━━
+
+ヒップは、何もしなければ
+年々下がり続けます。
+
+お腹のたるみも、
+年齢とともに落ちにくくなる一方です😢
+
+でも——
+
+正しい方法を知って、行動した人から
+体は変わっていきます✨
+
+実際に変わった方は全員、
+「もっと早く相談すればよかった」
+と言います。
+
+━━━━━━━━━━━━
+
+無料Zoom体型診断の枠、
+残りわずかになりました🔔
+
+「やっぱり話してみようかな」
+と思っているなら、
+
+今が一番若い日です💕
+
+今日を逃すと、
+また「いつか」になります。
+
+▼ 無料相談（残り枠わずか）👇
+【申し込みフォームURL】
+
+━━━━━━━━━━━━
+
+もちろん、
+相談しなくても大丈夫です。
+
+特典③の7日間プログラム、
+ぜひ続けてみてください💪
+
+チェックシートの写真を
+LINEで送ってくれた方には、
+個別フィードバックもお返しします😊
+
+Instagramでも発信してるので、
+良かったらフォローしてください🌿
+
+https://www.instagram.com/seitai_shiga/</div>
+    <div class="point-row"><div class="ico">💡</div>最後は「リスク提示→緊急性→行動促進」の流れ。「今が一番若い日」というフレーズで先延ばしを防ぐ。7日間プログラムへの言及で、相談しない人にも価値提供を継続する導線を残す。</div>
+  </div>
+
+  <!-- 配信スケジュール -->
+  <div class="sec-title">📅 配信スケジュール</div>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>配信時刻</th>
+        <th>内容</th>
+        <th>目的</th>
+        <th>温度</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Day0</strong></td>
+        <td>登録直後</td>
+        <td>ウェルカム＋3大特典配布</td>
+        <td>即座に価値提供</td>
+        <td>🔥🔥🔥 MAX</td>
+      </tr>
+      <tr>
+        <td><strong>Day1</strong></td>
+        <td>翌日20:00</td>
+        <td>特典②誘導＋お客様の声</td>
+        <td>信頼構築・行動促進</td>
+        <td>🔥🔥 高</td>
+      </tr>
+      <tr>
+        <td><strong>Day2</strong></td>
+        <td>2日後12:00</td>
+        <td>1人の限界提示＋相談CTA</td>
+        <td>メイン相談誘導</td>
+        <td>🔥🔥🔥 MAX</td>
+      </tr>
+      <tr>
+        <td><strong>Day3</strong></td>
+        <td>3日後20:00</td>
+        <td>リスク＋緊急性＋最終CTA</td>
+        <td>クロージング</td>
+        <td>🔥🔥 高</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- なぜ3日間なのか？ -->
+  <div class="sec-title">🤔 なぜ3日間なのか？</div>
+  <div class="reason-section">
+    <div class="reason-item">
+      <span class="reason-num">1</span>
+      <div class="reason-title">3大特典で教育は完了済み</div>
+      <div class="reason-desc">動画の代わりに特典①②③が教育を担うため、配信で繰り返す必要なし。タイプ診断→習慣→7日間プログラムという流れで、登録者は自分で学びを深められる設計になっている。</div>
+    </div>
+    <div class="reason-item">
+      <span class="reason-num">2</span>
+      <div class="reason-title">登録後72時間が温度MAX</div>
+      <div class="reason-desc">日が経つほど開封率は下がる。最も熱いうちに相談誘導するのが鉄則。7日間引っ張るより、3日間で集中的にアプローチしたほうが成約率が高い。</div>
+    </div>
+    <div class="reason-item">
+      <span class="reason-num">3</span>
+      <div class="reason-title">7日間プログラムとの役割分担</div>
+      <div class="reason-desc">配信は「相談に繋ぐ」、プログラムは「自分で体験する」。この2つの役割を分けることで、バッティングせずに両方が機能する。配信終了後もプログラムが継続的な接点を維持する。</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>資料3 / 3日間ステップ配信シナリオ ｜ AILE SHIGA B2Cダイエットコンサル事業</footer>
+</body>
+</html>

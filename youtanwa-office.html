@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヨウタンワの事務所 | Instagram収益化 相談窓口</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f7f7f5;
+  color: #2a2a2a;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #fff;
+  border-bottom: 2px solid #e8e4dc;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+
+.header-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #2a2a2a;
+  letter-spacing: 0.12em;
+}
+
+.header-sub {
+  font-size: 0.7rem;
+  color: #a09070;
+  letter-spacing: 0.15em;
+  margin-top: 2px;
+}
+
+.header-badge {
+  padding: 6px 16px;
+  background: rgba(176,140,32,0.08);
+  border: 1px solid rgba(176,140,32,0.25);
+  border-radius: 50px;
+  font-size: 0.7rem;
+  color: #b08c20;
+  letter-spacing: 0.1em;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(160deg, #ffffff, #faf8f4, #f5f2ec);
+  border-bottom: 1px solid #e8e4dc;
+  padding: 60px 28px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -80px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(201,162,39,0.04) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 5px 18px;
+  background: rgba(176,140,32,0.08);
+  border: 1px solid rgba(176,140,32,0.2);
+  border-radius: 50px;
+  font-size: 0.7rem;
+  color: #b08c20;
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #2a2a2a;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.hero h1 .gold { color: #b08c20; }
+
+.hero-desc {
+  font-size: 0.85rem;
+  color: #888;
+  line-height: 1.9;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ===== DIAGNOSIS ===== */
+.diagnosis {
+  background: #f7f7f5;
+  padding: 48px 20px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  color: #b08c20;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  line-height: 1.5;
+}
+
+.section-line {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #c9a227, #e6c54b);
+  margin: 14px auto 0;
+}
+
+/* 現状カード */
+.status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 600px;
+  margin: 0 auto 28px;
+}
+
+.status-card {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.status-card .val {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #c9a227;
+  margin-bottom: 4px;
+}
+
+.status-card .label {
+  font-size: 0.7rem;
+  color: #888;
+  letter-spacing: 0.05em;
+}
+
+.status-card.alert {
+  border-color: #c45555aa;
+}
+
+.status-card.alert .val {
+  color: #e07070;
+}
+
+.status-card.good .val {
+  color: #5ba88c;
+}
+
+/* 問題提起 */
+.problem-box {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-left: 4px solid #b08c20;
+  border-radius: 12px;
+  padding: 24px 22px;
+}
+
+.problem-box h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #b08c20;
+  margin-bottom: 14px;
+}
+
+.problem-box p {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.9;
+  margin-bottom: 10px;
+}
+
+.problem-box p:last-child { margin-bottom: 0; }
+
+.highlight-text {
+  color: #b08c20;
+  font-weight: 700;
+}
+
+/* ===== STRATEGY CARDS ===== */
+.strategies {
+  background: #f7f7f5;
+  padding: 48px 20px;
+}
+
+.strategy-cards {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.strategy-card {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.strategy-card:hover {
+  border-color: #d8d4cc;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.strategy-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 22px;
+}
+
+.strategy-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.strategy-card:nth-child(1) .strategy-icon { background: rgba(176,140,32,0.1); }
+.strategy-card:nth-child(2) .strategy-icon { background: linear-gradient(135deg, #5ba88c33, #5ba88c11); }
+.strategy-card:nth-child(3) .strategy-icon { background: linear-gradient(135deg, #c4558533, #c4558511); }
+.strategy-card:nth-child(4) .strategy-icon { background: linear-gradient(135deg, #6b8cc933, #6b8cc911); }
+
+.strategy-info {
+  flex: 1;
+}
+
+.strategy-tag {
+  font-size: 0.6rem;
+  color: #b08c20;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.strategy-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 4px;
+}
+
+.strategy-sub {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.strategy-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(176,140,32,0.06);
+  border: 1px solid rgba(176,140,32,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b08c20;
+  font-size: 14px;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.strategy-card.open .strategy-toggle {
+  transform: rotate(180deg);
+}
+
+.strategy-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.strategy-card.open .strategy-body {
+  max-height: 1200px;
+}
+
+.strategy-content {
+  padding: 0 22px 24px;
+  border-top: 1px solid #e8e4dc;
+  padding-top: 20px;
+}
+
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(176,140,32,0.08);
+  border: 1px solid rgba(176,140,32,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #b08c20;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-text {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+.step-text strong {
+  color: #2a2a2a;
+  font-weight: 600;
+}
+
+.tip-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: rgba(176,140,32,0.04);
+  border-radius: 10px;
+  border: 1px solid #e8e4dc;
+}
+
+.tip-box .tip-label {
+  font-size: 0.65rem;
+  color: #b08c20;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.tip-box p {
+  font-size: 0.8rem;
+  color: #888;
+  line-height: 1.8;
+}
+
+/* ===== IMMEDIATE ACTIONS ===== */
+.actions {
+  background: #f7f7f5;
+  padding: 48px 20px;
+}
+
+.action-timeline {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.action-phase {
+  position: relative;
+  padding-left: 36px;
+  padding-bottom: 32px;
+  border-left: 2px solid #e8e4dc;
+}
+
+.action-phase:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+.phase-dot {
+  position: absolute;
+  left: -9px;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #b08c20;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+
+.phase-label {
+  font-size: 0.65rem;
+  color: #b08c20;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.phase-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 12px;
+}
+
+.phase-tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phase-tasks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.phase-tasks li::before {
+  content: '□';
+  color: rgba(176,140,32,0.5);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ===== FUNNEL MAP ===== */
+.funnel-section {
+  background: #f7f7f5;
+  padding: 48px 20px;
+}
+
+.funnel-map {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.funnel-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  position: relative;
+}
+
+.funnel-step:first-child {
+  border-radius: 12px 12px 0 0;
+}
+
+.funnel-step:last-child {
+  border-radius: 0 0 12px 12px;
+}
+
+.funnel-step + .funnel-step {
+  border-top: none;
+}
+
+.funnel-arrow {
+  text-align: center;
+  color: rgba(176,140,32,0.3);
+  font-size: 0.8rem;
+  padding: 4px 0;
+}
+
+.funnel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.funnel-step:nth-child(1) .funnel-icon { background: #c4558522; }
+.funnel-step:nth-child(2) .funnel-icon { background: rgba(176,140,32,0.1); }
+.funnel-step:nth-child(3) .funnel-icon { background: #5ba88c22; }
+.funnel-step:nth-child(4) .funnel-icon { background: #6b8cc922; }
+.funnel-step:nth-child(5) .funnel-icon { background: rgba(230,197,75,0.1); }
+
+.funnel-info { flex: 1; }
+
+.funnel-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 2px;
+}
+
+.funnel-desc {
+  font-size: 0.72rem;
+  color: #888;
+}
+
+.funnel-kpi {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.funnel-kpi .num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #c9a227;
+}
+
+.funnel-kpi .unit {
+  font-size: 0.65rem;
+  color: #888;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: linear-gradient(160deg, #faf8f4, #f5f2ec);
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.cta-card {
+  max-width: 500px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 20px;
+  padding: 36px 28px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+
+.cta-card h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.cta-card p {
+  font-size: 0.82rem;
+  color: #888;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 16px rgba(176,140,32,0.25);
+  transition: all 0.3s;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(176,140,32,0.3);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 24px 20px;
+  text-align: center;
+  border-top: 1px solid #e8e4dc;
+}
+
+.footer p {
+  font-size: 0.65rem;
+  color: #888;
+  letter-spacing: 0.1em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .header { padding: 16px 18px; }
+  .header-badge { display: none; }
+  .hero h1 { font-size: 1.4rem; }
+  .status-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .status-card .val { font-size: 1.3rem; }
+  .strategy-card-header { padding: 18px 16px; }
+  .strategy-content { padding: 0 16px 20px; padding-top: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-icon">🏔</div>
+    <div>
+      <div class="header-title">ヨウタンワの事務所</div>
+      <div class="header-sub">Instagram収益化 相談窓口</div>
+    </div>
+  </div>
+  <div class="header-badge">CONSULTATION</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">YOUTANWA'S OFFICE</div>
+  <h1>
+    89,000人のフォロワーを<br>
+    <span class="gold">「収益」に変える</span><br>
+    戦略を立てる
+  </h1>
+  <p class="hero-desc">
+    山の民の女王は言った。<br>
+    「戦の前に、まず地形を知れ。」<br>
+    あなたの現在地を把握し、最短ルートを示す。
+  </p>
+</section>
+
+<!-- DIAGNOSIS: 現状診断 -->
+<section class="diagnosis">
+  <div class="section-header">
+    <div class="section-label">Diagnosis</div>
+    <div class="section-title">現状診断</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="status-grid">
+    <div class="status-card good">
+      <div class="val">89K</div>
+      <div class="label">フォロワー数</div>
+    </div>
+    <div class="status-card">
+      <div class="val">@seitai_shiga</div>
+      <div class="label" style="font-size:0.6rem">アカウント</div>
+    </div>
+    <div class="status-card alert">
+      <div class="val">未整備</div>
+      <div class="label">収益導線</div>
+    </div>
+    <div class="status-card alert">
+      <div class="val">弱い</div>
+      <div class="label">マネタイズ設計</div>
+    </div>
+  </div>
+
+  <div class="problem-box">
+    <h3>🏔 ヨウタンワの診断結果</h3>
+    <p>
+      89,000人のフォロワーは<span class="highlight-text">「資産」</span>。
+      しかし今、その資産が収益に変換されていない。
+    </p>
+    <p>
+      問題は「マーケティングが下手」ではない。<br>
+      <span class="highlight-text">「フォロワー → LINE → 相談 → 成約」の導線が未完成</span>なだけ。
+    </p>
+    <p>
+      導線を整えれば、89,000人の中から毎月安定して相談申し込みが入る仕組みが作れる。
+    </p>
+  </div>
+</section>
+
+<!-- STRATEGIES -->
+<section class="strategies">
+  <div class="section-header">
+    <div class="section-label">Strategy</div>
+    <div class="section-title">4つの攻略ルート</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="strategy-cards">
+
+    <!-- 戦略1: LINE導線の最適化 -->
+    <div class="strategy-card">
+      <div class="strategy-card-header" onclick="toggleStrategy(this)">
+        <div class="strategy-icon">🎯</div>
+        <div class="strategy-info">
+          <div class="strategy-tag">ROUTE 01 ─ 最優先</div>
+          <div class="strategy-name">LINE導線の最適化</div>
+          <div class="strategy-sub">フォロワーをLINE登録に確実に誘導する</div>
+        </div>
+        <div class="strategy-toggle">▼</div>
+      </div>
+      <div class="strategy-body">
+        <div class="strategy-content">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>プロフィールリンクの整理</strong><br>リンクページの一番上に「無料ダイエット相談」を配置。他リンクは優先度順に並べ替え</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>リール→LINE誘導の定型文</strong><br>毎回のリールのキャプションに「プロフィールのリンクから無料相談できます」を入れる</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>ストーリーズでの定期誘導</strong><br>週2-3回、ストーリーズで「無料相談やってます」とリンクステッカーを貼る</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>ハイライトに固定</strong><br>「無料相談」ハイライトを作り、相談の流れ・参加者の声をまとめる</div>
+            </li>
+          </ul>
+          <div class="tip-box">
+            <div class="tip-label">💡 ヨウタンワの助言</div>
+            <p>89,000人いて月1人もLINE登録がなければ、そもそも「入口が見えていない」。まずは入口を目立たせることが最優先。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 戦略2: コンテンツ→相談の橋渡し -->
+    <div class="strategy-card">
+      <div class="strategy-card-header" onclick="toggleStrategy(this)">
+        <div class="strategy-icon">🌉</div>
+        <div class="strategy-info">
+          <div class="strategy-tag">ROUTE 02 ─ 重要</div>
+          <div class="strategy-name">投稿→相談の橋渡し</div>
+          <div class="strategy-sub">「見てるだけ」のフォロワーを「行動する人」に変える</div>
+        </div>
+        <div class="strategy-toggle">▼</div>
+      </div>
+      <div class="strategy-body">
+        <div class="strategy-content">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>「自分ごと化」リールの投入</strong><br>「あなたはどのタイプ？」「この3つに当てはまったら要注意」など、<strong>診断・チェック系</strong>のリールで自分ごとにさせる</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>保存→相談の導線</strong><br>「保存して後で試してみてね → でも一人だと不安な方はプロフから無料相談へ」</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>ビフォーアフター投稿の強化</strong><br>「この方も最初は無料相談から始めました」と添えて、相談の心理的ハードルを下げる</div>
+            </li>
+          </ul>
+          <div class="tip-box">
+            <div class="tip-label">💡 ヨウタンワの助言</div>
+            <p>情報を出すだけでは人は動かない。「自分のことだ」と思った瞬間に行動する。投稿の最後に必ず「次の一歩」を用意せよ。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 戦略3: 無料相談→成約 -->
+    <div class="strategy-card">
+      <div class="strategy-card-header" onclick="toggleStrategy(this)">
+        <div class="strategy-icon">💰</div>
+        <div class="strategy-info">
+          <div class="strategy-tag">ROUTE 03 ─ 収益直結</div>
+          <div class="strategy-name">無料相談→成約の設計</div>
+          <div class="strategy-sub">相談を「ただの会話」で終わらせない仕組み</div>
+        </div>
+        <div class="strategy-toggle">▼</div>
+      </div>
+      <div class="strategy-body">
+        <div class="strategy-content">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>相談前ヒアリングの整備</strong><br>LINE申し込み時に「気になる部位」「いつから悩んでいるか」「理想の体型」を聞き、相談の質を上げる</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>相談中のスクリプト</strong><br>①共感→②現状分析→③原因の特定→④改善の方向性→⑤「本気で変わりたいなら」の提案</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>期間限定の特別枠</strong><br>「今月の無料枠は残り◯名」と枠を限定し、申し込みの緊急性を出す</div>
+            </li>
+          </ul>
+          <div class="tip-box">
+            <div class="tip-label">💡 ヨウタンワの助言</div>
+            <p>売り込まなくていい。相手の悩みを深く聞き、「それを解決できる手段がある」と伝えるだけ。押すのではなく、引き出す。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 戦略4: 仕組み化・自動化 -->
+    <div class="strategy-card">
+      <div class="strategy-card-header" onclick="toggleStrategy(this)">
+        <div class="strategy-icon">⚙️</div>
+        <div class="strategy-info">
+          <div class="strategy-tag">ROUTE 04 ─ 長期安定</div>
+          <div class="strategy-name">収益の仕組み化</div>
+          <div class="strategy-sub">毎月安定して収益が生まれる自動導線</div>
+        </div>
+        <div class="strategy-toggle">▼</div>
+      </div>
+      <div class="strategy-body">
+        <div class="strategy-content">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>LINEステップ配信の整備</strong><br>登録→特典配布→教育→相談誘導の21日間ステップ配信で自動的に見込み客を育てる</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>リールの資産化</strong><br>「バズった→終わり」ではなく、バズったリールを固定投稿・ハイライトに整理し、新規フォロワーが自然に導線に乗る仕組みに</div>
+            </li>
+            <li class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>月次の収益KPI設定</strong><br>目標：月5件の無料相談 → 成約率30% → 月1-2件の有料コンサル成約</div>
+            </li>
+          </ul>
+          <div class="tip-box">
+            <div class="tip-label">💡 ヨウタンワの助言</div>
+            <p>一度の大勝利よりも、毎月確実に収益が入る仕組みを作ることが本当の勝利。「放っておいても回る導線」を先に完成させよ。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FUNNEL MAP -->
+<section class="funnel-section">
+  <div class="section-header">
+    <div class="section-label">Funnel</div>
+    <div class="section-title">収益化ファネル全体像</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="funnel-map">
+    <div class="funnel-step">
+      <div class="funnel-icon">📱</div>
+      <div class="funnel-info">
+        <div class="funnel-name">Instagram リール</div>
+        <div class="funnel-desc">共感・診断系コンテンツで認知拡大</div>
+      </div>
+      <div class="funnel-kpi">
+        <div class="num">89K</div>
+        <div class="unit">フォロワー</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">💚</div>
+      <div class="funnel-info">
+        <div class="funnel-name">LINE登録</div>
+        <div class="funnel-desc">プロフィール → 友だち追加</div>
+      </div>
+      <div class="funnel-kpi">
+        <div class="num">目標 50</div>
+        <div class="unit">人/月</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">🎁</div>
+      <div class="funnel-info">
+        <div class="funnel-name">特典配布・教育</div>
+        <div class="funnel-desc">ステップ配信で信頼構築</div>
+      </div>
+      <div class="funnel-kpi">
+        <div class="num">21</div>
+        <div class="unit">日間</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">📹</div>
+      <div class="funnel-info">
+        <div class="funnel-name">無料Zoom相談</div>
+        <div class="funnel-desc">悩みを深掘り → 信頼を確定</div>
+      </div>
+      <div class="funnel-kpi">
+        <div class="num">目標 5</div>
+        <div class="unit">件/月</div>
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-icon">👑</div>
+      <div class="funnel-info">
+        <div class="funnel-name">有料コンサル成約</div>
+        <div class="funnel-desc">6ヶ月プログラム（梅/竹/松）</div>
+      </div>
+      <div class="funnel-kpi">
+        <div class="num">目標 1-2</div>
+        <div class="unit">件/月</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMMEDIATE ACTIONS -->
+<section class="actions">
+  <div class="section-header">
+    <div class="section-label">Action Plan</div>
+    <div class="section-title">今すぐやること</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="action-timeline">
+
+    <div class="action-phase" style="opacity:0.45;">
+      <div class="phase-dot" style="background:#5ba88c;box-shadow:0 0 12px rgba(91,168,140,0.4);"></div>
+      <div class="phase-label" style="color:#5ba88c;">✅ DONE ─ 完了</div>
+      <div class="phase-title" style="text-decoration:line-through;color:#aaa;">入口を整える</div>
+      <ul class="phase-tasks" style="text-decoration:line-through;">
+        <li>Instagramプロフィールに「無料ダイエット相談」のリンクを最上部に配置</li>
+        <li>LINE（@753ozefw）のあいさつメッセージ・応答メッセージを有効化</li>
+        <li>Webhook設定をオンにする（LINE Developers）</li>
+      </ul>
+    </div>
+
+    <div class="action-phase">
+      <div class="phase-dot"></div>
+      <div class="phase-label">THIS WEEK ─ 今週中</div>
+      <div class="phase-title">誘導コンテンツを投入</div>
+      <ul class="phase-tasks">
+        <li>「あなたはどのタイプ？」診断系リールを1本作成・投稿</li>
+        <li>ストーリーズで「無料相談やってます」+リンク を3回発信</li>
+        <li>「無料相談」ハイライトを作成（相談の流れ・安心ポイント）</li>
+      </ul>
+    </div>
+
+    <div class="action-phase">
+      <div class="phase-dot"></div>
+      <div class="phase-label">THIS MONTH ─ 今月中</div>
+      <div class="phase-title">仕組みを回し始める</div>
+      <ul class="phase-tasks">
+        <li>週2本ペースで「共感→誘導」リールを継続投稿</li>
+        <li>LINE登録者にステップ配信を開始（教育→相談誘導）</li>
+        <li>無料相談のトークスクリプトを作成</li>
+        <li>月末に成果を振り返り（LINE登録数・相談数・成約数）</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-card">
+    <h2>
+      「何から始めたらいいか」<br>
+      その答えを一緒に出す
+    </h2>
+    <p>
+      ヨウタンワの事務所は、いつでも相談できる。<br>
+      迷ったら立ち寄れ。戦略を一緒に練り直そう。
+    </p>
+    <a href="https://line.me/R/ti/p/@753ozefw" class="cta-btn">LINEで相談する</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>YOUTANWA'S OFFICE &copy; AILE SHIGA</p>
+</footer>
+
+<script>
+function toggleStrategy(header) {
+  var card = header.closest('.strategy-card');
+  card.classList.toggle('open');
+}
+
+// 最初のカードを開いた状態にする
+document.addEventListener('DOMContentLoaded', function() {
+  var firstCard = document.querySelector('.strategy-card');
+  if (firstCard) firstCard.classList.add('open');
+});
+</script>
+
+</body>
+</html>

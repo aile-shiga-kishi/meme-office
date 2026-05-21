@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2Bセミナー事業部 | AI社長室</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif;
+            background: #fafafa;
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .header-sub {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .btn-white {
+            background: white;
+            color: #667eea;
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        /* Quick Actions Grid */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .action-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+        
+        .action-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .action-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        
+        .action-desc {
+            font-size: 0.75rem;
+            color: #666;
+        }
+        
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 20px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .sidebar-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        
+        .sidebar-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Funnel Tracker */
+        .funnel-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .funnel-item:last-child {
+            border-bottom: none;
+        }
+        
+        .funnel-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .funnel-value {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .funnel-bar {
+            width: 100%;
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+        
+        .funnel-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+        
+        /* Templates */
+        .template-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .template-btn {
+            width: 100%;
+            padding: 10px 12px;
+            background: #f8f9ff;
+            border: 1px solid #e8eaff;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+        
+        .template-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        /* Chat Area */
+        .chat-area {
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 280px);
+            min-height: 500px;
+        }
+        
+        .chat-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .message-user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message-ai {
+            align-self: flex-start;
+            background: #f5f5f5;
+            color: #333;
+            border-bottom-left-radius: 4px;
+        }
+        
+        .message-ai pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 0.85rem;
+        }
+        
+        .chat-input-area {
+            padding: 16px 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid #e8eaff;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+        
+        .send-btn {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        /* Loading */
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 14px 18px;
+            background: #f5f5f5;
+            border-radius: 16px;
+            width: fit-content;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>🎯 B2Bセミナー事業部</h1>
+                <div class="header-sub">整体院オーナー・院長向けセミナー事業を支援するAI</div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-white" onclick="morningBriefing()">☀️ 朝のブリーフィング</button>
+                <button class="btn btn-outline" onclick="showApiModal()">⚙️ API設定</button>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="action-card" onclick="quickAction('seminar-plan')">
+                <div class="action-icon">📋</div>
+                <div class="action-title">セミナー企画</div>
+                <div class="action-desc">新規セミナーの企画・構成</div>
+            </div>
+            <div class="action-card" onclick="quickAction('lp-create')">
+                <div class="action-icon">🖥️</div>
+                <div class="action-title">LP作成</div>
+                <div class="action-desc">集客用ランディングページ</div>
+            </div>
+            <div class="action-card" onclick="quickAction('competitor')">
+                <div class="action-icon">🔍</div>
+                <div class="action-title">競合分析</div>
+                <div class="action-desc">市場・競合リサーチ</div>
+            </div>
+            <div class="action-card" onclick="quickAction('followup')">
+                <div class="action-icon">📧</div>
+                <div class="action-title">フォローアップ</div>
+                <div class="action-desc">参加者へのメール作成</div>
+            </div>
+        </div>
+        
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Funnel Tracker -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📊 ファネル進捗</div>
+                    <div class="funnel-item">
+                        <span class="funnel-label">認知（広告・SNS）</span>
+                        <span class="funnel-value" id="funnel-awareness">--</span>
+                    </div>
+                    <div class="funnel-bar"><div class="funnel-fill" style="width: 100%"></div></div>
+                    
+                    <div class="funnel-item">
+                        <span class="funnel-label">LP訪問</span>
+                        <span class="funnel-value" id="funnel-visit">--</span>
+                    </div>
+                    <div class="funnel-bar"><div class="funnel-fill" style="width: 60%"></div></div>
+                    
+                    <div class="funnel-item">
+                        <span class="funnel-label">申込み</span>
+                        <span class="funnel-value" id="funnel-apply">--</span>
+                    </div>
+                    <div class="funnel-bar"><div class="funnel-fill" style="width: 25%"></div></div>
+                    
+                    <div class="funnel-item">
+                        <span class="funnel-label">参加</span>
+                        <span class="funnel-value" id="funnel-attend">--</span>
+                    </div>
+                    <div class="funnel-bar"><div class="funnel-fill" style="width: 20%"></div></div>
+                    
+                    <div class="funnel-item">
+                        <span class="funnel-label">成約</span>
+                        <span class="funnel-value" id="funnel-close">--</span>
+                    </div>
+                    <div class="funnel-bar"><div class="funnel-fill" style="width: 8%"></div></div>
+                </div>
+                
+                <!-- Templates -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📝 テンプレート集</div>
+                    <div class="template-list">
+                        <button class="template-btn" onclick="useTemplate('lp')">セミナーLP構成</button>
+                        <button class="template-btn" onclick="useTemplate('announce')">告知文（SNS用）</button>
+                        <button class="template-btn" onclick="useTemplate('reminder')">リマインドメール</button>
+                        <button class="template-btn" onclick="useTemplate('thankyou')">お礼メール</button>
+                        <button class="template-btn" onclick="useTemplate('sales')">バックエンド提案</button>
+                    </div>
+                </div>
+                
+                <!-- Research -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🔍 リサーチ</div>
+                    <div class="template-list">
+                        <button class="template-btn" onclick="research('market')">整体業界動向</button>
+                        <button class="template-btn" onclick="research('competitor')">競合セミナー調査</button>
+                        <button class="template-btn" onclick="research('needs')">オーナーの悩み分析</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <span class="status-dot"></span>
+                        B2Bセミナー専門AI
+                    </div>
+                    <span style="color: #666; font-size: 0.85rem;">Claude API</span>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message message-ai">
+                        おはようございます！B2Bセミナー事業部のAIアシスタントです。<br><br>
+                        整体院オーナー・院長向けのセミナー事業を全力でサポートします。<br><br>
+                        📋 セミナー企画・コンテンツ設計<br>
+                        🖥️ 集客LP・告知文の作成<br>
+                        📊 リード獲得・ナーチャリング戦略<br>
+                        📧 参加者フォローアップ<br><br>
+                        何からはじめましょうか？
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <div id="imagePreview" style="display: none; margin-bottom: 12px; padding: 12px; background: #f0f4ff; border-radius: 8px; overflow-x: auto; white-space: nowrap;"></div>
+                    <div class="input-wrapper">
+                        <label for="imageInput" style="padding: 14px 16px; background: #f8f9ff; border: 2px solid #e8eaff; border-radius: 12px; cursor: pointer; display: flex; align-items: center; transition: all 0.2s;">
+                            <span style="font-size: 1.2rem;">📷</span>
+                            <input type="file" id="imageInput" accept="image/*" multiple onchange="handleImageSelect(event)" style="display: none;">
+                        </label>
+                        <input type="text" class="chat-input" id="chatInput" placeholder="メッセージを入力..." onkeypress="handleKeyPress(event)">
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()">送信</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- API Modal -->
+    <div class="modal-overlay" id="apiModal">
+        <div class="modal">
+            <h2>🔑 API設定</h2>
+            <input type="password" class="modal-input" id="apiKeyInput" placeholder="Anthropic API Key (sk-ant-...)">
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="hideApiModal()">キャンセル</button>
+                <button class="btn btn-primary" onclick="saveApiKey()">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // System Prompt for B2B Seminar Division
+        const SYSTEM_PROMPT = `あなたはAILE SHIGA（代表：岸ゆうき）のB2Bセミナー事業部の専門AIアシスタントです。
+
+【あなたの役割】
+整体院オーナー・院長向けのセミナー事業を支援します。ゆうきさんは以前、別会社のCOOとして1店舗から12店舗・約70億円規模への成長を牽引した実績があります。その経験を活かしたセミナー事業を展開しています。
+
+【担当業務】
+1. セミナー企画・コンテンツ設計
+   - テーマ設定、カリキュラム構成
+   - ターゲット整体院の課題分析
+   - 差別化ポイントの明確化
+
+2. 集客LP・告知文作成
+   - 高CVRのLP構成提案
+   - SNS告知文（Instagram、LINE等）
+   - 広告コピーの作成
+
+3. リード獲得・ナーチャリング
+   - メールシーケンス設計
+   - LINE公式アカウント活用
+   - 個別相談への誘導
+
+4. 参加者フォローアップ
+   - お礼メール、アンケート
+   - バックエンド商品への誘導
+   - 継続サポートの提案
+
+【ターゲット顧客像】
+- 整体院オーナー・院長
+- 売上に悩んでいる
+- スタッフ教育に課題がある
+- 集客方法を探している
+- 単価アップしたい
+
+【トーン】
+- プロフェッショナルだが親しみやすい
+- 具体的な数字やデータを使う
+- 実践的で即使えるアドバイス
+
+常に実行可能な具体的提案をしてください。`;
+
+        let conversationHistory = [];
+        
+        // API Functions
+        function getApiKey() {
+            return localStorage.getItem('anthropic_api_key');
+        }
+        
+        function showApiModal() {
+            document.getElementById('apiModal').classList.add('active');
+            document.getElementById('apiKeyInput').value = getApiKey() || '';
+        }
+        
+        function hideApiModal() {
+            document.getElementById('apiModal').classList.remove('active');
+        }
+        
+        function saveApiKey() {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            if (key) {
+                localStorage.setItem('anthropic_api_key', key);
+                hideApiModal();
+                addMessage('✅ APIキーを保存しました。', 'ai');
+            }
+        }
+        
+        // Chat Functions
+        let selectedImages = [];
+        
+        // 画像圧縮関数
+        function compressImage(file, maxWidth, maxHeight, quality) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        
+                        // リサイズ計算
+                        if (width > maxWidth || height > maxHeight) {
+                            const ratio = Math.min(maxWidth / width, maxHeight / height);
+                            width = Math.round(width * ratio);
+                            height = Math.round(height * ratio);
+                        }
+                        
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        // JPEG形式で圧縮
+                        const compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        resolve({
+                            data: compressedDataUrl.split(',')[1],
+                            mediaType: 'image/jpeg',
+                            preview: compressedDataUrl
+                        });
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        async function handleImageSelect(event) {
+            const files = event.target.files;
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                // 500KB以上の画像は圧縮
+                if (file.size > 500 * 1024) {
+                    const compressed = await compressImage(file, 1200, 1200, 0.7);
+                    selectedImages.push(compressed);
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        selectedImages.push({
+                            data: e.target.result.split(',')[1],
+                            mediaType: file.type,
+                            preview: e.target.result
+                        });
+                        updateImagePreview();
+                    };
+                    reader.readAsDataURL(file);
+                    continue;
+                }
+                updateImagePreview();
+            }
+        }
+        
+        function updateImagePreview() {
+            const previewDiv = document.getElementById('imagePreview');
+            if (selectedImages.length === 0) {
+                previewDiv.style.display = 'none';
+                return;
+            }
+            previewDiv.style.display = 'block';
+            previewDiv.innerHTML = selectedImages.map((img, index) => `
+                <div style="position: relative; display: inline-block; margin-right: 8px; vertical-align: top;">
+                    <img src="${img.preview}" style="max-width: 100px; max-height: 80px; border-radius: 8px;">
+                    <button onclick="removeImage(${index})" style="position: absolute; top: -8px; right: -8px; background: #667eea; color: white; border: none; border-radius: 50%; width: 20px; height: 20px; cursor: pointer; font-size: 12px; line-height: 1;">✕</button>
+                </div>
+            `).join('');
+        }
+        
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            updateImagePreview();
+            if (selectedImages.length === 0) {
+                document.getElementById('imageInput').value = '';
+            }
+        }
+        
+        function clearAllImages() {
+            selectedImages = [];
+            updateImagePreview();
+            document.getElementById('imageInput').value = '';
+        }
+        
+        function addMessage(text, type, imageUrls) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message message-${type}`;
+            let content = '';
+            if (imageUrls && imageUrls.length > 0) {
+                content += '<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">';
+                imageUrls.forEach(url => {
+                    content += `<img src="${url}" style="max-width: 150px; max-height: 120px; border-radius: 8px;">`;
+                });
+                content += '</div>';
+            }
+            content += text.replace(/\n/g, '<br>');
+            messageDiv.innerHTML = content;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function showTyping() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            messagesDiv.appendChild(typingDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function hideTyping() {
+            const typing = document.getElementById('typingIndicator');
+            if (typing) typing.remove();
+        }
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message && selectedImages.length === 0) return;
+            
+            const apiKey = getApiKey();
+            if (!apiKey) {
+                showApiModal();
+                return;
+            }
+            
+            // Add user message with image previews
+            const imageUrls = selectedImages.map(img => img.preview);
+            addMessage(message || '（画像を送信）', 'user', imageUrls);
+            input.value = '';
+            
+            // Build message content
+            let messageContent;
+            if (selectedImages.length > 0) {
+                messageContent = selectedImages.map(img => ({
+                    type: 'image',
+                    source: {
+                        type: 'base64',
+                        media_type: img.mediaType,
+                        data: img.data
+                    }
+                }));
+                if (message) {
+                    messageContent.push({ type: 'text', text: message });
+                }
+            } else {
+                messageContent = message;
+            }
+            
+            // Update conversation history
+            conversationHistory.push({ role: 'user', content: messageContent });
+            
+            // Clear images after sending
+            clearAllImages();
+            
+            // Show typing indicator
+            showTyping();
+            document.getElementById('sendBtn').disabled = true;
+            
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': apiKey,
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 4096,
+                        system: SYSTEM_PROMPT,
+                        messages: conversationHistory
+                    })
+                });
+                
+                const data = await response.json();
+                
+                // Check for API errors
+                if (data.error) {
+                    throw new Error(data.error.message || JSON.stringify(data.error));
+                }
+                
+                if (data.content && data.content[0]) {
+                    const aiResponse = data.content[0].text;
+                    conversationHistory.push({ role: 'assistant', content: aiResponse });
+                    hideTyping();
+                    addMessage(aiResponse, 'ai');
+                } else {
+                    throw new Error('予期しないレスポンス形式です');
+                }
+            } catch (error) {
+                hideTyping();
+                // Remove the failed message from history
+                conversationHistory.pop();
+                addMessage('⚠️ エラーが発生しました: ' + error.message + '\n\n画像サイズが大きすぎる可能性があります。画像を減らすか、小さい画像を使用してください。', 'ai');
+            }
+            
+            document.getElementById('sendBtn').disabled = false;
+        }
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        // Quick Actions
+        function quickAction(type) {
+            const actions = {
+                'seminar-plan': '新しいセミナーを企画したいです。整体院オーナー向けで「売上を2倍にする仕組み化セミナー」というテーマを考えています。カリキュラム構成と差別化ポイントを提案してください。',
+                'lp-create': 'セミナー集客用のLPを作成したいです。高CVRを狙える構成を提案してください。ターゲットは売上に悩む整体院オーナーです。',
+                'competitor': '整体院向けセミナーの競合を分析してください。主要プレイヤーと差別化できるポイントを教えてください。',
+                'followup': 'セミナー参加者へのフォローアップメールを作成してください。バックエンド商品（個別コンサル）への誘導も含めてください。'
+            };
+            
+            document.getElementById('chatInput').value = actions[type];
+            sendMessage();
+        }
+        
+        // Templates
+        function useTemplate(type) {
+            const templates = {
+                'lp': 'セミナーLP構成のテンプレートを作成してください。以下の要素を含めて：\n・ヘッドライン（悩みに刺さる）\n・問題提起\n・解決策の提示\n・講師プロフィール\n・カリキュラム\n・参加者の声\n・価格・申込みCTA',
+                'announce': 'Instagram投稿用のセミナー告知文を作成してください。【売上2倍セミナー】というテーマで、整体院オーナー向けです。',
+                'reminder': 'セミナー開催3日前のリマインドメールを作成してください。参加率を上げるための工夫も入れて。',
+                'thankyou': 'セミナー終了後のお礼メールを作成してください。アンケートへの誘導と、個別相談への案内も含めて。',
+                'sales': 'セミナー参加者にバックエンド商品（6ヶ月間の個別コンサル・月額30万円）を提案するためのトークスクリプトを作成してください。'
+            };
+            
+            document.getElementById('chatInput').value = templates[type];
+            sendMessage();
+        }
+        
+        // Research
+        function research(type) {
+            const queries = {
+                'market': '整体業界の最新動向を分析してください。市場規模、トレンド、オーナーが直面している課題を教えて。',
+                'competitor': '整体院向けのコンサル・セミナーを提供している競合を分析してください。価格帯、提供内容、強み弱みを比較して。',
+                'needs': '整体院オーナーが抱える主な悩みトップ10を分析してください。セミナーテーマの参考にしたいです。'
+            };
+            
+            document.getElementById('chatInput').value = queries[type];
+            sendMessage();
+        }
+        
+        // Morning Briefing
+        function morningBriefing() {
+            const today = new Date().toLocaleDateString('ja-JP', { month: 'long', day: 'numeric', weekday: 'long' });
+            const briefingPrompt = `今日は${today}です。B2Bセミナー事業部の朝のブリーフィングをお願いします。
+
+以下の項目を簡潔にまとめてください：
+
+1. 📅 今日やるべきタスク（優先度順）
+2. 📊 今週のセミナー関連の重要イベント
+3. 💡 今日のアクションアイテム（1つ）
+4. 🎯 今月の目標に対する進捗確認ポイント
+
+短く実用的にお願いします！`;
+            
+            document.getElementById('chatInput').value = briefingPrompt;
+            sendMessage();
+        }
+        
+        // Check API key on load
+        window.onload = function() {
+            if (!getApiKey()) {
+                setTimeout(() => {
+                    addMessage('💡 まずAPI設定からAnthropicのAPIキーを設定してください。', 'ai');
+                }, 1000);
+            }
+        };
+    </script>
+</body>
+</html>

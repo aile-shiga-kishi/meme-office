@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voicy 音声配信ガイド｜AILE SHIGA AI SNS部</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #fefefe;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,140,0,0.04) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(255,100,0,0.03) 0%, transparent 60%);
+      min-height: 100vh;
+      padding-bottom: 80px;
+      color: #2a2a2a;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      background: linear-gradient(135deg, #FF8C00 0%, #FF6B00 100%);
+      padding: 20px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 4px 20px rgba(255,140,0,0.25);
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .header-avatar {
+      width: 50px; height: 50px; border-radius: 50%;
+      border: 2.5px solid rgba(255,255,255,0.6);
+      object-fit: contain; background: rgba(255,255,255,0.15);
+    }
+    .header-left h1 { font-size: 1.3rem; font-weight: 900; color: white; letter-spacing: 1px; }
+    .header-left p  { font-size: 0.78rem; color: rgba(255,255,255,0.85); margin-top: 3px; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: white; padding: 8px 18px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.35); }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+
+    /* ===== Section ===== */
+    .section {
+      background: #fff;
+      border: 1.5px solid #f0ebe3;
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem; font-weight: 900; color: #FF6B00;
+      letter-spacing: 3px; margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(255,107,0,0.15);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-num {
+      background: linear-gradient(135deg, #FF8C00, #FF6B00);
+      color: white; width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 900; flex-shrink: 0;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* ===== Info Cards ===== */
+    .info-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .info-item {
+      padding: 14px 16px;
+      background: #faf8f5;
+      border: 1px solid #ece7de;
+      border-radius: 10px;
+    }
+    .info-label {
+      font-size: 0.65rem; font-weight: 700; color: #FF8C00;
+      letter-spacing: 2px; margin-bottom: 6px;
+    }
+    .info-value {
+      font-size: 0.82rem; font-weight: 600; color: #2a2a2a;
+      line-height: 1.6;
+    }
+    .info-item.full { grid-column: 1 / -1; }
+
+    /* ===== Example Box ===== */
+    .example-box {
+      background: #fffaf3;
+      border: 1.5px solid rgba(255,140,0,0.2);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 14px 0;
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: #4a3a2a;
+    }
+    .example-box .label {
+      font-size: 0.65rem; font-weight: 800; color: #FF8C00;
+      letter-spacing: 2px; margin-bottom: 8px;
+    }
+
+    /* ===== Table ===== */
+    .guide-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.78rem; margin: 14px 0;
+    }
+    .guide-table th {
+      background: linear-gradient(135deg, #FF8C00, #FF6B00);
+      color: white; padding: 10px 14px;
+      font-weight: 700; text-align: left;
+      font-size: 0.7rem; letter-spacing: 1px;
+    }
+    .guide-table th:first-child { border-radius: 8px 0 0 0; }
+    .guide-table th:last-child  { border-radius: 0 8px 0 0; }
+    .guide-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f0ebe3;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .guide-table tr:last-child td { border-bottom: none; }
+    .guide-table tr:hover td { background: #faf8f5; }
+
+    /* ===== Checklist ===== */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0ebe3;
+      font-size: 0.8rem; line-height: 1.6;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-num {
+      background: #FF8C00; color: white;
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 900; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ===== Template ===== */
+    .template-block {
+      background: #f8f6f2;
+      border: 1px solid #e8e2d8;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 14px 0;
+      font-size: 0.78rem;
+      line-height: 2;
+      white-space: pre-line;
+    }
+    .template-block .tmpl-label {
+      font-size: 0.65rem; font-weight: 800; color: #c9a227;
+      letter-spacing: 2px; margin-bottom: 6px;
+    }
+
+    /* ===== Flow Diagram ===== */
+    .flow-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; flex-wrap: wrap; margin: 20px 0;
+    }
+    .flow-item {
+      background: linear-gradient(135deg, #FF8C00, #FF6B00);
+      color: white; padding: 10px 18px; border-radius: 10px;
+      font-size: 0.75rem; font-weight: 700; text-align: center;
+      min-width: 110px;
+    }
+    .flow-item.alt {
+      background: linear-gradient(135deg, #c9a227, #e6c54b);
+    }
+    .flow-item.green {
+      background: linear-gradient(135deg, #10b981, #34d399);
+    }
+    .flow-arrow { font-size: 1.2rem; color: #ccc; font-weight: 900; }
+
+    /* ===== Badge ===== */
+    .badge {
+      display: inline-block;
+      font-size: 0.6rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 50px;
+      background: rgba(255,140,0,0.12);
+      color: #FF8C00;
+      border: 1px solid rgba(255,140,0,0.25);
+    }
+
+    /* ===== Tips ===== */
+    .tips-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin: 14px 0;
+    }
+    .tip-card {
+      padding: 14px 16px;
+      background: #faf8f5;
+      border: 1px solid #ece7de;
+      border-radius: 10px;
+    }
+    .tip-num {
+      font-size: 0.65rem; font-weight: 900; color: #FF8C00;
+      margin-bottom: 4px;
+    }
+    .tip-text {
+      font-size: 0.78rem; font-weight: 600; line-height: 1.5;
+    }
+    .tip-detail {
+      font-size: 0.7rem; color: #888; margin-top: 4px; line-height: 1.4;
+    }
+
+    /* ===== Broadcast Archive ===== */
+    .broadcast-banner {
+      background: linear-gradient(135deg, #FF8C00 0%, #FF6B00 100%);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+    .broadcast-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,140,0,0.3);
+    }
+    .broadcast-banner-left {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .broadcast-num {
+      background: rgba(255,255,255,0.25);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .broadcast-title-area {
+      color: white;
+    }
+    .broadcast-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .broadcast-date {
+      font-size: 0.65rem;
+      opacity: 0.8;
+    }
+    .broadcast-arrow {
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 900;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .broadcast-banner.open .broadcast-arrow {
+      transform: rotate(180deg);
+    }
+    .broadcast-content {
+      display: none;
+      background: #fff;
+      border: 1.5px solid #f0ebe3;
+      border-radius: 0 0 12px 12px;
+      padding: 24px;
+      margin-top: -12px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      line-height: 2;
+      color: #2a2a2a;
+    }
+    .broadcast-content.open {
+      display: block;
+    }
+    .broadcast-content .bc-section {
+      margin-bottom: 18px;
+    }
+    .broadcast-content .bc-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #FF8C00;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .broadcast-content .bc-text {
+      white-space: pre-line;
+    }
+    .broadcast-content .bc-note {
+      font-size: 0.7rem;
+      color: #999;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .info-grid, .tips-grid { grid-template-columns: 1fr; }
+      .flow-row { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+      .header { padding: 16px 18px; }
+      .section { padding: 20px 16px; }
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #aaa;
+      padding: 20px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <img src="../images/characters/キョウカイ.png" alt="キョウカイ" class="header-avatar">
+    <div>
+      <h1>Voicy 音声配信ガイド</h1>
+      <p>キョウカイ（羌瘣）｜Instagram連携 音声配信戦略</p>
+    </div>
+  </div>
+  <a href="../index.html" class="back-btn">AI CEOセンターに戻る</a>
+</div>
+
+<div class="container">
+
+  <!-- ===== Section 1: チャンネル情報の設定 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">1</span>
+      チャンネル情報の設定
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">チャンネル名（推奨案）</div>
+        <div class="info-value">
+          A. きし先生の美容整体ラジオ<br>
+          B. きし先生｜毎日5分で変わるカラダのはなし<br>
+          C. 美容整体きし先生の"キレイ"のヒント
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">カテゴリ</div>
+        <div class="info-value">
+          ライフスタイル or ビューティー
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">アイコン画像</div>
+        <div class="info-value">
+          Instagramプロフィール写真と同じ、または統一感のあるもの（顔出しが信頼感UP）
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">SNSリンク設定</div>
+        <div class="info-value">
+          Instagram（@seitai_shiga）<br>
+          LINE登録リンク
+        </div>
+      </div>
+    </div>
+
+    <div class="example-box">
+      <div class="label">チャンネル紹介文（例）</div>
+      滋賀で美容整体を行っているきし先生です。Instagram（@seitai_shiga）では約89,000人のフォロワーさんに向けて、自宅でできるセルフケアを発信中。このチャンネルでは「毎日5分で変わるカラダのしくみ」をテーマに、忙しい30〜50代の女性が"無理なく美しく歳を重ねる"ためのヒントをお届けします。通勤中や家事の合間に、ぜひ耳からキレイを始めてみてください。
+    </div>
+
+    <div style="font-size:0.72rem; color:#888; line-height:1.6; margin-top:10px;">
+      紹介文に含めるべき要素：誰が / 何を / 実績（フォロワー数）/ 配信頻度 / ターゲット層
+    </div>
+  </div>
+
+  <!-- ===== Section 2: 初回放送 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">2</span>
+      初回放送の収録
+    </div>
+
+    <div style="font-size:0.8rem; color:#666; margin-bottom:16px;">
+      目安時間：5〜10分（Voicyリスナーは5〜15分が好まれます）
+    </div>
+
+    <div class="template-block">
+      <div class="tmpl-label">初回放送テンプレート</div>
+1. 自己紹介（30秒）
+   名前、何をしている人か、どこで活動しているか
+
+2. このチャンネルで話すこと（1分）
+   テーマ：美容整体 x セルフケア x 体の仕組み
+  「Instagramでは伝えきれない"なぜそうなるのか"を深掘りします」
+
+3. どんな人に聴いてほしいか（30秒）
+   30代後半〜50代の女性 / たるみ・むくみ・代謝が気になる方
+
+4. 配信スケジュールの告知（15秒）
+  「毎朝○時に配信していきます」
+
+5. Instagram・LINE登録の案内（15秒）
+  「詳しくはInstagram @seitai_shiga をチェックしてください」
+    </div>
+  </div>
+
+  <!-- ===== Section 3: Instagram x Voicy 連携 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">3</span>
+      Instagram x Voicy 連携活用法
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:700; color:#2a2a2a; margin-bottom:14px;">
+      コンテンツの役割分担 <span class="badge">最重要</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-item">Instagram<br><span style="font-size:0.6rem;">目で見る = 認知拡大</span></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-item" style="background:linear-gradient(135deg,#FF8C00,#e67300);">Voicy<br><span style="font-size:0.6rem;">耳で聴く = 信頼構築</span></div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-item green">LINE<br><span style="font-size:0.6rem;">特典 = 行動・成約</span></div>
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:700; color:#2a2a2a; margin:20px 0 10px;">
+      A. InstagramからVoicyへの誘導（リスナーを増やす）
+    </div>
+    <table class="guide-table">
+      <tr><th>方法</th><th>具体的なやり方</th></tr>
+      <tr><td>ストーリーズで告知</td><td>毎回放送後に「今日のVoicyは○○について話しました」とリンク付きで投稿</td></tr>
+      <tr><td>リールで切り抜き</td><td>Voicyで話した内容の要点を15〜30秒のリールにして「続きはVoicyで」と誘導</td></tr>
+      <tr><td>プロフィールリンク</td><td>リンクページにVoicyのチャンネルURLを追加</td></tr>
+      <tr><td>ハイライト</td><td>「Voicy」ハイライトを作成し、過去のストーリーズをまとめる</td></tr>
+    </table>
+
+    <div style="font-size:0.82rem; font-weight:700; color:#2a2a2a; margin:20px 0 10px;">
+      B. VoicyからInstagram・LINEへの誘導
+    </div>
+    <table class="guide-table">
+      <tr><th>方法</th><th>具体的なやり方</th></tr>
+      <tr><td>放送内でInstagramに言及</td><td>「今日話した○○のストレッチは、Instagramで動画を載せています」</td></tr>
+      <tr><td>LINE登録への誘導</td><td>「詳しいやり方は、LINE登録でもらえる無料特典で解説しています」</td></tr>
+      <tr><td>概要欄にリンク</td><td>各放送の概要欄にInstagramとLINEのリンクを毎回記載</td></tr>
+    </table>
+  </div>
+
+  <!-- ===== Section 4: 運用方法 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">4</span>
+      運用方法・配信スケジュール
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-label">配信頻度</div>
+        <div class="info-value">毎日配信が理想（最低週3回）</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">配信時間</div>
+        <div class="info-value">朝 6:00〜7:00 がベスト（ターゲット層の通勤・朝準備に合致）</div>
+      </div>
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:700; color:#2a2a2a; margin:16px 0 10px;">
+      1週間のテーマ例
+    </div>
+    <table class="guide-table">
+      <tr><th>曜日</th><th>テーマ</th><th>例</th></tr>
+      <tr><td>月</td><td>体の仕組み</td><td>「なぜ朝起きると顔がむくんでいるのか？」</td></tr>
+      <tr><td>火</td><td>セルフケア解説</td><td>「今週のInstagramで紹介したストレッチの深掘り」</td></tr>
+      <tr><td>水</td><td>食事・生活習慣</td><td>「代謝を上げるために意識したい3つの習慣」</td></tr>
+      <tr><td>木</td><td>Q&A・リスナーの声</td><td>「よくある質問に答えます」</td></tr>
+      <tr><td>金</td><td>マインドセット</td><td>「ダイエットが続かない人の共通点」</td></tr>
+      <tr><td>土</td><td>お客様の変化</td><td>「3ヶ月で変わったAさんのストーリー」</td></tr>
+      <tr><td>日</td><td>雑談・プライベート</td><td>「整体師のオフの過ごし方」（親近感）</td></tr>
+    </table>
+
+    <div style="font-size:0.82rem; font-weight:700; color:#2a2a2a; margin:20px 0 10px;">
+      1放送の構成テンプレ（5〜10分）
+    </div>
+    <div class="template-block">
+      <div class="tmpl-label">放送テンプレート</div>
+1. オープニング挨拶（15秒）
+  「おはようございます、きし先生です。今日は○○についてお話しします」
+
+2. 本題（4〜8分）
+   - 結論から話す
+   - 具体例を1つ入れる
+   - 専門用語は使わず、わかりやすく
+
+3. まとめ + CTA（30秒）
+  「今日のポイントは○○です。
+   このストレッチの動画はInstagramに載せているので、
+   ぜひ @seitai_shiga をチェックしてください。
+   それでは、今日も美しい一日を！」
+    </div>
+  </div>
+
+  <!-- ===== Section 5: 伸びるための心得 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">5</span>
+      Voicyで伸びるための7つの心得
+    </div>
+
+    <div style="font-size:0.72rem; color:#888; margin-bottom:14px;">
+      Voicy公式が分析した人気放送の共通点
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <div class="tip-text">タイトルは具体的に</div>
+        <div class="tip-detail">「体のこと」ではなく「40代からたるみが加速する3つの理由」</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <div class="tip-text">最初の15秒で引きつける</div>
+        <div class="tip-detail">結論や驚きのファクトから入る</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <div class="tip-text">1放送1テーマ</div>
+        <div class="tip-detail">詰め込みすぎない。深く掘り下げる</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <div class="tip-text">毎日同じ時間に配信</div>
+        <div class="tip-detail">リスナーの習慣になる。朝6〜7時がベスト</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <div class="tip-text">概要欄にキーワードを入れる</div>
+        <div class="tip-detail">検索でヒットしやすくなる</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <div class="tip-text">ハッシュタグを活用</div>
+        <div class="tip-detail">#美容整体 #セルフケア #40代からのカラダづくり</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">07</div>
+        <div class="tip-text">リスナーとの交流</div>
+        <div class="tip-detail">コメント返しやQ&A回で双方向感を出す</div>
+      </div>
+      <div class="tip-card" style="border-color:rgba(255,140,0,0.3); background:#fffaf3;">
+        <div class="tip-num">POINT</div>
+        <div class="tip-text">継続が最重要</div>
+        <div class="tip-detail">最初は反応が少なくても、3ヶ月続けることでリスナーが定着する</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Section 6: 推奨ハッシュタグ ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">6</span>
+      推奨ハッシュタグ・キーワード
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+      <span class="badge">#美容整体</span>
+      <span class="badge">#セルフケア</span>
+      <span class="badge">#40代からのカラダづくり</span>
+      <span class="badge">#たるみ改善</span>
+      <span class="badge">#むくみ解消</span>
+      <span class="badge">#代謝アップ</span>
+      <span class="badge">#フェイスライン</span>
+      <span class="badge">#毎日5分</span>
+      <span class="badge">#自宅でできる</span>
+      <span class="badge">#美しく歳を重ねる</span>
+      <span class="badge">#整体師ラジオ</span>
+      <span class="badge">#朝の習慣</span>
+    </div>
+
+    <div style="font-size:0.72rem; color:#c00; font-weight:700; margin-top:10px;">
+      使ってはいけないキーワード（薬機法・景表法）：「痩せる」「脂肪燃焼」「○○kg減」「絶対」「必ず」「全員」
+    </div>
+  </div>
+
+  <!-- ===== Section 7: アクションリスト ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">7</span>
+      やるべきアクション（順番）
+    </div>
+
+    <ol class="checklist">
+      <li><span class="check-num">1</span>チャンネル情報を入力（チャンネル名・紹介文・カテゴリ）</li>
+      <li><span class="check-num">2</span>プロフィール画像を設定（Instagram同等のもの）</li>
+      <li><span class="check-num">3</span>SNSリンクを設定（Instagram・LINE）</li>
+      <li><span class="check-num">4</span>初回放送を収録・公開</li>
+      <li><span class="check-num">5</span>Instagramストーリーズで「Voicy始めました」を告知</li>
+      <li><span class="check-num">6</span>プロフィールリンクページにVoicy URLを追加</li>
+      <li><span class="check-num">7</span>毎日の配信ルーティンを確立</li>
+    </ol>
+  </div>
+
+  <!-- ===== Section 8: LINE配信連携 ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">8</span>
+      LINE公式アカウント 配信連携
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:700; color:#2a2a2a; margin-bottom:14px;">
+      Voicy配信 → LINE通知の流れ <span class="badge">自動化推奨</span>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-item">Voicy配信</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-item alt">LINE配信メッセージ作成</div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-item green">友だち全員に一斉配信</div>
+    </div>
+
+    <div style="font-size:0.82rem; font-weight:700; color:#2a2a2a; margin:20px 0 10px;">
+      LINE配信メッセージのフォーマット
+    </div>
+
+    <div class="template-block">
+      <div class="tmpl-label">LINE配信テンプレート</div>
+おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #〇〇〇
+「（タイトル）」
+━━━━━━━━━━
+
+💡 今日のポイント
+（放送の要点を1〜2行で）
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga
+    </div>
+
+    <div style="font-size:0.72rem; color:#888; line-height:1.8; margin-top:14px;">
+      ポイント：<br>
+      ・長すぎないこと（スクロールせずに読める量）<br>
+      ・放送の"聴きたくなるポイント"を1つだけ伝える<br>
+      ・リンクは必ず入れる<br>
+      ・各放送アーカイブ内に「LINE配信メッセージ」セクションあり → コピペで使用可能
+    </div>
+  </div>
+
+  <!-- ===== Section 9: 放送アーカイブ ===== -->
+  <div class="section">
+    <div class="section-title">
+      <span class="section-num">9</span>
+      放送アーカイブ（台本＋LINE配信文）
+    </div>
+
+    <div style="font-size:0.72rem; color:#888; margin-bottom:18px;">
+      各バナーをタップすると台本が表示されます
+    </div>
+
+    <!-- #001 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#001</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">初回放送｜はじめまして、きし先生です</div>
+          <div class="broadcast-date">2026/04/29</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-001">
+      <div class="bc-section">
+        <div class="bc-label">オープニング（15秒）</div>
+        <div class="bc-text">「見た目マイナス10歳をつくる、きし先生の美容整体ラジオ。
+このチャンネルでは、美容や健康にまつわる"カラダの裏側"を、整体師の目線でお話ししていきます。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">自己紹介（1分）</div>
+        <div class="bc-text">「改めまして、きし先生です。
+滋賀県の草津市で、美容整体の専門院をやっています。
+
+もともとは、12店舗・スタッフ150名規模の整体グループで副代表をやっていました。
+そこから独立して、今の院を立ち上げて——
+SNSも気づけば総フォロワー10万人を超えて、ありがたいことに毎日たくさんのメッセージをいただいています。
+
+で、このVoicyでは何を話すかっていうと——」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">チャンネルの趣旨（1分30秒）</div>
+        <div class="bc-text">「SNSの投稿って、どうしても"やり方"が中心になるんですよね。
+"ここをこう押してください"とか"このストレッチやってみて"とか。
+
+でも本当に大事なのって、その裏にある"なぜそうなるのか"っていう仕組みの部分で。
+それを知ってるだけで、セルフケアの効果って全然変わってくるんですよ。
+
+だからこのチャンネルでは、
+"なんで朝、顔がむくむのか"
+"なんで肩こりが取れないのか"
+"たるみって結局どこから来てるのか"
+
+そういう"体の裏側"を、できるだけわかりやすくお話ししていきます。
+通勤中とか、家事しながらとか、耳だけで聴けるようにしますので。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">きし先生のビジョン（2分）</div>
+        <div class="bc-text">「少しだけ、僕の話をさせてください。
+
+僕がこの仕事を続けている理由は、一つの夢があるからです。
+それが——パリコレに出ること。
+
+"え、整体師がパリコレ？"って思いますよね。
+でもパリコレって、世界最高峰の美の祭典なんですよ。
+あの舞台に立つモデルさんたちのカラダを、裏方として支える。
+それが、僕の中での"美容整体の頂点"なんです。
+
+で、そのために今やっていることが、
+目の前のお客様の体を、本気で変えること。
+
+SNSで発信して、Voicyでも話して、
+"見た目が変わった""自信が持てるようになった"
+そういう人を一人でも増やしていく。
+
+その積み重ねの先に、パリコレがあると思っています。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">リスナーへのメッセージ（1分30秒）</div>
+        <div class="bc-text">「僕の院の名前は"AILE（エール）"っていうんですけど、
+これ、フランス語で"翼"っていう意味なんですよ。
+
+来てくれたお客様に、翼を渡したい。
+体が変わることで、自信を持って飛び立ってほしい。
+そういう想いでつけた名前です。
+
+だからこのVoicyも、聴いてくれるあなたへの"翼"になれたらいいなと思っています。
+
+"最近ちょっと体がしんどいな"
+"なんか老けた気がするな"
+"でも何したらいいかわからない"
+
+——そういう方にこそ、聴いてほしい。
+毎日5分、耳から始まるカラダづくり。
+
+一緒にやっていきましょう。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">エンディング + CTA（30秒）</div>
+        <div class="bc-text">「ということで、記念すべき初回放送でした。
+
+明日からは、毎朝"体の仕組み"や"セルフケアの深掘り"を一つずつお届けしていきます。
+
+で、ここからが大事なお知らせです。
+僕の公式LINEでは、このVoicyの配信通知をお届けしています。
+"聴き逃したくない"という方は、LINEに登録しておくと毎朝お知らせが届くので便利です。
+
+あと、Instagramの新しい投稿のお知らせや、
+LINE登録者限定の無料セルフケア特典もお渡ししています。
+
+Voicy・Instagram・LINE、この3つをつなげておくと、
+僕の発信をまるっと受け取れるようになりますので、ぜひ。
+
+概要欄にリンクを貼っておきますので、そこからポチッと登録できます。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+
+      <div class="bc-note">※ 目安時間：7〜8分 ｜ 話すスピードはゆっくり、間を大切に</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #001
+「はじめまして、きし先生です」
+━━━━━━━━━━
+
+Voicy始めました！
+なぜ整体師がパリコレを目指すのか。
+"AILE＝翼"に込めた想いをお話ししています。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #002 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#002</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">朝、顔がパンパンになる本当の理由</div>
+          <div class="broadcast-date">2026/04/30</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-002">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"朝、顔がパンパンになる本当の理由"についてお話しします。
+
+このチャンネルでは曜日ごとにテーマを決めていまして、
+木曜日は"Q&A"——よくある質問に答えていく日です。
+まだVoicy始めたばかりなので、今日はSNSのDMやお客様からよくいただく質問をひとつ取り上げます。
+
+朝、顔がパンパンになるのはなんで？」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「これ、本当によく聞かれるんですよ。
+"お酒飲みすぎたかな"とか、
+"昨日ラーメン食べちゃったからかな"とか、
+"水飲みすぎたかな"とか。
+
+みなさんいろいろ心当たりを探すんですけど、
+実はそれ、もっと別のところに原因があるんですよ。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜むくみの正体（2分）</div>
+        <div class="bc-text">「そもそも"むくみ"って何かというと、
+細胞と細胞のすき間に、余計な水分が溜まっている状態です。
+
+体の中って、血液とリンパ液がぐるぐる循環しているんですけど、
+この循環がうまくいかないと、水分が回収されずに溜まっちゃうんですね。
+
+で、なんで朝に顔がむくむかっていうと、
+寝ている間って体が横になりますよね。
+起きている間は重力で水分が下半身に溜まるんですけど、
+横になると、その水分が顔の方にも均等に回ってくる。
+
+だから朝起きたときに顔がパンパンになるんです。
+ここまでは、まぁよく聞く話だと思います。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜本当の原因は"首"（2分30秒）</div>
+        <div class="bc-text">「じゃあ、なんで"むくみやすい人"と"そうでもない人"がいるのか。
+
+ここがポイントです。
+
+答えは——首まわりの筋肉が硬い人は、むくみやすい。
+
+首には、顔の水分を回収して心臓に戻すリンパの通り道があるんですよ。
+特に"胸鎖乳突筋"——耳の下から鎖骨にかけて走っている筋肉。
+ここがガチガチに硬くなると、リンパの流れがせき止められるんです。
+
+スマホをずっと見ている姿勢、
+パソコン作業で前かがみになっている姿勢、
+これが毎日続くと、首まわりの筋肉がどんどん硬くなっていく。
+
+つまり、朝の顔のむくみの正体は、
+"昨日のお酒"じゃなくて、"毎日の姿勢のクセ"ってことです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜今日からできること（1分30秒）</div>
+        <div class="bc-text">「じゃあどうしたらいいか。
+
+簡単にできることを一つだけ。
+寝る前に、首の横——さっき言った胸鎖乳突筋のあたりを、
+指で軽く挟んで、上から下にゆーっくりさすってあげてください。
+
+ゴリゴリ押す必要はないです。
+"触れるくらいの強さ"で十分。
+リンパって、皮膚のすぐ下を流れているので、強く押すと逆に潰しちゃうんですよ。
+
+左右それぞれ10回ずつ、30秒もあれば終わります。
+これを寝る前にやるだけで、翌朝の顔のスッキリ感が変わってきます。
+
+詳しいやり方は、SNSの方に動画で載せているので、
+@seitai_shiga で検索してみてください。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">エンディング + CTA（30秒）</div>
+        <div class="bc-text">「はい、ということで今日は"朝、顔がパンパンになる本当の理由"についてお話ししました。
+
+まとめると、
+・むくみの原因は水分の循環不良
+・首まわりの筋肉が硬い人ほどむくみやすい
+・寝る前に首を軽くさするだけで変わる
+
+明日は"肩こりが取れない人がやりがちなNG習慣"についてお話しします。
+
+で、僕の公式LINEでは、
+このVoicyの配信通知や、Instagramの更新情報をお届けしています。
+
+今日みたいな"むくみケア"の話って、
+Instagramの方でも動画つきで紹介しているので、合わせて見てもらうとよりわかりやすいです。
+
+登録者限定の無料セルフケア特典もお渡ししていますので、ぜひ受け取ってください。
+
+概要欄のリンクから、10秒で登録できます。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+
+      <div class="bc-note">※ 目安時間：8〜9分 ｜ 「胸鎖乳突筋」は噛まないようにゆっくり言う</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #002
+「朝、顔がパンパンになる本当の理由」
+━━━━━━━━━━
+
+💡 原因は"昨日のお酒"じゃなくて
+"毎日の姿勢のクセ"かもしれません。
+
+寝る前30秒でできるケアもお話ししています。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #003 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#003</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">肩こりが取れない人の3つのNG習慣</div>
+          <div class="broadcast-date">2026/05/01（金）マインドセット</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-003">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"肩こりが取れない人がやりがちな3つのNG習慣"についてお話しします。
+
+金曜日のテーマは"マインドセット"。
+体のケアって、やり方以前に"考え方"がズレてると全然うまくいかないんですよ。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題①｜NG習慣その1：強く揉む（2分）</div>
+        <div class="bc-text">「まず1つ目。肩こりがひどいとき、ついやっちゃうこと。
+"強く揉む"。これ、実は逆効果なんですよ。
+
+筋肉って、強い刺激を受けると防御反応で余計に硬くなるんです。
+"揉み返し"って聞いたことありますよね。
+あれ、筋肉の繊維が傷ついて炎症を起こしている状態なんです。
+
+で、硬くなるから余計に揉みたくなる。
+揉むからまた硬くなる。
+この悪循環にハマっている人、めちゃくちゃ多いです。
+
+肩こりを感じたときに大事なのは、揉むんじゃなくて"動かす"こと。
+肩甲骨をゆっくり回すだけで、血流が良くなって楽になります。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題②｜NG習慣その2：肩だけを見ている（2分）</div>
+        <div class="bc-text">「2つ目。"肩が凝ってるから、肩をケアする"。
+一見正しそうですけど、これがそもそもの間違いなんです。
+
+肩こりの原因って、実は肩にないことがほとんどなんですよ。
+
+一番多いのが、巻き肩。
+肩が前に巻き込んでいる状態。
+これ、胸の筋肉——大胸筋が縮こまることで起きるんです。
+
+つまり、肩の後ろ側が引っ張られて痛いんだけど、
+原因は胸の前側にある。
+
+だから肩ばっかり揉んでも取れないんですよ。
+胸を開くストレッチをするだけで、肩の凝りがスーッと楽になることがあります。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題③｜NG習慣その3：姿勢を"正しすぎる"（2分）</div>
+        <div class="bc-text">「3つ目。これ意外だと思います。
+"姿勢を正そうとしすぎる"。
+
+"背筋をピンと伸ばしなさい"ってよく言われますよね。
+でも、無理に胸を張ると、今度は腰に負担がかかるんですよ。
+反り腰になって、別の痛みが出てくる。
+
+正しい姿勢って、実は"力を入れて作るもの"じゃないんです。
+体の重心が正しい位置にあれば、力を入れなくても自然にいい姿勢になる。
+
+その重心を整えるのが、整体の仕事なんですけど、
+自分でできることとしては、
+"壁に背中をつけて立つ"っていうのが一番シンプルです。
+
+後頭部・肩甲骨・お尻・かかと、この4点が壁につく状態。
+これが自然にできるなら、あなたの姿勢はOKです。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+肩こりが取れない人の3つのNG習慣。
+1. 強く揉む → 動かす方が効果的
+2. 肩だけを見ている → 原因は胸の前側にあることが多い
+3. 姿勢を正しすぎる → 力で作るんじゃなくて、重心を整える
+
+明日は"3ヶ月で見た目が変わったお客様のストーリー"をお話しします。
+
+で、僕の公式LINEでは、このVoicyの配信通知をお届けしています。
+毎朝の放送を聴き逃したくない方は、登録しておくと便利です。
+
+あと、Instagramでは今日話したような肩こりケアのやり方を動画で紹介しているんですけど、
+LINEに登録しておくと、その更新情報もお届けしています。
+
+登録者限定の無料セルフケア特典もありますので、
+まだの方はぜひ、概要欄のリンクから登録してみてください。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：8〜9分 ｜ "揉むな、動かせ"がキーフレーズ</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #003
+「肩こりが取れない人の3つのNG習慣」
+━━━━━━━━━━
+
+💡 "揉む"は逆効果かもしれません。
+肩こりの原因は、実は肩じゃないことが
+ほとんどなんです。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #004 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#004</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">3ヶ月で見た目が変わったお客様の話</div>
+          <div class="broadcast-date">2026/05/02（土）お客様の変化</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-004">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"3ヶ月で見た目が変わったお客様の話"をしていきます。
+
+土曜日のテーマは"お客様の変化"。
+実際にうちの院に通ってくださっている方の変化を、もちろん個人が特定されない範囲でお話しします。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題①｜来院時の状態（1分30秒）</div>
+        <div class="bc-text">「40代前半の女性の方です。
+最初に来られたときの悩みが、"最近急に老けた気がする"。
+
+具体的には、
+・フェイスラインがぼやけてきた
+・朝のむくみが取れにくくなった
+・写真に写る自分が、なんか疲れて見える
+
+で、お体を見させてもらったら、
+やっぱり首と肩がガチガチで、巻き肩も強い。
+お顔のたるみっていうよりは、"姿勢が原因で顔が下がって見えている"状態でした。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題②｜何をしたか（2分）</div>
+        <div class="bc-text">「うちでやったことはシンプルです。
+
+まず、巻き肩の矯正。
+胸の前の筋肉を緩めて、肩甲骨の位置を整える。
+これだけで、首が長く見えるようになるんですよ。
+
+次に、首まわりのリンパの流れを改善。
+昨日の放送で話した胸鎖乳突筋のあたりですね。
+ここをしっかりほぐして、顔の水分が流れやすい状態を作る。
+
+そして、自宅でのセルフケアを毎日やってもらいました。
+やることは2つだけ。
+・寝る前の首さすり（30秒）
+・朝の肩甲骨回し（1分）
+
+特別なことは何もしてないんですよ。
+"正しいことを、毎日コツコツ"。これだけです。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題③｜3ヶ月後の変化（2分）</div>
+        <div class="bc-text">「3ヶ月後、何が変わったか。
+
+まず、フェイスラインがシャープになった。
+これは本人もすごく実感されていて、
+"友達に痩せた？って聞かれるようになった"と。
+
+体重は変わっていないんですよ。
+でも見た目が変わった。
+これが姿勢と循環の力なんです。
+
+それと、朝のむくみが格段に減った。
+首まわりの筋肉が柔らかくなったことで、
+寝ている間のリンパの流れが改善されたんですね。
+
+でも一番嬉しかったのは、その方が言ってくれた一言で。
+"写真を撮るのが怖くなくなりました"って。
+
+これ、僕がこの仕事をやっている理由そのものなんですよ。
+体が変わることで、気持ちが前向きになる。
+自信が持てるようになる。
+それが、僕の言う"翼を渡す"ということなんです。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日は実際のお客様の変化をお話ししました。
+
+ポイントは、
+・見た目の老けは姿勢と循環が原因のことが多い
+・巻き肩を直すだけで首が長く見える
+・毎日のセルフケア（首さすり＋肩甲骨回し）の積み重ねが大事
+
+明日は日曜日なので、ちょっとゆるめに雑談をお届けします。
+
+で、今日の話を聴いて"自分も変わりたいな"って思った方。
+僕の公式LINEに登録しておくと、このVoicyの配信通知が届くので、毎朝のケア情報を聴き逃さなくなります。
+
+Instagramの更新情報もお届けしていますし、
+登録者限定の無料セルフケア特典もお渡ししています。
+
+概要欄のリンクから、すぐに登録できます。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：8〜9分 ｜ 個人が特定されないよう注意。感情を込めて話す</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #004
+「3ヶ月で見た目が変わったお客様の話」
+━━━━━━━━━━
+
+💡 体重は変わっていないのに
+「痩せた？」と言われるようになった。
+
+姿勢と循環を整えるだけで
+見た目はここまで変わります。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #005 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#005</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">なぜ僕はベストボディを目指すのか｜埼玉大会当日の朝</div>
+          <div class="broadcast-date">2026/05/03（日）雑談・プライベート</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-005">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、いつもと少し違う放送です。
+日曜日は雑談の日なんですけど、今日はちょっと特別な日なので、その話をさせてください。
+
+実は今日、これから埼玉に向かいます。
+ベストボディ・ジャパンの埼玉大会に出場するんです。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題①｜なぜベストボディを目指しているのか（3分）</div>
+        <div class="bc-text">「"整体師がなんでボディコンテストに出るの？"って思いますよね。
+ちゃんと理由があるんです。
+
+僕の夢は、パリコレモデルの専属整体師になること。
+世界最高峰の美の舞台を、裏方として支える。
+それが僕にとっての"美容整体の頂点"です。
+
+でも、パリコレの世界って当然、体のプロ中のプロが集まる場所じゃないですか。
+そこで信頼されるためには、知識や技術だけじゃ足りないと思っていて。
+
+"この人自身の体がすごい"
+"この人は自分の体で証明している"
+
+——そういう説得力が必要だと思ったんです。
+
+お客様に"姿勢を整えましょう""体を変えましょう"って言っている自分が、
+じゃあ自分の体はどうなんだ、と。
+
+ベストボディに挑戦することは、
+僕にとって"自分の体で、自分の言葉を証明する"ための挑戦なんです。
+
+あと、もう一つ。
+整体師って、どうしても"先生"っていうポジションになりがちで、
+挑戦する側に立つ機会が少ないんですよ。
+
+でも、お客様は毎日挑戦しているわけですよね。
+体を変えるために、セルフケアを続けたり、生活習慣を見直したり。
+
+僕自身も挑戦する側に立つことで、
+お客様の気持ちがもっとわかるようになるし、
+"一緒に頑張っている仲間"でいられると思うんです。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題②｜埼玉大会に向かう今の心境（3分）</div>
+        <div class="bc-text">「で、今日の埼玉大会なんですけど、
+僕がずっと目標にしているのは、ベストボディの京都大会です。
+
+今回の埼玉大会は、いわばその"中間ステップ"。
+京都大会に向けて、まず実戦の舞台を経験しておきたい。
+自分の仕上がりがどこまで通用するのか、試しに行く感覚です。
+
+正直に言うと、今、めちゃくちゃ緊張しています。
+
+減量もしてきたし、トレーニングも積んできた。
+でも、ステージに立ったことがないので、
+"本番で自分がどうなるかわからない"っていう不安はあります。
+
+ただ、この緊張感がすごく新鮮なんですよ。
+
+普段は施術をする側で、"任せてください"って言う立場じゃないですか。
+でも今日は、自分が評価される側に立つ。
+この感覚って、うちの院に初めて来られるお客様と同じだと思うんですよ。
+
+"自分の体を見られるのが恥ずかしい"
+"変われるかわからないけど、とりあえず一歩踏み出してみた"
+
+——今まさに、僕がその気持ちを体験しています。
+
+だから今日、結果がどうであれ、
+この経験は絶対に僕の施術にも、発信にも活きると思っています。
+
+京都大会に向けて、ここからもう一段ギアを上げていきます。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日はいつもと違って、僕自身の挑戦の話をさせてもらいました。
+
+・ベストボディは"自分の体で自分の言葉を証明する"挑戦
+・埼玉大会は京都大会に向けた中間ステップ
+・挑戦する側に立つことで、お客様の気持ちがわかる
+
+結果は、また改めて報告しますね。
+
+で、こういう僕のリアルな挑戦の過程も、
+公式LINEやInstagramでお届けしています。
+
+Voicyの配信通知もLINEから届くので、
+聴き逃したくない方はぜひ登録しておいてください。
+
+概要欄のリンクから、10秒で登録できます。
+
+それでは、行ってきます。
+今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：8〜9分 ｜ 緊張感とワクワクが伝わるように。素の感情で話す。リスナーが応援したくなる空気感を大切に</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #005
+「なぜ僕はベストボディを目指すのか」
+━━━━━━━━━━
+
+💡 今日、ベストボディ・ジャパン
+埼玉大会に出場します。
+
+整体師がなぜボディコンテストに挑むのか。
+京都大会に向けた想いをお話ししています。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #006 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#006</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">なぜ35歳を超えると代謝が落ちるのか</div>
+          <div class="broadcast-date">2026/05/04（月）体の仕組み</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-006">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"なぜ35歳を超えると代謝が落ちるのか"についてお話しします。
+
+月曜日のテーマは"体の仕組み"。
+知っているだけで得する、カラダの裏側の話をしていきます。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「"昔と同じ量しか食べてないのに太る"
+"運動しても全然体重が落ちない"
+
+35歳を過ぎたあたりから、こういう声がめちゃくちゃ増えるんですよ。
+これ、気のせいじゃないです。ちゃんと理由があります。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題①｜筋肉量の低下（2分）</div>
+        <div class="bc-text">「代謝が落ちる一番大きな原因は、筋肉量の低下です。
+
+人間の基礎代謝——何もしなくても消費するエネルギーの約40%は、筋肉が担っているんですよ。
+
+で、筋肉って、20代をピークに毎年少しずつ減っていくんです。
+特に30代後半から、その減り方が加速する。
+
+具体的には、何もしないと年に1%ずつ筋肉が減っていくと言われています。
+1%って少なく聞こえますけど、10年で10%ですからね。
+
+35歳で筋肉が100だとしたら、45歳では90。
+その分だけ、基礎代謝も下がる。
+つまり、同じものを食べても消費できなくなるんです。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題②｜姿勢の崩れと代謝の関係（2分）</div>
+        <div class="bc-text">「2つ目の原因が、姿勢の崩れ。
+これ、あまり知られていないんですけど、すごく大事な話です。
+
+姿勢が悪いと、深い呼吸ができなくなるんですよ。
+猫背になると、肺が圧迫されて、浅い呼吸しかできない。
+
+呼吸って、実は代謝にものすごく関係していて、
+深い呼吸ができる人ほど、酸素をたくさん取り込める。
+酸素がたくさんあると、細胞がエネルギーを効率よく作れる。
+つまり、代謝が上がるんです。
+
+逆に言うと、姿勢が崩れて浅い呼吸になっているだけで、
+代謝が落ちている可能性がある。
+
+35歳以降って、デスクワークの蓄積で姿勢が崩れている人が多い。
+筋肉の低下と姿勢の崩れ、このダブルパンチで代謝がガクッと落ちるんです。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題③｜じゃあどうする？（1分30秒）</div>
+        <div class="bc-text">「"筋トレしなきゃ！"って思った方、ちょっと待ってください。
+
+もちろん筋トレは大事です。
+でも、姿勢が崩れたまま筋トレをしても、効率が悪いんですよ。
+変な筋肉の使い方をして、逆に体を痛めることもある。
+
+まずやるべきは、姿勢を整えること。
+特に、猫背を改善して深い呼吸ができる状態を作る。
+
+簡単な方法としては、
+胸の前で両手を組んで、そのまま天井に向かってグーッと伸びる。
+5秒キープして、ゆっくり戻す。
+これを朝3回やるだけで、胸郭が開いて呼吸が深くなります。
+
+姿勢を整える→呼吸が深くなる→代謝が上がる。
+この順番が大事です。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+35歳から代謝が落ちる理由は、
+1. 筋肉量が年1%ずつ減っていく
+2. 姿勢の崩れで呼吸が浅くなり、代謝効率が下がる
+3. まずは姿勢を整えて、深い呼吸ができる体にする
+
+明日は火曜日、"セルフケア解説"の日。
+"1分でできる巻き肩リセットストレッチ"を詳しく解説します。
+
+で、今日の話を聴いて"まず姿勢からやってみよう"って思った方。
+Instagramの方でも、姿勢改善のストレッチを動画つきで紹介していますので、合わせてチェックしてみてください。
+
+僕の公式LINEに登録しておくと、
+Voicyの配信通知とInstagramの更新情報がまとめて届くので、聴き逃し・見逃しがなくなります。
+
+登録者限定の無料セルフケア特典もお渡ししていますので、
+まだの方は概要欄のリンクから、ぜひ。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：8〜9分 ｜ 数字（1%、40%）は説得力が出るのでしっかり伝える</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #006
+「なぜ35歳を超えると代謝が落ちるのか」
+━━━━━━━━━━
+
+💡 筋肉は何もしないと年1%ずつ減ります。
+でも本当の原因は"姿勢の崩れ"かも。
+
+朝3回やるだけの簡単ケアもお伝えしています。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #007 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#007</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">1分でできる巻き肩リセットストレッチ</div>
+          <div class="broadcast-date">2026/05/05（火）セルフケア解説</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-007">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"1分でできる巻き肩リセットストレッチ"についてお話しします。1週間、続きましたね。
+
+火曜日のテーマは"セルフケア解説"。
+SNSで紹介しているストレッチの、"なぜ効くのか"を深掘りしていきます。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「巻き肩って、自覚がない人がめちゃくちゃ多いんですよ。
+
+ちょっとチェックしてみてください。
+今、力を抜いて腕をダランと下ろしたとき、
+手の甲が正面を向いていませんか？
+
+もし手の甲が正面を向いていたら、それ巻き肩です。
+本来は、手の甲は横を向くのが自然な状態なんですよ。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題①｜なぜ巻き肩になるのか（2分）</div>
+        <div class="bc-text">「巻き肩の原因は、大きく2つあります。
+
+1つ目。胸の前の筋肉——大胸筋が縮んでいること。
+スマホを持つ姿勢、パソコンのキーボードを打つ姿勢。
+どちらも腕が体の前にある状態ですよね。
+この姿勢が毎日何時間も続くと、大胸筋がギュッと短くなっていく。
+すると肩が前に引っ張られるんです。
+
+2つ目。背中の筋肉——菱形筋が弱くなっていること。
+肩甲骨を背骨に引き寄せる筋肉なんですけど、
+使わないとどんどん弱くなる。
+胸の前に引っ張られるのに、後ろから引き戻す力がない。
+
+この"前が強い・後ろが弱い"のアンバランスが巻き肩の正体です。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題②｜リセットストレッチのやり方（2分30秒）</div>
+        <div class="bc-text">「で、これをリセットするストレッチ。
+音声なのでできるだけわかりやすく説明しますね。
+
+ステップ1。壁の横に立ちます。
+右肩を壁側にして、右手を壁に着きます。
+肘は肩の高さ、90度に曲げた状態。
+
+ステップ2。そのまま体を左にゆっくり開いていきます。
+壁に着いた右手はそのまま。体だけ開く。
+そうすると、右胸の前がグーッと伸びるのを感じるはずです。
+
+ここで大事なのは、無理に伸ばさないこと。
+"気持ちいい"と感じるところで止める。
+痛いところまでいったら、やりすぎです。
+
+20秒キープ。ゆっくり呼吸しながら。
+反対側も同じように。
+
+これで合計1分。
+朝と夜、1日2回やるのがベストです。
+
+ステップ3。余裕がある人は、壁に手を着ける高さを変えてみてください。
+肩より上に着くと、大胸筋の上の方が伸びる。
+肩より下に着くと、下の方が伸びる。
+場所を変えることで、より広い範囲をカバーできます。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">本題③｜なぜこれが効くのか（1分）</div>
+        <div class="bc-text">「"伸ばすだけで本当に変わるの？"って思いますよね。
+
+大胸筋を伸ばすことで、縮んでいた筋肉に"本来の長さはここだよ"って教え直してあげているんです。
+
+筋肉って、日常的にいる位置を"普通"だと思い込むんですよ。
+縮んだ状態が長く続くと、縮んだ状態が"普通"になっちゃう。
+
+ストレッチは、その思い込みをリセットする作業です。
+だから"リセットストレッチ"。
+
+1回で劇的に変わるものじゃないですけど、
+毎日続けることで、少しずつ肩の位置が後ろに戻っていきます。」</div>
+      </div>
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+巻き肩リセットストレッチ。
+・壁に手を着いて、体を反対側に開く
+・20秒キープ × 左右 = 合計1分
+・朝と夜の1日2回が理想
+・"気持ちいい"ところで止める。痛いのはNG
+
+1週間お付き合いいただきありがとうございました。
+
+で、今週ずっと聴いてくれた方にお願いがあります。
+僕の公式LINE、まだ登録していなかったら、ぜひ今日登録してほしいです。
+
+LINEでは、Voicyの配信通知をお届けしているので来週からも聴き逃しがなくなりますし、
+Instagramの更新情報もまとめてお届けしています。
+
+あと、登録してくれた方には無料のセルフケア特典もお渡ししています。
+Voicy・Instagram・LINE、この3つをつなげておくと、僕の発信をまるっと受け取れるようになります。
+
+概要欄のリンクから、10秒で登録できます。
+
+来週も毎朝お届けしますので、また明日。
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：9〜10分 ｜ ストレッチの説明はゆっくり丁寧に。リスナーが一緒にやれるテンポで</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #007
+「1分でできる巻き肩リセットストレッチ」
+━━━━━━━━━━
+
+💡 手の甲が正面を向いていたら
+それ、巻き肩のサインです。
+
+壁を使った1分ストレッチで
+リセットする方法をお話ししています。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #008 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#008</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">反り腰って自分で気づける？セルフチェック法</div>
+          <div class="broadcast-date">2026/05/08（木）Q&A・リスナーの声</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-008">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"反り腰って自分で気づける？セルフチェック法"についてお話しします。
+
+木曜日のテーマは"Q&A"。
+これ、SNSでもDMでもお客様からも、めちゃくちゃ聞かれる質問なんですよ。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「"私って反り腰ですか？"
+
+うちの院に来られるお客様の、たぶん半分以上がこの質問をされます。
+で、実際に見てみると——だいたい8割の方が反り腰です。
+
+特に女性に多い。
+でも、自分では気づいていない方がほとんどなんですよ。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜反り腰ってどういう状態？（2分）</div>
+        <div class="bc-text">「まず、反り腰ってどういう状態かを簡単に説明しますね。
+
+骨盤って、普通はやや前に傾いているんですけど、
+反り腰の人は、この傾きが大きすぎるんです。
+
+骨盤が前に倒れすぎると、腰の骨がグッと反る。
+これが反り腰。
+
+で、なにが問題かっていうと、
+・腰に常に負担がかかるから腰痛になりやすい
+・お腹がポコッと前に出て見える（ぽっこりお腹の原因）
+・太ももの前側が張る
+・お尻が垂れやすくなる
+
+"食事制限してるのにお腹が凹まない"っていう人、
+骨盤の角度を直すだけで見た目が変わることが、本当によくあります。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜壁立ちセルフチェック（2分30秒）</div>
+        <div class="bc-text">「じゃあ、自分が反り腰かどうか、簡単にチェックする方法。
+壁さえあればできます。
+
+ステップ1。壁に背中をつけて立ちます。
+かかと・お尻・肩甲骨・後頭部、この4点を壁につけてください。
+
+ステップ2。その状態で、腰と壁の間に手を入れてみてください。
+
+ここで判定。
+・手のひら1枚分のすき間 → 正常
+・こぶしが入る → 反り腰
+・手のひらも入らない → 猫背（骨盤後傾）
+
+こぶしがスッと入っちゃう人は、骨盤が前に倒れすぎている。
+これが反り腰です。
+
+もう一つ、横から鏡で見る方法もあります。
+自然に立ったとき、
+・お腹が前に出ている
+・お尻が後ろに突き出ている
+・腰のカーブが深い
+
+この3つが揃っていたら、ほぼ反り腰です。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜なぜ反り腰になるのか（1分30秒）</div>
+        <div class="bc-text">「反り腰の原因は、大きく2つ。
+
+1つ目。お腹のインナーマッスル——腹横筋が弱い。
+この筋肉は、お腹を内側から支えるコルセットの役割をしています。
+ここが弱いと、骨盤を正しい位置にキープできなくなるんです。
+
+2つ目。太ももの前側の筋肉——大腿四頭筋が硬い。
+この筋肉が硬くなると、骨盤を前に引っ張ってしまう。
+
+デスクワークで座りっぱなしの人、
+ヒールをよく履く人、
+産後の女性。
+
+この3つに当てはまる人は、特に反り腰になりやすいです。
+
+改善のセルフケアについては、来週の火曜日に詳しくお話ししますね。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+反り腰のセルフチェック。
+1. 壁に立って、腰と壁の間にこぶしが入ったら反り腰
+2. 原因はインナーマッスルの弱さ＋太もも前の硬さ
+3. ぽっこりお腹・腰痛・太もものハリの原因になる
+
+明日は金曜日、マインドセットの日。
+"続かないのは意志が弱いからじゃない"っていう話をします。
+
+で、僕の公式LINEでは、このVoicyの配信通知をお届けしています。
+Instagramの更新情報や、登録者限定の無料セルフケア特典もお渡ししていますので、
+まだの方は概要欄のリンクから、ぜひ登録してみてください。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：8〜9分 ｜ セルフチェックの説明はゆっくり丁寧に。リスナーが一緒にやれるテンポで</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #008
+「反り腰って自分で気づける？セルフチェック法」
+━━━━━━━━━━
+
+💡 壁に立って、腰の後ろに
+こぶしが入ったら反り腰のサイン。
+
+ぽっこりお腹の原因かもしれません。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #009 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#009</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">"続かない"は意志の弱さじゃない</div>
+          <div class="broadcast-date">2026/05/09（金）マインドセット</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-009">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"続かないのは意志の弱さじゃない"っていう話をします。
+
+金曜日のテーマは"マインドセット"。
+セルフケアもダイエットも、一番大事なのは"考え方"なんですよ。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「"ストレッチ、3日で挫折しました"
+"筋トレ、1週間で終わりました"
+"食事管理、結局続きませんでした"
+
+こういう声、もう何百回と聞いてきました。
+で、みなさん決まってこう言うんですよ。
+"私、意志が弱いんです"って。
+
+断言します。違います。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜"やりすぎ"が続かない最大の原因（2分30秒）</div>
+        <div class="bc-text">「続かない人に共通するパターンがあるんですよ。
+それは、"初日にやりすぎる"。
+
+ストレッチ30分、筋トレ1時間、食事制限バッチリ。
+初日にフルコースでやるんです。
+
+気持ちはわかりますよ。
+やる気がMAXの時って、"もっとやりたい"って思うじゃないですか。
+
+でも、これがトラップなんです。
+
+なぜかっていうと、人間の脳って"変化"を嫌うようにできているんですよ。
+いきなり生活パターンが変わると、脳が"危険だ"と判断して、元に戻そうとする。
+これを"ホメオスタシス"って言うんですけど。
+
+だから、最初に頑張りすぎると、
+脳が全力でブレーキをかけてくる。
+それが"めんどくさい""今日はいいや"っていう感情の正体です。
+
+つまり、意志が弱いんじゃなくて、
+脳の正常な防御反応なんです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜"小さすぎる一歩"から始める（2分）</div>
+        <div class="bc-text">「じゃあどうするか。
+答えはシンプルです。
+
+"小さすぎて失敗しようがないこと"から始める。
+
+ストレッチなら、1種目だけ。30秒だけ。
+筋トレなら、スクワット3回だけ。
+食事なら、"朝に白湯を1杯飲む"だけ。
+
+"え、それだけでいいの？"って思いますよね。
+いいんです。
+
+大事なのは"効果があるかどうか"じゃなくて、
+"続くかどうか"なんですよ。
+
+3回のスクワットに、筋トレの効果はほとんどないです。
+でも、毎日やることで"スクワットをする自分"が当たり前になる。
+それが"習慣"です。
+
+習慣になったら、勝手に回数が増えていくんですよ。
+3回が5回になり、5回が10回になり。
+
+最初から10回やろうとするから続かない。
+3回から始めれば、半年後には30回できるようになっている。
+
+遠回りに見えて、実はこれが一番早いんです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜うちのお客様で実際にあった話（1分30秒）</div>
+        <div class="bc-text">「実際にうちの院のお客様で、こういう方がいました。
+
+何度もセルフケアに挑戦しては挫折していた方に、
+"寝る前に首を10回さするだけ、それだけでいいです"って伝えたんです。
+
+最初は半信半疑でしたけど、
+1週間続いた。2週間続いた。1ヶ月続いた。
+
+そしたらある日、
+"先生、首さすりの後に肩甲骨回しも始めちゃいました"って。
+
+誰にも言われてないのに、勝手にメニューが増えたんですよ。
+
+これが"習慣の力"です。
+小さなことが"当たり前"になると、自然と次のステップに進める。
+
+"意志の力"で続けるんじゃなくて、
+"仕組みの力"で続く状態を作る。
+
+これが、体を変える人の共通点です。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+"続かない"は意志の弱さじゃない。
+1. やりすぎが続かない最大の原因。脳が変化にブレーキをかける
+2. "小さすぎて失敗しようがないこと"から始める
+3. 習慣になれば、勝手にレベルアップしていく
+
+明日は土曜日、"お客様の変化"の日。
+産後の骨盤矯正で変わったママさんのストーリーをお話しします。
+
+僕の公式LINEでは、このVoicyの配信通知や、Instagramの更新情報をお届けしています。
+登録者限定の無料セルフケア特典もありますので、
+まだの方は概要欄のリンクから、ぜひ。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：9〜10分 ｜ "意志が弱いんじゃない"を力強く。リスナーが救われる感覚を大事に</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #009
+「"続かない"は意志の弱さじゃない」
+━━━━━━━━━━
+
+💡 続かないのは、あなたのせいじゃなくて
+"脳の防御反応"かもしれません。
+
+小さすぎる一歩から始める方法をお話ししています。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #010 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#010</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">産後の骨盤矯正で変わったママさんの話</div>
+          <div class="broadcast-date">2026/05/10（土）お客様の変化</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-010">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"産後の骨盤矯正で変わったママさんの話"をしていきます。
+
+土曜日のテーマは"お客様の変化"。
+もちろん個人が特定されない範囲でお話ししますね。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「産後の体型って、本当に悩まれている方が多いんですよ。
+
+"出産前のジーンズが入らない"
+"お腹がいつまでもぽっこりしている"
+"腰が痛くて抱っこがつらい"
+
+でも、"子どもが小さいから自分のことは後回し"って
+我慢している方がすごく多いんです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜来院時の状態（1分30秒）</div>
+        <div class="bc-text">「30代後半のママさん。産後8ヶ月でうちに来られました。
+
+お悩みは3つ。
+・産前のパンツが全く入らない
+・腰痛がひどくて、夜中の授乳がつらい
+・体型が戻らなくて、自分に自信がなくなってきた
+
+お体を見させてもらうと、
+骨盤が開いたままの状態に加えて、反り腰が強い。
+昨日の放送で話した、まさにあのパターンです。
+
+さらに、育児の姿勢——前かがみで抱っこしたり、授乳したり——で、
+巻き肩もかなり強くなっていました。
+
+産後って、骨盤だけの問題じゃないんですよ。
+全身のバランスが崩れている状態なんです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜何をしたか（2分）</div>
+        <div class="bc-text">「うちでやったことは3つ。
+
+1つ目。骨盤の引き締め。
+出産で開いた骨盤を、少しずつ元の位置に戻していく。
+これは産後の方には特に大事な施術です。
+
+2つ目。反り腰の改善。
+骨盤の前傾を整えて、腰への負担を減らす。
+これだけで腰痛がかなり楽になるんですよ。
+
+3つ目。巻き肩の矯正。
+#007の放送で話した内容ですね。
+胸の前を緩めて、肩甲骨の位置を整える。
+
+で、自宅でのセルフケアは、
+とにかくハードルを下げました。
+育児中のママさんに"毎日30分ストレッチしてください"なんて、
+絶対に無理じゃないですか。
+
+だから、お伝えしたのは2つだけ。
+・授乳中に骨盤底筋を締める（キュッとお尻の穴を締めるだけ）
+・お子さんが寝た後、寝る前に腰ひねりストレッチ30秒
+
+"ながら"でできること、30秒で終わること。
+これだけです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜3ヶ月後の変化（2分）</div>
+        <div class="bc-text">「3ヶ月後。
+
+まず、産前のジーンズが履けるようになった。
+これが一番嬉しかったみたいで、
+来院時に"先生、見てください！"って、履いてきてくれたんですよ。
+
+次に、腰痛がほとんどなくなった。
+夜中の授乳が楽になって、睡眠の質も上がった。
+"体が楽になったら、育児が楽しくなった"って言ってくれて。
+
+でもね、僕が一番印象に残っているのは、
+2ヶ月目くらいに言ってくれた一言なんです。
+
+"先生、最近また自分のことが好きになってきました"って。
+
+産後って、体が変わっただけじゃなくて、
+"自分のことに時間を使えない罪悪感"みたいなものを感じている方が多いんですよ。
+
+でも、30秒のセルフケアを続けることで、
+"自分のためにちゃんと何かしている"っていう自己肯定感が生まれる。
+
+体の変化って、そういうメンタルの変化とセットなんですよね。
+これが、僕がAILE（翼）という名前に込めた想いそのものです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日は産後の骨盤矯正のストーリーをお話ししました。
+
+ポイントは、
+・産後は骨盤だけじゃなく全身のバランスが崩れている
+・セルフケアは"ながら"で30秒だけでいい
+・体の変化はメンタルの変化とセット
+
+明日は日曜日、ちょっとゆるめに。
+先日のベストボディ大会の結果報告をしたいと思います。
+
+僕の公式LINEでは、このVoicyの配信通知をお届けしています。
+登録者限定の無料セルフケア特典もありますので、
+まだの方は概要欄のリンクから、ぜひ。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：9〜10分 ｜ 個人が特定されないよう注意。ママさんの感情に寄り添うトーンで</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #010
+「産後の骨盤矯正で変わったママさんの話」
+━━━━━━━━━━
+
+💡 産前のジーンズが履けた。
+でもそれ以上に嬉しかったのは
+「自分のことが好きになれた」という変化でした。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #011 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#011</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">ベストボディ埼玉大会の結果報告｜挑戦して気づいたこと</div>
+          <div class="broadcast-date">2026/05/11（日）雑談・プライベート</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-011">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、日曜日の雑談回。
+先日のベストボディ・ジャパン埼玉大会の結果報告をしたいと思います。
+
+#005の放送で"これから行ってきます"って話しましたよね。
+あの続きです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜大会当日のこと（2分30秒）</div>
+        <div class="bc-text">「まず結果から言うと——ファイナリストには残れませんでした。
+
+正直、悔しかったです。
+でも、めちゃくちゃ良い経験をさせてもらいました。
+
+当日の会場の空気感って、独特なんですよ。
+出場者がみんな、何ヶ月も準備してきている。
+バックステージで会う人たちの体を見ると、
+"みんな本気でやってきたんだな"って伝わってくる。
+
+僕もそれなりに仕上げてきたつもりだったんですけど、
+ステージに立つと、自分の仕上がりの甘さが見えるんですよね。
+
+ポージングの練習が足りなかった。
+大会の独特の緊張感に、体がうまく反応できなかった。
+
+でも、一番感じたのは、
+"この舞台に立てたこと自体が、すでに成長だ"ということ。
+
+半年前の自分は、エントリーすることすら迷っていたわけですから。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜挑戦して気づいた3つのこと（3分）</div>
+        <div class="bc-text">「大会が終わって、3つのことに気づきました。
+
+1つ目。"準備は本番から逆算する"ということ。
+普段のトレーニングと、大会に向けたトレーニングって、全然違うんです。
+"いつか出よう"じゃなくて、日程を決めてから逆算して準備する。
+これ、お客様のケアでも同じことが言えるなと思って。
+"いつか体型を戻したい"じゃなくて、
+"3ヶ月後のこの日までに"って決めることの大切さを、身をもって学びました。
+
+2つ目。"自分の体を人に見せる怖さ"を体験できたこと。
+さっきも言いましたけど、これは初回の施術に来るお客様と同じ感覚なんですよ。
+"見られるのが恥ずかしい""でも変わりたい"
+その気持ちが、初めて本当にわかった気がします。
+
+3つ目。"ワクワクする目標がある人は強い"ということ。
+大会に向けてトレーニングしている期間、
+めちゃくちゃ充実していたんですよ。
+目標があると、毎日の行動に意味が生まれる。
+
+お客様にも、"なんとなく"じゃなくて、
+具体的な目標を一緒に設定してあげることが大事だなって改めて思いました。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜京都大会に向けて（1分30秒）</div>
+        <div class="bc-text">「で、ここからが大事な話なんですけど。
+
+僕の本命は、京都大会です。
+埼玉は、そこへの中間ステップとして出場しました。
+
+今回の経験で、足りない部分が明確に見えた。
+だから、ここからもう一段ギアを上げていきます。
+
+ポージングの練習を増やすこと。
+体のコンディションをピークに持っていくタイミング。
+メンタルの作り方。
+
+全部、次に活かします。
+
+で、この過程をVoicyでもリアルタイムで共有していきますので、
+よかったら一緒に見届けてもらえたら嬉しいです。
+
+挑戦する整体師の姿を見せることも、
+僕にとっては大事な発信だと思っています。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日はベストボディの結果報告でした。
+
+・ファイナリストには残れなかったけど、最高の経験
+・挑戦する側に立つことで、お客様の気持ちがわかった
+・京都大会に向けて、ここからギアを上げていく
+
+明日は月曜日、"体の仕組み"の日。
+"なぜ脚を組むとO脚になるのか"についてお話しします。
+
+僕の公式LINEでは、Voicyの配信通知やInstagramの更新情報をお届けしています。
+登録者限定の無料セルフケア特典もありますので、
+まだの方は概要欄のリンクから、ぜひ。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：9〜10分 ｜ 悔しさも正直に。でも前向きに。応援したくなるトーンで</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #011
+「ベストボディ埼玉大会の結果報告」
+━━━━━━━━━━
+
+💡 結果はファイナリスト落選。
+でも"挑戦する側に立つ"ことで
+見えたものがありました。
+
+京都大会に向けて、ここから。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #012 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#012</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">なぜ脚を組むとO脚になるのか</div>
+          <div class="broadcast-date">2026/05/12（月）体の仕組み</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-012">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"なぜ脚を組むとO脚になるのか"についてお話しします。
+
+月曜日のテーマは"体の仕組み"。
+脚を組む癖がある人、要チェックです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「"脚を組むのは体に悪い"って、なんとなく知っている方は多いと思います。
+
+でも、"なぜ悪いのか"をちゃんと説明できる人は少ない。
+
+今日はそこを、整体師の目線でわかりやすく解説します。
+これを聞いたら、脚を組みたくなくなりますよ。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜脚を組むと骨盤に何が起きるか（2分）</div>
+        <div class="bc-text">「脚を組むとき、上になる脚ってありますよね。
+いつも同じ方の脚を上にしていませんか？
+
+これが問題なんです。
+
+脚を組むと、上になった側の骨盤が上がって、下側が下がる。
+つまり、骨盤が左右で傾くんです。
+
+さらに、上になった側の骨盤は後ろに回旋する。
+下の側は前に回旋する。
+
+この"上下のズレ"と"前後のねじれ"が同時に起きるんですよ。
+
+で、たまに組む程度なら、体が元に戻せます。
+でも毎日、何時間もこの状態が続くと、
+筋肉がその位置を"普通"だと記憶してしまう。
+
+#007の放送で"筋肉は日常的にいる位置を普通だと思い込む"って話しましたよね。
+まさに同じことが、骨盤周りでも起きるんです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜骨盤の歪みがO脚につながるメカニズム（2分30秒）</div>
+        <div class="bc-text">「骨盤が歪むと、なぜO脚になるのか。
+
+骨盤って、太ももの骨——大腿骨がはまっている"受け皿"なんですよ。
+受け皿が傾けば、そこにはまっている骨の角度も変わりますよね。
+
+具体的には、骨盤が外に開くと、
+大腿骨が内側にねじれるんです。
+
+"え、内側にねじれるのにO脚？"って思いますよね。
+
+ここがポイントで、
+大腿骨が内側にねじれると、
+膝から下——すねの骨が、それを補うように外側に向く。
+
+体ってバランスを取ろうとするんですよ。
+上がねじれたら、下が逆にねじれて帳尻を合わせようとする。
+
+この結果、膝と膝の間がパカッと開く。
+これがO脚の正体です。
+
+つまり、O脚の原因は"脚"にあるんじゃなくて、
+"骨盤の歪み"にあることがめちゃくちゃ多いんです。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜今日からできること（1分30秒）</div>
+        <div class="bc-text">「"もう脚を組まなきゃいいんでしょ？"って思いますよね。
+それも大事なんですけど、もう一つやってほしいことがあります。
+
+座るときに、両足の裏をしっかり床につける。
+そして、膝を軽くくっつける。
+
+これだけで、内転筋——太ももの内側の筋肉が使われるんですよ。
+O脚の人は、この内転筋が弱くなっていることが多い。
+
+脚を組む代わりに、膝をくっつけて座る。
+この意識だけで、骨盤のバランスが整っていきます。
+
+あと、どうしても脚を組みたくなったら、
+左右交互に組むこと。同じ方ばかりはNGです。
+
+理想は組まないこと。
+でも"完璧を目指さなくていい"っていうのが、
+昨日の放送のマインドセットでもありましたよね。
+
+まずは"気づいたら膝をくっつける"。
+これだけから始めてみてください。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+脚を組むとO脚になる仕組み。
+1. 脚を組むと骨盤が上下にズレて、ねじれる
+2. 骨盤の歪みが大腿骨→すね→膝の開きにつながる
+3. 膝をくっつけて座るだけで内転筋が鍛えられる
+
+明日は火曜日、セルフケア解説の日。
+"寝る前30秒の骨盤リセット"を詳しく解説します。
+
+僕の公式LINEでは、Voicyの配信通知やInstagramの更新情報をお届けしています。
+登録者限定の無料セルフケア特典もありますので、
+まだの方は概要欄のリンクから、ぜひ。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：9〜10分 ｜ メカニズムの説明は丁寧に。"ねじれ"のイメージが伝わるように</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #012
+「なぜ脚を組むとO脚になるのか」
+━━━━━━━━━━
+
+💡 O脚の原因は"脚"じゃなくて
+"骨盤の歪み"にあることが多いんです。
+
+膝をくっつけて座るだけで改善する方法も。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #013 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#013</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">寝る前30秒の骨盤リセットストレッチ</div>
+          <div class="broadcast-date">2026/05/13（火）セルフケア解説</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-013">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"寝る前30秒の骨盤リセットストレッチ"についてお話しします。
+
+火曜日のテーマは"セルフケア解説"。
+昨日のO脚の話、#008の反り腰の話、どちらにも共通する"骨盤"のケア方法です。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「骨盤が大事だっていう話は何度もしてきましたけど、
+"じゃあ具体的にどうやってケアするの？"って声が多いんですよね。
+
+今日お伝えするのは、30秒で終わるストレッチ。
+布団の上でできます。
+寝る前のたった30秒で、1日の骨盤の歪みをリセットしましょう。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜なぜ"寝る前"がベストなのか（1分30秒）</div>
+        <div class="bc-text">「まず、なぜ寝る前にやるのがいいのか。
+
+日中って、座ったり立ったり、片足重心になったり、
+骨盤に左右差が生まれる動きばかりなんですよ。
+
+この"1日分の歪み"を、寝る前にリセットしてあげる。
+そうすると、寝ている間に体が正しい位置で回復できるんです。
+
+逆に、歪んだまま寝ると、
+その状態で筋肉が固まってしまう。
+朝起きたときに"なんか体が痛い"っていうのは、
+歪んだまま寝ているのが原因のことが多いんです。
+
+だから、寝る前の30秒で歪みをリセットすることが大事なんですよ。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜骨盤リセットストレッチのやり方（2分30秒）</div>
+        <div class="bc-text">「では、やり方を説明していきますね。
+音声なので、できるだけわかりやすく。
+
+ステップ1。仰向けに寝ます。
+両膝を立てて、足の裏を床につけた状態。
+
+ステップ2。両膝をくっつけたまま、右側にゆっくり倒します。
+床につくまで倒さなくてOK。行けるところまで。
+5秒キープ。
+
+ステップ3。ゆっくり戻して、今度は左側に倒す。
+同じく5秒キープ。
+
+これを左右3回ずつ。
+合計30秒で終わります。
+
+ポイントは3つ。
+
+1つ目。膝を倒すとき、肩は床から離さない。
+肩が浮くと、腰のひねりが弱くなるので効果が半減します。
+
+2つ目。息を止めない。
+倒すときにフーッと息を吐く。
+呼吸と一緒にやると、筋肉がより緩みやすくなります。
+
+3つ目。左右で倒しやすさに差があるはず。
+倒しにくい方が、骨盤が硬くなっている側です。
+倒しにくい方を、プラス2回多くやるとバランスが整いやすくなります。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜効果を高めるコツ（1分30秒）</div>
+        <div class="bc-text">「これだけでも十分効果はあるんですけど、
+さらに効果を高めたい方に、もう一つ。
+
+膝を倒した状態で、上になった側のお尻をキュッと締めてみてください。
+3秒だけ。
+
+これで骨盤底筋も同時に鍛えられるんですよ。
+#010の産後ママさんの話でも出てきた骨盤底筋ですね。
+
+反り腰の改善、O脚の改善、ぽっこりお腹の改善。
+全部に効くのが骨盤ケアのすごいところです。
+
+たった30秒。
+布団に入ってからできる。
+これを今夜から、毎晩の"寝る前ルーティン"に加えてみてください。
+
+やり方を動画で見たい方は、
+Instagramの@seitai_shigaに載せていますので、そちらもチェックしてみてくださいね。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+寝る前30秒の骨盤リセット。
+1. 仰向けで膝を立て、左右にゆっくり倒す。各5秒×3回ずつ
+2. 肩は床から離さない。息を吐きながら
+3. 倒しにくい方をプラス2回やるとバランスが整う
+
+明日は水曜日、食事・生活習慣の日。
+"朝食を抜くと太る本当の理由"についてお話しします。
+
+僕の公式LINEでは、Voicyの配信通知やInstagramの更新情報をお届けしています。
+登録者限定の無料セルフケア特典もありますので、
+まだの方は概要欄のリンクから、ぜひ。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：8〜9分 ｜ ストレッチの説明はゆっくり。リスナーが頭で動きをイメージできるテンポで</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #013
+「寝る前30秒の骨盤リセットストレッチ」
+━━━━━━━━━━
+
+💡 布団の上でOK。
+1日の骨盤の歪みを30秒でリセット。
+
+反り腰・O脚・ぽっこりお腹、
+全部に効く万能ストレッチです。
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+    <!-- #014 -->
+    <button class="broadcast-banner" onclick="toggleBroadcast(this)">
+      <div class="broadcast-banner-left">
+        <span class="broadcast-num">#014</span>
+        <div class="broadcast-title-area">
+          <div class="broadcast-title">朝食を抜くと太る本当の理由</div>
+          <div class="broadcast-date">2026/05/14（水）食事・生活習慣</div>
+        </div>
+      </div>
+      <span class="broadcast-arrow">▼</span>
+    </button>
+    <div class="broadcast-content" id="bc-014">
+      <div class="bc-section">
+        <div class="bc-label">挨拶・自己紹介（1分）</div>
+        <div class="bc-text">「おはようございます。美容整体師のきしゆうきです。
+・滋賀県で整体"AILE SHIGA"の経営をしたり、
+・SNSでセルフケアの発信をしたり、
+・パリコレモデルの専属整体師を目指したりしております。
+
+さて今朝は、"朝食を抜くと太る本当の理由"についてお話しします。
+
+水曜日のテーマは"食事・生活習慣"。
+意外と知られていない、朝食と体型の関係を深掘りしていきます。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">つかみ（30秒）</div>
+        <div class="bc-text">「"朝は食欲がないから食べない"
+"朝食を抜けばカロリーが減るから痩せる"
+
+こう考えている方、結構いると思います。
+でもこれ、実は逆なんですよ。
+
+朝食を抜く人は、食べている人と比べて太りやすいことがわかっています。
+なぜか？　3つの理由があります。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題①｜理由1：体内時計がリセットされない（2分）</div>
+        <div class="bc-text">「1つ目の理由。体内時計のリセット。
+
+僕たちの体には"体内時計"があるんですけど、
+この時計のリセットボタンが2つあるんです。
+
+1つは"朝の光"。
+もう1つが"朝食"。
+
+朝日を浴びて、朝食を食べることで、
+体内時計が"今日が始まった"と認識する。
+そうすると、代謝のスイッチがONになるんです。
+
+朝食を抜くと、この代謝のスイッチが入らない。
+体が"まだ夜の延長だ"と思い込んで、省エネモードのまま午前中を過ごしてしまう。
+
+つまり、朝食を抜くと、
+午前中の代謝が低いまま過ごすことになるんです。
+
+同じ量を食べていても、代謝が低い状態では消費できない。
+だから太りやすくなる。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題②｜理由2：昼食の血糖値スパイク（2分）</div>
+        <div class="bc-text">「2つ目の理由。昼食での血糖値の急上昇。
+
+朝食を抜くと、前日の夕食から数えて16時間くらい何も食べていない状態で昼食を摂ることになりますよね。
+
+このとき、体は飢餓状態に近いので、
+食べたものを一気に吸収しようとする。
+特に糖質が急激に吸収されて、血糖値がドカンと上がるんです。
+
+これを"血糖値スパイク"って言うんですけど、
+血糖値が急上昇すると、インスリンが大量に分泌される。
+インスリンには"余った糖を脂肪に変える"働きがあるので、
+結果的に脂肪がつきやすくなるんです。
+
+朝食を食べていれば、昼食での血糖値の上がり方が緩やかになる。
+"ちょこちょこ食べる"方が、実は太りにくいんですよ。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">本題③｜理由3：筋肉が分解される（1分30秒）</div>
+        <div class="bc-text">「3つ目。これが一番怖い理由です。
+
+長時間何も食べないと、
+体はエネルギーを確保するために、筋肉を分解し始めるんです。
+
+"脂肪を燃やしてくれればいいのに"って思いますよね。
+でも体にとって、脂肪は"非常食"。
+まず先に使われるのは、筋肉のたんぱく質なんです。
+
+筋肉が減ると、基礎代謝が下がる。
+#006の放送で話した、あの流れですね。
+
+朝食を抜く → 筋肉が減る → 基礎代謝が下がる → 太りやすくなる
+
+この悪循環に入ってしまう。
+
+じゃあ朝食は何を食べればいいか。
+たんぱく質を意識してください。
+卵1個、ヨーグルト、納豆。
+この中から1つだけでいいです。
+
+朝にたんぱく質を摂ることで、筋肉の分解を防げます。
+朝ごはんの"量"より"質"が大事です。」</div>
+      </div>
+
+      <div class="bc-section">
+        <div class="bc-label">まとめ + エンディング（30秒）</div>
+        <div class="bc-text">「はい、今日のまとめです。
+
+朝食を抜くと太る3つの理由。
+1. 体内時計がリセットされず代謝スイッチが入らない
+2. 昼食で血糖値が急上昇して脂肪がつきやすくなる
+3. 筋肉が分解されて基礎代謝が下がる
+
+まずは卵1個、ヨーグルト、納豆。どれか1つから始めてみてください。
+
+明日は木曜日、Q&Aの日。
+リスナーさんからの質問に答えていきます。
+
+僕の公式LINEでは、Voicyの配信通知やInstagramの更新情報をお届けしています。
+登録者限定の無料セルフケア特典もありますので、
+まだの方は概要欄のリンクから、ぜひ。
+
+それでは、今日も美しい一日を。
+まったねー！」</div>
+      </div>
+      <div class="bc-note">※ 目安時間：9〜10分 ｜ "血糖値スパイク""インスリン"は噛み砕いてゆっくり説明。数字で説得力を</div>
+
+      <div class="bc-section" style="background:#e8f5e8; border-radius:8px; padding:16px; margin-top:12px;">
+        <div class="bc-label" style="color:#2a8a5a;">LINE配信メッセージ</div>
+        <div class="bc-text" style="font-size:0.78rem;">おはようございます☀️
+きし先生の美容整体ラジオです。
+
+━━━━━━━━━━
+📻 本日のVoicy #014
+「朝食を抜くと太る本当の理由」
+━━━━━━━━━━
+
+💡 "食べない方が痩せる"は大間違い。
+朝食を抜くと筋肉が減って代謝が下がります。
+
+朝に摂るべき"たった1つのもの"とは？
+
+▶️ 聴いてみる
+（VoicyリンクURL）
+
+━━━━━━━━━━
+
+Instagram: @seitai_shiga</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>AILE SHIGA AI SNS部 - Voicy音声配信ガイド</footer>
+
+<script>
+function toggleBroadcast(btn) {
+  const content = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  content.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

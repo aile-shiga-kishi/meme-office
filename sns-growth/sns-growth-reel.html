@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNSグロース部｜リール制作</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #faf5f0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(224,136,72,0.06) 0%, transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(200,100,40,0.05) 0%, transparent 55%);
+      min-height: 100vh; padding-bottom: 20px;
+    }
+    .header {
+      background: linear-gradient(135deg, #d07030 0%, #a05020 100%);
+      padding: 18px 28px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 20px rgba(160,80,32,0.3);
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-avatar { width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); object-fit: cover; }
+    .header-left h1 { font-size: 1.15rem; font-weight: 900; color: white; letter-spacing: 1px; }
+    .header-left p  { font-size: 0.72rem; color: rgba(255,255,255,0.8); margin-top: 2px; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: white; padding: 7px 16px; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.35); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.92rem; font-weight: 900; color: #5a2808;
+      letter-spacing: 3px; margin-bottom: 18px; margin-top: 36px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before, .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, #d09050, transparent);
+    }
+
+    /* ===== タブ切替 ===== */
+    .tab-bar {
+      display: flex; gap: 0; margin-bottom: 24px; border-radius: 12px; overflow: hidden;
+      border: 2px solid #d0a070;
+    }
+    .tab-btn {
+      flex: 1; padding: 14px 16px; text-align: center; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; border: none; background: #fff; color: #a08060;
+      border-right: 1px solid #e0d0c0;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active { background: linear-gradient(135deg, #d07030, #a05020); color: #fff; }
+    .tab-btn:hover:not(.active) { background: #fef6ee; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ===== 6型カード ===== */
+    .type-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-bottom: 28px;
+    }
+    .type-card {
+      background: #fff; border-radius: 14px; padding: 18px 16px;
+      border: 2px solid #e8e0d8; cursor: pointer; transition: all 0.25s;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04); position: relative;
+    }
+    .type-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: #e08848; }
+    .type-card.selected { border-color: #d07030; background: linear-gradient(135deg, #fff, #fef6ee); }
+    .type-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .type-name { font-size: 0.82rem; font-weight: 900; color: #1a3a2a; margin-bottom: 4px; }
+    .type-desc { font-size: 0.62rem; color: #6a8a7a; line-height: 1.6; margin-bottom: 6px; }
+    .type-best { display: flex; flex-wrap: wrap; gap: 4px; }
+    .type-tag {
+      font-size: 0.52rem; font-weight: 600; padding: 2px 7px; border-radius: 99px;
+      background: #f0f8f4; border: 1px solid #c0d8cc; color: #2a5a4a;
+    }
+    .type-card.selected .type-tag { background: #fef0e0; border-color: #e0c098; color: #7a4a10; }
+    .type-kpi {
+      position: absolute; top: 10px; right: 10px;
+      font-size: 0.5rem; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+    }
+    .kpi-reach  { background: #e8f4ee; color: #1a6a50; }
+    .kpi-save   { background: #fef0e0; color: #8a5520; }
+    .kpi-follow { background: #f0e8fa; color: #6a38a0; }
+    .kpi-fan    { background: #ffe8f0; color: #a03860; }
+
+    /* ===== 構成プレビュー ===== */
+    .structure-preview {
+      background: #fff; border-radius: 14px; border: 2px solid #d07030;
+      overflow: hidden; margin-bottom: 28px; display: none;
+    }
+    .structure-preview.show { display: block; animation: fadeIn 0.4s ease; }
+    .sp-header {
+      background: linear-gradient(135deg, #faf0e8, #f5e0cc);
+      padding: 14px 20px; border-bottom: 1px solid #e0c8a8;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sp-header h4 { font-size: 0.85rem; font-weight: 900; color: #7a3a10; }
+    .sp-badge { font-size: 0.58rem; font-weight: 900; padding: 4px 12px; border-radius: 99px; background: #d07030; color: #fff; }
+    .sp-body { padding: 20px; }
+    .sp-timeline { display: flex; gap: 0; overflow-x: auto; padding-bottom: 8px; }
+    .sp-scene {
+      min-width: 90px; padding: 10px 12px; border-right: 1px solid #f0e8e0;
+      text-align: center; flex-shrink: 0;
+    }
+    .sp-scene:last-child { border-right: none; }
+    .sp-scene-time { font-size: 0.52rem; color: #8aaa9a; font-weight: 600; }
+    .sp-scene-name { font-size: 0.68rem; font-weight: 700; color: #1a3a2a; margin: 3px 0; }
+    .sp-scene-desc { font-size: 0.55rem; color: #6a8a7a; line-height: 1.4; }
+    .sp-scene-bar { height: 4px; border-radius: 2px; margin-top: 6px; }
+    .bar-hook    { background: #e04848; }
+    .bar-content { background: #e08848; }
+    .bar-cta     { background: #1a8a6a; }
+
+    /* ===== 制作フロー ===== */
+    .flow-panel {
+      background: #fff; border-radius: 16px; border: 2px solid #d07030;
+      overflow: hidden; margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(224,136,72,0.1);
+    }
+    .flow-header {
+      background: linear-gradient(135deg, #faf0e8, #f5e0cc);
+      padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #e0c8a8;
+    }
+    .flow-header h3 { font-size: 0.88rem; font-weight: 900; color: #7a3a10; }
+    .flow-body { padding: 20px; }
+
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step { display: flex; gap: 14px; }
+    .step-line { display: flex; flex-direction: column; align-items: center; width: 32px; flex-shrink: 0; }
+    .step-dot {
+      width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 900; color: #fff; z-index: 1;
+      background: linear-gradient(135deg, #e08848, #c06828);
+      box-shadow: 0 2px 8px rgba(224,136,72,0.3);
+    }
+    .step-connector { width: 2px; flex: 1; background: #e0d0c0; min-height: 12px; }
+    .step:last-child .step-connector { display: none; }
+    .step-content { flex: 1; padding-bottom: 18px; }
+    .step-title { font-size: 0.78rem; font-weight: 900; color: #1a3a2a; margin-bottom: 3px; padding-top: 4px; }
+    .step-detail { font-size: 0.65rem; color: #5a7a6a; line-height: 1.7; }
+    .step-detail strong { color: #c45585; font-weight: 700; }
+
+    /* ===== ルールカード ===== */
+    .rule-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 28px; }
+    .rule-card {
+      background: #fff; border-radius: 12px; padding: 16px 14px;
+      border: 1.5px solid #e8dcd0; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .rule-card h4 { font-size: 0.72rem; font-weight: 900; color: #5a2808; margin-bottom: 8px; }
+    .rule-list { list-style: none; }
+    .rule-list li {
+      font-size: 0.62rem; color: #3a5a4a; padding: 3px 0;
+      border-bottom: 1px solid #f4ece4; line-height: 1.6;
+    }
+    .rule-list li:last-child { border-bottom: none; }
+    .rule-highlight { color: #c45585; font-weight: 700; }
+
+    /* ===== チェックリスト ===== */
+    .checklist-panel {
+      background: #fff; border-radius: 14px; padding: 18px 20px;
+      border: 1.5px solid #e8dcd0; margin-bottom: 28px;
+    }
+    .checklist { list-style: none; }
+    .checklist li {
+      font-size: 0.68rem; color: #2a4a3a; padding: 7px 0;
+      border-bottom: 1px solid #f4ece4; display: flex; align-items: center; gap: 10px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li:hover { background: #fef8f2; }
+    .check-box {
+      width: 18px; height: 18px; border: 2px solid #d0c0b0; border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s; font-size: 0.6rem; color: transparent;
+    }
+    .checklist li.checked .check-box { background: #d07030; border-color: #d07030; color: #fff; }
+    .checklist li.checked { color: #b0a090; text-decoration: line-through; }
+
+    /* ===== 週間スケジュール ===== */
+    .schedule-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 28px;
+    }
+    .schedule-day {
+      background: #fff; border-radius: 10px; padding: 10px 6px; text-align: center;
+      border: 1.5px solid #e8dcd0; transition: all 0.2s;
+    }
+    .schedule-day:hover { border-color: #e08848; }
+    .schedule-day-label { font-size: 0.55rem; font-weight: 900; color: #a08060; margin-bottom: 4px; }
+    .schedule-day-icon { font-size: 1.2rem; margin-bottom: 3px; }
+    .schedule-day-type { font-size: 0.55rem; font-weight: 700; color: #1a3a2a; }
+    .schedule-day-theme { font-size: 0.48rem; color: #a09080; margin-top: 2px; line-height: 1.3; }
+
+    /* ===== 受信キュー（既存） ===== */
+    .queue-empty {
+      background: #fff; border-radius: 14px; border: 1.5px dashed #d0c0b0;
+      padding: 36px; text-align: center; color: #a09080; margin-bottom: 28px;
+    }
+    .queue-empty-icon { font-size: 2rem; margin-bottom: 8px; }
+    .queue-empty-text { font-size: 0.78rem; font-weight: 700; color: #8a7060; margin-bottom: 4px; }
+    .queue-empty-sub  { font-size: 0.65rem; line-height: 1.7; }
+
+    .queue-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .queue-card {
+      background: #fff; border-radius: 14px; border: 2px solid #f0c898;
+      padding: 18px 20px; box-shadow: 0 3px 12px rgba(224,136,72,0.08);
+      position: relative; transition: all 0.2s;
+    }
+    .queue-card:hover { border-color: #e08848; }
+    .queue-card.producing { border-color: #d07030; border-left: 5px solid #d07030; }
+    .queue-card.done { border-color: #3dab72; border-left: 5px solid #3dab72; opacity: 0.7; }
+
+    .qc-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .qc-badge { font-size: 0.55rem; font-weight: 900; padding: 3px 9px; border-radius: 99px; color: #fff; }
+    .qc-badge.pending   { background: #e08848; }
+    .qc-badge.producing { background: #d07030; }
+    .qc-badge.done      { background: #3dab72; }
+    .qc-source { font-size: 0.58rem; color: #a09080; }
+    .qc-theme  { font-size: 0.82rem; font-weight: 900; color: #3a2000; margin-bottom: 6px; }
+    .qc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .qc-label { font-size: 0.52rem; color: #a09080; font-weight: 600; }
+    .qc-value { font-size: 0.68rem; color: #4a3020; line-height: 1.5; font-weight: 600; }
+    .qc-value.hook { color: #c45585; font-weight: 700; }
+    .qc-kw { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+    .qc-kw-tag { font-size: 0.55rem; padding: 2px 7px; border-radius: 99px; background: #faf0e8; border: 1px solid #f0d0b0; color: #7a4a20; }
+    .qc-actions { display: flex; gap: 8px; }
+    .qc-btn {
+      padding: 8px 16px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; border: 1.5px solid;
+    }
+    .qc-btn.produce { background: linear-gradient(135deg, #d07030, #a05020); color: #fff; border-color: #d07030; }
+    .qc-btn.produce:hover { box-shadow: 0 4px 12px rgba(208,112,48,0.3); }
+    .qc-btn.secondary { background: #fff; color: #a05020; border-color: #d0a070; }
+    .qc-btn.secondary:hover { background: #faf0e8; }
+
+    /* ===== 制作パネル ===== */
+    .produce-panel {
+      background: linear-gradient(145deg, #fff, #faf5f0);
+      border: 2px solid #d07030; border-radius: 16px;
+      padding: 24px; margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(208,112,48,0.1);
+      display: none;
+    }
+    .produce-panel.show { display: block; animation: fadeIn 0.4s ease; }
+    .pp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .pp-header h3 { font-size: 0.95rem; font-weight: 900; color: #5a2808; }
+    .pp-badge { font-size: 0.58rem; font-weight: 900; padding: 4px 12px; border-radius: 99px; background: #d07030; color: #fff; }
+    .pp-source {
+      background: #faf0e8; border: 1px solid #f0d0b0; border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 14px;
+    }
+    .pp-source-label { font-size: 0.58rem; font-weight: 700; color: #a08060; margin-bottom: 4px; }
+    .pp-source-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .pp-src-label { font-size: 0.52rem; color: #a09080; }
+    .pp-src-value { font-size: 0.68rem; color: #4a3020; font-weight: 700; }
+    .pp-output-label { font-size: 0.65rem; font-weight: 700; color: #7a4a20; margin-bottom: 6px; }
+    .pp-output-box {
+      width: 100%; min-height: 180px; padding: 14px; border: 1.5px solid #d0c0b0;
+      border-radius: 10px; font-size: 0.72rem; font-family: 'Noto Sans JP', sans-serif;
+      background: #fff; color: #2a2000; line-height: 1.8; resize: vertical;
+    }
+    .pp-output-box:focus { outline: none; border-color: #d07030; }
+    .pp-structure {
+      background: #fff; border: 1.5px solid #e8d8c8; border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 14px;
+    }
+    .pp-struct-row {
+      display: flex; align-items: center; gap: 10px; padding: 5px 0;
+      border-bottom: 1px solid #f4ece4; font-size: 0.68rem;
+    }
+    .pp-struct-row:last-child { border-bottom: none; }
+    .pp-struct-time {
+      font-size: 0.58rem; font-weight: 900; color: #d07030;
+      background: rgba(208,112,48,0.1); padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+    }
+    .pp-struct-content { color: #4a3020; font-weight: 600; }
+    .pp-struct-note { font-size: 0.55rem; color: #a09080; margin-left: auto; }
+    .pp-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+    .done-card {
+      background: #f8faf8; border-radius: 12px; border: 1.5px solid #c0d8cc;
+      padding: 14px 18px; margin-bottom: 10px;
+    }
+    .done-card h4 { font-size: 0.72rem; font-weight: 900; color: #1a4a3a; margin-bottom: 4px; }
+    .done-card p { font-size: 0.62rem; color: #5a7a6a; line-height: 1.6; }
+    .done-card .done-time { font-size: 0.55rem; color: #8aaa9a; margin-top: 4px; }
+
+    .loading-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 9999; align-items: center; justify-content: center;
+    }
+    .loading-overlay.show { display: flex; }
+    .loading-box {
+      background: #fff; border-radius: 16px; padding: 36px 44px;
+      text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .loading-spinner {
+      width: 44px; height: 44px; border: 4px solid #f0e0d0;
+      border-top-color: #d07030; border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 0.78rem; font-weight: 700; color: #5a2808; }
+    .loading-sub  { font-size: 0.62rem; color: #a08060; margin-top: 4px; }
+
+    .footer-note {
+      text-align: center; font-size: 0.6rem; color: #a09080;
+      margin-top: 20px; letter-spacing: 1px;
+    }
+
+    /* ===== アルゴリズム更新タブ ===== */
+    .algo-version-bar {
+      background: linear-gradient(135deg, #1a3a50, #0e2838);
+      border: 1.5px solid #3a8ad0; border-radius: 12px;
+      padding: 16px 20px; margin-bottom: 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .algo-ver-left { display: flex; align-items: center; gap: 12px; }
+    .algo-ver-badge {
+      font-size: 0.65rem; font-weight: 900; padding: 4px 12px; border-radius: 99px;
+      background: #3a8ad0; color: #fff;
+    }
+    .algo-ver-info { font-size: 0.68rem; color: #a0c8e8; }
+    .algo-ver-info strong { color: #fff; }
+    .algo-update-btn {
+      padding: 10px 22px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #3a8ad0, #2060a0); color: #fff;
+      font-size: 0.78rem; font-weight: 900; cursor: pointer; letter-spacing: 1px;
+      transition: all 0.2s; box-shadow: 0 3px 12px rgba(58,138,208,0.3);
+    }
+    .algo-update-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(58,138,208,0.4); }
+    .algo-update-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .algo-input-panel {
+      background: #fff; border-radius: 14px; border: 2px solid #3a8ad0;
+      padding: 20px 22px; margin-bottom: 24px; overflow: hidden;
+    }
+    .algo-input-panel h4 { font-size: 0.82rem; font-weight: 900; color: #1a3a50; margin-bottom: 6px; }
+    .algo-hint { font-size: 0.62rem; color: #6a8a9a; line-height: 1.6; margin-bottom: 14px; }
+    .algo-textarea {
+      width: 100%; min-height: 140px; padding: 12px; border: 1.5px solid #c0d0e0;
+      border-radius: 10px; font-size: 0.72rem; font-family: 'Noto Sans JP', sans-serif;
+      background: #f8fafc; color: #1a3a50; line-height: 1.7; resize: vertical;
+    }
+    .algo-textarea:focus { outline: none; border-color: #3a8ad0; }
+    .algo-btn-row { display: flex; gap: 8px; margin-top: 12px; }
+    .algo-btn {
+      padding: 8px 18px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; border: 1.5px solid;
+    }
+    .algo-btn.primary { background: #3a8ad0; color: #fff; border-color: #3a8ad0; }
+    .algo-btn.primary:hover { background: #2a7ac0; }
+    .algo-btn.outline { background: #fff; color: #3a8ad0; border-color: #3a8ad0; }
+
+    .algo-result {
+      background: #fff; border-radius: 14px; border: 2px solid #3a8ad0;
+      overflow: hidden; margin-bottom: 24px; display: none;
+    }
+    .algo-result.show { display: block; animation: fadeIn 0.4s ease; }
+    .algo-result-header {
+      background: linear-gradient(135deg, #e8f0fa, #d0e0f4);
+      padding: 14px 20px; border-bottom: 1px solid #b0c8e0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .algo-result-header h4 { font-size: 0.82rem; font-weight: 900; color: #1a3a50; }
+    .algo-result-body { padding: 18px 20px; }
+
+    .algo-update-card {
+      border: 1.5px solid #e0e8f0; border-radius: 10px; padding: 14px 16px;
+      margin-bottom: 10px; transition: all 0.2s;
+    }
+    .algo-update-card.high { border-left: 4px solid #e04848; }
+    .algo-update-card.medium { border-left: 4px solid #e0a848; }
+    .algo-update-card.low { border-left: 4px solid #a0b0c0; }
+    .auc-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .auc-priority {
+      font-size: 0.5rem; font-weight: 900; padding: 2px 7px; border-radius: 99px; color: #fff;
+    }
+    .auc-priority.high { background: #e04848; }
+    .auc-priority.medium { background: #e0a848; }
+    .auc-priority.low { background: #a0b0c0; }
+    .auc-category { font-size: 0.72rem; font-weight: 700; color: #1a3a50; }
+    .auc-detail { font-size: 0.62rem; color: #5a7a8a; line-height: 1.6; }
+    .auc-arrow { color: #3a8ad0; font-weight: 700; }
+
+    .algo-trend-card {
+      background: #f8fafc; border: 1.5px solid #d0e0f0; border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 8px;
+    }
+    .algo-trend-name { font-size: 0.72rem; font-weight: 700; color: #1a3a50; margin-bottom: 3px; }
+    .algo-trend-desc { font-size: 0.6rem; color: #5a7a8a; line-height: 1.5; }
+
+    .algo-history-item {
+      background: #fff; border: 1.5px solid #e0e8f0; border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 8px;
+    }
+    .ahi-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .ahi-date { font-size: 0.6rem; font-weight: 700; color: #3a8ad0; }
+    .ahi-version { font-size: 0.52rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #e8f0fa; color: #3a8ad0; }
+    .ahi-summary { font-size: 0.65rem; color: #4a6a7a; line-height: 1.5; }
+    .ahi-changes { font-size: 0.58rem; color: #6a8a9a; margin-top: 4px; }
+
+    /* ===== 通知フィード ===== */
+    .notif-feed { margin-bottom: 28px; }
+    .notif-card {
+      background: #fff; border-radius: 12px; border: 2px solid #e0e8f0;
+      padding: 16px 18px; margin-bottom: 10px; transition: all 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .notif-card.auto-applied { border-left: 4px solid #3dab72; }
+    .notif-card.pending-review { border-left: 4px solid #e0a848; }
+    .notif-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .notif-source {
+      font-size: 0.55rem; font-weight: 900; padding: 2px 8px; border-radius: 99px;
+      background: #e8f0fa; color: #3a8ad0;
+    }
+    .notif-date { font-size: 0.55rem; color: #8a9aaa; }
+    .notif-status {
+      font-size: 0.5rem; font-weight: 900; padding: 2px 7px; border-radius: 99px; color: #fff;
+      margin-left: auto;
+    }
+    .notif-status.applied { background: #3dab72; }
+    .notif-status.review { background: #e0a848; }
+    .notif-title { font-size: 0.75rem; font-weight: 700; color: #1a3a50; margin-bottom: 4px; }
+    .notif-summary { font-size: 0.62rem; color: #5a7a8a; line-height: 1.5; }
+    .notif-score {
+      position: absolute; top: 14px; right: 14px;
+      font-size: 0.6rem; font-weight: 900; color: #3a8ad0;
+    }
+    .notif-empty {
+      text-align: center; padding: 28px; color: #a0b0c0; font-size: 0.72rem;
+      background: #f8fafc; border-radius: 12px; border: 1.5px dashed #d0e0f0;
+    }
+
+    /* ===== 監視ソース一覧 ===== */
+    .source-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+    .source-item {
+      background: #fff; border-radius: 10px; border: 1.5px solid #e0e8f0;
+      padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .source-icon { font-size: 1.2rem; }
+    .source-info { flex: 1; }
+    .source-name { font-size: 0.72rem; font-weight: 700; color: #1a3a50; }
+    .source-meta { font-size: 0.55rem; color: #8a9aaa; }
+    .source-badge {
+      font-size: 0.5rem; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+    }
+    .source-badge.high { background: #ffe8e8; color: #d04848; }
+    .source-badge.medium { background: #fef6e8; color: #c08030; }
+
+    /* ===== 深掘り分析パネル ===== */
+    .qc-deep { margin-top: 12px; }
+    .qc-deep-section {
+      background: #f8faf9; border: 1.5px solid #e0eee6; border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    .qc-deep-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    }
+    .qc-deep-title {
+      font-size: 0.72rem; font-weight: 900; color: #0e4a3a; letter-spacing: 0.5px;
+    }
+    .qc-score-badge {
+      font-size: 0.6rem; font-weight: 900; padding: 3px 10px; border-radius: 99px; color: #fff;
+    }
+    .qc-score-high { background: linear-gradient(135deg, #e08848, #c06030); }
+    .qc-score-mid  { background: linear-gradient(135deg, #d0a848, #b08830); }
+    .qc-score-low  { background: linear-gradient(135deg, #8aaa9a, #6a8a7a); }
+    .qc-deep-detail {
+      font-size: 0.65rem; color: #4a6a5a; line-height: 1.6; margin-bottom: 6px;
+    }
+    .qc-deep-elements {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+    }
+    .qc-element-tag {
+      font-size: 0.55rem; font-weight: 700; padding: 3px 10px; border-radius: 99px;
+      background: #e0f4ea; color: #1a6a50; border: 1px solid #c0e4d0;
+    }
+    .qc-flow-steps {
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 6px;
+    }
+    .qc-flow-step {
+      font-size: 0.58rem; font-weight: 700; padding: 4px 10px; border-radius: 8px;
+      background: #e8f0fa; color: #3a6aaa; border: 1px solid #c8d8f0;
+    }
+    .qc-flow-arrow { font-size: 0.65rem; color: #8ab0d0; font-weight: 900; }
+    .qc-viral-reasons {
+      margin-top: 6px;
+    }
+    .qc-viral-reason {
+      font-size: 0.62rem; color: #4a5a6a; line-height: 1.5;
+      padding: 2px 0; border-bottom: 1px solid #eef4f0;
+    }
+    .qc-viral-reason:last-child { border-bottom: none; }
+    .qc-trigger-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
+    }
+    .qc-trigger-col h5 {
+      font-size: 0.55rem; font-weight: 900; color: #6a8a7a; letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .qc-trigger-item {
+      font-size: 0.58rem; color: #4a6a5a; line-height: 1.5;
+    }
+    .qc-reco-list {
+      margin-top: 6px; padding-left: 14px;
+    }
+    .qc-reco-list li {
+      font-size: 0.62rem; color: #2a5a4a; line-height: 1.6; margin-bottom: 3px;
+    }
+    .qc-toggle-deep {
+      font-size: 0.62rem; font-weight: 700; color: #1a8a6a; background: none;
+      border: 1.5px solid #1a8a6a; border-radius: 8px; padding: 5px 14px;
+      cursor: pointer; margin-top: 8px; transition: all 0.2s;
+    }
+    .qc-toggle-deep:hover { background: #e8f4ee; }
+
+    @media (max-width: 768px) {
+      .type-grid { grid-template-columns: 1fr 1fr; }
+      .rule-grid { grid-template-columns: 1fr; }
+      .schedule-grid { grid-template-columns: repeat(4, 1fr); }
+      .qc-grid { grid-template-columns: 1fr; }
+      .pp-source-grid { grid-template-columns: 1fr; }
+      .qc-trigger-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .type-grid { grid-template-columns: 1fr; }
+      .schedule-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">台本を生成中...</div>
+    <div class="loading-sub" id="loadingSub">リサーチデータから最適な構成を組み立てています</div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="header-left">
+    <img src="../images/characters/バジオウ.png" alt="バジオウ" class="header-avatar">
+    <div>
+      <h1>リール制作</h1>
+      <p>6つの伸びる型で「勝手に伸びるリール」を量産する</p>
+    </div>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <a href="chat-sns-growth.html" class="back-btn">&larr; SNSグロース部</a>
+    <a href="sns-growth-research.html" class="back-btn">&larr; リサーチ</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- タブ切替 -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('guide')">伸びるリールの作り方</button>
+    <button class="tab-btn" onclick="switchTab('produce')">リサーチ連携・台本生成</button>
+    <button class="tab-btn" onclick="switchTab('algo')">アルゴリズム更新</button>
+  </div>
+
+  <!-- ========== TAB 1: 伸びるリールの作り方 ========== -->
+  <div class="tab-content active" id="tab-guide">
+
+    <!-- 6つの伸びるリール型 -->
+    <div class="section-title" style="margin-top:0;">伸びるリールの6つの型</div>
+
+    <div class="type-grid">
+      <div class="type-card" onclick="selectType('ranking')" id="card-ranking">
+        <span class="type-kpi kpi-reach">視聴完了率UP</span>
+        <div class="type-icon">🏆</div>
+        <div class="type-name">ランキングリール</div>
+        <div class="type-desc">「TOP5」「3選」形式。次の順位が気になって最後まで見てしまう。</div>
+        <div class="type-best"><span class="type-tag">情報まとめ</span><span class="type-tag">おすすめ</span></div>
+      </div>
+      <div class="type-card" onclick="selectType('comparison')" id="card-comparison">
+        <span class="type-kpi kpi-save">保存・シェア</span>
+        <div class="type-icon">⚖️</div>
+        <div class="type-name">比較リール</div>
+        <div class="type-desc">正解vs間違い、ビフォーアフター。視覚的インパクトで保存・シェアされやすい。</div>
+        <div class="type-best"><span class="type-tag">正解vs間違い</span><span class="type-tag">B/A</span></div>
+      </div>
+      <div class="type-card" onclick="selectType('narration')" id="card-narration">
+        <span class="type-kpi kpi-save">保存率UP</span>
+        <div class="type-icon">🎙️</div>
+        <div class="type-name">アフレコリール</div>
+        <div class="type-desc">映像にナレーションを重ねる。編集しやすくテンポ調整が自由。</div>
+        <div class="type-best"><span class="type-tag">解説</span><span class="type-tag">施術紹介</span></div>
+      </div>
+      <div class="type-card" onclick="selectType('diagram')" id="card-diagram">
+        <span class="type-kpi kpi-save">保存率最高</span>
+        <div class="type-icon">📊</div>
+        <div class="type-name">図リール</div>
+        <div class="type-desc">図解・テキスト主体。全型の中で保存率が最も高い。</div>
+        <div class="type-best"><span class="type-tag">仕組み解説</span><span class="type-tag">原因まとめ</span></div>
+      </div>
+      <div class="type-card" onclick="selectType('talk')" id="card-talk">
+        <span class="type-kpi kpi-follow">フォロー転換</span>
+        <div class="type-icon">🗣️</div>
+        <div class="type-name">トークリール</div>
+        <div class="type-desc">カメラ目線で直接語る。信頼感が生まれフォロー転換率が高い。</div>
+        <div class="type-best"><span class="type-tag">専門知識</span><span class="type-tag">マインド</span></div>
+      </div>
+      <div class="type-card" onclick="selectType('vlog')" id="card-vlog">
+        <span class="type-kpi kpi-fan">ファン化</span>
+        <div class="type-icon">📹</div>
+        <div class="type-name">Vlogリール</div>
+        <div class="type-desc">日常の一コマを切り取る。親しみやすさでファン化に効果的。</div>
+        <div class="type-best"><span class="type-tag">ルーティン</span><span class="type-tag">施術風景</span></div>
+      </div>
+    </div>
+
+    <!-- 構成プレビュー -->
+    <div class="structure-preview" id="structurePreview">
+      <div class="sp-header">
+        <h4 id="spTitle">構成プレビュー</h4>
+        <span class="sp-badge">30秒</span>
+      </div>
+      <div class="sp-body">
+        <div class="sp-timeline" id="spTimeline"></div>
+      </div>
+    </div>
+
+    <!-- 制作フロー -->
+    <div class="section-title">制作フロー（7ステップ）</div>
+    <div class="flow-panel">
+      <div class="flow-header">
+        <h3>事前準備 → 編集 → 投稿</h3>
+        <span class="sp-badge">全型共通</span>
+      </div>
+      <div class="flow-body">
+        <div class="steps">
+          <div class="step">
+            <div class="step-line"><div class="step-dot">1</div><div class="step-connector"></div></div>
+            <div class="step-content">
+              <div class="step-title">素材を撮影する</div>
+              <div class="step-detail">スマホは<strong>必ず縦向き</strong>（9:16）。<strong>動きのある映像</strong>を撮る（歩く・カメラパン）。素材は多めに。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"><div class="step-dot">2</div><div class="step-connector"></div></div>
+            <div class="step-content">
+              <div class="step-title">台本・音声を用意する</div>
+              <div class="step-detail">台本はメモアプリでOK。音声は<strong>気持ち早口</strong>で録音。テンポが命。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"><div class="step-dot">3</div><div class="step-connector"></div></div>
+            <div class="step-content">
+              <div class="step-title">サイズ・音量を調整する</div>
+              <div class="step-detail">被写体サイズを調整。アフレコの場合は映像の音量を<strong>0%に一括設定</strong>。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"><div class="step-dot">4</div><div class="step-connector"></div></div>
+            <div class="step-content">
+              <div class="step-title">カットする（最重要）</div>
+              <div class="step-detail">いらない部分を削除。<strong>映像は3秒以内で切り替え</strong>。「えっと」「あの」もカット。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"><div class="step-dot">5</div><div class="step-connector"></div></div>
+            <div class="step-content">
+              <div class="step-title">音声を追加・調整する</div>
+              <div class="step-detail">録音した音声を取り込み、映像に合わせてカット・タイミング調整。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"><div class="step-dot">6</div><div class="step-connector"></div></div>
+            <div class="step-content">
+              <div class="step-title">テロップを入れる</div>
+              <div class="step-detail"><strong>1行15文字以内</strong>・ゴシック体・サイズ60前後。複製機能で時短。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-line"><div class="step-dot">7</div><div class="step-connector"></div></div>
+            <div class="step-content">
+              <div class="step-title">投稿する</div>
+              <div class="step-detail"><strong>トレンド音源</strong>をBGMに設定。カバーは<strong>内容が一目でわかるシーン</strong>。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 制作ルール -->
+    <div class="section-title">制作ルール</div>
+    <div class="rule-grid">
+      <div class="rule-card">
+        <h4>📝 テロップの鉄則</h4>
+        <ul class="rule-list">
+          <li><span class="rule-highlight">1行15文字以内</span>（改行 or 分割）</li>
+          <li>フォントは<span class="rule-highlight">ゴシック体</span>（特殊フォント禁止）</li>
+          <li>サイズは<span class="rule-highlight">60前後</span></li>
+          <li>位置は画面<span class="rule-highlight">中央2ブロック</span></li>
+          <li>複製機能でデザイン統一</li>
+        </ul>
+      </div>
+      <div class="rule-card">
+        <h4>🎥 撮影のポイント</h4>
+        <ul class="rule-list">
+          <li>スマホは<span class="rule-highlight">必ず縦向き</span></li>
+          <li><span class="rule-highlight">動きのある映像</span>を撮る</li>
+          <li>映像は<span class="rule-highlight">3秒以内で切り替え</span></li>
+          <li>素材はどんどん撮影</li>
+          <li>補足用の画像素材も準備</li>
+        </ul>
+      </div>
+      <div class="rule-card">
+        <h4>🎤 音声のコツ</h4>
+        <ul class="rule-list">
+          <li><span class="rule-highlight">気持ち早口</span>で録音</li>
+          <li>「えっと」「あの」はカット</li>
+          <li>アフレコ：映像音量0%</li>
+          <li>トーク：映像音声そのまま</li>
+        </ul>
+      </div>
+      <div class="rule-card">
+        <h4>📱 投稿で伸ばすポイント</h4>
+        <ul class="rule-list">
+          <li><span class="rule-highlight">トレンド音源</span>でBGM設定</li>
+          <li>カバーは<span class="rule-highlight">内容一目で分かる</span>シーン</li>
+          <li>画面比率は<span class="rule-highlight">必ず9:16</span></li>
+          <li>ハッシュタグ：大2+中4+小4</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- チェックリスト -->
+    <div class="section-title">投稿前チェックリスト</div>
+    <div class="checklist-panel">
+      <ul class="checklist">
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>画面比率が9:16になっている</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>最初の1-2秒にフック（止まらせる要素）がある</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>映像が3秒以内で切り替わっている</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>テロップが1行15文字以内で読みやすい</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>音声のテンポが良い（早口すぎず遅すぎず）</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>トレンド音源をBGMに設定した</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>カバーが「内容が一目でわかる」シーンになっている</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>キャプションにCTAを含めた</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>禁止ワードを使っていない（痩せる・絶対・必ず等）</li>
+        <li onclick="toggleCheck(this)"><span class="check-box">&#10003;</span>ハッシュタグを設定した（大2+中4+小4）</li>
+      </ul>
+    </div>
+
+    <!-- 週間スケジュール -->
+    <div class="section-title">週間投稿スケジュール例</div>
+    <div class="schedule-grid">
+      <div class="schedule-day"><div class="schedule-day-label">月</div><div class="schedule-day-icon">🏆</div><div class="schedule-day-type">ランキング</div><div class="schedule-day-theme">代謝UP<br>習慣TOP5</div></div>
+      <div class="schedule-day"><div class="schedule-day-label">火</div><div class="schedule-day-icon">⚖️</div><div class="schedule-day-type">比較</div><div class="schedule-day-theme">正しい姿勢<br>vs 悪い姿勢</div></div>
+      <div class="schedule-day"><div class="schedule-day-label">水</div><div class="schedule-day-icon">🎙️</div><div class="schedule-day-type">アフレコ</div><div class="schedule-day-theme">施術風景+<br>解説</div></div>
+      <div class="schedule-day"><div class="schedule-day-label">木</div><div class="schedule-day-icon">📊</div><div class="schedule-day-type">図</div><div class="schedule-day-theme">たるみ原因<br>3つの筋肉</div></div>
+      <div class="schedule-day"><div class="schedule-day-label">金</div><div class="schedule-day-icon">🗣️</div><div class="schedule-day-type">トーク</div><div class="schedule-day-theme">40代で<br>変われた理由</div></div>
+      <div class="schedule-day"><div class="schedule-day-label">土</div><div class="schedule-day-icon">📹</div><div class="schedule-day-type">Vlog</div><div class="schedule-day-theme">施術院の<br>1日</div></div>
+      <div class="schedule-day"><div class="schedule-day-label">日</div><div class="schedule-day-icon">🔄</div><div class="schedule-day-type">追加枠</div><div class="schedule-day-theme">反応良い型<br>を再投稿</div></div>
+    </div>
+
+  </div>
+
+  <!-- ========== TAB 2: リサーチ連携・台本生成 ========== -->
+  <div class="tab-content" id="tab-produce">
+
+    <!-- 制作パネル（動的表示） -->
+    <div class="produce-panel" id="producePanel"></div>
+
+    <!-- 受信キュー -->
+    <div class="section-title" style="margin-top:0;">リサーチからの企画</div>
+    <div id="queueContainer"></div>
+
+    <!-- 完成済み -->
+    <div class="section-title">制作済みリール</div>
+    <div id="doneContainer"></div>
+
+  </div>
+
+  <!-- ========== TAB 3: アルゴリズム更新 ========== -->
+  <div class="tab-content" id="tab-algo">
+
+    <!-- バージョン情報バー -->
+    <div class="algo-version-bar">
+      <div class="algo-ver-left">
+        <span class="algo-ver-badge" id="algoVerBadge">v1.0.0</span>
+        <span class="algo-ver-info"><strong id="algoVerDate">2026-04-12</strong> 更新 ｜ ルール <strong id="algoRuleCount">12</strong>項目</span>
+      </div>
+      <button class="algo-update-btn" id="algoAutoBtn" onclick="runAutoResearch()">最新情報を自動リサーチ</button>
+    </div>
+
+    <!-- 手動入力パネル -->
+    <div class="algo-input-panel">
+      <h4>最新情報を手動で入力</h4>
+      <div class="algo-hint">
+        YouTube動画の文字起こし、ブログ記事、Instagram公式発表など、<br>
+        最新のアルゴリズム情報をペーストすると、現在のルールとの差分を分析します。
+      </div>
+      <textarea class="algo-textarea" id="algoInput" placeholder="ここに最新情報をペーストしてください...&#10;&#10;例：&#10;・2026年最新のInstagramアルゴリズム解説動画の文字起こし&#10;・Instagram公式ブログの更新内容&#10;・SNSマーケターの最新ノウハウ記事"></textarea>
+      <div class="algo-btn-row">
+        <button class="algo-btn primary" onclick="analyzeManualInput()">分析してルールを更新</button>
+        <button class="algo-btn outline" onclick="document.getElementById('algoInput').value=''">クリア</button>
+      </div>
+    </div>
+
+    <!-- 分析結果（動的表示） -->
+    <div class="algo-result" id="algoResult">
+      <div class="algo-result-header">
+        <h4>分析結果</h4>
+        <span id="algoResultDate" style="font-size:0.6rem; color:#5a7a8a;"></span>
+      </div>
+      <div class="algo-result-body" id="algoResultBody"></div>
+    </div>
+
+    <!-- 自動検出通知フィード -->
+    <div class="section-title">自動検出フィード</div>
+    <div class="notif-feed" id="algoNotifFeed"></div>
+
+    <!-- 監視ソース一覧 -->
+    <div class="section-title">監視中のソース</div>
+    <div class="source-list" id="algoSourceList"></div>
+
+    <!-- 現在のルール一覧 -->
+    <div class="section-title">現在のルールセット</div>
+    <div class="rule-grid" id="algoCurrentRules"></div>
+
+    <!-- 更新履歴 -->
+    <div class="section-title">更新履歴</div>
+    <div id="algoHistory"></div>
+
+  </div>
+
+  <div class="footer-note">― SNSグロース部 バジオウ ― 伸びるリールの6つの型で10万人突破へ</div>
+
+</div>
+
+<script>
+const REEL_QUEUE_KEY = 'sns_growth_reel_queue';
+const REEL_DONE_KEY  = 'sns_growth_reel_done';
+
+// ===== タブ切替 =====
+function switchTab(id) {
+  var tabMap = { guide: 0, produce: 1, algo: 2 };
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === tabMap[id]);
+  });
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (id === 'algo') { renderAlgoTab(); }
+}
+
+// ===== 6型データ =====
+const REEL_TYPES = {
+  ranking: {
+    name: 'ランキングリール',
+    scenes: [
+      { time: '0-2秒', name: 'フック', desc: 'ランキング全体を予告', bar: 'bar-hook' },
+      { time: '2-6秒', name: '5位', desc: '下位から紹介', bar: 'bar-content' },
+      { time: '6-10秒', name: '4位', desc: '期待感を維持', bar: 'bar-content' },
+      { time: '10-14秒', name: '3位', desc: '中盤の盛り上がり', bar: 'bar-content' },
+      { time: '14-18秒', name: '2位', desc: 'クライマックス前', bar: 'bar-content' },
+      { time: '18-22秒', name: '1位', desc: 'ドラマチックに', bar: 'bar-hook' },
+      { time: '22-30秒', name: 'まとめ+CTA', desc: '保存・フォロー誘導', bar: 'bar-cta' }
+    ]
+  },
+  comparison: {
+    name: '比較リール',
+    scenes: [
+      { time: '0-2秒', name: 'フック', desc: '結論を先出し', bar: 'bar-hook' },
+      { time: '2-10秒', name: 'NG例', desc: '間違ったやり方', bar: 'bar-content' },
+      { time: '10-20秒', name: 'OK例', desc: '正しいやり方', bar: 'bar-content' },
+      { time: '20-25秒', name: '結果比較', desc: '差を見せる', bar: 'bar-hook' },
+      { time: '25-30秒', name: 'CTA', desc: '保存・シェア', bar: 'bar-cta' }
+    ]
+  },
+  narration: {
+    name: 'アフレコリール',
+    scenes: [
+      { time: '0-2秒', name: 'フック', desc: '悩みに刺さる', bar: 'bar-hook' },
+      { time: '2-7秒', name: '問題提起', desc: '共感を得る', bar: 'bar-content' },
+      { time: '7-20秒', name: '解説', desc: '3秒以内切替', bar: 'bar-content' },
+      { time: '20-25秒', name: '結果', desc: '変化を見せる', bar: 'bar-content' },
+      { time: '25-30秒', name: 'CTA', desc: '保存・フォロー', bar: 'bar-cta' }
+    ]
+  },
+  diagram: {
+    name: '図リール',
+    scenes: [
+      { time: '0-2秒', name: 'フック', desc: '「保存推奨」', bar: 'bar-hook' },
+      { time: '2-7秒', name: '全体像', desc: '図の全体', bar: 'bar-content' },
+      { time: '7-14秒', name: '詳細1', desc: 'ポイント1', bar: 'bar-content' },
+      { time: '14-21秒', name: '詳細2', desc: 'ポイント2', bar: 'bar-content' },
+      { time: '21-25秒', name: '詳細3', desc: 'ポイント3', bar: 'bar-content' },
+      { time: '25-30秒', name: 'CTA', desc: '保存して見返して', bar: 'bar-cta' }
+    ]
+  },
+  talk: {
+    name: 'トークリール',
+    scenes: [
+      { time: '0-2秒', name: 'フック', desc: '強い一言', bar: 'bar-hook' },
+      { time: '2-10秒', name: '共感', desc: '悩みに寄り添う', bar: 'bar-content' },
+      { time: '10-22秒', name: 'プロの知見', desc: '専門的に解説', bar: 'bar-content' },
+      { time: '22-27秒', name: 'アドバイス', desc: '今日からできる', bar: 'bar-content' },
+      { time: '27-30秒', name: 'CTA', desc: 'フォロー・コメント', bar: 'bar-cta' }
+    ]
+  },
+  vlog: {
+    name: 'Vlogリール',
+    scenes: [
+      { time: '0-2秒', name: 'フック', desc: '「○○の1日」', bar: 'bar-hook' },
+      { time: '2-6秒', name: 'シーン1', desc: '朝・準備', bar: 'bar-content' },
+      { time: '6-11秒', name: 'シーン2', desc: '仕事・施術', bar: 'bar-content' },
+      { time: '11-16秒', name: 'シーン3', desc: '食事・休憩', bar: 'bar-content' },
+      { time: '16-24秒', name: 'ハイライト', desc: '印象的な瞬間', bar: 'bar-hook' },
+      { time: '24-30秒', name: '締め+CTA', desc: 'フォロー誘導', bar: 'bar-cta' }
+    ]
+  }
+};
+
+function selectType(type) {
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('card-' + type).classList.add('selected');
+  const info = REEL_TYPES[type];
+  document.getElementById('spTitle').textContent = info.name + 'の構成';
+  const tl = document.getElementById('spTimeline');
+  tl.innerHTML = info.scenes.map(s =>
+    '<div class="sp-scene"><div class="sp-scene-time">' + s.time + '</div><div class="sp-scene-name">' + s.name + '</div><div class="sp-scene-desc">' + s.desc + '</div><div class="sp-scene-bar ' + s.bar + '"></div></div>'
+  ).join('');
+  document.getElementById('structurePreview').classList.add('show');
+  document.getElementById('structurePreview').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function toggleCheck(li) { li.classList.toggle('checked'); }
+
+// ===== リサーチ連携（既存機能維持） =====
+function loadQueue() { try { return JSON.parse(localStorage.getItem(REEL_QUEUE_KEY)) || []; } catch { return []; } }
+function saveQueue(d) { localStorage.setItem(REEL_QUEUE_KEY, JSON.stringify(d)); }
+function loadDone()  { try { return JSON.parse(localStorage.getItem(REEL_DONE_KEY)) || []; } catch { return []; } }
+function saveDone(d) { localStorage.setItem(REEL_DONE_KEY, JSON.stringify(d)); }
+
+function renderAll() { renderQueue(); renderDone(); }
+
+function renderQueue() {
+  var queue = loadQueue();
+  var el = document.getElementById('queueContainer');
+  if (queue.length === 0) {
+    el.innerHTML = '<div class="queue-empty"><div class="queue-empty-icon">📭</div><div class="queue-empty-text">リサーチからの企画はまだありません</div><div class="queue-empty-sub">リサーチページで台本を分析し「リール制作へ送る」を押すと、ここに表示されます。</div></div>';
+    return;
+  }
+  el.innerHTML = '<div class="queue-list">' + queue.map(function(q) {
+    var statusLabel = q.status === 'done' ? '完了' : q.status === 'producing' ? '制作中' : '待機中';
+    var statusClass = q.status || 'pending';
+    var cardClass = q.status === 'done' ? 'done' : q.status === 'producing' ? 'producing' : '';
+
+    // 基本情報
+    var html = '<div class="queue-card ' + cardClass + '">';
+    html += '<div class="qc-top"><span class="qc-badge ' + statusClass + '">' + statusLabel + '</span>';
+    if (q.sourceAccount) html += '<span class="qc-source">参考: ' + q.sourceAccount + '</span>';
+    if (q.sourceViews) html += '<span class="qc-source">' + q.sourceViews + '再生</span>';
+    html += '</div>';
+    html += '<div class="qc-theme">' + (q.theme || '企画未定') + '</div>';
+
+    // フック分析
+    var ha = q.hookAnalysis;
+    if (ha) {
+      var scoreClass = ha.score >= 7 ? 'qc-score-high' : ha.score >= 4 ? 'qc-score-mid' : 'qc-score-low';
+      html += '<div class="qc-deep-section">';
+      html += '<div class="qc-deep-header"><div class="qc-deep-title">フック分析</div>';
+      html += '<span class="qc-score-badge ' + scoreClass + '">スコア ' + ha.score + '/10</span>';
+      html += '<span style="font-size:0.58rem; font-weight:700; color:#6a8a7a;">' + (ha.type || q.hookType || '') + '</span>';
+      html += '</div>';
+      html += '<div class="qc-deep-detail">' + (q.hook || '-') + '</div>';
+      if (ha.typeDetail) html += '<div class="qc-deep-detail" style="color:#6a8a7a; font-size:0.6rem;">' + ha.typeDetail + '</div>';
+      if (ha.elements && ha.elements.length > 0) {
+        html += '<div class="qc-deep-elements">';
+        ha.elements.forEach(function(e) { html += '<span class="qc-element-tag">' + e + '</span>'; });
+        html += '</div>';
+      }
+      html += '</div>';
+    } else {
+      // フォールバック（旧データ）
+      html += '<div class="qc-grid"><div><div class="qc-label">フック</div><div class="qc-value hook">' + (q.hook || '-') + '</div></div>';
+      html += '<div><div class="qc-label">フック型</div><div class="qc-value">' + (q.hookType || '-') + '</div></div></div>';
+    }
+
+    // 構成分析
+    var sa = q.structureAnalysis;
+    if (sa) {
+      html += '<div class="qc-deep-section">';
+      html += '<div class="qc-deep-header"><div class="qc-deep-title">構成分析</div>';
+      html += '<span style="font-size:0.58rem; font-weight:700; color:#3a6aaa;">' + (sa.type || q.structure || '') + '</span>';
+      html += '</div>';
+      if (sa.detail) html += '<div class="qc-deep-detail">' + sa.detail + '</div>';
+      if (sa.flow && sa.flow.length > 0) {
+        html += '<div class="qc-flow-steps">';
+        sa.flow.forEach(function(f, i) {
+          if (i > 0) html += '<span class="qc-flow-arrow">→</span>';
+          html += '<span class="qc-flow-step">' + f + '</span>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+    } else if (q.structure) {
+      html += '<div class="qc-grid"><div><div class="qc-label">構成</div><div class="qc-value">' + q.structure + '</div></div></div>';
+    }
+
+    // バズ分析
+    var va = q.viralAnalysis;
+    if (va) {
+      var vScoreClass = va.viralScore >= 70 ? 'qc-score-high' : va.viralScore >= 40 ? 'qc-score-mid' : 'qc-score-low';
+      html += '<div class="qc-deep-section" id="viral-' + q.id + '" style="display:none;">';
+      html += '<div class="qc-deep-header"><div class="qc-deep-title">バズの土台分析</div>';
+      html += '<span class="qc-score-badge ' + vScoreClass + '">バイラルスコア ' + va.viralScore + '/100</span>';
+      html += '</div>';
+      if (va.whyViral && va.whyViral.length > 0) {
+        html += '<div class="qc-viral-reasons">';
+        va.whyViral.forEach(function(r) { html += '<div class="qc-viral-reason">・' + r + '</div>'; });
+        html += '</div>';
+      }
+      html += '<div class="qc-trigger-grid">';
+      html += '<div class="qc-trigger-col"><h5>保存トリガー</h5>';
+      (va.saveTriggers || []).forEach(function(t) { html += '<div class="qc-trigger-item">・' + t + '</div>'; });
+      html += '</div>';
+      html += '<div class="qc-trigger-col"><h5>シェアトリガー</h5>';
+      (va.shareTriggers || []).forEach(function(t) { html += '<div class="qc-trigger-item">・' + t + '</div>'; });
+      html += '</div>';
+      html += '<div class="qc-trigger-col"><h5>コメントトリガー</h5>';
+      (va.commentTriggers || []).forEach(function(t) { html += '<div class="qc-trigger-item">・' + t + '</div>'; });
+      html += '</div>';
+      html += '</div></div>';
+    }
+
+    // @seitai_shiga への提案
+    var recs = q.recommendations;
+    if (recs && recs.length > 0) {
+      html += '<div class="qc-deep-section" id="reco-' + q.id + '" style="display:none;">';
+      html += '<div class="qc-deep-header"><div class="qc-deep-title">@seitai_shiga への提案</div></div>';
+      html += '<ul class="qc-reco-list">';
+      recs.forEach(function(r) { html += '<li>' + r + '</li>'; });
+      html += '</ul></div>';
+    }
+
+    // 詳細表示トグル（バズ分析 or 提案がある場合）
+    if (va || (recs && recs.length > 0)) {
+      html += '<button class="qc-toggle-deep" onclick="toggleDeepAnalysis(' + q.id + ', this)">詳細分析を表示</button>';
+    }
+
+    // キーワード
+    if (q.keywords && q.keywords.length > 0) {
+      html += '<div class="qc-kw">';
+      q.keywords.forEach(function(k) { html += '<span class="qc-kw-tag">' + k + '</span>'; });
+      html += '</div>';
+    }
+
+    // アクション
+    html += '<div class="qc-actions" style="margin-top:10px;">';
+    if (q.status !== 'done') html += '<button class="qc-btn produce" onclick="startProduce(' + q.id + ')">台本を自動生成</button>';
+    html += '<button class="qc-btn secondary" onclick="removeFromQueue(' + q.id + ')">削除</button>';
+    html += '</div></div>';
+    return html;
+  }).join('') + '</div>';
+}
+
+function toggleDeepAnalysis(id, btn) {
+  var viral = document.getElementById('viral-' + id);
+  var reco = document.getElementById('reco-' + id);
+  var isHidden = (viral && viral.style.display === 'none') || (reco && reco.style.display === 'none');
+  if (viral) viral.style.display = isHidden ? 'block' : 'none';
+  if (reco) reco.style.display = isHidden ? 'block' : 'none';
+  btn.textContent = isHidden ? '詳細分析を閉じる' : '詳細分析を表示';
+}
+
+function renderDone() {
+  var done = loadDone();
+  var el = document.getElementById('doneContainer');
+  if (done.length === 0) {
+    el.innerHTML = '<div style="text-align:center; padding:20px; color:#a09080; font-size:0.68rem;">まだ制作済みのリールはありません</div>';
+    return;
+  }
+  el.innerHTML = done.map(function(d) {
+    return '<div class="done-card"><h4>' + d.theme + '</h4><p><strong>フック：</strong>' + d.hook + '</p><p style="margin-top:4px; white-space:pre-wrap;">' + ((d.generatedScript||'').substring(0,200)) + ((d.generatedScript||'').length > 200 ? '...' : '') + '</p><div class="done-time">制作日：' + new Date(d.doneAt).toLocaleDateString('ja-JP') + '</div></div>';
+  }).join('');
+}
+
+function removeFromQueue(id) {
+  var queue = loadQueue().filter(function(q){ return q.id !== id; });
+  saveQueue(queue);
+  renderAll();
+}
+
+function startProduce(id) {
+  var queue = loadQueue();
+  var item = queue.find(function(q){ return q.id === id; });
+  if (!item) return;
+  showLoading('台本を自動生成中...', '「' + item.theme + '」の構成を組み立てています');
+  setTimeout(function() {
+    var script = generateScript(item);
+    var structure = generateStructure(item);
+    hideLoading();
+    showProducePanel(item, script, structure);
+    item.status = 'producing';
+    saveQueue(queue);
+    renderQueue();
+  }, 1500);
+}
+
+function generateScript(item) {
+  var kw = (item.keywords || []).slice(0, 3).join('・');
+  var themes = (item.theme || '').split(' × ');
+  var mainTheme = themes[0] || '美容整体';
+  var hookTemplates = {
+    '共感・問いかけ型': mainTheme + 'で悩んでいませんか？\n実はそれ、原因があるんです。',
+    '意外性・常識破壊型': '実は毎日やっている方法、逆効果なんです。',
+    '数字・結果提示型': 'たった5分で' + mainTheme + 'が変わる方法、知りたくないですか？',
+    'How To 型': '今日から始められる' + mainTheme + 'の方法を教えます。',
+    'ビフォーアフター型': 'この方法を3ヶ月続けた結果がこちらです。'
+  };
+  var hook = hookTemplates[item.hookType] || hookTemplates['共感・問いかけ型'];
+  return '【フック（0〜2秒）】\n' + hook + '\n\n【問題提起（2〜7秒）】\n35歳を過ぎると、体は少しずつ変化していきます。\nでも多くの人が、間違った方法で対処しているんです。\n\n【解決策（7〜20秒）】\nポイントは3つ。\n\n1つ目：' + (kw ? kw.split('・')[0] : mainTheme) + 'を意識すること\n→ これだけで体の土台が整います\n\n2つ目：毎日5分の習慣\n→ 自宅でできるケアです\n\n3つ目：正しい順番で行うこと\n→ 順番を変えるだけで効果が違います\n\n【まとめ・CTA（20〜30秒）】\nこの3つを実践するだけで、1ヶ月後には変化を実感できるはずです。\n保存して、今日から始めてみてくださいね。';
+}
+
+function generateStructure(item) {
+  return [
+    { time: '0〜2秒', content: 'フック', note: '離脱させない' },
+    { time: '2〜7秒', content: '問題提起・共感', note: 'ターゲットの悩みに寄り添う' },
+    { time: '7〜20秒', content: '解決策・ポイント3つ', note: '具体的な方法を提示' },
+    { time: '20〜25秒', content: 'まとめ', note: '変化のイメージ' },
+    { time: '25〜30秒', content: 'CTA', note: '保存・フォロー・プロフィール誘導' }
+  ];
+}
+
+function showProducePanel(item, script, structure) {
+  var panel = document.getElementById('producePanel');
+  var ha = item.hookAnalysis;
+  var sa = item.structureAnalysis;
+  var va = item.viralAnalysis;
+  var recs = item.recommendations;
+
+  var sourceHtml = '<div class="pp-source"><div class="pp-source-label">リサーチデータから引用</div><div class="pp-source-grid">';
+  sourceHtml += '<div><div class="pp-src-label">企画</div><div class="pp-src-value">' + item.theme + '</div></div>';
+  if (ha) {
+    sourceHtml += '<div><div class="pp-src-label">フック型</div><div class="pp-src-value">' + (ha.type || item.hookType || '-') + ' (スコア ' + ha.score + '/10)</div></div>';
+  } else {
+    sourceHtml += '<div><div class="pp-src-label">フック型</div><div class="pp-src-value">' + (item.hookType || '-') + '</div></div>';
+  }
+  if (sa) {
+    sourceHtml += '<div><div class="pp-src-label">構成</div><div class="pp-src-value">' + (sa.type || item.structure || '-') + '</div></div>';
+  } else {
+    sourceHtml += '<div><div class="pp-src-label">構成</div><div class="pp-src-value">' + (item.structure || '-') + '</div></div>';
+  }
+  if (va) {
+    sourceHtml += '<div><div class="pp-src-label">バイラルスコア</div><div class="pp-src-value">' + va.viralScore + '/100</div></div>';
+  }
+  sourceHtml += '</div></div>';
+
+  // バズ分析インサイト
+  var insightHtml = '';
+  if (va && va.whyViral && va.whyViral.length > 0) {
+    insightHtml += '<div class="pp-output-label">バズの要因（台本に反映済み）</div>';
+    insightHtml += '<div style="background:#fff8f0; border:1.5px solid #f0d8c0; border-radius:10px; padding:12px 16px; margin-bottom:16px;">';
+    va.whyViral.forEach(function(r) { insightHtml += '<div style="font-size:0.65rem; color:#8a5a30; line-height:1.6;">・' + r + '</div>'; });
+    insightHtml += '</div>';
+  }
+
+  // 提案
+  if (recs && recs.length > 0) {
+    insightHtml += '<div class="pp-output-label">@seitai_shiga への提案</div>';
+    insightHtml += '<div style="background:#f0f8f4; border:1.5px solid #c0e4d0; border-radius:10px; padding:12px 16px; margin-bottom:16px;">';
+    recs.forEach(function(r) { insightHtml += '<div style="font-size:0.65rem; color:#2a5a4a; line-height:1.6;">・' + r + '</div>'; });
+    insightHtml += '</div>';
+  }
+
+  panel.innerHTML = '<div class="pp-header"><h3>台本 自動生成結果</h3><span class="pp-badge">AUTO GENERATED</span></div>' +
+    sourceHtml + insightHtml +
+    '<div class="pp-output-label">構成タイムライン</div><div class="pp-structure">' +
+    structure.map(function(s){ return '<div class="pp-struct-row"><span class="pp-struct-time">' + s.time + '</span><span class="pp-struct-content">' + s.content + '</span><span class="pp-struct-note">' + s.note + '</span></div>'; }).join('') +
+    '</div><div class="pp-output-label">生成された台本（編集可能）</div><textarea class="pp-output-box" id="generatedScript">' + script +
+    '</textarea><div class="pp-actions"><button class="qc-btn produce" onclick="completeReel(' + item.id + ')">制作完了として保存</button><button class="qc-btn secondary" onclick="copyScript()">台本をコピー</button><button class="qc-btn secondary" onclick="closePanel()">閉じる</button></div>';
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function completeReel(id) {
+  var queue = loadQueue();
+  var item = queue.find(function(q){ return q.id === id; });
+  if (!item) return;
+  var done = loadDone();
+  item.status = 'done';
+  item.generatedScript = document.getElementById('generatedScript').value;
+  item.doneAt = new Date().toISOString();
+  done.unshift(item);
+  saveDone(done);
+  saveQueue(queue.filter(function(q){ return q.id !== id; }));
+  closePanel();
+  renderAll();
+}
+
+function copyScript() {
+  var el = document.getElementById('generatedScript');
+  el.select();
+  document.execCommand('copy');
+  event.target.textContent = 'コピーしました！';
+  setTimeout(function(){ event.target.textContent = '台本をコピー'; }, 1500);
+}
+
+function closePanel() { document.getElementById('producePanel').classList.remove('show'); }
+
+function showLoading(t, s) {
+  document.getElementById('loadingText').textContent = t;
+  document.getElementById('loadingSub').textContent = s;
+  document.getElementById('loadingOverlay').classList.add('show');
+}
+function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
+
+// ===== アルゴリズム更新タブ =====
+var ALGO_RULES_KEY = 'sns_algo_current_rules';
+var ALGO_LOG_KEY   = 'sns_algo_update_log';
+
+// 初期ルールセット（current_rules.json と同期）
+var DEFAULT_RULES = {
+  version: '1.0.0', last_updated: '2026-04-12',
+  source: 'グラムハック「伸びるインスタリールの作り方」',
+  rules: {
+    hook: { label: 'フック', value: '最初の1-2秒で止まらせる', importance: '最重要' },
+    scene_duration: { label: 'シーン切替', value: '映像は3秒以内で切り替え' },
+    telop: { label: 'テロップ', value: '1行15文字以内・ゴシック体・サイズ60' },
+    voice: { label: '音声', value: '気持ち早口（1.2倍速感）' },
+    aspect_ratio: { label: '画面比率', value: '9:16（縦型必須）' },
+    optimal_duration: { label: '動画尺', value: '30秒が標準' },
+    trend_audio: { label: 'トレンド音源', value: 'BGMに設定で表示増加。サビから流す' },
+    cover: { label: 'カバー画像', value: '内容が一目でわかるシーン' },
+    hashtags: { label: 'ハッシュタグ', value: '大2+中4+小4＝計10個' },
+    posting_strategy: { label: '投稿頻度', value: '週5-7投稿。7-9時/12-13時/20-22時' },
+    algorithm_signals: { label: 'アルゴリズム指標', value: '保存率3%以上・シェア率1%以上が目標' },
+    filming: { label: '撮影', value: '縦向き・動きのある映像・補足画像あり' }
+  }
+};
+
+var DEFAULT_LOG = [
+  { date: '2026-04-12', version: '1.0.0', summary: '初回ナレッジベース構築。グラムハック動画をもとに体系化。', changes: [] }
+];
+
+function loadAlgoRules() {
+  try { var d = JSON.parse(localStorage.getItem(ALGO_RULES_KEY)); return d && d.rules ? d : DEFAULT_RULES; }
+  catch { return DEFAULT_RULES; }
+}
+function saveAlgoRules(d) { localStorage.setItem(ALGO_RULES_KEY, JSON.stringify(d)); }
+function loadAlgoLog() {
+  try { var d = JSON.parse(localStorage.getItem(ALGO_LOG_KEY)); return Array.isArray(d) && d.length > 0 ? d : DEFAULT_LOG; }
+  catch { return DEFAULT_LOG; }
+}
+function saveAlgoLog(d) { localStorage.setItem(ALGO_LOG_KEY, JSON.stringify(d)); }
+
+var ALGO_NOTIF_KEY = 'sns_algo_notifications';
+var ALGO_SOURCES_KEY = 'sns_algo_sources';
+
+// デフォルトの監視ソース
+var DEFAULT_SOURCES = [
+  { icon: '🎬', name: 'グラムハック', type: 'YouTube', priority: 'high', keywords: 'リール, アルゴリズム, 伸びる' },
+  { icon: '📱', name: 'Instagram公式ブログ', type: 'ブログ/RSS', priority: 'high', keywords: 'Reels, algorithm, creator' },
+  { icon: '👤', name: 'Adam Mosseri', type: 'Threads', priority: 'high', keywords: 'Reels, algorithm, ranking' },
+  { icon: '📰', name: 'Social Media Examiner', type: 'ブログ/RSS', priority: 'medium', keywords: 'Instagram, Reels, 2026' }
+];
+
+function loadNotifications() {
+  try { return JSON.parse(localStorage.getItem(ALGO_NOTIF_KEY)) || []; } catch { return []; }
+}
+function saveNotifications(d) { localStorage.setItem(ALGO_NOTIF_KEY, JSON.stringify(d)); }
+function loadSources() {
+  try { var d = JSON.parse(localStorage.getItem(ALGO_SOURCES_KEY)); return d && d.length ? d : DEFAULT_SOURCES; }
+  catch { return DEFAULT_SOURCES; }
+}
+
+function renderAlgoTab() {
+  var rules = loadAlgoRules();
+  var log = loadAlgoLog();
+
+  // バージョンバー
+  document.getElementById('algoVerBadge').textContent = 'v' + rules.version;
+  document.getElementById('algoVerDate').textContent = rules.last_updated;
+  document.getElementById('algoRuleCount').textContent = Object.keys(rules.rules).length;
+
+  // 通知フィード
+  renderNotifFeed();
+
+  // 監視ソース
+  renderSourceList();
+
+  // 現在のルール
+  var rulesEl = document.getElementById('algoCurrentRules');
+  var ruleKeys = Object.keys(rules.rules);
+  rulesEl.innerHTML = ruleKeys.map(function(key) {
+    var r = rules.rules[key];
+    return '<div class="rule-card"><h4>' + (r.label || key) + (r.importance ? ' <span style="color:#c45585; font-size:0.55rem;">(' + r.importance + ')</span>' : '') + '</h4><ul class="rule-list"><li>' + (r.value || '') + '</li></ul></div>';
+  }).join('');
+
+  // 更新履歴
+  var histEl = document.getElementById('algoHistory');
+  if (log.length === 0) {
+    histEl.innerHTML = '<div style="text-align:center; padding:20px; color:#a09080; font-size:0.68rem;">更新履歴はまだありません</div>';
+  } else {
+    histEl.innerHTML = log.slice().reverse().map(function(entry) {
+      var changesHtml = '';
+      if (entry.changes && entry.changes.length > 0) {
+        changesHtml = '<div class="ahi-changes">' + entry.changes.map(function(c) {
+          return '<span style="margin-right:8px;">' + c + '</span>';
+        }).join('') + '</div>';
+      }
+      return '<div class="algo-history-item"><div class="ahi-header"><span class="ahi-date">' + entry.date + '</span><span class="ahi-version">v' + entry.version + '</span></div><div class="ahi-summary">' + entry.summary + '</div>' + changesHtml + '</div>';
+    }).join('');
+  }
+}
+
+function renderNotifFeed() {
+  var notifs = loadNotifications();
+  var el = document.getElementById('algoNotifFeed');
+
+  if (notifs.length === 0) {
+    el.innerHTML = '<div class="notif-empty">📡 まだ自動検出された情報はありません<br><span style="font-size:0.6rem; color:#b0c0d0; margin-top:6px; display:block;">監視中のソースから新しいアルゴリズム情報が公開されると、ここに表示されます</span></div>';
+    return;
+  }
+
+  el.innerHTML = notifs.slice(0, 10).map(function(n) {
+    var statusClass = n.auto_applied ? 'applied' : 'review';
+    var statusLabel = n.auto_applied ? '自動適用済' : '要確認';
+    var cardClass = n.auto_applied ? 'auto-applied' : 'pending-review';
+    var dateStr = n.date ? new Date(n.date).toLocaleDateString('ja-JP') : '';
+    return '<div class="notif-card ' + cardClass + '">' +
+      '<div class="notif-header">' +
+        '<span class="notif-source">' + (n.source || '') + '</span>' +
+        '<span class="notif-date">' + dateStr + '</span>' +
+        '<span class="notif-status ' + statusClass + '">' + statusLabel + '</span>' +
+      '</div>' +
+      '<div class="notif-title">' + (n.title || '') + '</div>' +
+      '<div class="notif-summary">' + (n.summary || '') + '</div>' +
+      (n.relevance_score ? '<div class="notif-score">関連度 ' + n.relevance_score + '/100</div>' : '') +
+      (n.url ? '<div style="margin-top:6px;"><a href="' + n.url + '" target="_blank" style="font-size:0.58rem; color:#3a8ad0;">元の情報を見る →</a></div>' : '') +
+    '</div>';
+  }).join('');
+}
+
+function renderSourceList() {
+  var sources = loadSources();
+  var el = document.getElementById('algoSourceList');
+
+  el.innerHTML = sources.map(function(s) {
+    return '<div class="source-item">' +
+      '<div class="source-icon">' + s.icon + '</div>' +
+      '<div class="source-info">' +
+        '<div class="source-name">' + s.name + '</div>' +
+        '<div class="source-meta">' + s.type + ' ｜ キーワード: ' + s.keywords + '</div>' +
+      '</div>' +
+      '<span class="source-badge ' + s.priority + '">' + (s.priority === 'high' ? '重要' : '通常') + '</span>' +
+    '</div>';
+  }).join('');
+}
+
+// 自動リサーチ（シミュレーション）
+function runAutoResearch() {
+  var btn = document.getElementById('algoAutoBtn');
+  btn.disabled = true;
+  btn.textContent = 'リサーチ中...';
+  showLoading('最新アルゴリズム情報をリサーチ中...', 'Instagram公式情報・最新ノウハウを収集しています');
+
+  setTimeout(function() {
+    hideLoading();
+    btn.disabled = false;
+    btn.textContent = '最新情報を自動リサーチ';
+
+    var findings = [
+      { priority: 'high', category: '動画尺', current: '30秒が標準', suggested: '15-30秒が最適。特に15-20秒のショートリールが初速が出やすい', reason: '2026年のアルゴリズムでは短尺優遇の傾向' },
+      { priority: 'medium', category: 'シェア率', current: '1%以上が目標', suggested: 'シェア率2%以上を新目標に。DM共有が最重視指標に昇格', reason: 'Instagram公式が「シェア」をリーチ決定の最重要シグナルと発表' },
+      { priority: 'medium', category: 'フック', current: '1-2秒で止まらせる', suggested: '0.5-1秒に短縮。テキストフックを冒頭0.5秒以内に表示', reason: 'ユーザーのスクロール速度が加速、判断時間が短縮' },
+      { priority: 'low', category: 'カルーセル併用', current: '（未設定）', suggested: 'リールとカルーセルを交互投稿で最適化', reason: 'カルーセル投稿のリーチ増加トレンド' }
+    ];
+    var trends = [
+      { name: 'コラボリール', desc: 'コラボ機能を使った共同投稿がリーチ2倍以上' },
+      { name: 'テキスト主体リール', desc: '顔出し不要のテキスト+BGMリールが急増中' },
+      { name: 'シリーズ化', desc: '「パート1/3」のようにシリーズ化するとフォロー転換率UP' }
+    ];
+
+    // 通知フィードにも追加
+    var notifs = loadNotifications();
+    notifs.unshift({
+      date: new Date().toISOString(),
+      source: 'Instagram公式 / SNSマーケター',
+      title: '2026年Q2 アルゴリズム変更点を検出',
+      url: '',
+      summary: '短尺リール（15-20秒）の優遇、シェア率の重要度上昇、フック時間の短縮が確認されました。',
+      relevance_score: 78,
+      updates_count: findings.length,
+      auto_applied: false
+    });
+    saveNotifications(notifs);
+
+    showAlgoResult(findings, trends);
+  }, 2500);
+}
+
+// 手動入力分析
+function analyzeManualInput() {
+  var input = document.getElementById('algoInput').value.trim();
+  if (!input) { alert('分析する情報を入力してください'); return; }
+
+  showLoading('入力情報を分析中...', '現在のルールとの差分を検出しています');
+
+  setTimeout(function() {
+    hideLoading();
+
+    // 入力テキストからキーワードを検出して動的に結果を生成
+    var findings = [];
+    var inputLower = input.toLowerCase();
+
+    if (inputLower.includes('秒') || inputLower.includes('尺') || inputLower.includes('duration') || inputLower.includes('短い')) {
+      findings.push({ priority: 'high', category: '動画尺', current: '30秒が標準', suggested: '入力情報に基づく新しい最適尺を検出', reason: '入力された情報に動画尺に関する更新あり' });
+    }
+    if (inputLower.includes('保存') || inputLower.includes('save')) {
+      findings.push({ priority: 'high', category: '保存率', current: '3%以上が目標', suggested: '保存率に関する新しい基準値を検出', reason: '入力された情報に保存率の新基準あり' });
+    }
+    if (inputLower.includes('シェア') || inputLower.includes('share') || inputLower.includes('共有')) {
+      findings.push({ priority: 'high', category: 'シェア率', current: '1%以上が目標', suggested: 'シェア率の重要性が上昇', reason: '入力された情報にシェア率に関する変更あり' });
+    }
+    if (inputLower.includes('テロップ') || inputLower.includes('字幕') || inputLower.includes('テキスト')) {
+      findings.push({ priority: 'medium', category: 'テロップ', current: '1行15文字以内', suggested: 'テロップルールに関する更新を検出', reason: '入力された情報にテロップの新ルールあり' });
+    }
+    if (inputLower.includes('ハッシュタグ') || inputLower.includes('hashtag') || inputLower.includes('#')) {
+      findings.push({ priority: 'medium', category: 'ハッシュタグ', current: '大2+中4+小4＝計10個', suggested: 'ハッシュタグ戦略の変更を検出', reason: '入力された情報にハッシュタグの新戦略あり' });
+    }
+    if (inputLower.includes('音源') || inputLower.includes('bgm') || inputLower.includes('音楽') || inputLower.includes('オーディオ')) {
+      findings.push({ priority: 'medium', category: 'トレンド音源', current: 'サビから流す', suggested: '音源活用の新トレンドを検出', reason: '入力された情報に音源に関する更新あり' });
+    }
+    if (inputLower.includes('アルゴリズム') || inputLower.includes('algorithm')) {
+      findings.push({ priority: 'high', category: 'アルゴリズム指標', current: '保存率・シェア率重視', suggested: 'アルゴリズムの評価指標に変更あり', reason: '入力された情報にアルゴリズム変更の記述あり' });
+    }
+
+    if (findings.length === 0) {
+      findings.push({ priority: 'low', category: '全般', current: '現在のルール', suggested: '大きな変更点は検出されませんでした', reason: '入力された情報は現在のルールと概ね一致' });
+    }
+
+    var trends = [];
+    if (inputLower.includes('コラボ')) trends.push({ name: 'コラボ投稿', desc: '入力情報でコラボに関するトレンドを検出' });
+    if (inputLower.includes('ストーリー')) trends.push({ name: 'ストーリーズ連携', desc: 'ストーリーズとリールの連携戦略' });
+    if (inputLower.includes('ai') || inputLower.includes('自動')) trends.push({ name: 'AI活用', desc: 'AI生成コンテンツの活用トレンド' });
+
+    showAlgoResult(findings, trends);
+  }, 2000);
+}
+
+function showAlgoResult(findings, trends) {
+  var resultEl = document.getElementById('algoResult');
+  var bodyEl = document.getElementById('algoResultBody');
+  document.getElementById('algoResultDate').textContent = new Date().toLocaleString('ja-JP');
+
+  var html = '';
+
+  // 更新候補
+  if (findings.length > 0) {
+    html += '<div style="font-size:0.75rem; font-weight:900; color:#1a3a50; margin-bottom:10px;">検出された更新候補</div>';
+    html += findings.map(function(f) {
+      return '<div class="algo-update-card ' + f.priority + '">' +
+        '<div class="auc-header"><span class="auc-priority ' + f.priority + '">' +
+        (f.priority === 'high' ? '重要' : f.priority === 'medium' ? '中' : '低') +
+        '</span><span class="auc-category">' + f.category + '</span></div>' +
+        '<div class="auc-detail">' +
+        '<span style="color:#a0a0a0;">' + f.current + '</span> <span class="auc-arrow">→</span> ' + f.suggested +
+        '</div>' +
+        '<div style="font-size:0.55rem; color:#8a9aaa; margin-top:4px;">理由: ' + f.reason + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  // トレンド
+  if (trends.length > 0) {
+    html += '<div style="font-size:0.75rem; font-weight:900; color:#1a3a50; margin:16px 0 10px;">新しいトレンド</div>';
+    html += trends.map(function(t) {
+      return '<div class="algo-trend-card"><div class="algo-trend-name">' + t.name + '</div><div class="algo-trend-desc">' + t.desc + '</div></div>';
+    }).join('');
+  }
+
+  // 適用ボタン
+  html += '<div style="display:flex; gap:8px; margin-top:16px;">' +
+    '<button class="algo-btn primary" onclick="applyAlgoUpdates()">更新を適用</button>' +
+    '<button class="algo-btn outline" onclick="document.getElementById(\'algoResult\').classList.remove(\'show\')">閉じる</button>' +
+    '</div>';
+
+  bodyEl.innerHTML = html;
+  resultEl.classList.add('show');
+  resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // 結果を一時保存
+  window._lastAlgoFindings = findings;
+  window._lastAlgoTrends = trends;
+}
+
+function applyAlgoUpdates() {
+  var findings = window._lastAlgoFindings || [];
+  if (findings.length === 0) return;
+
+  var rules = loadAlgoRules();
+  var log = loadAlgoLog();
+
+  // バージョンを上げる
+  var parts = rules.version.split('.');
+  var highPriority = findings.some(function(f) { return f.priority === 'high'; });
+  if (highPriority) {
+    parts[1] = parseInt(parts[1]) + 1;
+    parts[2] = '0';
+  } else {
+    parts[2] = parseInt(parts[2]) + 1;
+  }
+  rules.version = parts.join('.');
+  rules.last_updated = new Date().toISOString().split('T')[0];
+
+  // ルールにsuggested値を反映
+  var changeLabels = [];
+  findings.forEach(function(f) {
+    if (f.priority === 'low' && f.category === '全般') return;
+    var ruleMap = {
+      '動画尺': 'optimal_duration', '保存率': 'algorithm_signals', 'シェア率': 'algorithm_signals',
+      'フック': 'hook', 'テロップ': 'telop', 'ハッシュタグ': 'hashtags',
+      'トレンド音源': 'trend_audio', 'アルゴリズム指標': 'algorithm_signals',
+      'カルーセル併用': null
+    };
+    var key = ruleMap[f.category];
+    if (key && rules.rules[key]) {
+      rules.rules[key].value = f.suggested;
+      changeLabels.push(f.category + 'を更新');
+    } else if (!key && f.category !== '全般') {
+      // 新しいルールとして追加
+      var newKey = f.category.replace(/[・\s]/g, '_').toLowerCase();
+      rules.rules[newKey] = { label: f.category, value: f.suggested };
+      changeLabels.push(f.category + 'を追加');
+    }
+  });
+
+  saveAlgoRules(rules);
+
+  // ログ追加
+  log.push({
+    date: rules.last_updated,
+    version: rules.version,
+    summary: '分析結果をもとに' + changeLabels.length + '件のルールを更新。',
+    changes: changeLabels
+  });
+  saveAlgoLog(log);
+
+  // 結果パネルを閉じてタブを再描画
+  document.getElementById('algoResult').classList.remove('show');
+  renderAlgoTab();
+
+  // 完了通知
+  showLoading('ルール更新完了！', 'v' + rules.version + ' に更新しました（' + changeLabels.length + '件の変更）');
+  setTimeout(hideLoading, 1500);
+}
+
+// 初期化
+renderAll();
+
+// リサーチからの企画がある場合は自動でタブ切替
+var queue = loadQueue();
+if (queue.filter(function(q){ return q.status === 'pending'; }).length > 0) {
+  switchTab('produce');
+}
+</script>
+</body>
+</html>

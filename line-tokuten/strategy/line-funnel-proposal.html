@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>提案書｜LINE登録 → 無料相談 → ダイエットコンテンツ導線設計</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #fafaf8;
+      color: #2a2a2a;
+      font-size: 14px;
+      line-height: 1.8;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @media print { .page-break { page-break-before: always; } }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== カバー ===== */
+    .cover {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 80px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(6,214,160,0.15) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(255,209,102,0.1) 0%, transparent 60%);
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(6,214,160,0.2); border: 1px solid rgba(6,214,160,0.5);
+      color: #06d6a0; font-size: 0.7rem; font-weight: 700;
+      padding: 6px 24px; border-radius: 99px; letter-spacing: 3px;
+      margin-bottom: 28px; position: relative;
+    }
+    .cover h1 {
+      font-size: 1.8rem; font-weight: 900; color: #fff;
+      line-height: 1.6; letter-spacing: 1px; position: relative;
+      margin-bottom: 16px;
+    }
+    .cover h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #06d6a0, #ffd166);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .cover-sub {
+      font-size: 0.85rem; color: rgba(255,255,255,0.7);
+      position: relative; line-height: 1.8;
+    }
+    .cover-meta {
+      margin-top: 32px; font-size: 0.7rem; color: rgba(255,255,255,0.4);
+      position: relative; letter-spacing: 1px;
+    }
+
+    /* ===== セクション ===== */
+    .section { padding: 56px 0; }
+    .section-label {
+      font-size: 0.6rem; font-weight: 900; color: #06d6a0;
+      letter-spacing: 4px; text-align: center; margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 1.3rem; font-weight: 900; color: #1a1a2e;
+      text-align: center; margin-bottom: 12px; letter-spacing: 1px;
+    }
+    .section-sub {
+      font-size: 0.78rem; color: #888; text-align: center;
+      margin-bottom: 40px; line-height: 1.7;
+    }
+
+    .divider {
+      height: 1px; background: linear-gradient(90deg, transparent, #ddd, transparent);
+      margin: 0;
+    }
+
+    /* ===== 全体像ファネル ===== */
+    .funnel-flow {
+      display: flex; align-items: stretch; gap: 0;
+      margin-bottom: 40px;
+    }
+    .funnel-step {
+      flex: 1; padding: 28px 16px; text-align: center;
+      position: relative;
+    }
+    .funnel-step::after {
+      content: '→'; position: absolute; right: -12px; top: 50%;
+      transform: translateY(-50%); font-size: 1.5rem; color: #ccc; z-index: 1;
+    }
+    .funnel-step:last-child::after { display: none; }
+    .funnel-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin: 0 auto 12px;
+    }
+    .fi-1 { background: #e8faf2; }
+    .fi-2 { background: #fff8e1; }
+    .fi-3 { background: #fce4ec; }
+    .fi-4 { background: #e3f2fd; }
+    .funnel-label { font-size: 0.68rem; font-weight: 900; color: #1a1a2e; margin-bottom: 4px; }
+    .funnel-desc { font-size: 0.6rem; color: #888; }
+    .funnel-num {
+      font-size: 0.55rem; font-weight: 900; color: #fff;
+      background: #1a1a2e; width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 8px;
+    }
+
+    /* ===== カード ===== */
+    .card {
+      background: #fff; border-radius: 16px;
+      border: 1.5px solid #eee; padding: 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.03);
+    }
+    .card-header {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 20px; padding-bottom: 16px;
+      border-bottom: 2px solid #f5f5f0;
+    }
+    .card-badge {
+      font-size: 0.55rem; font-weight: 900; color: #fff;
+      padding: 4px 12px; border-radius: 6px; letter-spacing: 1px;
+    }
+    .cb-green { background: #06d6a0; }
+    .cb-yellow { background: #e6a817; }
+    .cb-pink { background: #e05080; }
+    .cb-blue { background: #3080d0; }
+    .cb-purple { background: #7c3aed; }
+    .card-title { font-size: 1rem; font-weight: 900; color: #1a1a2e; }
+
+    /* ===== ステップ配信 ===== */
+    .step-timeline { position: relative; padding-left: 40px; }
+    .step-timeline::before {
+      content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(180deg, #06d6a0, #ffd166, #e05080);
+    }
+    .step-item {
+      position: relative; margin-bottom: 24px;
+      padding: 18px 20px;
+      background: #fafaf8; border-radius: 12px;
+      border: 1px solid #f0f0ea;
+    }
+    .step-item::before {
+      content: ''; position: absolute; left: -33px; top: 22px;
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 3px solid #06d6a0; background: #fff;
+    }
+    .step-day {
+      font-size: 0.6rem; font-weight: 900; color: #06d6a0;
+      letter-spacing: 2px; margin-bottom: 4px;
+    }
+    .step-title { font-size: 0.85rem; font-weight: 900; color: #1a1a2e; margin-bottom: 6px; }
+    .step-desc { font-size: 0.72rem; color: #666; line-height: 1.7; }
+    .step-goal {
+      margin-top: 8px; font-size: 0.65rem; font-weight: 700;
+      color: #e6a817; display: flex; align-items: center; gap: 4px;
+    }
+
+    /* ===== KPI ===== */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 14px; margin-bottom: 32px;
+    }
+    .kpi-card {
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #eee; padding: 20px 12px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 0.6rem; font-weight: 700; color: #888; margin-bottom: 6px; letter-spacing: 1px; }
+    .kpi-value { font-size: 1.4rem; font-weight: 900; color: #1a1a2e; }
+    .kpi-sub { font-size: 0.55rem; color: #aaa; margin-top: 2px; }
+
+    /* ===== 比較テーブル ===== */
+    .compare-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.75rem; margin-bottom: 24px;
+    }
+    .compare-table th {
+      background: #1a1a2e; color: #fff; padding: 12px 16px;
+      font-weight: 700; text-align: left;
+    }
+    .compare-table td {
+      padding: 12px 16px; border-bottom: 1px solid #f0f0ea;
+    }
+    .compare-table tr:nth-child(even) td { background: #fafaf8; }
+
+    /* ===== 施策リスト ===== */
+    .tactic-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .tactic-card {
+      background: #fafaf8; border-radius: 12px;
+      border: 1px solid #f0f0ea; padding: 20px;
+    }
+    .tactic-num {
+      font-size: 0.55rem; font-weight: 900; color: #fff;
+      background: #06d6a0; width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-right: 6px;
+    }
+    .tactic-title { font-size: 0.82rem; font-weight: 900; color: #1a1a2e; margin-bottom: 8px; }
+    .tactic-desc { font-size: 0.68rem; color: #666; line-height: 1.7; }
+
+    /* ===== CTA提案 ===== */
+    .cta-box {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      border-radius: 16px; padding: 40px 32px;
+      text-align: center; margin-top: 48px;
+    }
+    .cta-box h3 {
+      font-size: 1.1rem; font-weight: 900; color: #fff;
+      margin-bottom: 12px; line-height: 1.6;
+    }
+    .cta-box p { font-size: 0.75rem; color: rgba(255,255,255,0.7); line-height: 1.8; }
+
+    .footer {
+      text-align: center; padding: 40px 0;
+      font-size: 0.65rem; color: #bbb; letter-spacing: 1px;
+    }
+
+    @media (max-width: 640px) {
+      .funnel-flow { flex-direction: column; }
+      .funnel-step::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -14px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .tactic-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== カバー ===== -->
+<div class="cover">
+  <div class="cover-badge">PROPOSAL</div>
+  <h1>LINE 3大特典 × <em>無料相談</em><br>ダイエットコンテンツ導線設計</h1>
+  <div class="cover-sub">
+    LINE登録数を最大化し、ステップ配信で信頼を構築。<br>
+    無料相談を経てダイエットプログラムの成約へ繋げる全体設計。
+  </div>
+  <div class="cover-meta">AILE SHIGA｜B2Cコンサル事業部｜2026年4月</div>
+</div>
+
+<div class="container">
+
+  <!-- ===== 1. 全体像 ===== -->
+  <div class="section">
+    <div class="section-label">OVERVIEW</div>
+    <div class="section-title">導線の全体像</div>
+    <div class="section-sub">Instagram → LINE登録 → 特典配信 → 無料相談 → ダイエットコンテンツ</div>
+
+    <div class="funnel-flow">
+      <div class="funnel-step">
+        <div class="funnel-num">1</div>
+        <div class="funnel-icon fi-1">📱</div>
+        <div class="funnel-label">Instagram集客</div>
+        <div class="funnel-desc">リール・ストーリーで<br>LINEへ誘導</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">2</div>
+        <div class="funnel-icon fi-2">🎁</div>
+        <div class="funnel-label">LINE登録<br>3大特典配布</div>
+        <div class="funnel-desc">60,000円相当の<br>無料コンテンツ</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">3</div>
+        <div class="funnel-icon fi-3">💬</div>
+        <div class="funnel-label">無料相談<br>（Zoom / LINE）</div>
+        <div class="funnel-desc">悩みのヒアリング<br>信頼関係の構築</div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">4</div>
+        <div class="funnel-icon fi-4">🏆</div>
+        <div class="funnel-label">ダイエット<br>コンテンツ成約</div>
+        <div class="funnel-desc">6ヶ月プログラム<br>への参加</div>
+      </div>
+    </div>
+
+    <!-- 目標KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">LINE登録数</div>
+        <div class="kpi-value">300</div>
+        <div class="kpi-sub">人 / 月目標</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">特典視聴率</div>
+        <div class="kpi-value">60%</div>
+        <div class="kpi-sub">動画①の視聴完了</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">無料相談率</div>
+        <div class="kpi-value">10%</div>
+        <div class="kpi-sub">登録者のうち</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">成約率</div>
+        <div class="kpi-value">30%</div>
+        <div class="kpi-sub">相談者のうち</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 2. PHASE 1：LINE登録を増やす ===== -->
+  <div class="section">
+    <div class="section-label">PHASE 1</div>
+    <div class="section-title">LINE登録数を最大化する</div>
+    <div class="section-sub">Instagramの89,000フォロワーをLINE登録に変換する施策</div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-badge cb-green">集客</span>
+        <span class="card-title">LINE登録を増やす 6つの施策</span>
+      </div>
+
+      <div class="tactic-grid">
+        <div class="tactic-card">
+          <div class="tactic-title"><span class="tactic-num">1</span>リールCTA</div>
+          <div class="tactic-desc">全リールの最後に「LINE登録で3大特典プレゼント」のCTAを固定。プロフィールリンクへ誘導。</div>
+        </div>
+        <div class="tactic-card">
+          <div class="tactic-title"><span class="tactic-num">2</span>ストーリー毎日誘導</div>
+          <div class="tactic-desc">週2回以上、特典の一部をチラ見せ → 「続きはLINEで」とリンクスタンプで誘導。</div>
+        </div>
+        <div class="tactic-card">
+          <div class="tactic-title"><span class="tactic-num">3</span>プロフィール最適化</div>
+          <div class="tactic-desc">BIOに「🎁 LINE登録で60,000円相当の特典を無料配布中」を明記。リンクをLINE登録ページに設定。</div>
+        </div>
+        <div class="tactic-card">
+          <div class="tactic-title"><span class="tactic-num">4</span>ハイライト設置</div>
+          <div class="tactic-desc">「🎁無料特典」ハイライトを作成。特典内容 → 受け取り方 → 登録リンクの3ステップで構成。</div>
+        </div>
+        <div class="tactic-card">
+          <div class="tactic-title"><span class="tactic-num">5</span>DMオートメーション</div>
+          <div class="tactic-desc">コメントに「特典」と書いた人にDMで自動返信 → LINE登録リンクを送付。</div>
+        </div>
+        <div class="tactic-card">
+          <div class="tactic-title"><span class="tactic-num">6</span>限定感の演出</div>
+          <div class="tactic-desc">「今月限定」「先着100名」など期間・数量を限定して登録の緊急性を高める。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3大特典の活用方針 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-badge cb-yellow">特典</span>
+        <span class="card-title">3大特典の位置づけ</span>
+      </div>
+
+      <table class="compare-table">
+        <tr>
+          <th style="width:30%;">特典</th>
+          <th style="width:35%;">内容</th>
+          <th style="width:35%;">狙い</th>
+        </tr>
+        <tr>
+          <td><strong>特典①</strong><br>解説動画（8〜10分）</td>
+          <td>「頑張っているのに変わらない本当の理由」<br>→ 3つのパターンと体の土台の話</td>
+          <td><strong>「この人は違う」と思わせる</strong><br>共感 → 気づき → 信頼を構築</td>
+        </tr>
+        <tr>
+          <td><strong>特典②</strong><br>実践動画（10〜12分）</td>
+          <td>「体の土台を整える3つの習慣」<br>→ セルフケア・食事・仕組み化</td>
+          <td><strong>「本物だ」と確信させる</strong><br>具体的なノウハウで価値を証明</td>
+        </tr>
+        <tr>
+          <td><strong>特典③</strong><br>7日間チェックシート</td>
+          <td>毎日の実践記録 + 個別フィードバック</td>
+          <td><strong>行動させ、変化を体感させる</strong><br>個別FBでLINEのやりとりを生む</td>
+        </tr>
+      </table>
+
+      <div style="background:#f0faf5; border-radius:10px; padding:16px 20px; font-size:0.75rem; color:#1a6a4a; border-left:4px solid #06d6a0;">
+        <strong>重要：</strong>特典③の「個別フィードバック」が無料相談への最大のブリッジ。<br>
+        7日間のやりとりで信頼関係を構築し、「もっと詳しく相談したい」を自然に引き出す。
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 3. PHASE 2：ステップ配信で無料相談へ ===== -->
+  <div class="section">
+    <div class="section-label">PHASE 2</div>
+    <div class="section-title">ステップ配信で無料相談へ繋げる</div>
+    <div class="section-sub">LINE登録後の自動配信で教育 → 個別FBで距離を縮め → 無料相談へ誘導</div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-badge cb-pink">配信設計</span>
+        <span class="card-title">14日間ステップ配信シナリオ</span>
+      </div>
+
+      <div class="step-timeline">
+        <div class="step-item">
+          <div class="step-day">DAY 0（登録直後）</div>
+          <div class="step-title">ウェルカム + 特典①配布</div>
+          <div class="step-desc">あいさつ → 特典①（解説動画）のリンクを送付。「まずはこの動画を見てみてください」</div>
+          <div class="step-goal">🎯 動画視聴を促す</div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-day">DAY 1</div>
+          <div class="step-title">特典②配布 + 感想を聞く</div>
+          <div class="step-desc">特典②（実践動画）を配布。「動画①いかがでしたか？感想を一言でOKなので送ってください」</div>
+          <div class="step-goal">🎯 返信を促してやりとりを生む</div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-day">DAY 2</div>
+          <div class="step-title">特典③配布 + チャレンジ開始</div>
+          <div class="step-desc">7日間チェックシートを配布。「今日から一緒にやっていきましょう！」</div>
+          <div class="step-goal">🎯 行動を開始させる</div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-day">DAY 3〜4</div>
+          <div class="step-title">応援メッセージ + ミニ知識</div>
+          <div class="step-desc">「2日目お疲れ様です！」+ 食事や睡眠のワンポイントTIPSを配信</div>
+          <div class="step-goal">🎯 継続のモチベーション維持</div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-day">DAY 5〜6</div>
+          <div class="step-title">変化の実感 + 個別FB</div>
+          <div class="step-desc">チェックシートを送ってくれた人に個別フィードバック。「ここまで続けられてるのすごいです」</div>
+          <div class="step-goal">🎯 信頼関係の構築</div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-day">DAY 7</div>
+          <div class="step-title">7日間の振り返り + 次のステップ提示</div>
+          <div class="step-desc">「7日間お疲れ様でした！変化を感じましたか？」→ 「もっと本格的に変わりたい方へ」</div>
+          <div class="step-goal">🎯 無料相談への布石</div>
+        </div>
+
+        <div class="step-item" style="border: 2px solid #e05080;">
+          <div class="step-day" style="color:#e05080;">DAY 8〜9（勝負どころ）</div>
+          <div class="step-title">無料相談のご案内</div>
+          <div class="step-desc">
+            「7日間で土台はできました。でも本当に体を変えるには"自分に合った方法"が必要です。」<br><br>
+            「今なら無料で30分の個別相談を受けられます。<br>
+            あなたの体質・生活に合わせた"具体的なロードマップ"をお渡しします。」
+          </div>
+          <div class="step-goal">🎯 無料相談の予約獲得</div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-day">DAY 10〜14</div>
+          <div class="step-title">リマインド + 追加コンテンツ</div>
+          <div class="step-desc">予約していない人に再案内 + ミニ動画やお客様の声を配信して判断材料を追加</div>
+          <div class="step-goal">🎯 迷っている層の後押し</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 4. PHASE 3：無料相談 → コンテンツ成約 ===== -->
+  <div class="section">
+    <div class="section-label">PHASE 3</div>
+    <div class="section-title">無料相談からダイエットコンテンツへ</div>
+    <div class="section-sub">30分の無料相談で「この人と一緒ならできる」と確信させ、プログラム参加を促す</div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-badge cb-blue">相談設計</span>
+        <span class="card-title">無料相談（30分）の流れ</span>
+      </div>
+
+      <table class="compare-table">
+        <tr>
+          <th style="width:15%;">時間</th>
+          <th style="width:25%;">パート</th>
+          <th>内容</th>
+        </tr>
+        <tr>
+          <td>0〜5分</td>
+          <td><strong>アイスブレイク</strong></td>
+          <td>自己紹介・7日間チャレンジの感想を聞く。「続けられた自分をまず褒めましょう」</td>
+        </tr>
+        <tr>
+          <td>5〜15分</td>
+          <td><strong>悩みの深掘り</strong></td>
+          <td>「今の体で一番変えたいところは？」「今まで何を試した？」→ 悩みを明確化</td>
+        </tr>
+        <tr>
+          <td>15〜22分</td>
+          <td><strong>ロードマップ提示</strong></td>
+          <td>「あなたの場合は○○が原因。6ヶ月でこう変わります」→ 個別の改善プランを提示</td>
+        </tr>
+        <tr>
+          <td>22〜28分</td>
+          <td><strong>プログラム紹介</strong></td>
+          <td>「このロードマップを一緒に実践するプログラムがあります」→ 内容・期間・料金を提示</td>
+        </tr>
+        <tr>
+          <td>28〜30分</td>
+          <td><strong>クロージング</strong></td>
+          <td>「まずは1ヶ月やってみませんか？」→ 決断を促す。迷う方には期限付き特典を提示</td>
+        </tr>
+      </table>
+
+      <div style="background:#fef0f5; border-radius:10px; padding:16px 20px; font-size:0.75rem; color:#8a1a40; border-left:4px solid #e05080;">
+        <strong>重要ポイント：</strong>売り込みではなく「相談」のスタンスを徹底。<br>
+        7日間のやりとりで既に信頼関係ができているので、「提案」すれば自然に決まる。
+      </div>
+    </div>
+
+    <!-- 成約への3つの鍵 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-badge cb-purple">成約</span>
+        <span class="card-title">成約率を上げる3つの設計</span>
+      </div>
+
+      <div class="tactic-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+        <div class="tactic-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:8px;">🔥</div>
+          <div class="tactic-title" style="font-size:0.78rem;">体感の証拠</div>
+          <div class="tactic-desc">7日間チャレンジで「少し変わった」体験が最大の武器。変化を自覚させた状態で相談に臨む</div>
+        </div>
+        <div class="tactic-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:8px;">🤝</div>
+          <div class="tactic-title" style="font-size:0.78rem;">信頼の蓄積</div>
+          <div class="tactic-desc">特典動画 + 個別FB + ステップ配信で「この人は本物」という確信が相談前にできている</div>
+        </div>
+        <div class="tactic-card" style="text-align:center;">
+          <div style="font-size:2rem; margin-bottom:8px;">🗺️</div>
+          <div class="tactic-title" style="font-size:0.78rem;">個別ロードマップ</div>
+          <div class="tactic-desc">「あなた専用のプラン」を提示。汎用ではなく個別設計されている感覚がクロージング力を高める</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 5. 収益シミュレーション ===== -->
+  <div class="section">
+    <div class="section-label">SIMULATION</div>
+    <div class="section-title">収益シミュレーション</div>
+    <div class="section-sub">月300人のLINE登録を起点としたシミュレーション</div>
+
+    <div class="card">
+      <table class="compare-table">
+        <tr>
+          <th>ステップ</th>
+          <th>人数</th>
+          <th>転換率</th>
+          <th>備考</th>
+        </tr>
+        <tr>
+          <td>LINE登録</td>
+          <td><strong>300人</strong></td>
+          <td>—</td>
+          <td>Instagramから毎月</td>
+        </tr>
+        <tr>
+          <td>特典視聴完了</td>
+          <td><strong>180人</strong></td>
+          <td>60%</td>
+          <td>動画①を最後まで視聴</td>
+        </tr>
+        <tr>
+          <td>7日間チャレンジ参加</td>
+          <td><strong>90人</strong></td>
+          <td>50%</td>
+          <td>チェックシート提出者</td>
+        </tr>
+        <tr>
+          <td>無料相談予約</td>
+          <td><strong>30人</strong></td>
+          <td>10%</td>
+          <td>登録者ベース</td>
+        </tr>
+        <tr>
+          <td style="background:#f0faf5;">ダイエットコンテンツ成約</td>
+          <td style="background:#f0faf5;"><strong>9人</strong></td>
+          <td style="background:#f0faf5;">30%</td>
+          <td style="background:#f0faf5;">相談者ベース</td>
+        </tr>
+      </table>
+
+      <div style="background:#1a1a2e; border-radius:12px; padding:24px; text-align:center; color:#fff;">
+        <div style="font-size:0.65rem; letter-spacing:2px; color:rgba(255,255,255,0.5); margin-bottom:8px;">月間売上見込み（コンテンツ単価10万円の場合）</div>
+        <div style="font-size:2rem; font-weight:900;">月 <span style="color:#06d6a0;">90万円</span></div>
+        <div style="font-size:0.7rem; color:rgba(255,255,255,0.6); margin-top:8px;">9成約 × 100,000円 ＝ 900,000円 / 月</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== 6. 実行スケジュール ===== -->
+  <div class="section">
+    <div class="section-label">SCHEDULE</div>
+    <div class="section-title">実行スケジュール</div>
+    <div class="section-sub">3ヶ月でPDCAを回し、仕組みを完成させる</div>
+
+    <div class="card">
+      <table class="compare-table">
+        <tr>
+          <th style="width:20%;">期間</th>
+          <th style="width:25%;">フェーズ</th>
+          <th>やること</th>
+        </tr>
+        <tr>
+          <td><strong>1ヶ月目</strong></td>
+          <td>仕組み構築</td>
+          <td>LINE公式アカウント設定 / ステップ配信構築 / 3大特典の最終調整 / Instagram CTA統一</td>
+        </tr>
+        <tr>
+          <td><strong>2ヶ月目</strong></td>
+          <td>運用開始</td>
+          <td>毎日のストーリー誘導 / ステップ配信開始 / 個別FB対応 / 無料相談の実施</td>
+        </tr>
+        <tr>
+          <td><strong>3ヶ月目</strong></td>
+          <td>改善・最適化</td>
+          <td>数値分析 / 配信文の改善 / 相談トークスクリプトの調整 / 成約率の改善</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta-box">
+    <h3>3大特典は「入口」。<br>本当のゴールは<span style="color:#06d6a0;">「人生を変える体験」</span>を届けること。</h3>
+    <p>
+      LINE登録 → 特典で信頼構築 → 無料相談で個別対応 → ダイエットプログラムで本気の変化。<br>
+      この導線が回り始めれば、Instagramのフォロワーが「顧客」に変わります。
+    </p>
+  </div>
+
+  <div class="footer">
+    ― AILE SHIGA B2Cコンサル事業部 ― LINE導線設計 提案書 2026年4月
+  </div>
+
+</div>
+
+</body>
+</html>

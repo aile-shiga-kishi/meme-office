@@ -1,0 +1,3175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平森塾 | HIRAMORI ACADEMY</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --gold: #c9a227;
+  --gold-light: #e6c54b;
+  --gold-bg: rgba(201,162,39,0.06);
+  --green: #3d7a3d;
+  --green-light: #10b981;
+  --dark: #1a1a2e;
+  --dark2: #16213e;
+  --text: #2a2a2a;
+  --text-sub: #7a7a7a;
+  --bg: #f5f4f0;
+  --card: #ffffff;
+  --border: #e8e4dc;
+  --radius: 16px;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 2px 12px rgba(201,162,39,0.3);
+}
+
+.header-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.15em;
+}
+
+.header-sub {
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.2em;
+  margin-top: 2px;
+}
+
+.back-btn {
+  padding: 7px 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: all 0.2s;
+  backdrop-filter: blur(4px);
+}
+.back-btn:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(160deg, var(--dark), var(--dark2), #0f3460);
+  padding: 56px 28px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(201,162,39,0.12) 0%, transparent 50%),
+              radial-gradient(circle at 70% 60%, rgba(61,122,61,0.08) 0%, transparent 40%);
+  animation: pulse 8s ease-in-out infinite;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 5px 20px;
+  background: rgba(201,162,39,0.15);
+  border: 1px solid rgba(201,162,39,0.3);
+  border-radius: 50px;
+  font-size: 0.55rem;
+  color: var(--gold-light);
+  letter-spacing: 0.25em;
+  margin-bottom: 20px;
+  position: relative;
+  backdrop-filter: blur(4px);
+}
+
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.25em;
+  margin-bottom: 10px;
+  position: relative;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+.hero-desc {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.12em;
+  position: relative;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+/* ステータスカード */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  position: relative;
+}
+.stat-item {
+  flex: 1;
+  padding: 18px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s;
+}
+.stat-item:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(201,162,39,0.3);
+  transform: translateY(-2px);
+}
+.stat-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 6px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+/* ===== CONTENT ===== */
+.content {
+  max-width: 900px;
+  margin: -24px auto 0;
+  padding: 0 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.25em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--text);
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+  letter-spacing: 0.05em;
+}
+
+/* ===== 講義カード ===== */
+.lecture-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.lecture-card:hover {
+  border-color: rgba(201,162,39,0.4);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+.lecture-card.is-open .lecture-body {
+  display: block;
+}
+.lecture-card.is-open .lecture-toggle {
+  transform: rotate(180deg);
+}
+
+.lecture-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lecture-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(26,26,46,0.15);
+}
+
+.lecture-info { flex: 1; }
+
+.lecture-date {
+  font-size: 0.58rem;
+  color: var(--text-sub);
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.lecture-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.lecture-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.lecture-tag {
+  padding: 3px 10px;
+  background: linear-gradient(135deg, rgba(26,26,46,0.04), rgba(26,26,46,0.08));
+  border: none;
+  border-radius: 6px;
+  font-size: 0.52rem;
+  color: var(--dark);
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.lecture-status {
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+.status-complete {
+  background: rgba(16,185,129,0.1);
+  color: #10b981;
+}
+.status-progress {
+  background: rgba(201,162,39,0.1);
+  color: var(--gold);
+}
+.status-not-started {
+  background: rgba(107,114,128,0.06);
+  color: #9ca3af;
+}
+
+.lecture-toggle {
+  color: var(--gold);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  transition: transform 0.25s;
+}
+
+/* 講義本文 */
+.lecture-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: #faf9f7;
+}
+
+.body-section {
+  padding: 24px 28px;
+  border-bottom: 1px solid rgba(232,228,220,0.6);
+}
+.body-section:last-child { border-bottom: none; }
+
+.body-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dark);
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(201,162,39,0.15);
+}
+
+/* 学びメモ */
+.learning-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.learning-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid rgba(232,228,220,0.8);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #444;
+  transition: all 0.2s;
+}
+.learning-item:hover {
+  border-color: rgba(201,162,39,0.3);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.learning-bullet {
+  color: var(--gold);
+  font-size: 0.75rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* コミットシート */
+.commit-view-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.commit-view-tab {
+  flex: 1;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 10px;
+  background: #f1f0ec;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.commit-view-tab.is-active {
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  color: var(--gold-light);
+  box-shadow: 0 3px 12px rgba(26,26,46,0.2);
+}
+.commit-view-tab:not(.is-active):hover {
+  background: #e8e6e0;
+  color: var(--text);
+}
+.commit-view-content {
+  display: none;
+}
+.commit-view-content.is-active {
+  display: block;
+}
+.commit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== 緊急×重要マトリクス ===== */
+.matrix-container {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr;
+  grid-template-rows: 28px 1fr 1fr;
+  gap: 0;
+}
+.matrix-corner { }
+.matrix-col-label {
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #666;
+  letter-spacing: 0.1em;
+  padding-bottom: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.matrix-row-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #666;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 6px;
+}
+.matrix-cell {
+  border-radius: 12px;
+  padding: 12px;
+  margin: 3px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+}
+.matrix-cell-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.matrix-cell-rank {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.9);
+}
+.matrix-cell-name {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.05em;
+}
+.matrix-cell-count {
+  margin-left: auto;
+  font-size: 0.5rem;
+  background: rgba(255,255,255,0.2);
+  padding: 1px 7px;
+  border-radius: 8px;
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+}
+.matrix-cell.rank-a {
+  background: linear-gradient(135deg, #6aaa5d, #8bc879);
+}
+.matrix-cell.rank-b {
+  background: linear-gradient(135deg, #5b8abf, #7ba8d9);
+}
+.matrix-cell.rank-c {
+  background: linear-gradient(135deg, #d4944a, #e6b06e);
+}
+.matrix-cell.rank-d {
+  background: linear-gradient(135deg, #999, #b8b8b8);
+}
+.matrix-commit-item {
+  background: rgba(255,255,255,0.92);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.matrix-commit-item:hover {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.matrix-commit-item.is-done {
+  opacity: 0.5;
+}
+.matrix-commit-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 2px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.matrix-commit-check.done { background: #10b981; border-color: #10b981; color: #fff; }
+.matrix-commit-check.doing { background: rgba(234,179,8,0.15); border-color: #eab308; color: #c89a00; }
+.matrix-commit-text {
+  flex: 1;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #444;
+  line-height: 1.5;
+}
+.matrix-commit-badges {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.matrix-commit-item .commit-type-badge {
+  font-size: 0.45rem;
+  padding: 1px 5px;
+}
+
+/* マトリクス展開詳細 */
+.matrix-commit-detail {
+  display: none;
+  background: rgba(255,255,255,0.95);
+  border-radius: 0 0 8px 8px;
+  padding: 8px 10px;
+  margin-top: -5px;
+  margin-bottom: 5px;
+  border-top: 1px dashed rgba(0,0,0,0.08);
+}
+.matrix-commit-detail.is-open {
+  display: block;
+}
+.matrix-detail-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.matrix-detail-label {
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: #999;
+  white-space: nowrap;
+  min-width: 56px;
+}
+.matrix-detail-value {
+  font-size: 0.55rem;
+  color: #555;
+  line-height: 1.5;
+}
+.matrix-detail-kpi {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(201,162,39,0.08);
+  border: 1px solid rgba(201,162,39,0.15);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.5rem;
+  font-weight: 600;
+  color: #8a7a50;
+  margin-top: 4px;
+}
+
+/* 優先度バッジ */
+.priority-badge {
+  font-size: 0.5rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.priority-badge.p-a { background: #6aaa5d; }
+.priority-badge.p-b { background: #5b8abf; }
+.priority-badge.p-c { background: #d4944a; }
+.priority-badge.p-d { background: #999; }
+
+@media (max-width: 600px) {
+  .matrix-container {
+    grid-template-columns: 24px 1fr 1fr;
+    grid-template-rows: 22px 1fr 1fr;
+  }
+  .matrix-cell { padding: 8px; min-height: 90px; }
+  .matrix-cell-rank { font-size: 1rem; }
+}
+/* ===== コミットツリー構造 ===== */
+.commit-tree {
+  position: relative;
+}
+
+/* 抽象レイヤー（大テーマ） */
+.commit-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+.commit-group-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 2px 8px rgba(26,26,46,0.15);
+}
+.commit-group-icon {
+  width: 28px;
+  height: 28px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.commit-group-title {
+  flex: 1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+.commit-group-count {
+  font-size: 0.6rem;
+  color: var(--gold-light);
+  background: rgba(201,162,39,0.15);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.commit-group-chevron {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.6rem;
+  transition: transform 0.2s;
+}
+.commit-group.is-open .commit-group-chevron {
+  transform: rotate(180deg);
+}
+
+/* 中間レイヤー（テーマ） */
+.commit-theme-area {
+  display: none;
+  padding: 0 0 0 16px;
+  position: relative;
+}
+.commit-group.is-open .commit-theme-area {
+  display: block;
+}
+.commit-theme-area::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 0;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(to bottom, #c9a227 0%, rgba(201,162,39,0.1) 100%);
+  border-radius: 1px;
+}
+.commit-theme {
+  margin-top: 12px;
+  margin-left: 20px;
+  position: relative;
+}
+.commit-theme::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 14px;
+  width: 10px;
+  height: 2px;
+  background: rgba(201,162,39,0.4);
+}
+.commit-theme-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(201,162,39,0.06);
+  border: 1px solid rgba(201,162,39,0.15);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+.commit-theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9a227;
+  flex-shrink: 0;
+}
+.commit-theme-text {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #8a7a50;
+  letter-spacing: 0.02em;
+}
+.commit-theme-link {
+  font-size: 0.55rem;
+  color: #3b82f6;
+  text-decoration: none;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* 具体レイヤー（コミットカード） */
+.commit-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 8px;
+}
+.commit-card {
+  background: #fff;
+  border-radius: 12px;
+  border-left: 4px solid rgba(201,162,39,0.25);
+  overflow: hidden;
+  transition: all 0.25s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.commit-card:hover {
+  border-left-color: var(--gold);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  transform: translateX(2px);
+}
+.commit-card.is-doing {
+  border-left-color: #eab308;
+  background: #fffdf5;
+}
+.commit-card.is-done {
+  border-left-color: #10b981;
+  background: #f7fdfb;
+}
+.commit-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.commit-check {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid #d0ccc4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.commit-check.done {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
+}
+.commit-check.doing {
+  background: rgba(234,179,8,0.15);
+  border-color: #eab308;
+  color: #c89a00;
+}
+.commit-status-label {
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.commit-status-label.s-none { color: #aaa; background: rgba(0,0,0,0.03); }
+.commit-status-label.s-doing { color: #c89a00; background: rgba(234,179,8,0.1); }
+.commit-status-label.s-done { color: #10b981; background: rgba(16,185,129,0.1); }
+.commit-title {
+  flex: 1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #444;
+  line-height: 1.5;
+}
+.commit-expand-btn {
+  font-size: 0.5rem;
+  color: #c9a227;
+  background: rgba(201,162,39,0.08);
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.commit-expand-btn:active { background: rgba(201,162,39,0.15); }
+.commit-card.is-expanded .commit-expand-btn { background: rgba(201,162,39,0.15); color: #9a7a10; }
+.commit-deadline {
+  font-size: 0.55rem;
+  color: #a09070;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* 手動コミットセクション */
+.commit-manual-section {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(201,162,39,0.15);
+}
+.commit-manual-label {
+  font-size: 0.6rem;
+  color: #aaa;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+
+/* ===== ギャップ分析 ===== */
+.gap-analysis { display:flex; flex-direction:column; gap:12px; }
+.gap-legend { display:flex; gap:16px; margin-bottom:4px; }
+.gap-legend-item { font-size:0.6rem; font-weight:600; color:#888; }
+.gap-legend-item.done { color:#10b981; }
+.gap-legend-item.weak { color:#f59e0b; }
+.gap-legend-item.missing { color:#ef4444; }
+
+.gap-step { border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.03); }
+.gap-step-header {
+  display:flex; align-items:center; gap:12px;
+  padding:12px 16px; cursor:pointer; user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.gap-step-header.done { background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(16,185,129,0.02)); border-bottom:1px solid rgba(16,185,129,0.1); }
+.gap-step-header.weak { background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(245,158,11,0.02)); border-bottom:1px solid rgba(245,158,11,0.1); }
+.gap-step-header.missing { background:linear-gradient(135deg,rgba(239,68,68,0.06),rgba(239,68,68,0.01)); border-bottom:1px solid rgba(239,68,68,0.1); }
+.gap-step-num {
+  width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:0.85rem; font-weight:900; color:#fff; flex-shrink:0;
+}
+.gap-step-header.done .gap-step-num { background:#10b981; }
+.gap-step-header.weak .gap-step-num { background:#f59e0b; }
+.gap-step-header.missing .gap-step-num { background:#ef4444; }
+.gap-step-info { flex:1; }
+.gap-step-title { font-size:0.75rem; font-weight:700; color:#333; }
+.gap-step-items { font-size:0.55rem; color:#999; }
+.gap-step-status { font-size:0.5rem; font-weight:700; padding:3px 10px; border-radius:6px; flex-shrink:0; }
+.gap-step-status.s-done { background:rgba(16,185,129,0.1); color:#10b981; }
+.gap-step-status.s-weak { background:rgba(245,158,11,0.1); color:#d97706; }
+
+.gap-step-body { padding:10px 16px 14px; display:flex; flex-direction:column; gap:8px; background:#faf8f4; }
+
+.gap-item {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 14px; border-radius:8px; background:#fff;
+  border:1px solid #f0ede6;
+}
+.gap-dot {
+  width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:3px;
+}
+.gap-dot.done { background:#10b981; }
+.gap-dot.weak { background:#f59e0b; }
+.gap-dot.missing { background:#ef4444; }
+.gap-item-text { flex:1; }
+.gap-item-title { font-size:0.7rem; font-weight:700; color:#333; line-height:1.5; }
+.gap-item-desc { font-size:0.6rem; color:#888; line-height:1.6; margin-top:2px; }
+.gap-lecture-link {
+  display:inline-flex; align-items:center; gap:4px; margin-top:6px;
+  font-size:0.55rem; font-weight:600; color:#3b82f6; text-decoration:none;
+  background:rgba(59,130,246,0.06); border:1px solid rgba(59,130,246,0.15);
+  border-radius:6px; padding:3px 10px;
+}
+
+.gap-summary {
+  background:linear-gradient(135deg,var(--dark),var(--dark2));
+  border-radius:var(--radius); padding:24px; margin-top:8px;
+  box-shadow: 0 4px 16px rgba(26,26,46,0.15);
+}
+.gap-summary-title {
+  font-size:0.7rem; font-weight:700; color:#c9a227;
+  letter-spacing:0.1em; margin-bottom:12px;
+}
+.gap-summary-items { display:flex; flex-direction:column; gap:10px; }
+.gap-priority-item {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 14px; border-radius:8px;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08);
+}
+.gap-priority-item strong { font-size:0.7rem; color:#fff; }
+.gap-priority-desc { font-size:0.58rem; color:rgba(255,255,255,0.6); margin-top:2px; line-height:1.5; }
+
+/* ギャップ分析：進捗バー */
+.gap-progress-bar { height:6px; background:#e5e7eb; border-radius:3px; overflow:hidden; margin-top:6px; }
+.gap-progress-fill { height:100%; border-radius:3px; transition:width 0.4s; }
+.gap-progress-fill.green { background:linear-gradient(90deg,#10b981,#34d399); }
+.gap-progress-fill.yellow { background:linear-gradient(90deg,#f59e0b,#fbbf24); }
+
+/* ギャップ項目のステータストグル */
+.gap-item-check {
+  width:28px; height:28px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.7rem; font-weight:700; cursor:pointer;
+  border:2px solid #ddd; background:#fff; color:#ccc;
+  transition:all 0.2s; user-select:none; -webkit-tap-highlight-color:transparent;
+}
+.gap-item-check.doing { border-color:#f59e0b; background:rgba(245,158,11,0.1); color:#f59e0b; }
+.gap-item-check.done { border-color:#10b981; background:rgba(16,185,129,0.1); color:#10b981; }
+
+/* ギャップ項目の展開 */
+.gap-item-detail {
+  display:none; margin-top:8px; padding:10px 14px; border-radius:8px;
+  background:#f9f8f5; border:1px solid #ede9e0; font-size:0.6rem; color:#666; line-height:1.7;
+}
+.gap-item-detail.open { display:block; }
+.gap-item-detail strong { color:#333; font-size:0.63rem; }
+.gap-item-detail ul { margin:4px 0 6px 16px; }
+.gap-item-detail li { margin-bottom:2px; }
+
+/* ギャップ全体統計 */
+.gap-stats {
+  display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;
+}
+.gap-stat-chip {
+  padding:6px 14px; border-radius:20px; font-size:0.6rem; font-weight:700;
+}
+.gap-stat-chip.done-chip { background:rgba(16,185,129,0.1); color:#10b981; }
+.gap-stat-chip.doing-chip { background:rgba(245,158,11,0.1); color:#d97706; }
+.gap-stat-chip.todo-chip { background:rgba(239,68,68,0.1); color:#ef4444; }
+
+.gap-item-row {
+  display:flex; align-items:flex-start; gap:10px;
+  padding:10px 14px; border-radius:8px; background:#fff;
+  border:1px solid #f0ede6; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; transition:background 0.15s;
+}
+.gap-item-row:active { background:#faf8f4; }
+
+@media (max-width:600px) {
+  .gap-step-header { padding:10px 12px; gap:8px; }
+  .gap-step-num { width:26px; height:26px; font-size:0.75rem; }
+  .gap-item-row { padding:8px 10px; }
+}
+
+/* コミット詳細パネル */
+.commit-detail {
+  display: none;
+  padding: 0 14px 14px;
+  border-top: 1px dashed rgba(201,162,39,0.15);
+  margin-top: 0;
+}
+.commit-card.is-expanded .commit-detail {
+  display: block;
+}
+.commit-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  .commit-detail-grid { grid-template-columns: 1fr; }
+}
+.commit-detail-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  line-height: 1.7;
+}
+.commit-detail-box.from-memo {
+  background: rgba(201,162,39,0.05);
+  border: 1px solid rgba(201,162,39,0.15);
+  color: #6a5a3a;
+}
+.commit-detail-box.from-lecture {
+  background: rgba(59,130,246,0.04);
+  border: 1px solid rgba(59,130,246,0.15);
+  color: #2a4a7a;
+}
+.commit-detail-box.action-steps {
+  background: rgba(16,185,129,0.04);
+  border: 1px solid rgba(16,185,129,0.15);
+  color: #2a5a4a;
+  grid-column: span 2;
+}
+@media (max-width: 600px) {
+  .commit-detail-box.action-steps { grid-column: span 1; }
+}
+.commit-detail-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.commit-detail-box.from-memo .commit-detail-label { color: #b08c20; }
+.commit-detail-box.from-lecture .commit-detail-label { color: #3b82f6; }
+.commit-detail-box.action-steps .commit-detail-label { color: #10b981; }
+.commit-lecture-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: rgba(59,130,246,0.06);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: 6px;
+  font-size: 0.6rem;
+  color: #3b82f6;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.commit-lecture-link:hover {
+  background: rgba(59,130,246,0.12);
+}
+.action-step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.action-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.action-step-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(16,185,129,0.1);
+  color: #10b981;
+  font-size: 0.55rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.commit-type-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-left: 6px;
+}
+.badge-do {
+  background: rgba(16,185,129,0.08);
+  color: #10b981;
+  border: 1px solid rgba(16,185,129,0.2);
+}
+.badge-stop {
+  background: rgba(239,68,68,0.06);
+  color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.2);
+}
+
+/* 振り返り */
+.review-box {
+  padding: 16px 20px;
+  background: rgba(16,185,129,0.04);
+  border: 1px solid rgba(16,185,129,0.15);
+  border-radius: 10px;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: #4a6a4a;
+}
+.review-box .review-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #10b981;
+  margin-bottom: 8px;
+}
+
+/* 講義資料リンク */
+.resource-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.resource-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dark);
+  text-decoration: none;
+  transition: all 0.25s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+.resource-link:hover {
+  background: #faf8f4;
+  border-color: var(--gold);
+  box-shadow: 0 3px 12px rgba(201,162,39,0.12);
+  transform: translateY(-1px);
+}
+
+/* 空状態 */
+.empty-lecture {
+  text-align: center;
+  padding: 32px 20px;
+  color: #a09070;
+  font-size: 0.8rem;
+}
+
+/* ===== 入力フォーム ===== */
+.input-area {
+  margin-top: 12px;
+}
+.input-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--text);
+  background: #fff;
+  resize: vertical;
+  transition: all 0.2s;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+}
+.input-textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(201,162,39,0.08);
+}
+.input-textarea::placeholder {
+  color: #bbb;
+  font-size: 0.75rem;
+}
+.input-hint {
+  font-size: 0.6rem;
+  color: #a09070;
+  margin-top: 6px;
+  margin-bottom: 10px;
+}
+.input-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn-save {
+  padding: 11px 28px;
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  color: var(--gold-light);
+  border: none;
+  border-radius: 10px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 2px 8px rgba(26,26,46,0.2);
+}
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(26,26,46,0.3);
+}
+.btn-secondary {
+  padding: 10px 20px;
+  background: #f7f5f0;
+  color: #6a5a3a;
+  border: 1px solid #e0dcd4;
+  border-radius: 8px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background: #eeebe4;
+}
+
+/* 自動生成バッジ */
+.auto-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: 4px;
+  font-size: 0.5rem;
+  color: #10b981;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* コミット編集 */
+.commit-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.commit-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid #e0dcd4;
+  border-radius: 8px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.78rem;
+  color: #2a2a2a;
+  background: #faf8f4;
+}
+.commit-input:focus {
+  outline: none;
+  border-color: #c9a227;
+  background: #fff;
+}
+.commit-date-input {
+  width: 120px;
+  padding: 10px 12px;
+  border: 1.5px solid #e0dcd4;
+  border-radius: 8px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  color: #6a5a3a;
+  background: #faf8f4;
+}
+.commit-date-input:focus {
+  outline: none;
+  border-color: #c9a227;
+}
+.btn-add-commit {
+  padding: 8px 16px;
+  background: rgba(201,162,39,0.08);
+  border: 1px dashed rgba(201,162,39,0.4);
+  border-radius: 8px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  color: #b08c20;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 8px;
+  width: 100%;
+}
+.btn-add-commit:hover {
+  background: rgba(201,162,39,0.15);
+  border-color: #c9a227;
+}
+
+/* 振り返り入力 */
+.review-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 14px 16px;
+  border: 1.5px solid rgba(16,185,129,0.2);
+  border-radius: 10px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  color: #4a6a4a;
+  background: rgba(16,185,129,0.03);
+  resize: vertical;
+}
+.review-textarea:focus {
+  outline: none;
+  border-color: #10b981;
+  background: rgba(16,185,129,0.06);
+}
+
+/* 削除ボタン */
+.btn-delete {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(239,68,68,0.08);
+  color: #ef4444;
+  font-size: 0.6rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.btn-delete:hover {
+  background: rgba(239,68,68,0.2);
+}
+
+/* 通知トースト */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  color: #fff;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s;
+  pointer-events: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  border: 1px solid rgba(201,162,39,0.2);
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== KPIダッシュボード ===== */
+.kpi-section {
+  max-width: 900px;
+  margin: -12px auto 0;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+.kpi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.kpi-header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.kpi-period {
+  padding: 4px 14px;
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  border: none;
+  border-radius: 50px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+@media (max-width: 700px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kpi-grid .kpi-card:last-child {
+    grid-column: span 2;
+  }
+}
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.kpi-card:hover {
+  border-color: rgba(201,162,39,0.4);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+  transform: translateY(-3px);
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.kpi-card.kpi-repeat::before { background: linear-gradient(90deg, #c9a227, #e6c54b); }
+.kpi-card.kpi-ltv-period::before { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.kpi-card.kpi-ltv-sales::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+.kpi-card.kpi-churn::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+.kpi-card.kpi-referral::before { background: linear-gradient(90deg, #10b981, #34d399); }
+
+.kpi-icon {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.kpi-label {
+  font-size: 0.6rem;
+  color: #888;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.kpi-target {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.kpi-repeat .kpi-target { color: #b08c20; }
+.kpi-ltv-period .kpi-target { color: #3b82f6; }
+.kpi-ltv-sales .kpi-target { color: #8b5cf6; }
+.kpi-churn .kpi-target { color: #ef4444; }
+.kpi-referral .kpi-target { color: #10b981; }
+
+.kpi-unit {
+  font-size: 0.55rem;
+  color: #aaa;
+  margin-bottom: 10px;
+}
+
+/* KPI進捗バー */
+.kpi-progress-wrap {
+  margin-top: 8px;
+}
+.kpi-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #f0ece4;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.kpi-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+.kpi-repeat .kpi-progress-fill { background: linear-gradient(90deg, #c9a227, #e6c54b); }
+.kpi-ltv-period .kpi-progress-fill { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.kpi-ltv-sales .kpi-progress-fill { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+.kpi-churn .kpi-progress-fill { background: linear-gradient(90deg, #ef4444, #f87171); }
+.kpi-referral .kpi-progress-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+
+.kpi-progress-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.5rem;
+  color: #aaa;
+  margin-top: 4px;
+}
+.kpi-current-val {
+  font-weight: 700;
+  color: #666;
+}
+
+/* KPI入力モーダル */
+.kpi-edit-btn {
+  padding: 7px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.kpi-edit-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 2px 8px rgba(201,162,39,0.1);
+}
+.kpi-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 9000;
+  justify-content: center;
+  align-items: center;
+}
+.kpi-modal-overlay.show {
+  display: flex;
+}
+.kpi-modal {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 32px 36px;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  border: 1px solid var(--border);
+}
+.kpi-modal h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+.kpi-form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi-form-label {
+  width: 120px;
+  font-size: 0.72rem;
+  color: #5a5a5a;
+  flex-shrink: 0;
+}
+.kpi-form-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1.5px solid #e0dcd4;
+  border-radius: 8px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  color: #2a2a2a;
+  text-align: right;
+}
+.kpi-form-input:focus {
+  outline: none;
+  border-color: #c9a227;
+}
+.kpi-form-unit {
+  font-size: 0.65rem;
+  color: #888;
+  width: 30px;
+}
+.kpi-modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+/* フッター */
+.footer {
+  text-align: center;
+  padding: 32px 20px;
+  font-size: 0.58rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.18em;
+  background: linear-gradient(135deg, var(--dark), var(--dark2));
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">🏯</div>
+    <div>
+      <div class="header-title">平森塾</div>
+      <div class="header-sub">HIRAMORI ACADEMY</div>
+    </div>
+  </div>
+  <a href="shoubunkun-library.html" class="back-btn">← AI戦略知庫へ戻る</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">HIRAMORI ACADEMY</div>
+  <div class="hero-title">平森塾</div>
+  <div class="hero-desc">経営・集客・組織の実践ノウハウを学び、成果に変える</div>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-number" id="total-lectures">0</div>
+      <div class="stat-label">講義数</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="total-commits">0</div>
+      <div class="stat-label">コミット数</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="done-commits">0</div>
+      <div class="stat-label">実行完了</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="commit-rate">0%</div>
+      <div class="stat-label">実行率</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 最重要KPI ===== -->
+<div class="kpi-section">
+  <div class="kpi-header">
+    <div class="kpi-header-left">
+      <div class="section-label" style="margin-bottom:0;">CRITICAL KPIs</div>
+      <div class="section-title" style="margin-bottom:0;padding-bottom:0;border-bottom:none;font-size:1rem;">半年間 最重要成果指標</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="kpi-period">2026.04 - 2026.10</span>
+      <button class="kpi-edit-btn" onclick="openKpiModal()">現状値を更新</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <!-- 1. 新規リピート率 -->
+    <div class="kpi-card kpi-repeat">
+      <div class="kpi-icon">🔄</div>
+      <div class="kpi-label">新規リピート率</div>
+      <div class="kpi-target">80<span style="font-size:0.8rem;">%</span></div>
+      <div class="kpi-unit">目標：80%以上</div>
+      <div class="kpi-progress-wrap">
+        <div class="kpi-progress-bar">
+          <div class="kpi-progress-fill" id="kpi-bar-repeat" style="width:0%"></div>
+        </div>
+        <div class="kpi-progress-text">
+          <span>現状 <span class="kpi-current-val" id="kpi-val-repeat">--</span>%</span>
+          <span>→ 80%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 平均通院期間 -->
+    <div class="kpi-card kpi-ltv-period">
+      <div class="kpi-icon">📅</div>
+      <div class="kpi-label">平均通院期間</div>
+      <div class="kpi-target">18<span style="font-size:0.7rem;">ヶ月</span></div>
+      <div class="kpi-unit">目標：18ヶ月</div>
+      <div class="kpi-progress-wrap">
+        <div class="kpi-progress-bar">
+          <div class="kpi-progress-fill" id="kpi-bar-period" style="width:0%"></div>
+        </div>
+        <div class="kpi-progress-text">
+          <span>現状 <span class="kpi-current-val" id="kpi-val-period">--</span>ヶ月</span>
+          <span>→ 18ヶ月</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. LTV一人あたり売上 -->
+    <div class="kpi-card kpi-ltv-sales">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-label">LTV 一人あたり売上</div>
+      <div class="kpi-target">35<span style="font-size:0.7rem;">万円</span></div>
+      <div class="kpi-unit">目標：35万円</div>
+      <div class="kpi-progress-wrap">
+        <div class="kpi-progress-bar">
+          <div class="kpi-progress-fill" id="kpi-bar-ltv" style="width:0%"></div>
+        </div>
+        <div class="kpi-progress-text">
+          <span>現状 <span class="kpi-current-val" id="kpi-val-ltv">--</span>万円</span>
+          <span>→ 35万円</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 離患率 -->
+    <div class="kpi-card kpi-churn">
+      <div class="kpi-icon">📉</div>
+      <div class="kpi-label">離患率</div>
+      <div class="kpi-target">10<span style="font-size:0.8rem;">%</span></div>
+      <div class="kpi-unit">目標：10%以下</div>
+      <div class="kpi-progress-wrap">
+        <div class="kpi-progress-bar">
+          <div class="kpi-progress-fill" id="kpi-bar-churn" style="width:0%"></div>
+        </div>
+        <div class="kpi-progress-text">
+          <span>現状 <span class="kpi-current-val" id="kpi-val-churn">--</span>%</span>
+          <span>→ 10%以下</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. 紹介率 -->
+    <div class="kpi-card kpi-referral">
+      <div class="kpi-icon">🤝</div>
+      <div class="kpi-label">新規からの紹介率</div>
+      <div class="kpi-target">20<span style="font-size:0.8rem;">%</span></div>
+      <div class="kpi-unit">目標：20%以上</div>
+      <div class="kpi-progress-wrap">
+        <div class="kpi-progress-bar">
+          <div class="kpi-progress-fill" id="kpi-bar-referral" style="width:0%"></div>
+        </div>
+        <div class="kpi-progress-text">
+          <span>現状 <span class="kpi-current-val" id="kpi-val-referral">--</span>%</span>
+          <span>→ 20%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:right;font-size:0.5rem;color:#bbb;margin-top:4px;padding-right:4px;">
+    最終更新：<span id="kpi-last-update">未入力</span>
+  </div>
+</div>
+
+<!-- KPI入力モーダル -->
+<div class="kpi-modal-overlay" id="kpi-modal">
+  <div class="kpi-modal">
+    <h3>📊 現状KPIを更新</h3>
+    <div class="kpi-form-row">
+      <div class="kpi-form-label">🔄 新規リピート率</div>
+      <input type="number" class="kpi-form-input" id="kpi-input-repeat" placeholder="0" step="0.1">
+      <div class="kpi-form-unit">%</div>
+    </div>
+    <div class="kpi-form-row">
+      <div class="kpi-form-label">📅 平均通院期間</div>
+      <input type="number" class="kpi-form-input" id="kpi-input-period" placeholder="0" step="0.1">
+      <div class="kpi-form-unit">ヶ月</div>
+    </div>
+    <div class="kpi-form-row">
+      <div class="kpi-form-label">💰 LTV一人あたり</div>
+      <input type="number" class="kpi-form-input" id="kpi-input-ltv" placeholder="0" step="0.1">
+      <div class="kpi-form-unit">万円</div>
+    </div>
+    <div class="kpi-form-row">
+      <div class="kpi-form-label">📉 離患率</div>
+      <input type="number" class="kpi-form-input" id="kpi-input-churn" placeholder="0" step="0.1">
+      <div class="kpi-form-unit">%</div>
+    </div>
+    <div class="kpi-form-row">
+      <div class="kpi-form-label">🤝 新規からの紹介率</div>
+      <input type="number" class="kpi-form-input" id="kpi-input-referral" placeholder="0" step="0.1">
+      <div class="kpi-form-unit">%</div>
+    </div>
+    <div class="kpi-modal-actions">
+      <button class="btn-secondary" onclick="closeKpiModal()">キャンセル</button>
+      <button class="btn-save" onclick="saveKpiValues()">保存して更新</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ===== 講義一覧 ===== -->
+  <div class="section-label">LECTURES</div>
+  <div class="section-title">講義一覧</div>
+
+  <!-- 講義1 -->
+  <div class="lecture-card is-open" id="lecture-1">
+    <div class="lecture-header" onclick="toggleLecture('lecture-1')">
+      <div class="lecture-num">1</div>
+      <div class="lecture-info">
+        <div class="lecture-date">2026年4月 第9期</div>
+        <div class="lecture-title">第1回 LTV最大化による予防型治療院経営へのアップデート</div>
+        <div class="lecture-tags">
+          <span class="lecture-tag">経営課題</span>
+          <span class="lecture-tag">サブスクモデル</span>
+          <span class="lecture-tag">入口戦略</span>
+          <span class="lecture-tag">検査物販</span>
+        </div>
+      </div>
+      <div class="lecture-status status-progress">学習中</div>
+      <div class="lecture-toggle">▼</div>
+    </div>
+    <div class="lecture-body">
+
+      <!-- 講義資料 -->
+      <div class="body-section">
+        <div class="body-label">📎 講義資料</div>
+        <div class="resource-list">
+          <a href="hiramori-juku-session1.html" target="_blank" class="resource-link" style="padding:12px 20px;font-size:0.8rem;">📖 第1回 講義資料を開く（全4部構成）</a>
+          <a href="平森塾_第9期_1回目.pptx" download class="resource-link" style="padding:12px 20px;font-size:0.8rem;">📊 スライド資料（Google Slides用）</a>
+        </div>
+        <div style="margin-top:10px;font-size:0.65rem;color:#a09070;">
+          第一部：経営課題の棚卸し ／ 第二部：15ヶ月サブスクモデル ／ 第三部：入口戦略 ／ 第四部：検査物販
+        </div>
+        <!-- セクション別 詳細資料 -->
+        <div style="margin-top:16px;padding:16px 20px;background:rgba(61,122,61,0.03);border:1.5px solid rgba(61,122,61,0.15);border-radius:12px;">
+          <div style="font-size:0.65rem;font-weight:700;color:#3d7a3d;letter-spacing:0.1em;margin-bottom:10px;">⭐ セクション別 詳細資料 ─ 15ヶ月続くサブスクモデル概論</div>
+          <div class="resource-list">
+            <a href="hiramori-juku-session1-part2.html" target="_blank" class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(61,122,61,0.25);">📗 サブスクモデル概論 詳細資料を開く</a>
+            <a href="平森塾_第9期_section02.pptx" download class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(61,122,61,0.25);">📊 サブスクモデル概論 スライド（Google Slides用）</a>
+          </div>
+        </div>
+        <!-- セクション別 詳細資料：入口戦略 -->
+        <div style="margin-top:16px;padding:16px 20px;background:rgba(61,122,61,0.03);border:1.5px solid rgba(61,122,61,0.15);border-radius:12px;">
+          <div style="font-size:0.65rem;font-weight:700;color:#3d7a3d;letter-spacing:0.1em;margin-bottom:10px;">⭐ セクション別 詳細資料 ─ 入口戦略〜初診で未来は決まる〜</div>
+          <div class="resource-list">
+            <a href="hiramori-juku-session1-part3.html" target="_blank" class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(61,122,61,0.25);">📗 入口戦略 詳細資料を開く</a>
+            <a href="平森塾_第9期_section03.pptx" download class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(61,122,61,0.25);">📊 入口戦略 スライド（Google Slides用）</a>
+          </div>
+        </div>
+        <!-- AILE CRM 統合管理システム -->
+        <div style="margin-top:16px;padding:16px 20px;background:linear-gradient(135deg,rgba(61,122,61,0.06),rgba(201,162,39,0.04));border:1.5px solid rgba(61,122,61,0.25);border-radius:12px;">
+          <div style="font-size:0.65rem;font-weight:700;color:#3d7a3d;letter-spacing:0.1em;margin-bottom:10px;">💰 AILE CRM ─ 統合管理システム</div>
+          <div class="resource-list">
+            <a href="crm/index.html" target="_blank" class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(61,122,61,0.3);background:rgba(61,122,61,0.04);">📊 AILE CRM を開く（顧客・予約・台帳・日報・KPI・会議資料 統合管理）</a>
+          </div>
+          <div style="margin-top:8px;font-size:0.58rem;color:#888;line-height:1.6;">
+            顧客管理 → 予約 → 台帳（売上記録）→ 日報自動生成 → KPI集計 → 会議資料 が全て連動。CSV/JSONでGoogle Sheetsと連携可能。M&A・FC展開対応。
+          </div>
+        </div>
+        <!-- 初診カウンセリングマニュアル -->
+        <div style="margin-top:16px;padding:16px 20px;background:rgba(201,162,39,0.04);border:1.5px solid rgba(201,162,39,0.2);border-radius:12px;">
+          <div style="font-size:0.65rem;font-weight:700;color:#c9a227;letter-spacing:0.1em;margin-bottom:10px;">📋 初診カウンセリングマニュアル</div>
+          <div class="resource-list">
+            <a href="初診カウンセリングマニュアル.html" target="_blank" class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(201,162,39,0.25);">📋 初診カウンセリングマニュアルを開く（STEP1〜5 全24項目）</a>
+            <a href="初診カウンセリングシート/作成シート.html" target="_blank" class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(201,162,39,0.25);">📄 元データ（スプレッドシート版）</a>
+          </div>
+        </div>
+        <!-- 院経営 完全マニュアル -->
+        <div style="margin-top:16px;padding:16px 20px;background:rgba(201,162,39,0.08);border:1.5px solid rgba(201,162,39,0.35);border-radius:12px;">
+          <div style="font-size:0.65rem;font-weight:700;color:#b08c20;letter-spacing:0.1em;margin-bottom:10px;">🏥 院経営 完全マニュアル（第1回講義ベース）</div>
+          <div class="resource-list">
+            <a href="clinic-manual.html" target="_blank" class="resource-link" style="padding:12px 20px;font-size:0.8rem;border-color:rgba(201,162,39,0.35);background:rgba(201,162,39,0.04);">🏥 完全マニュアルを開く（初診〜LTV最大化 全10セクション）</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 学びメモ -->
+      <div class="body-section">
+        <div class="body-label">📝 学びメモ（要点・気づき）</div>
+        <div id="learning-list-1" class="learning-list"></div>
+        <div class="input-area">
+          <textarea id="learning-input-1" class="input-textarea" placeholder="学んだことを入力してください&#10;&#10;例：&#10;LTVを最大化するには予防型への転換が必要&#10;サブスクモデルで安定収益を確保する&#10;入口商品は低価格で体験価値を最大化する"></textarea>
+          <div class="input-hint">1行ごとに1つの学びとして記録されます。入力後「保存してコミット生成」を押すと、学びに基づいたコミットメントが自動生成されます。</div>
+          <div class="input-actions">
+            <button class="btn-save" onclick="saveLearnings(1)">保存してコミット生成</button>
+            <button class="btn-secondary" onclick="saveLearningsOnly(1)">学びのみ保存</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- コミットシート -->
+      <div class="body-section">
+        <div class="body-label">🎯 コミットシート（やると決めたこと）<span id="auto-badge-1"></span></div>
+        <div class="commit-view-tabs">
+          <div class="commit-view-tab is-active" onclick="switchCommitView(1,'tree')">📂 具体・抽象</div>
+          <div class="commit-view-tab" onclick="switchCommitView(1,'matrix')">⚡ 緊急 × 重要</div>
+        </div>
+        <div id="commit-view-tree-1" class="commit-view-content is-active">
+          <div id="commit-grid-1" class="commit-grid"></div>
+        </div>
+        <div id="commit-view-matrix-1" class="commit-view-content">
+          <div id="commit-matrix-1"></div>
+        </div>
+        <div class="commit-edit-row" id="commit-add-row-1">
+          <input type="text" class="commit-input" id="commit-new-text-1" placeholder="コミットを追加...">
+          <input type="text" class="commit-date-input" id="commit-new-date-1" placeholder="〆 MM/DD">
+          <button class="btn-save" style="padding:8px 14px;font-size:0.7rem;" onclick="addManualCommit(1)">追加</button>
+        </div>
+      </div>
+
+      <!-- ギャップ分析（動的レンダリング） -->
+      <div class="body-section">
+        <div class="body-label">🔍 初診カウンセリング 進捗管理（全24項目）</div>
+        <div id="counseling-tracker" class="gap-analysis"></div>
+      </div>
+
+      <!-- 振り返り -->
+      <div class="body-section">
+        <div class="body-label">🔄 振り返りログ</div>
+        <div id="review-list-1"></div>
+        <div class="input-area">
+          <textarea id="review-input-1" class="review-textarea" placeholder="実行した結果と次のアクションを記録...&#10;&#10;例：サブスクモデルの料金設計を完了。月額8,800円で設定し、既存顧客5名にテスト提案を実施。3名が前向きな反応。"></textarea>
+          <div class="input-actions">
+            <button class="btn-save" style="background:linear-gradient(135deg,#10b981,#34d399);" onclick="saveReview(1)">振り返りを保存</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 記入例（テンプレート参考用） ===== -->
+  <div class="section-label" style="margin-top:48px;">EXAMPLE</div>
+  <div class="section-title">記入イメージ（テンプレート参考）</div>
+
+  <div class="lecture-card is-open" id="lecture-example">
+    <div class="lecture-header" onclick="toggleLecture('lecture-example')">
+      <div class="lecture-num" style="background:linear-gradient(135deg,#6b7280,#9ca3af);">例</div>
+      <div class="lecture-info">
+        <div class="lecture-date">2026.04.20（日）</div>
+        <div class="lecture-title">第○回 売上を2倍にする単価アップ戦略</div>
+        <div class="lecture-tags">
+          <span class="lecture-tag">経営</span>
+          <span class="lecture-tag">単価UP</span>
+          <span class="lecture-tag">メニュー設計</span>
+        </div>
+      </div>
+      <div class="lecture-status status-progress">実行中</div>
+      <div class="lecture-toggle">▼</div>
+    </div>
+    <div class="lecture-body">
+
+      <!-- 講義資料 -->
+      <div class="body-section">
+        <div class="body-label">📎 講義資料</div>
+        <div class="resource-list">
+          <a href="#" class="resource-link">📄 講義スライド.pdf</a>
+          <a href="#" class="resource-link">📋 ワークシート.pdf</a>
+          <a href="#" class="resource-link">🎥 講義動画（録画）</a>
+        </div>
+      </div>
+
+      <!-- 学びメモ -->
+      <div class="body-section">
+        <div class="body-label">📝 学びメモ（要点・気づき）</div>
+        <ul class="learning-list">
+          <li class="learning-item">
+            <span class="learning-bullet">▸</span>
+            <span>客単価を上げるには「値上げ」ではなく「メニュー構成の見直し」が重要。松竹梅の3段階で真ん中を選ばせる設計にする</span>
+          </li>
+          <li class="learning-item">
+            <span class="learning-bullet">▸</span>
+            <span>初回の安さで集めた客は離脱しやすい。2回目以降の「価値の伝え方」が単価UPの鍵。施術後のビフォーアフター説明を徹底する</span>
+          </li>
+          <li class="learning-item">
+            <span class="learning-bullet">▸</span>
+            <span>回数券よりもサブスク型の方がLTVが高い。月額制メニューの導入を検討すべき</span>
+          </li>
+          <li class="learning-item">
+            <span class="learning-bullet">▸</span>
+            <span>「安いから来る客」と「価値で来る客」は根本的に違う。ターゲット設定を見直す必要あり</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- コミットシート -->
+      <div class="body-section">
+        <div class="body-label">🎯 コミットシート（やると決めたこと）</div>
+        <div class="commit-grid">
+          <div class="commit-item">
+            <div class="commit-check done">✓</div>
+            <div class="commit-text">メニュー表を松竹梅の3段階に再設計する</div>
+            <div class="commit-deadline">〆 4/27</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-check doing">…</div>
+            <div class="commit-text">施術後のビフォーアフター説明トークスクリプトを作成する</div>
+            <div class="commit-deadline">〆 5/3</div>
+          </div>
+          <div class="commit-item">
+            <div class="commit-check">　</div>
+            <div class="commit-text">月額サブスクプランの料金設計を行い、スタッフに共有する</div>
+            <div class="commit-deadline">〆 5/10</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 振り返り -->
+      <div class="body-section">
+        <div class="body-label">🔄 振り返りログ</div>
+        <div class="review-box">
+          <div class="review-title">2026.04.27 振り返り</div>
+          メニュー表の3段階化を完了。スタンダード（8,800円）を中心に設計した結果、導入初週で従来比+15%の単価UPを確認。竹プランを選ぶ方が約6割。引き続きデータを取って検証する。<br><br>
+          次のアクション：ビフォーアフター説明のトークスクリプトを今週中に完成させ、朝礼でロープレを実施する。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  — AILE SHIGA AI EXECUTIVE TEAM — 平森塾 HIRAMORI ACADEMY —
+</div>
+
+<!-- トースト通知 -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== ストレージ管理 =====
+const STORAGE_KEY = 'hiramori_juku_data';
+
+function loadData() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch { return {}; }
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function getLectureData(lectureId) {
+  const data = loadData();
+  if (!data[lectureId]) {
+    data[lectureId] = { learnings: [], commits: [], reviews: [] };
+  }
+  return data[lectureId];
+}
+
+function setLectureData(lectureId, lectureData) {
+  const data = loadData();
+  data[lectureId] = lectureData;
+  saveData(data);
+}
+
+// ===== トースト通知 =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== アコーディオン =====
+function toggleLecture(id) {
+  document.getElementById(id).classList.toggle('is-open');
+}
+
+// ===== 学びメモ =====
+function renderLearnings(lectureId) {
+  const ld = getLectureData(lectureId);
+  const container = document.getElementById('learning-list-' + lectureId);
+  container.innerHTML = '';
+
+  ld.learnings.forEach((item, idx) => {
+    const li = document.createElement('div');
+    li.className = 'learning-item';
+    li.innerHTML = `
+      <span class="learning-bullet">▸</span>
+      <span style="flex:1">${escHtml(item)}</span>
+      <button class="btn-delete" onclick="deleteLearning(${lectureId},${idx})" title="削除">×</button>
+    `;
+    container.appendChild(li);
+  });
+}
+
+function saveLearningsOnly(lectureId) {
+  const textarea = document.getElementById('learning-input-' + lectureId);
+  const text = textarea.value.trim();
+  if (!text) return;
+
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  const ld = getLectureData(lectureId);
+  ld.learnings = ld.learnings.concat(lines);
+  setLectureData(lectureId, ld);
+
+  textarea.value = '';
+  renderLearnings(lectureId);
+  updateStats();
+  updateLectureStatus(lectureId);
+  showToast('学びメモを' + lines.length + '件保存しました');
+}
+
+function saveLearnings(lectureId) {
+  const textarea = document.getElementById('learning-input-' + lectureId);
+  const text = textarea.value.trim();
+  if (!text) return;
+
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  const ld = getLectureData(lectureId);
+  ld.learnings = ld.learnings.concat(lines);
+
+  // 学びからコミットメントを自動生成
+  const newCommits = generateCommitments(lines, lectureId);
+  ld.commits = ld.commits.concat(newCommits);
+  setLectureData(lectureId, ld);
+
+  textarea.value = '';
+  renderLearnings(lectureId);
+  renderCommits(lectureId);
+  updateStats();
+  updateLectureStatus(lectureId);
+
+  if (newCommits.length > 0) {
+    document.getElementById('auto-badge-' + lectureId).innerHTML = '<span class="auto-badge">学びから自動生成</span>';
+  }
+  showToast('学び' + lines.length + '件 → コミット' + newCommits.length + '件を生成しました');
+}
+
+function deleteLearning(lectureId, idx) {
+  const ld = getLectureData(lectureId);
+  ld.learnings.splice(idx, 1);
+  setLectureData(lectureId, ld);
+  renderLearnings(lectureId);
+  showToast('学びメモを削除しました');
+}
+
+// ===== コミットメント自動生成 =====
+function generateCommitments(learnings, lectureId) {
+  const commitRules = [
+    {
+      keywords: ['ゴール', '目標', 'なりたい', '理想', 'ビジョン'],
+      ref: '第一部：6STEPロードマップ',
+      refAnchor: 'sec-6step',
+      refTitle: '理想を実現する6STEPロードマップ',
+      commits: [
+        { text: '【やる】6STEPロードマップを自院に当てはめ、最も弱いSTEPから着手する', days: 7, type: 'do', priority: 'A',
+          priorityReason: '全施策の土台。どこが弱いか把握しなければ他の打ち手が空振りになる',
+          kpiImpact: 'LTV35万円・リピート率80%の達成基盤',
+          steps: ['6STEP（入口/ホームケア/定期改善/ゴール設定/クロスセル/仕組み化）を書き出す', '各STEPの現状を1〜5点でスコアリングする', '最もスコアが低いSTEP=最優先課題として今月のアクションを1つ決める', 'スタッフミーティングで共有し担当を決める'] },
+        { text: '【やめる】数値目標なしの「なんとなく経営」', days: 3, type: 'stop', priority: 'A',
+          priorityReason: '数値を見ない経営では改善サイクルが回らない。即日やめるべき最重要STOP',
+          kpiImpact: 'KPI5指標の計測開始 → 改善速度が加速',
+          steps: ['毎月計測するKPIを3つ決める（リピート率/離患率/紹介率）', 'KPI管理シートを作成する', '月初ミーティングでは必ず前月の数値から始めるルールにする'] },
+      ]
+    },
+    {
+      keywords: ['新規', '頼らない', '依存', '脱却', '狩猟', '農耕'],
+      ref: '第一部：狩猟型vs農耕型経営',
+      refAnchor: 'sec-shuryou-noukou',
+      refTitle: '狩猟型経営 VS 農耕型経営',
+      commits: [
+        { text: '【やる】自院の新規・離脱・既存売上比率を算出する', days: 5, type: 'do', priority: 'A',
+          priorityReason: '現状の穴の大きさを数値化しないと、全ての施策が的外れになる',
+          kpiImpact: '離患率10%以下の計測開始',
+          steps: ['直近3ヶ月の来院者数を「新規」「既存」で分ける', '離脱した患者数を数える（3ヶ月以上来院なし=離脱）', '新規売上と既存売上の比率を算出する', '結果を講義資料のワーク①②のフォーマットに記入する'] },
+        { text: '【やめる】広告費を増やすだけの新規追い → まず離脱を止める', days: 5, type: 'stop', priority: 'A',
+          priorityReason: '穴の空いたバケツに水を注いでも溜まらない。離脱が減らなければ広告費が無駄',
+          kpiImpact: '離患率10%→3%以下で年間LTV損失を数百万円削減',
+          steps: ['「穴の空いたバケツ」状態を認識する', '新規獲得にかけた費用と離脱による損失を比較する', '今月は新規広告を増やす前に、離脱防止策を1つ実行する', '目標離脱率：3%以下'] },
+        { text: '【やる】既存売上比率80%を目指し、フォローの仕組みを導入する', days: 14, type: 'do', priority: 'B',
+          priorityReason: '重要だが仕組み構築に時間がかかる。現状把握の後に着手すべき',
+          kpiImpact: '平均通院期間18ヶ月・LTV35万円の直接ドライバー',
+          steps: ['現状の既存売上比率を把握する（目標：80%以上）', '次回予約確定率を計測する → 100%を目標にする', '来院後48時間以内のフォロー連絡を開始する', '2ヶ月以上空いた患者へのリマインド連絡の仕組みを作る'] },
+      ]
+    },
+    {
+      keywords: ['紹介', '口コミ', 'クチコミ', '絶えない'],
+      ref: '第四部：検査物販の裏の価値→紹介が起こる',
+      refAnchor: 'sec-shoukai',
+      refTitle: '検査物販の裏の価値 → 紹介が起こる',
+      commits: [
+        { text: '【やる】体感価値で紹介が自然発生する導線を設計する', days: 10, type: 'do', priority: 'B',
+          priorityReason: '紹介は広告費ゼロの最強集客。ただし体感価値の仕組みが先に必要',
+          kpiImpact: '紹介率20%以上 → 新規の2割が紹介経由に',
+          steps: ['検査物販でBefore→Afterの体感を見せる流れを作る', '体感後に「旦那さんにも使わせたい」と思える仕組みにする', 'まず骨盤ベルトかインソールで1商品から実践する', '家族紹介・ママ友紹介の2パターンのトークを準備する'] },
+        { text: '【やめる】「紹介してください」と直接お願いするだけの紹介依頼', days: 3, type: 'stop', priority: 'A',
+          priorityReason: 'お願い型紹介は患者の信頼を消耗する。すぐやめて体感型に切り替え',
+          kpiImpact: '紹介率20%以上・患者満足度向上',
+          steps: ['代わりに体感価値を上げ、患者が自然に話したくなる状態を作る', '紹介カード+紹介特典を用意する', '紹介率20%以上を目標に毎月計測する'] },
+      ]
+    },
+    {
+      keywords: ['ファン', '埋め尽く', 'ロイヤル', '信頼', '大事', '大切'],
+      ref: '第二部：なぜ患者は辞めるのか / 第三部：認識の書き換え',
+      refAnchor: 'sec-why-quit',
+      refTitle: 'なぜ患者は辞めるのか / 認識の書き換え',
+      commits: [
+        { text: '【やる】患者の認識を「痛み治療」→「予防・未来の身体」に書き換えるトークを作成する', days: 7, type: 'do', priority: 'A',
+          priorityReason: '認識が変わらなければリピートも継続も生まれない。LTVの根幹',
+          kpiImpact: 'リピート率80%以上・平均通院18ヶ月の直接要因',
+          steps: ['BEFORE：「痛みを取りたい」「治ったら終わり」', 'AFTER：「再発しない体を作りたい」「良い状態を維持したい」', 'トーク例：「痛みは1ヶ月で取れます。でも再発しない体を作るには15ヶ月必要です」', '初診の⑤ゴール設定で必ずこのトークを使うルールにする'] },
+        { text: '【やめる】「痛みが取れたら卒業」を許容すること', days: 3, type: 'stop', priority: 'A',
+          priorityReason: '「卒業」容認は離脱の直接原因。初診から予防移行の教育をしなければLTVが伸びない',
+          kpiImpact: '離患率10%以下・LTV35万円達成',
+          steps: ['「卒業」ではなく「予防への移行」として提示する', '離脱理由3つ（痛みの消失/必要性の実感不足/未来の欠如）を理解する', '毎月の定期評価で改善を可視化する仕組みを入れる'] },
+      ]
+    },
+    {
+      keywords: ['サブスク', '月額', '定額', '会員', '継続課金', '積み上げ'],
+      ref: '第二部：15ヶ月サブスクモデル概論',
+      refAnchor: 'sec-subscmodel',
+      refTitle: 'なぜ今サブスクモデルなのか',
+      commits: [
+        { text: '【やる】15ヶ月サブスクモデルの4フェーズを自院用に設計する', days: 14, type: 'do', priority: 'B',
+          priorityReason: 'LTV最大化の本丸だが、設計に時間がかかる。認識書き換え・初診改善の後に着手',
+          kpiImpact: 'LTV35万円・平均通院18ヶ月の実現モデル',
+          steps: ['Phase1(1-3ヶ月)：痛みの改善 → 提供内容を具体化', 'Phase2(4-6ヶ月)：生活習慣の改善 → 23時間の指導内容を決める', 'Phase3(7-12ヶ月)：体質改善・予防 → クロスセル商品を選定', 'Phase4(13-15ヶ月)：維持 → メンテナンスメニューの価格を設定'] },
+        { text: '【やめる】回数券だけの単発販売 → 積み上げ型に転換する', days: 7, type: 'stop', priority: 'B',
+          priorityReason: '月初ゼロリセットの構造が経営不安定の元凶。サブスク設計と並行して移行',
+          kpiImpact: '月間売上の安定化・一人生産性200万円',
+          steps: ['月初に売上ゼロに戻る構造＝狩猟型経営の限界', '回数券に代わるサブスクメニューの料金体系を設計する', '既存患者5名にテスト提案し反応を確認する'] },
+      ]
+    },
+    {
+      keywords: ['LTV', '生涯', 'トータル', '売上', '35万'],
+      ref: '第一部：売上の公式',
+      refAnchor: 'sec-uriage-koushiki',
+      refTitle: '経営を支える「売上の公式」',
+      commits: [
+        { text: '【やる】売上の公式で自院の現状を計算し、継続率に集中する', days: 7, type: 'do', priority: 'A',
+          priorityReason: 'N×P×Rの現状値を知らなければ改善の方向が定まらない。最初にやるべき分析',
+          kpiImpact: 'LTV35万円達成の進捗が数値で見える化',
+          steps: ['売上=患者数(N)×単価(P)×継続率(R)を自院の数字で計算', '特に継続率(R)の現状値を出す', '離脱率5%なら1年後184名、20%なら93名の差を確認', '改善すべきは継続率。来週のミーティングで共有する'] },
+      ]
+    },
+    {
+      keywords: ['予防', '予防型', 'メンテナンス', '定期', '通い続け'],
+      ref: '第二部：トライアングル理論 / 23時間の習慣デザイン',
+      refAnchor: 'sec-triangle',
+      refTitle: 'トライアングル理論 / 23時間の習慣デザイン',
+      commits: [
+        { text: '【やる】トライアングル理論（骨格×筋肉×栄養）の3本柱メニューを設計する', days: 14, type: 'do', priority: 'B',
+          priorityReason: '予防型経営の商品ラインナップ。サブスク設計と連動して構築する',
+          kpiImpact: '客単価10,000円以上・クロスセル率向上',
+          steps: ['骨格：骨盤ベルト・インソールなどアライメント補正', '筋肉：ストレスケアオイル・セルフケア指導', '栄養：サプリメント・プロテインで体質改善', '3本柱のうちまず1つを今週中に導入する'] },
+        { text: '【やる】施術以外の23時間のホームケア指導シートを作成する', days: 10, type: 'do', priority: 'C',
+          priorityReason: '患者価値を高めるが、初診・リピート改善の方が先に効果が出る',
+          kpiImpact: '患者満足度・通院継続率の底上げ',
+          steps: ['「歩く」：正しい歩行バランスの指導ポイントを書く', '「座る」：デスク環境チェック＋リセット運動の提案', '「寝る」：寝具の適合性評価＋睡眠の質改善指導', 'A4用紙1枚のホームケアシートを作成し初診時に渡す'] },
+      ]
+    },
+    {
+      keywords: ['入口', '初回', '初診', '体験', 'フロント', '導線'],
+      ref: '第三部：初診導線の黄金フロー7STEP',
+      refAnchor: 'sec-7step',
+      refTitle: '初診導線の黄金フロー【7STEP】',
+      commits: [
+        { text: '【やる】初診7STEPのトークスクリプトを作成し全スタッフで統一する', days: 10, type: 'do', priority: 'A',
+          priorityReason: '初診がリピートの8割を決める。ここが弱いと全ての集客投資が無駄になる',
+          kpiImpact: 'リピート率80%以上の直接施策',
+          steps: ['①挨拶：安心感を与えるトークを決める', '②ヒアリング：症状+生活背景+悩みを引き出す質問リスト作成', '③検査：客観的データで現状を可視化する流れ', '④原因説明→⑤ゴール設定→⑥提案→⑦次回予約のトークを各30秒で作成', '全スタッフで1回ロープレを実施する'] },
+        { text: '【やめる】初診を「施術日」として扱うこと → 「教育日」に変える', days: 5, type: 'stop', priority: 'A',
+          priorityReason: '初診で教育しなければ「痛みが取れたら終わり」の認識が固定化する',
+          kpiImpact: 'リピート率80%・LTV35万円の基盤',
+          steps: ['現状の初診時間内訳を出す（問診/検査/施術/提案 各何分）', '施術時間を減らしてでも説明・納得に時間を使う', '成約率の高い院は「患者の理解と納得」を優先している', '初診の目的＝「通い続ける理由を教育すること」'] },
+      ]
+    },
+    {
+      keywords: ['カウンセリング', '問診', 'ヒアリング', '説明', '教育'],
+      ref: '第三部：初診で教育するべき4つの内容',
+      refAnchor: 'sec-4kyouiku',
+      refTitle: '初診で教育するべき4つの内容',
+      commits: [
+        { text: '【やる】初診で4つの教育を必ず実施するチェックリストを導入する', days: 10, type: 'do', priority: 'A',
+          priorityReason: '4つの教育が欠けると患者は「なぜ通うのか」を理解しない。離脱の根本原因',
+          kpiImpact: 'リピート率80%・離患率10%以下',
+          steps: ['①痛みの「原因」：構造的×機能的のメカニズムを説明', '②「放置」のリスク：将来どうなるか、他部位への波及を伝える', '③「生活習慣」の必要性：23時間の過ごし方への介入', '④「継続」の必要性：通院を「消耗」ではなく「投資」と認識させる', '4つ全て伝えたかチェックするシートをカルテに添付する'] },
+      ]
+    },
+    {
+      keywords: ['検査', '物販', '商品', '販売', 'クロスセル'],
+      ref: '第四部：検査物販 実践編 / 最強導線',
+      refAnchor: 'sec-ba-dosen',
+      refTitle: '検査物販 実践編 / 最強導線（Before → After）',
+      commits: [
+        { text: '【やる】自院の商品3つで検査導線6ステップを作成する', days: 14, type: 'do', priority: 'B',
+          priorityReason: '客単価UPの実行施策。初診改善が先だが、並行して準備しておく価値がある',
+          kpiImpact: '客単価10,000円以上・一人生産性200万円',
+          steps: ['商品3つをリストアップする', '各商品の「①検査→②Before→③施術・体感→④After→⑤結果共有→⑥提案」を書く', '各商品のトーク1文を決める（講義資料参照）', '3原則を守る：課題理解/わかりやすさ/選びやすさ'] },
+        { text: '【やめる】商品説明から入る売り方 → 体感→認知→提案の順序を徹底する', days: 3, type: 'stop', priority: 'A',
+          priorityReason: '説明型セールスは成約率が低い。今すぐ切り替えるだけで効果が出る',
+          kpiImpact: '物販成約率向上・客単価10,000円',
+          steps: ['「この商品いいですよ」から入るのを禁止する', '必ず検査→体感で変化を認知させてから提案する', '「買いませんか？」→「どう感じましたか？」に変える', '評価×納得×必要性=成約の公式を全スタッフに共有'] },
+      ]
+    },
+    {
+      keywords: ['離脱', '離患', 'バケツ', '穴'],
+      ref: '第一部：穴の空いたバケツに水を注ぐ経営',
+      refAnchor: 'sec-bucket',
+      refTitle: 'よくあるミス：新規ばかりを追い、離脱を見ない',
+      commits: [
+        { text: '【やる】月次の離脱分析を開始し、離脱率3%以下を目指す', days: 7, type: 'do', priority: 'A',
+          priorityReason: '離脱を計測・分析しなければ穴を塞げない。全ての施策の前提条件',
+          kpiImpact: '離患率10%以下 → 年間患者数の底上げ',
+          steps: ['3ヶ月以上来院なしの患者をリストアップする', '離脱理由を5分類で分析する', '最も多い離脱理由から対策を打つ', '毎月の離脱率を計測し3%以下を必達目標とする'] },
+      ]
+    },
+    {
+      keywords: ['リピート', '再来', '80', '継続率'],
+      ref: '第一部：売上の公式 / 第三部：初診で決まる3つ',
+      refAnchor: 'sec-shoshin-3',
+      refTitle: '初診で決まる3つのポイント',
+      commits: [
+        { text: '【やる】新規リピート率を算出し、80%を目指して改善する', days: 10, type: 'do', priority: 'A',
+          priorityReason: 'リピート率は全KPIの中で最もインパクトが大きい。ここが80%未満なら最優先',
+          kpiImpact: 'リピート率80%以上 → LTV35万円の必須条件',
+          steps: ['現状のリピート率を計算する（2回目来院数÷新規数×100）', '80%未満なら初診7STEPの⑤ゴール設定と⑦次回予約を重点改善', '次回予約確定率100%をルール化する', 'フォロー連絡（来院後24〜48時間以内）を仕組み化する'] },
+      ]
+    },
+    {
+      keywords: ['単価', '客単価', '値上げ', '1万'],
+      ref: '第二部：1万円の価値提供 / 第四部：客単価UP',
+      refAnchor: 'sec-3gensoku',
+      refTitle: '成功する検査物販 3原則',
+      commits: [
+        { text: '【やる】客単価1万円を実現するメニュー構成を設計する', days: 14, type: 'do', priority: 'B',
+          priorityReason: '単価UPはリピート安定後に効果が最大化する。まずはリピート率の改善が先',
+          kpiImpact: '客単価5,000円→10,000円・一人生産性200万円',
+          steps: ['松竹梅の3段階メニューを作成する（中間価格を1万円に設定）', '各メニューの「価値提案トーク」を作成する', '体感で示す導線を設計する', 'まず5名の患者に新メニューを提案し反応を確認する'] },
+      ]
+    },
+    {
+      keywords: ['スタッフ', '教育', '研修', '共有', 'マニュアル', '仕組み化', '再現'],
+      ref: '第四部：スタッフでも売れる仕組み',
+      refAnchor: 'sec-staff-shikumi',
+      refTitle: 'スタッフでも売れる仕組み',
+      commits: [
+        { text: '【やる】「誰でも売れる仕組み」を3ステップで構築する', days: 10, type: 'do', priority: 'C',
+          priorityReason: '仕組み化は全施策のうち最後のステップ。まず成功パターンを自分で確立してから',
+          kpiImpact: '一人生産性200万円・FC展開の基盤',
+          steps: ['STEP1 台本化：検査→提案のトーク台本を1つ作成する', 'STEP2 ロープレ：今週の朝礼で全スタッフとロープレ実施', 'STEP3 成功事例共有：月1回のスタッフ会議で成功事例を共有', '「誰にどんな検査で紐づけるか」の教育を定期的に行う'] },
+      ]
+    },
+  ];
+
+  const commits = [];
+  const usedTexts = new Set();
+  const today = new Date();
+
+  learnings.forEach(learning => {
+    let hasMatch = false;
+    for (const rule of commitRules) {
+      let matched = false;
+      for (const kw of rule.keywords) {
+        if (learning.includes(kw)) { matched = true; break; }
+      }
+      if (matched) {
+        hasMatch = true;
+        for (const c of rule.commits) {
+          if (usedTexts.has(c.text)) continue;
+          const deadline = new Date(today);
+          deadline.setDate(deadline.getDate() + c.days);
+          commits.push({
+            text: c.text,
+            deadline: (deadline.getMonth() + 1) + '/' + deadline.getDate(),
+            status: 'none',
+            auto: true,
+            type: c.type || 'do',
+            priority: c.priority || 'D',
+            priorityReason: c.priorityReason || '',
+            kpiImpact: c.kpiImpact || '',
+            fromLearning: learning,
+            refSection: rule.ref,
+            refAnchor: rule.refAnchor || '',
+            refTitle: rule.refTitle || '',
+            steps: c.steps || []
+          });
+          usedTexts.add(c.text);
+        }
+      }
+    }
+    // キーワード一致しなかった学びにも具体的コミットを生成
+    if (!hasMatch) {
+      const fallbackText = '【やる】「' + learning.substring(0, 30) + '」を実現するため、講義資料を再確認し具体的アクションプランを作成する';
+      if (!usedTexts.has(fallbackText)) {
+        const deadline = new Date(today);
+        deadline.setDate(deadline.getDate() + 7);
+        commits.push({
+          text: fallbackText,
+          deadline: (deadline.getMonth() + 1) + '/' + deadline.getDate(),
+          status: 'none',
+          auto: true,
+          type: 'do',
+          priority: 'C',
+          priorityReason: 'キーワード未分類の学び。講義資料を再確認して具体化が必要',
+          kpiImpact: '該当KPIを特定後に計測開始',
+          fromLearning: learning,
+          refSection: '講義資料全体を確認し、該当する内容を見つける',
+          steps: [
+            '講義資料（Session1）を開いて、この学びに最も近い内容を見つける',
+            '該当セクションのワーク・チェックリストを自院に当てはめる',
+            '「いつまでに・誰が・何をするか」を具体化して書き出す',
+            '次回のレビューまでに1つ行動を完了する'
+          ]
+        });
+        usedTexts.add(fallbackText);
+      }
+    }
+  });
+
+  return commits;
+}
+
+// ===== コミットシート =====
+function toggleCommitDetail(cardId) {
+  const card = document.getElementById(cardId);
+  if (card) card.classList.toggle('is-expanded');
+}
+
+function toggleCommitAndExpand(lectureId, idx, cardId, hasDetail) {
+  toggleCommit(lectureId, idx);
+  if (hasDetail) {
+    const card = document.getElementById(cardId);
+    if (card) card.classList.toggle('is-expanded');
+  }
+}
+
+function renderCommitCard(commit, idx, lectureId) {
+  const cardId = 'commit-card-' + lectureId + '-' + idx;
+  let checkClass = '';
+  let checkText = '';
+  let statusLabel = '<span class="commit-status-label s-none">未着手</span>';
+  if (commit.status === 'done') { checkClass = 'done'; checkText = '✓'; statusLabel = '<span class="commit-status-label s-done">完了</span>'; }
+  else if (commit.status === 'doing') { checkClass = 'doing'; checkText = '…'; statusLabel = '<span class="commit-status-label s-doing">実行中</span>'; }
+
+  const typeBadge = commit.type === 'stop'
+    ? '<span class="commit-type-badge badge-stop">STOP</span>'
+    : (commit.auto ? '<span class="commit-type-badge badge-do">DO</span>' : '');
+
+  const hasDetail = commit.auto && (commit.steps && commit.steps.length > 0 || commit.fromLearning || commit.refSection || commit.priorityReason);
+  const statusClass = commit.status === 'done' ? 'is-done' : (commit.status === 'doing' ? 'is-doing' : '');
+  const pClass = commit.priority ? 'p-' + commit.priority.toLowerCase() : '';
+
+  let html = '<div class="commit-card ' + statusClass + '" id="' + cardId + '">';
+  html += '<div class="commit-header"' + (hasDetail ? ' onclick="toggleCommitDetail(\'' + cardId + '\')"' : '') + '>';
+  html += '<div class="commit-check ' + checkClass + '" onclick="event.stopPropagation();toggleCommit(' + lectureId + ',' + idx + ')">' + checkText + '</div>';
+  if (commit.priority) html += '<span class="priority-badge ' + pClass + '">' + commit.priority + '</span>';
+  html += '<div class="commit-title">' + escHtml(commit.text) + typeBadge + '</div>';
+  html += statusLabel;
+  html += '<div class="commit-deadline">' + escHtml(commit.deadline) + '</div>';
+  if (hasDetail) html += '<div class="commit-expand-btn">詳細 ▼</div>';
+  html += '<button class="btn-delete" onclick="event.stopPropagation();deleteCommit(' + lectureId + ',' + idx + ')" title="削除">×</button>';
+  html += '</div>';
+
+  if (hasDetail) {
+    html += '<div class="commit-detail"><div class="commit-detail-grid">';
+    // 優先度理由 + 成果指標
+    if (commit.priorityReason || commit.kpiImpact) {
+      html += '<div class="commit-detail-box from-lecture">';
+      if (commit.priorityReason) {
+        html += '<div class="commit-detail-label">🎯 なぜこの優先度か</div>';
+        html += '<div style="margin-bottom:6px">' + escHtml(commit.priorityReason) + '</div>';
+      }
+      if (commit.kpiImpact) {
+        html += '<div class="matrix-detail-kpi">📈 ' + escHtml(commit.kpiImpact) + '</div>';
+      }
+      html += '</div>';
+    }
+    if (commit.refAnchor || commit.refSection) {
+      html += '<div class="commit-detail-box from-lecture">';
+      html += '<div class="commit-detail-label">📖 関連する講義資料セクション</div>';
+      if (commit.refTitle) {
+        html += '<div style="font-weight:600;margin-bottom:4px">' + escHtml(commit.refTitle) + '</div>';
+      }
+      html += '<div style="font-size:0.6rem;color:#888;margin-bottom:6px">' + escHtml(commit.refSection) + '</div>';
+      const anchor = commit.refAnchor ? '#' + commit.refAnchor : '';
+      html += '<a class="commit-lecture-link" href="hiramori-juku-session1.html' + anchor + '" target="_blank" style="display:inline-flex;align-items:center;gap:4px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:6px;padding:5px 12px;font-size:0.6rem;font-weight:600;color:#3b82f6;text-decoration:none;">📖 講義資料の該当セクションを開く →</a>';
+      html += '</div>';
+    }
+    if (commit.fromLearning) {
+      html += '<div class="commit-detail-box from-memo">';
+      html += '<div class="commit-detail-label">📝 この学びから生まれたコミット</div>';
+      html += escHtml(commit.fromLearning);
+      html += '</div>';
+    }
+    if (commit.steps && commit.steps.length > 0) {
+      html += '<div class="commit-detail-box action-steps">';
+      html += '<div class="commit-detail-label">✅ 具体的なアクションステップ</div>';
+      html += '<ul class="action-step-list">';
+      commit.steps.forEach(function(step, si) {
+        html += '<li class="action-step"><span class="action-step-num">' + (si+1) + '</span><span>' + escHtml(step) + '</span></li>';
+      });
+      html += '</ul></div>';
+    }
+    html += '</div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderCommits(lectureId) {
+  const ld = getLectureData(lectureId);
+  const container = document.getElementById('commit-grid-' + lectureId);
+  container.innerHTML = '';
+
+  // 講義パート定義（抽象レイヤー）
+  const partMap = {
+    '第一部': { icon: '📊', label: '経営課題の棚卸し', color: '#c9a227' },
+    '第二部': { icon: '🔄', label: 'サブスクモデル・予防型経営', color: '#3b82f6' },
+    '第三部': { icon: '🚪', label: '入口戦略・初診導線', color: '#8b5cf6' },
+    '第四部': { icon: '🛒', label: '検査物販・紹介', color: '#10b981' },
+  };
+
+  // autoコミットをrefSectionからパート別にグループ化
+  const groups = {};
+  const manualCommits = [];
+
+  ld.commits.forEach((commit, idx) => {
+    if (!commit.auto) {
+      manualCommits.push({ commit, idx });
+      return;
+    }
+    const ref = commit.refSection || '';
+    let partKey = '他';
+    for (const key of Object.keys(partMap)) {
+      if (ref.includes(key)) { partKey = key; break; }
+    }
+    if (!groups[partKey]) groups[partKey] = {};
+    const themeKey = ref || '未分類';
+    if (!groups[partKey][themeKey]) groups[partKey][themeKey] = [];
+    groups[partKey][themeKey].push({ commit, idx });
+  });
+
+  // 抽象→中間→具体のツリー描画
+  const partOrder = ['第一部', '第二部', '第三部', '第四部', '他'];
+  let hasContent = false;
+
+  partOrder.forEach(partKey => {
+    if (!groups[partKey]) return;
+    hasContent = true;
+    const part = partMap[partKey] || { icon: '📋', label: 'その他', color: '#888' };
+    const themes = groups[partKey];
+    const totalCount = Object.values(themes).reduce((s, arr) => s + arr.length, 0);
+    const doneCount = Object.values(themes).reduce((s, arr) => s + arr.filter(i => i.commit.status === 'done').length, 0);
+
+    const groupDiv = document.createElement('div');
+    groupDiv.className = 'commit-group is-open';
+    const groupId = 'commit-group-' + lectureId + '-' + partKey;
+    groupDiv.id = groupId;
+
+    let html = '<div class="commit-group-header" style="background:linear-gradient(135deg,' + part.color + ',' + part.color + 'cc)" onclick="this.parentElement.classList.toggle(\'is-open\')">';
+    html += '<div class="commit-group-icon">' + part.icon + '</div>';
+    html += '<div class="commit-group-title">' + partKey + '：' + part.label + '</div>';
+    html += '<div class="commit-group-count">' + doneCount + '/' + totalCount + '</div>';
+    html += '<div class="commit-group-chevron">▼</div>';
+    html += '</div>';
+    html += '<div class="commit-theme-area">';
+
+    Object.keys(themes).forEach(themeKey => {
+      const items = themes[themeKey];
+      const shortTheme = themeKey.replace(/第[一二三四]部：/, '');
+      html += '<div class="commit-theme">';
+      html += '<div class="commit-theme-label">';
+      html += '<div class="commit-theme-dot" style="background:' + part.color + '"></div>';
+      html += '<div class="commit-theme-text">' + escHtml(shortTheme) + '</div>';
+      html += '<a class="commit-theme-link" href="hiramori-juku-session1.html" target="_blank">📖 資料</a>';
+      html += '</div>';
+      html += '<div class="commit-cards-list">';
+      items.forEach(item => {
+        html += renderCommitCard(item.commit, item.idx, lectureId);
+      });
+      html += '</div></div>';
+    });
+
+    html += '</div>';
+    groupDiv.innerHTML = html;
+    container.appendChild(groupDiv);
+  });
+
+  // 手動コミットは最後にフラット表示
+  if (manualCommits.length > 0) {
+    const manualDiv = document.createElement('div');
+    manualDiv.className = 'commit-manual-section';
+    let mhtml = '<div class="commit-manual-label">手動追加コミット</div><div class="commit-cards-list">';
+    manualCommits.forEach(item => {
+      mhtml += renderCommitCard(item.commit, item.idx, lectureId);
+    });
+    mhtml += '</div>';
+    manualDiv.innerHTML = mhtml;
+    container.appendChild(manualDiv);
+  }
+}
+
+// ===== ビュー切替 =====
+function switchCommitView(lectureId, view) {
+  const treeEl = document.getElementById('commit-view-tree-' + lectureId);
+  const matrixEl = document.getElementById('commit-view-matrix-' + lectureId);
+  if (!treeEl || !matrixEl) return;
+
+  const section = treeEl.parentElement;
+  const tabs = section.querySelectorAll('.commit-view-tab');
+  treeEl.classList.remove('is-active');
+  matrixEl.classList.remove('is-active');
+  tabs.forEach(t => t.classList.remove('is-active'));
+
+  if (view === 'matrix') {
+    if (tabs[1]) tabs[1].classList.add('is-active');
+    matrixEl.classList.add('is-active');
+    renderMatrix(lectureId);
+  } else {
+    if (tabs[0]) tabs[0].classList.add('is-active');
+    treeEl.classList.add('is-active');
+  }
+}
+
+// ===== 緊急×重要マトリクス =====
+function renderMatrix(lectureId) {
+  const ld = getLectureData(lectureId);
+  const container = document.getElementById('commit-matrix-' + lectureId);
+
+  const buckets = { A: [], B: [], C: [], D: [] };
+  ld.commits.forEach((commit, idx) => {
+    const p = commit.priority || 'D';
+    if (buckets[p]) buckets[p].push({ commit, idx });
+    else buckets.D.push({ commit, idx });
+  });
+
+  const cells = [
+    { rank: 'A', label: '緊急かつ重要', desc: '今すぐやる', cssClass: 'rank-a' },
+    { rank: 'B', label: '重要だが緊急ではない', desc: '計画して実行', cssClass: 'rank-b' },
+    { rank: 'C', label: '緊急だが重要ではない', desc: '委任・効率化', cssClass: 'rank-c' },
+    { rank: 'D', label: '緊急でも重要でもない', desc: 'やめる・後回し', cssClass: 'rank-d' },
+  ];
+
+  let html = '<div class="matrix-container">';
+  // Header row
+  html += '<div class="matrix-corner"></div>';
+  html += '<div class="matrix-col-label">緊急度 高</div>';
+  html += '<div class="matrix-col-label">緊急度 低</div>';
+  // Row 1: 重要度 高
+  html += '<div class="matrix-row-label">重要度 高</div>';
+  // A cell
+  html += renderMatrixCell(cells[0], buckets.A, lectureId);
+  // B cell
+  html += renderMatrixCell(cells[1], buckets.B, lectureId);
+  // Row 2: 重要度 低
+  html += '<div class="matrix-row-label">重要度 低</div>';
+  // C cell
+  html += renderMatrixCell(cells[2], buckets.C, lectureId);
+  // D cell
+  html += renderMatrixCell(cells[3], buckets.D, lectureId);
+  html += '</div>';
+
+  container.innerHTML = html;
+}
+
+function renderMatrixCell(cellDef, items, lectureId) {
+  let html = '<div class="matrix-cell ' + cellDef.cssClass + '">';
+  html += '<div class="matrix-cell-header">';
+  html += '<div class="matrix-cell-rank">' + cellDef.rank + '</div>';
+  html += '<div class="matrix-cell-name">' + cellDef.label + '</div>';
+  html += '<div class="matrix-cell-count">' + items.length + '件</div>';
+  html += '</div>';
+
+  items.forEach(item => {
+    const c = item.commit;
+    const detailId = 'matrix-detail-' + lectureId + '-' + item.idx;
+    let checkClass = '';
+    let checkText = '';
+    if (c.status === 'done') { checkClass = 'done'; checkText = '✓'; }
+    else if (c.status === 'doing') { checkClass = 'doing'; checkText = '…'; }
+    const doneClass = c.status === 'done' ? ' is-done' : '';
+    const typeBadge = c.type === 'stop'
+      ? '<span class="commit-type-badge badge-stop">STOP</span>'
+      : (c.auto ? '<span class="commit-type-badge badge-do">DO</span>' : '');
+
+    html += '<div class="matrix-commit-item' + doneClass + '" onclick="toggleMatrixDetail(\'' + detailId + '\')">';
+    html += '<div class="matrix-commit-check ' + checkClass + '" onclick="event.stopPropagation();toggleCommit(' + lectureId + ',' + item.idx + ');renderMatrix(' + lectureId + ')">' + checkText + '</div>';
+    html += '<div class="matrix-commit-text">' + escHtml(c.text) + '</div>';
+    html += '<div class="matrix-commit-badges">' + typeBadge + '</div>';
+    html += '</div>';
+
+    // 詳細パネル
+    html += '<div class="matrix-commit-detail" id="' + detailId + '">';
+    if (c.priorityReason) {
+      html += '<div class="matrix-detail-row"><div class="matrix-detail-label">なぜ？</div><div class="matrix-detail-value">' + escHtml(c.priorityReason) + '</div></div>';
+    }
+    if (c.kpiImpact) {
+      html += '<div class="matrix-detail-row"><div class="matrix-detail-label">成果指標</div><div class="matrix-detail-value"><span class="matrix-detail-kpi">📈 ' + escHtml(c.kpiImpact) + '</span></div></div>';
+    }
+    if (c.refAnchor || c.refSection) {
+      var anchor = c.refAnchor ? '#' + c.refAnchor : '';
+      var linkTitle = c.refTitle || c.refSection || '';
+      html += '<div class="matrix-detail-row"><div class="matrix-detail-label">講義資料</div><div class="matrix-detail-value">' + escHtml(linkTitle) + '<br><a href="hiramori-juku-session1.html' + anchor + '" target="_blank" style="display:inline-flex;align-items:center;gap:4px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:6px;padding:3px 10px;font-size:0.5rem;font-weight:600;color:#3b82f6;text-decoration:none;margin-top:4px;">📖 該当セクションを開く →</a></div></div>';
+    }
+    if (c.fromLearning) {
+      html += '<div class="matrix-detail-row"><div class="matrix-detail-label">学び</div><div class="matrix-detail-value">' + escHtml(c.fromLearning) + '</div></div>';
+    }
+    html += '</div>';
+  });
+
+  html += '</div>';
+  return html;
+}
+
+function toggleMatrixDetail(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('is-open');
+}
+
+function toggleCommit(lectureId, idx) {
+  const ld = getLectureData(lectureId);
+  const commit = ld.commits[idx];
+  if (commit.status === 'done') commit.status = 'none';
+  else if (commit.status === 'doing') commit.status = 'done';
+  else commit.status = 'doing';
+  setLectureData(lectureId, ld);
+  renderCommits(lectureId);
+  updateStats();
+  updateLectureStatus(lectureId);
+}
+
+function deleteCommit(lectureId, idx) {
+  const ld = getLectureData(lectureId);
+  ld.commits.splice(idx, 1);
+  setLectureData(lectureId, ld);
+  renderCommits(lectureId);
+  updateStats();
+  showToast('コミットを削除しました');
+}
+
+function addManualCommit(lectureId) {
+  const textEl = document.getElementById('commit-new-text-' + lectureId);
+  const dateEl = document.getElementById('commit-new-date-' + lectureId);
+  const text = textEl.value.trim();
+  if (!text) return;
+
+  const deadline = dateEl.value.trim() || '未定';
+  const ld = getLectureData(lectureId);
+  ld.commits.push({ text, deadline, status: 'none', auto: false });
+  setLectureData(lectureId, ld);
+
+  textEl.value = '';
+  dateEl.value = '';
+  renderCommits(lectureId);
+  updateStats();
+  showToast('コミットを追加しました');
+}
+
+// ===== 振り返りログ =====
+function renderReviews(lectureId) {
+  const ld = getLectureData(lectureId);
+  const container = document.getElementById('review-list-' + lectureId);
+  container.innerHTML = '';
+
+  ld.reviews.forEach((review, idx) => {
+    const div = document.createElement('div');
+    div.className = 'review-box';
+    div.style.marginBottom = '12px';
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="review-title">${escHtml(review.date)} 振り返り</div>
+        <button class="btn-delete" onclick="deleteReview(${lectureId},${idx})" title="削除">×</button>
+      </div>
+      ${review.text.replace(/\n/g, '<br>')}
+    `;
+    container.appendChild(div);
+  });
+}
+
+function saveReview(lectureId) {
+  const textarea = document.getElementById('review-input-' + lectureId);
+  const text = textarea.value.trim();
+  if (!text) return;
+
+  const today = new Date();
+  const dateStr = today.getFullYear() + '.' +
+    String(today.getMonth() + 1).padStart(2, '0') + '.' +
+    String(today.getDate()).padStart(2, '0');
+
+  const ld = getLectureData(lectureId);
+  ld.reviews.push({ date: dateStr, text });
+  setLectureData(lectureId, ld);
+
+  textarea.value = '';
+  renderReviews(lectureId);
+  updateLectureStatus(lectureId);
+  showToast('振り返りを保存しました');
+}
+
+function deleteReview(lectureId, idx) {
+  const ld = getLectureData(lectureId);
+  ld.reviews.splice(idx, 1);
+  setLectureData(lectureId, ld);
+  renderReviews(lectureId);
+  showToast('振り返りを削除しました');
+}
+
+// ===== ステータス管理 =====
+function updateLectureStatus(lectureId) {
+  const ld = getLectureData(lectureId);
+  const statusEl = document.querySelector('#lecture-' + lectureId + ' .lecture-status');
+  if (!statusEl) return;
+
+  const totalCommits = ld.commits.length;
+  const doneCommits = ld.commits.filter(c => c.status === 'done').length;
+
+  if (totalCommits > 0 && doneCommits === totalCommits) {
+    statusEl.className = 'lecture-status status-complete';
+    statusEl.textContent = '完了';
+  } else if (ld.learnings.length > 0 || ld.commits.some(c => c.status !== 'none')) {
+    statusEl.className = 'lecture-status status-progress';
+    statusEl.textContent = '実行中';
+  } else if (ld.learnings.length > 0) {
+    statusEl.className = 'lecture-status status-progress';
+    statusEl.textContent = '学習中';
+  } else {
+    statusEl.className = 'lecture-status status-not-started';
+    statusEl.textContent = '未着手';
+  }
+}
+
+// ===== 統計更新 =====
+function updateStats() {
+  const data = loadData();
+  const lectureIds = Object.keys(data).map(Number).filter(n => !isNaN(n));
+
+  let totalCommits = 0;
+  let doneCommits = 0;
+
+  lectureIds.forEach(id => {
+    const ld = data[id];
+    if (ld && ld.commits) {
+      totalCommits += ld.commits.length;
+      doneCommits += ld.commits.filter(c => c.status === 'done').length;
+    }
+  });
+
+  // EXAMPLEカードのコミットは除外（実データのみ）
+  const lectureCount = document.querySelectorAll('.lecture-card:not(#lecture-example)').length;
+
+  document.getElementById('total-lectures').textContent = lectureCount;
+  document.getElementById('total-commits').textContent = totalCommits;
+  document.getElementById('done-commits').textContent = doneCommits;
+  document.getElementById('commit-rate').textContent =
+    totalCommits > 0 ? Math.round((doneCommits / totalCommits) * 100) + '%' : '0%';
+}
+
+// ===== ユーティリティ =====
+function escHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ===== KPIダッシュボード =====
+const KPI_STORAGE_KEY = 'hiramori_juku_kpi';
+
+function loadKpi() {
+  try {
+    return JSON.parse(localStorage.getItem(KPI_STORAGE_KEY)) || {};
+  } catch { return {}; }
+}
+
+function saveKpi(data) {
+  localStorage.setItem(KPI_STORAGE_KEY, JSON.stringify(data));
+}
+
+function openKpiModal() {
+  const kpi = loadKpi();
+  document.getElementById('kpi-input-repeat').value = kpi.repeat || '';
+  document.getElementById('kpi-input-period').value = kpi.period || '';
+  document.getElementById('kpi-input-ltv').value = kpi.ltv || '';
+  document.getElementById('kpi-input-churn').value = kpi.churn || '';
+  document.getElementById('kpi-input-referral').value = kpi.referral || '';
+  document.getElementById('kpi-modal').classList.add('show');
+}
+
+function closeKpiModal() {
+  document.getElementById('kpi-modal').classList.remove('show');
+}
+
+function saveKpiValues() {
+  const kpi = {
+    repeat: parseFloat(document.getElementById('kpi-input-repeat').value) || 0,
+    period: parseFloat(document.getElementById('kpi-input-period').value) || 0,
+    ltv: parseFloat(document.getElementById('kpi-input-ltv').value) || 0,
+    churn: parseFloat(document.getElementById('kpi-input-churn').value) || 0,
+    referral: parseFloat(document.getElementById('kpi-input-referral').value) || 0,
+    lastUpdate: new Date().toLocaleDateString('ja-JP')
+  };
+  saveKpi(kpi);
+  renderKpi();
+  closeKpiModal();
+  showToast('KPIを更新しました');
+}
+
+function renderKpi() {
+  const kpi = loadKpi();
+
+  // 新規リピート率（目標80%）
+  const repeat = kpi.repeat || 0;
+  document.getElementById('kpi-val-repeat').textContent = repeat || '--';
+  document.getElementById('kpi-bar-repeat').style.width = Math.min((repeat / 80) * 100, 100) + '%';
+
+  // 平均通院期間（目標18ヶ月）
+  const period = kpi.period || 0;
+  document.getElementById('kpi-val-period').textContent = period || '--';
+  document.getElementById('kpi-bar-period').style.width = Math.min((period / 18) * 100, 100) + '%';
+
+  // LTV一人あたり（目標35万円）
+  const ltv = kpi.ltv || 0;
+  document.getElementById('kpi-val-ltv').textContent = ltv || '--';
+  document.getElementById('kpi-bar-ltv').style.width = Math.min((ltv / 35) * 100, 100) + '%';
+
+  // 離患率（目標10%以下 → 低いほど良い。進捗 = 達成度として逆算）
+  const churn = kpi.churn || 0;
+  document.getElementById('kpi-val-churn').textContent = churn || '--';
+  // 離患率は低いほど良い：100%から始まり、10%以下で100%達成
+  const churnProgress = churn > 0 ? Math.min(Math.max((1 - (churn - 10) / 40) * 100, 0), 100) : 0;
+  document.getElementById('kpi-bar-churn').style.width = churnProgress + '%';
+
+  // 紹介率（目標20%）
+  const referral = kpi.referral || 0;
+  document.getElementById('kpi-val-referral').textContent = referral || '--';
+  document.getElementById('kpi-bar-referral').style.width = Math.min((referral / 20) * 100, 100) + '%';
+
+  // 最終更新
+  document.getElementById('kpi-last-update').textContent = kpi.lastUpdate || '未入力';
+}
+
+// モーダル背景クリックで閉じる
+document.getElementById('kpi-modal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('kpi-modal')) closeKpiModal();
+});
+
+// ===== 初診カウンセリング進捗管理 =====
+const COUNSELING_KEY = 'hiramori_counseling_progress';
+const COUNSELING_ITEMS = [
+  // STEP 1: 出迎え・検査・コンセプト説明（項目1-9）
+  { id:1, step:1, title:'お出迎え・担当名乗り', script:'「はじめまして。本日担当する〇〇です。よろしくお願いします。」', detail:'初対面の信頼構築。笑顔・アイコンタクト・明るいトーンが基本。', actions:['名前を名乗る','笑顔でアイコンタクト','リラックスした雰囲気をつくる'] },
+  { id:2, step:1, title:'2つの検査の案内', script:'「まず2つ検査をしていきます。1つ目は体の内側の検査（インボディ）。2つ目は体の外側の検査（姿勢写真）です。」', detail:'検査概要を簡潔に伝え、患者の不安を取り除く。', actions:['インボディの説明','姿勢写真の説明','検査の目的を伝える'] },
+  { id:3, step:1, title:'インボディ測定（内側の検査）', script:'「こちらの機械に裸足で乗って、持ち手を握ってください。30秒ほどで筋肉量・脂肪量・体重が分かります。」', detail:'インボディ（体組成計）で筋肉量・脂肪量・体重を測定する。', actions:['裸足で機械に乗るよう案内','持ち手を握る指示','30秒程度の測定'] },
+  { id:4, step:1, title:'ベッドへ案内・お荷物預かり', script:'「では、ベッドにご案内します。お荷物はこちらにお預かりしますね。」', detail:'小さなイエスの積み重ね。荷物預かり・座る場所の案内など、自然な提案に「はい」を引き出す。', actions:['荷物を預かる','ベッドに案内','座る場所を指示'] },
+  { id:5, step:1, title:'姿勢写真撮影（外側の検査）', script:'「姿勢の写真を何枚か撮っていきますので、いつも通りの自然な姿勢でいてください。」', detail:'姿勢カルテ（正面・横・座位）＋動作写真（前後屈・首後屈）を撮影。', actions:['立位正面・横の撮影','座位横の撮影','動作写真（前後屈・首後屈）'] },
+  { id:6, step:1, title:'コンセプトの説明（スライド1）', script:'「数多くある整体院の中から、当院を選んでいただきありがとうございます。2度その痛みを再発させない！予防型整体院です。」', detail:'一生涯の主治医という心構えを伝える。予防型整体のコンセプトを明示。', actions:['感謝を伝える','予防型整体のコンセプト説明','一生涯の主治医の心構え'] },
+  { id:7, step:1, title:'本日の流れ説明（スライド2）', script:'「カウンセリング→身体の確認→施術体験→動作の確認→治療方針と料金説明、トータル60分ほどです。」', detail:'本日の全体フローを提示。最後にお手洗いの確認。', actions:['全体フローを説明','60分の目安を伝える','お手洗いの確認'] },
+  { id:8, step:1, title:'確認事項（スライド3）', script:'「最初に何か伝えておかないといけないことはありますか？」', detail:'スライドを見せながら確認事項を一覧チェック。各項目を読み上げず「何かありますか？」と一言で拾う。', actions:['確認事項スライドを表示','一言で確認を取る'] },
+  { id:9, step:1, title:'問診に入る前の前置き（スライド4）', script:'「的確な治療のために最も大切なのは、体の状態をしっかり検査し、治療内容を説明することです。」', detail:'問診・検査が必要な理由を患者に理解させ、次のSTEPへスムーズに移行。', actions:['検査の重要性を説明','治療前の検査・説明の意義を伝える'] },
+
+  // STEP 2: 問診・主訴ヒアリング・検査結果説明（項目10-12）
+  { id:10, step:2, title:'主訴の確認・感情の深掘り（スライド5）', script:'「今日一番気になっているのはどこですか？」「その悩みがあることで、何が嫌ですか？」', detail:'症状よりも感情の引き出しが最重要。嫌な未来→理想の未来を聞く。', actions:['一番気になる箇所を確認','「何が嫌か」感情を深掘り','いつ頃からか確認','これまでの対処法を確認','なぜ今日来たか確認','5-10年後の嫌な未来を聞く','理想の未来を聞く'], ref:'sec-4kyouiku', refTitle:'初診で教育すべき4つ' },
+  { id:11, step:2, title:'姿勢カルテの分析・原因説明', script:'「この写真を見て、気になるところはありますか？」', detail:'正面（肩の高さ・骨盤傾き）、横（反り腰・猫背・ストレートネック）、動作写真比較。患者本人の気づきを引き出し「姿勢→可動域低下→症状」の因果を印象づける。', actions:['正面写真の分析','横写真の分析','動作写真の比較','患者に気づきを答えてもらう','姿勢→可動域→症状の因果説明'] },
+  { id:12, step:2, title:'インボディ結果の解説', script:'「筋肉量がここの数値なんですが…（パターン別に説明）」', detail:'3パターン（全項目低い/全項目高い/体重比で筋肉少ない）で説明。ネガティブな数値は「伸びしろ」として前向きに言い換える。', actions:['パターン別に結果説明','タンパク質不足は伸びしろとして伝える','前向きな言い換え'] },
+
+  // STEP 3: 体感検査（骨盤ベルト）（項目13-15）
+  { id:13, step:3, title:'検査前の説明・ビフォー確認', script:'「お体の悩みは骨盤から来ている可能性が高いです。実際に骨盤を正してあげるとどう変わるか、チェックしていきますね。」', detail:'Before→After→Beforeのサイクルで体感させる。姿勢・首肩の可動域・痛みの出方を事前確認。', actions:['骨盤が原因の可能性を伝える','ビフォーの姿勢チェック','可動域検査','痛みの確認'] },
+  { id:14, step:3, title:'骨盤ベルト装着後 アフター検査', script:'「このベルトで変化が出た場合、症状は骨盤に原因があるということが分かります。」', detail:'ビフォーと同じ項目を再確認。患者の反応（「楽！」「違う！」）を待って共感する。', actions:['ベルト装着','同じ検査項目で再確認','患者の反応を待つ','共感のリアクション'], ref:'sec-shoukai', refTitle:'検査物販の裏の価値→紹介' },
+  { id:15, step:3, title:'矯正方針の提示・ベルト外し・再ビフォー', script:'「やはり骨盤から来ているので、今日は骨盤を含めた全身の矯正をしっかり入れていきますね。」', detail:'ベルト外し後「元に戻りますよね。だからこそ矯正で正しい位置を身体に覚えさせる必要があるんです。」最重要パート。', actions:['矯正方針を提示','ベルトを外す','元に戻ることを体感','矯正の必要性を伝える'] },
+
+  // STEP 4: 治療・施術→治療方針説明（項目16-21）
+  { id:16, step:4, title:'施術体験＋治療中の会話', script:'「では施術を体験してもらいます。まず筋肉を緩めてから骨格を矯正していきます。」', detail:'施術中に自然に情報収集：仕事中の姿勢・勤務時間・通いやすい曜日。圧痛確認「今の強さはMAX10で2ぐらい。7-8割で痛くて気持ちいいが理想」', actions:['うつ伏せに案内','施術開始','仕事中の姿勢を聞く','勤務時間を聞く','通院しやすい曜日を探る','圧痛の確認'] },
+  { id:17, step:4, title:'矯正前ビフォー確認（4項目）', script:'「矯正前の状態を4つチェックしていきますね。」', detail:'①骨盤の開き（指の間隔）②反り腰（腰下の隙間）③巻き肩（指の本数）④ストレートネック（手のひら1枚分）。矯正前に「音が出ますが痛くないので安心してください」', actions:['骨盤の開きチェック','反り腰チェック','巻き肩チェック','ストレートネックチェック','矯正前の声かけ'], ref:'sec-4kyouiku', refTitle:'初診で教育すべき4つ' },
+  { id:18, step:4, title:'矯正後アフター確認＋ビフォーアフター写真比較', script:'「もう一度写真を撮ってビフォーアフターの確認をしましょう。どこが変わったか分かりますか？」', detail:'矯正後に4検査で変化確認。再度姿勢写真撮影しビフォーアフター比較。まず患者自身に気づきを答えてもらう。', actions:['4項目の再検査','姿勢写真の再撮影','ビフォーアフター比較','患者に気づきを答えてもらう'] },
+  { id:19, step:4, title:'お悩みの原因説明（スライド6〜8）', script:'「変化が出たのは分かりましたか？ただ1回だけだとまた元に戻ってしまうんですよ。」', detail:'歪みの原因（日常動作の癖）→本当の原因（足組み・PC姿勢・筋力不足）→長期蓄積を説明。「そういえば…」という共感を引き出す。', actions:['歪みの原因を説明','当てはまるものを確認','長期蓄積の説明','共感を引き出す'], ref:'sec-4kyouiku', refTitle:'初診で教育すべき4つ' },
+  { id:20, step:4, title:'再発リスク・通院ペース（スライド9・10）', script:'「早い人で8回、時間がかかる人で12回、平均10回。この期間は再発リスクが非常に高いです。」', detail:'定着までの回数目安と再発リスクを説明。通院ペースは最初3-7日に1回が理想。難しい場合は相談OKと伝える。', actions:['定着回数の目安を伝える','再発リスクを説明','通院ペース3-7日を提示','相談OKと伝える'], ref:'sec-4kyouiku', refTitle:'初診で教育すべき4つ' },
+  { id:21, step:4, title:'セルフケア・5つのルール（スライド11・12）', script:'「院での施術と合わせて、セルフケアも大切です。簡単な方法からお伝えしますね。」', detail:'5つのルール：①歪み改善（矯正）②キープ（セルフケア）③定着（ペース3-7日）④定着（最低10回）⑤再発防止（癖を止める）', actions:['セルフケアの重要性を伝える','5つのルールを説明','簡単な方法から始める提案'], ref:'sec-23hours', refTitle:'23時間の習慣デザイン' },
+
+  // STEP 5: 料金説明・次回予約・クロージング（項目22-24）
+  { id:22, step:5, title:'3ステップロードマップ・次回予約確定（スライド13）', script:'「治療は3ステップで考えています。①改善期（8-12回）②定着期（約10回）③メンテナンス期（月1回）」', detail:'どこまで目指すか患者に聞く→土台作りの重要性→3-7日ペース→具体的な日程を確定。ステップ1-3どれでも一旦「いいですね」と肯定。', actions:['3ステップの説明','どこまで目指すか確認','通院ペースを確認','次回日程を具体的に確定','受付で時間調整する旨を伝える'], ref:'sec-subscmodel', refTitle:'なぜ今サブスクモデルなのか' },
+  { id:23, step:5, title:'料金説明・モニターコース（スライド14〜18）', script:'「必ずかかる料金が2つあります。管理費と治療費です。」', detail:'管理費（初回1,500円/以降800円）＋治療費（通常8,250円/10回券80,000円/20回券150,000円）。モニターコース（10回66,000円/20回110,000円）。提案後の沈黙を埋めない。「どれが一番始めやすいですか？」', actions:['管理費の説明','治療費の説明','回数券の説明','モニターコースの説明','「どれが始めやすいか」と聞く','沈黙を埋めない'], ref:'sec-3gensoku', refTitle:'成功する検査物販 3原則' },
+  { id:24, step:5, title:'キャンセルポリシー・来院経路確認・お見送り（スライド19〜26）', script:'「変更・キャンセルは前日20時までにLINEで。」「どこで当院を知りましたか？」', detail:'キャンセルポリシー説明→来院経路確認（マーケティング記録）→笑顔でお見送り。', actions:['キャンセルポリシー説明','再診料の説明','来院経路の確認','マーケティング記録','笑顔でお見送り'], ref:'sec-shoshin-3', refTitle:'初診で決まる3つのポイント' }
+];
+
+const STEP_INFO = [
+  { num:1, title:'出迎え・検査・コンセプト説明', range:'項目1〜9', icon:'🏥' },
+  { num:2, title:'問診・主訴ヒアリング・検査結果説明', range:'項目10〜12', icon:'📋' },
+  { num:3, title:'体感検査（Before→After）', range:'項目13〜15', icon:'🔍' },
+  { num:4, title:'施術・治療方針説明', range:'項目16〜21', icon:'💆' },
+  { num:5, title:'料金説明・次回予約・クロージング', range:'項目22〜24', icon:'💰' }
+];
+
+function loadCounselingProgress() {
+  try { return JSON.parse(localStorage.getItem(COUNSELING_KEY)) || {}; } catch { return {}; }
+}
+function saveCounselingProgress(data) {
+  localStorage.setItem(COUNSELING_KEY, JSON.stringify(data));
+}
+function getCounselingStatus(id) {
+  return loadCounselingProgress()[id] || 'none';
+}
+function toggleCounselingStatus(id) {
+  const prog = loadCounselingProgress();
+  const current = prog[id] || 'none';
+  prog[id] = current === 'none' ? 'doing' : current === 'doing' ? 'done' : 'none';
+  saveCounselingProgress(prog);
+  renderCounselingTracker();
+}
+function toggleCounselingDetail(id) {
+  const el = document.getElementById('counsel-detail-' + id);
+  if (el) el.classList.toggle('open');
+}
+
+function renderCounselingTracker() {
+  const container = document.getElementById('counseling-tracker');
+  if (!container) return;
+  const prog = loadCounselingProgress();
+
+  // 全体統計
+  const total = COUNSELING_ITEMS.length;
+  let doneCount = 0, doingCount = 0;
+  COUNSELING_ITEMS.forEach(item => {
+    const s = prog[item.id] || 'none';
+    if (s === 'done') doneCount++;
+    else if (s === 'doing') doingCount++;
+  });
+  const todoCount = total - doneCount - doingCount;
+  const pct = Math.round((doneCount / total) * 100);
+
+  let html = '';
+  // 全体進捗
+  html += '<div class="gap-stats">';
+  html += '<span class="gap-stat-chip done-chip">完了 ' + doneCount + '/' + total + '</span>';
+  html += '<span class="gap-stat-chip doing-chip">取組中 ' + doingCount + '</span>';
+  html += '<span class="gap-stat-chip todo-chip">未着手 ' + todoCount + '</span>';
+  html += '</div>';
+  html += '<div class="gap-progress-bar"><div class="gap-progress-fill green" style="width:' + pct + '%"></div></div>';
+  html += '<div style="text-align:right;font-size:0.55rem;color:#999;margin:4px 0 12px">' + pct + '% 完了</div>';
+
+  // 凡例
+  html += '<div class="gap-legend">';
+  html += '<span class="gap-legend-item done">● 完了</span>';
+  html += '<span class="gap-legend-item weak">● 取組中</span>';
+  html += '<span class="gap-legend-item missing">● 未着手</span>';
+  html += '</div>';
+
+  // STEP別
+  STEP_INFO.forEach(step => {
+    const items = COUNSELING_ITEMS.filter(i => i.step === step.num);
+    const stepDone = items.filter(i => (prog[i.id] || 'none') === 'done').length;
+    const stepDoing = items.filter(i => (prog[i.id] || 'none') === 'doing').length;
+    const stepTotal = items.length;
+    const stepPct = Math.round((stepDone / stepTotal) * 100);
+    const stepClass = stepDone === stepTotal ? 'done' : (stepDone + stepDoing > 0) ? 'weak' : 'missing';
+    const statusLabel = stepDone === stepTotal ? '完了' : stepDone + stepDoing > 0 ? stepDone + '/' + stepTotal + ' 完了' : '未着手';
+    const statusClass = stepDone === stepTotal ? 's-done' : stepDone + stepDoing > 0 ? 's-weak' : 's-weak';
+
+    html += '<div class="gap-step">';
+    html += '<div class="gap-step-header ' + stepClass + '" onclick="toggleGapStep(' + step.num + ')">';
+    html += '<div class="gap-step-num">' + step.num + '</div>';
+    html += '<div class="gap-step-info">';
+    html += '<div class="gap-step-title">' + step.title + '</div>';
+    html += '<div class="gap-step-items">' + step.range + ' (' + stepDone + '/' + stepTotal + ')</div>';
+    html += '<div class="gap-progress-bar" style="margin-top:4px"><div class="gap-progress-fill ' + (stepClass === 'done' ? 'green' : 'yellow') + '" style="width:' + stepPct + '%"></div></div>';
+    html += '</div>';
+    html += '<div class="gap-step-status ' + statusClass + '">' + statusLabel + '</div>';
+    html += '</div>';
+
+    html += '<div class="gap-step-body" id="gap-step-body-' + step.num + '">';
+    items.forEach(item => {
+      const status = prog[item.id] || 'none';
+      const checkClass = status === 'done' ? 'done' : status === 'doing' ? 'doing' : '';
+      const checkText = status === 'done' ? '✓' : status === 'doing' ? '…' : '　';
+
+      html += '<div class="gap-item-row" onclick="toggleCounselingDetail(' + item.id + ')">';
+      html += '<div class="gap-item-check ' + checkClass + '" onclick="event.stopPropagation();toggleCounselingStatus(' + item.id + ')">' + checkText + '</div>';
+      html += '<div class="gap-item-text" style="flex:1">';
+      html += '<div class="gap-item-title">' + item.id + '. ' + item.title + '</div>';
+      html += '<div class="gap-item-desc">' + item.script.substring(0, 60) + (item.script.length > 60 ? '…' : '') + '</div>';
+      if (item.ref) {
+        html += '<a href="hiramori-juku-session1.html#' + item.ref + '" target="_blank" class="gap-lecture-link" onclick="event.stopPropagation()">📖 ' + item.refTitle + '</a>';
+      }
+      html += '</div></div>';
+
+      // 展開詳細
+      html += '<div class="gap-item-detail" id="counsel-detail-' + item.id + '">';
+      html += '<strong>トークスクリプト</strong><br>' + item.script + '<br><br>';
+      html += '<strong>ポイント</strong><br>' + item.detail + '<br><br>';
+      html += '<strong>アクション項目</strong><ul>';
+      item.actions.forEach(a => { html += '<li>' + a + '</li>'; });
+      html += '</ul>';
+      if (item.ref) {
+        html += '<a href="hiramori-juku-session1.html#' + item.ref + '" target="_blank" class="gap-lecture-link" onclick="event.stopPropagation()">📖 講義資料：' + item.refTitle + '</a>';
+      }
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+
+  // サマリー
+  html += '<div class="gap-summary">';
+  html += '<div class="gap-summary-title">優先的に取り組むべき項目</div>';
+  html += '<div class="gap-summary-items">';
+  const priorities = COUNSELING_ITEMS.filter(i => (prog[i.id] || 'none') === 'none').slice(0, 5);
+  if (priorities.length === 0) {
+    html += '<div class="gap-priority-item"><span class="priority-badge p-a" style="background:#10b981">★</span><div><strong style="color:#10b981">全項目完了！おめでとうございます！</strong></div></div>';
+  } else {
+    priorities.forEach(item => {
+      html += '<div class="gap-priority-item">';
+      html += '<span class="priority-badge p-a">!</span>';
+      html += '<div><strong>' + item.id + '. ' + item.title + '</strong>';
+      html += '<div class="gap-priority-desc">' + item.detail.substring(0, 60) + '…</div></div></div>';
+    });
+  }
+  html += '</div></div>';
+
+  container.innerHTML = html;
+}
+
+function toggleGapStep(stepNum) {
+  const body = document.getElementById('gap-step-body-' + stepNum);
+  if (body) {
+    body.style.display = body.style.display === 'none' ? '' : 'none';
+  }
+}
+
+// ===== 初期化 =====
+function migrateOldCommits() {
+  const data = loadData();
+  Object.keys(data).forEach(lectureId => {
+    const id = parseInt(lectureId);
+    if (isNaN(id)) return;
+    const ld = getLectureData(id);
+    // 旧フォーマット判定：stepsやpriorityがないautoコミットがあれば再生成
+    const hasOld = ld.commits.some(c => c.auto && (!c.steps || c.steps.length === 0 || !c.priority || !c.refAnchor));
+    if (hasOld && ld.learnings.length > 0) {
+      // 手動コミットは残す
+      const manualCommits = ld.commits.filter(c => !c.auto);
+      // 学びから再生成
+      const newCommits = generateCommitments(ld.learnings, id);
+      ld.commits = manualCommits.concat(newCommits);
+      setLectureData(id, ld);
+    }
+  });
+}
+
+function init() {
+  // 旧フォーマットのコミットを自動マイグレーション
+  migrateOldCommits();
+
+  // 各講義の保存データを復元
+  const data = loadData();
+  Object.keys(data).forEach(lectureId => {
+    const id = parseInt(lectureId);
+    if (isNaN(id)) return;
+    renderLearnings(id);
+    renderCommits(id);
+    renderReviews(id);
+    updateLectureStatus(id);
+  });
+  updateStats();
+  renderKpi();
+  renderCounselingTracker();
+
+  // EXAMPLEカードのコミットチェックトグル（デモ用）
+  document.querySelectorAll('#lecture-example .commit-check').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (el.classList.contains('done')) {
+        el.classList.remove('done');
+        el.textContent = '　';
+      } else if (el.classList.contains('doing')) {
+        el.classList.remove('doing');
+        el.classList.add('done');
+        el.textContent = '✓';
+      } else {
+        el.classList.add('doing');
+        el.textContent = '…';
+      }
+    });
+  });
+}
+
+init();
+</script>
+
+</body>
+</html>

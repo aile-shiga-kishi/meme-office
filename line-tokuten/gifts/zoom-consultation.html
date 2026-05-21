@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料Zoom体型診断 | あなたに合った「次の一歩」を一緒に</title>
+<meta name="description" content="完全無料・売り込みなしのZoom体型診断。あなたの体に合った改善ロードマップをプロが一緒に考えます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #c45585;
+  --primary-light: #f5e0ea;
+  --primary-ultra-light: #fdf5f8;
+  --accent-gold: #c9956b;
+  --accent-gold-light: #f5e8d8;
+  --accent-green: #5ba88c;
+  --accent-green-light: #e0f2eb;
+  --text-dark: #2d2d2d;
+  --text-medium: #555;
+  --text-light: #888;
+  --bg-cream: #fefcfa;
+  --bg-white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 400;
+  color: var(--text-dark);
+  background: var(--bg-cream);
+  line-height: 1.8;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif {
+  font-family: 'Noto Serif JP', serif;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #fefcfa 0%, #fdf5f8 30%, #f5e0ea 60%, #f0d4e0 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201,149,107,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(91,168,140,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 60px 24px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(196,85,133,0.15);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 28px;
+}
+
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+}
+
+.hero-title .highlight {
+  display: inline;
+  background: linear-gradient(transparent 60%, rgba(196,85,133,0.15) 60%);
+}
+
+.hero-subtitle {
+  font-size: 14px;
+  color: var(--text-medium);
+  margin-bottom: 32px;
+  line-height: 1.9;
+}
+
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dark);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.hero-tag .tag-icon {
+  font-size: 14px;
+}
+
+.hero-cta {
+  margin-top: 8px;
+}
+
+.btn-line {
+  display: inline-block;
+  padding: 16px 48px;
+  background: linear-gradient(135deg, var(--accent-green), #4a9a7c);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(91,168,140,0.35);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.btn-line:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(91,168,140,0.45);
+}
+
+.btn-line-large {
+  display: block;
+  width: 100%;
+  padding: 18px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hero-scroll {
+  margin-top: 40px;
+}
+
+.hero-scroll a {
+  font-size: 12px;
+  color: var(--text-light);
+  text-decoration: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+}
+
+.hero-scroll a:hover {
+  color: var(--primary);
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 1.5px solid var(--text-light);
+  border-bottom: 1.5px solid var(--text-light);
+  transform: rotate(45deg);
+  animation: scrollBounce 2s infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(6px); }
+}
+
+/* ============ SECTIONS ============ */
+.section {
+  padding: 64px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+.section-line {
+  width: 32px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+  margin: 16px auto 0;
+  border-radius: 1px;
+}
+
+/* ============ WORRIES SECTION ============ */
+.worries {
+  background: var(--bg-white);
+}
+
+.worry-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.worry-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--bg-cream), #fff);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(201,149,107,0.1);
+  font-size: 14px;
+  color: var(--text-medium);
+  line-height: 1.7;
+}
+
+.worry-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ============ BENEFITS SECTION ============ */
+.benefits {
+  background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-cream) 100%);
+}
+
+.benefit-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.benefit-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,0.04);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefit-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.benefit-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin: 0 auto 18px;
+}
+
+.benefit-card:nth-child(1) .benefit-icon {
+  background: var(--primary-light);
+}
+
+.benefit-card:nth-child(2) .benefit-icon {
+  background: var(--accent-gold-light);
+}
+
+.benefit-card:nth-child(3) .benefit-icon {
+  background: var(--accent-green-light);
+}
+
+.benefit-card-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.benefit-card-text {
+  font-size: 13px;
+  color: var(--text-medium);
+  line-height: 1.8;
+}
+
+/* ============ STEPS SECTION ============ */
+.steps {
+  background: var(--bg-white);
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.step-item {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 36px;
+}
+
+.step-item:last-child {
+  padding-bottom: 0;
+}
+
+.step-line-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.step-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #d4699a);
+  color: #fff;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(196,85,133,0.25);
+  flex-shrink: 0;
+}
+
+.step-connector {
+  width: 2px;
+  flex: 1;
+  background: linear-gradient(180deg, var(--primary-light), rgba(196,85,133,0.1));
+  margin-top: 8px;
+}
+
+.step-item:last-child .step-connector {
+  display: none;
+}
+
+.step-content {
+  padding-top: 6px;
+  flex: 1;
+}
+
+.step-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: var(--text-medium);
+  line-height: 1.7;
+}
+
+/* ============ FAQ SECTION ============ */
+.faq {
+  background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-white) 100%);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--bg-white);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.faq-item.open {
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.6;
+  transition: background 0.2s;
+}
+
+.faq-question:hover {
+  background: rgba(0,0,0,0.015);
+}
+
+.faq-q-badge {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-q-text {
+  flex: 1;
+}
+
+.faq-toggle {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+  content: '';
+  position: absolute;
+  background: var(--text-light);
+  border-radius: 1px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.faq-toggle::before {
+  width: 14px;
+  height: 2px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.faq-toggle::after {
+  width: 2px;
+  height: 14px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.faq-item.open .faq-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+}
+
+.faq-answer-inner {
+  padding: 0 20px 20px 62px;
+  font-size: 13px;
+  color: var(--text-medium);
+  line-height: 1.9;
+}
+
+/* ============ ABOUT SECTION ============ */
+.about {
+  background: var(--bg-white);
+}
+
+.about-card {
+  background: linear-gradient(135deg, var(--bg-cream), #fff);
+  border-radius: var(--radius-md);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(201,149,107,0.1);
+  text-align: center;
+}
+
+.about-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent-gold-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 20px;
+}
+
+.about-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.about-role {
+  font-size: 12px;
+  color: var(--accent-gold);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+}
+
+.about-divider {
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  margin: 0 auto 20px;
+}
+
+.about-text {
+  font-size: 14px;
+  color: var(--text-medium);
+  line-height: 2;
+  text-align: left;
+}
+
+.about-text p {
+  margin-bottom: 12px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-belief {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: rgba(196,85,133,0.04);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--primary);
+}
+
+.about-belief p {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.9;
+}
+
+/* ============ FINAL CTA ============ */
+.final-cta {
+  background: linear-gradient(160deg, #fdf5f8 0%, #f5e0ea 50%, #e0f2eb 100%);
+  padding: 72px 0;
+  text-align: center;
+}
+
+.final-cta-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.final-cta-sub {
+  font-size: 14px;
+  color: var(--text-medium);
+  margin-bottom: 32px;
+  line-height: 1.8;
+}
+
+.final-cta-btn-wrap {
+  max-width: 380px;
+  margin: 0 auto 20px;
+}
+
+.final-cta-note {
+  font-size: 12px;
+  color: var(--text-light);
+  line-height: 1.7;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  padding: 32px 0;
+  text-align: center;
+  background: var(--bg-cream);
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+
+.footer-text {
+  font-size: 11px;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+}
+
+/* ============ PRINT ============ */
+@media print {
+  .hero {
+    min-height: auto;
+    background: #fff !important;
+  }
+  .hero::before, .hero::after {
+    display: none;
+  }
+  .section {
+    padding: 32px 0;
+    break-inside: avoid;
+  }
+  .faq-answer {
+    max-height: none !important;
+  }
+  .btn-line, .hero-cta, .final-cta {
+    display: none;
+  }
+  body {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">完全無料・売り込みなし</div>
+    <h1 class="hero-title">
+      あなたの体に合った<br>
+      <span class="highlight">「次の一歩」</span>を<br>
+      一緒に見つけませんか？
+    </h1>
+    <p class="hero-subtitle">
+      特典で知った「自分のタイプ」をもとに、<br>
+      あなた専用の改善プランを<br>
+      Zoomで一緒に考える無料セッションです。
+    </p>
+    <div class="hero-tags">
+      <span class="hero-tag"><span class="tag-icon">&#x2714;&#xFE0E;</span> 完全無料</span>
+      <span class="hero-tag"><span class="tag-icon">&#x1F4F7;</span> カメラOFFでOK</span>
+      <span class="hero-tag"><span class="tag-icon">&#x1F91D;</span> 売り込み一切なし</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#flow" class="btn-line">詳しく見る</a>
+    </div>
+    <div class="hero-scroll">
+      <a href="#worries">
+        <span>Scroll</span>
+        <span class="scroll-arrow"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORRIES ===== -->
+<section id="worries" class="section worries">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Worries</div>
+      <h2 class="section-title">こんなお悩み<br>ありませんか？</h2>
+      <div class="section-line"></div>
+    </div>
+    <ul class="worry-list">
+      <li class="worry-item fade-in">
+        <span class="worry-icon">1</span>
+        <span>特典で自分のタイプはわかったけど、<strong>本当に合ってるか不安</strong></span>
+      </li>
+      <li class="worry-item fade-in">
+        <span class="worry-icon">2</span>
+        <span>習慣をやってみたけど、<strong>やり方が合ってるかわからない</strong></span>
+      </li>
+      <li class="worry-item fade-in">
+        <span class="worry-icon">3</span>
+        <span>もっと<strong>自分に合ったアドバイス</strong>がほしい</span>
+      </li>
+      <li class="worry-item fade-in">
+        <span class="worry-icon">4</span>
+        <span><strong>一人で続けるのが不安</strong>で、誰かに背中を押してほしい</span>
+      </li>
+      <li class="worry-item fade-in">
+        <span class="worry-icon">5</span>
+        <span>体型の悩みを<strong>誰かに相談したい</strong>けど、周りには言いづらい</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="section benefits">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Benefits</div>
+      <h2 class="section-title">Zoom体型診断で<br>わかること</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="benefit-cards">
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">&#x1F50D;</div>
+        <h3 class="benefit-card-title">あなたの体の「現在地」</h3>
+        <p class="benefit-card-text">今の体がどんな状態か、数千人の体と向き合ってきたプロの目で丁寧に分析します。</p>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">&#x1F5FA;&#xFE0F;</div>
+        <h3 class="benefit-card-title">あなた専用の<br>「改善ロードマップ」</h3>
+        <p class="benefit-card-text">タイプ×生活習慣に合わせた、具体的な次のステップをお伝えします。</p>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">&#x2728;</div>
+        <h3 class="benefit-card-title">「これだけやればいい」の<br>明確化</h3>
+        <p class="benefit-card-text">情報が多すぎて迷っている方に、あなたにとっての優先順位を整理します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS ===== -->
+<section id="flow" class="section steps">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Flow</div>
+      <h2 class="section-title">体型診断の流れ</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="step-list">
+      <div class="step-item fade-in">
+        <div class="step-line-wrap">
+          <div class="step-number">1</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3 class="step-title">LINEで「無料相談」と送る</h3>
+          <p class="step-desc">下のボタンからLINEを開いて、「無料相談」とメッセージを送るだけでOKです。</p>
+        </div>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-line-wrap">
+          <div class="step-number">2</div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step-content">
+          <h3 class="step-title">日程を調整</h3>
+          <p class="step-desc">平日夜・土日もOK。あなたのご都合に合わせて柔軟に対応します。</p>
+        </div>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-line-wrap">
+          <div class="step-number">3</div>
+        </div>
+        <div class="step-content">
+          <h3 class="step-title">Zoomで体型診断（約20〜30分）</h3>
+          <p class="step-desc">カメラOFFでOK。リラックスした雰囲気で、あなたの体に合ったアドバイスをお伝えします。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section faq">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">よくある質問</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">本当に無料ですか？</span>
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">はい、完全無料です。特典を受け取ってくださった方への感謝として行っています。追加費用も一切ありません。</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">売り込みはありませんか？</span>
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">一切ありません。あなたに合った方向性をお伝えするだけです。安心してご参加ください。</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">カメラはONにしないといけませんか？</span>
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">カメラOFFで大丈夫です。音声のみでも問題ありません。リラックスしてご参加ください。</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">運動が苦手でも大丈夫ですか？</span>
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">もちろんです。むしろ運動が苦手な方にこそ、あなたに合った方法をお伝えしたいと思っています。無理のない範囲で始められることをご提案します。</div>
+        </div>
+      </div>
+      <div class="faq-item fade-in">
+        <button class="faq-question" aria-expanded="false">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">どのくらい時間がかかりますか？</span>
+          <span class="faq-toggle"></span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">20〜30分程度です。お忙しい方でも気軽にご参加いただけます。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">About</div>
+      <h2 class="section-title">この相談を担当する人</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-card fade-in">
+      <div class="about-icon">&#x1F468;&#x200D;&#x2695;&#xFE0F;</div>
+      <h3 class="about-name">きし ゆうき</h3>
+      <p class="about-role">整骨院12店舗 副代表</p>
+      <div class="about-divider"></div>
+      <div class="about-text">
+        <p>これまで数千人の体と向き合い、一人ひとりに合った改善方法を提案してきました。</p>
+        <p>その経験を通じて確信したのは、大切なのは「正しい方法」を知ることだけではなく、それを「続けられる環境」を持つことだということ。</p>
+        <p>この無料相談では、あなたの体の状態を丁寧にお聞きし、今のあなたに本当に必要な「次の一歩」を一緒に見つけます。</p>
+      </div>
+      <div class="about-belief">
+        <p>「正しい方法」×「続けられる環境」が<br>あなたの体を変えていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="container fade-in">
+    <h2 class="final-cta-title">
+      まずはLINEで<br>
+      「無料相談」と送るだけ
+    </h2>
+    <p class="final-cta-sub">
+      あなたの体に合った「次の一歩」を<br>一緒に見つけましょう。
+    </p>
+    <div class="final-cta-btn-wrap">
+      <a href="https://line.me/R/ti/p/@753ozefw" class="btn-line btn-line-large">LINEで無料相談を申し込む</a>
+    </div>
+    <p class="final-cta-note">※ 完全無料・売り込みなし・いつでもキャンセルOK</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer-text">&copy; きし ゆうき | 整骨院12店舗 副代表</p>
+  </div>
+</footer>
+
+<script>
+// ===== FAQ Accordion =====
+document.querySelectorAll('.faq-question').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var item = this.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(function(el) {
+      el.classList.remove('open');
+      el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+    // Toggle current
+    if (!isOpen) {
+      item.classList.add('open');
+      this.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// ===== Scroll Fade-in =====
+(function() {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  document.querySelectorAll('.fade-in').forEach(function(el) {
+    observer.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>

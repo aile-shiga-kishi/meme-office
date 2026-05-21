@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AILE SHIGA｜固定費・変動費分析</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background-color: #fdf6e3;
+      color: #3a2000;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #3a2000 0%, #5c3500 50%, #3a2000 100%);
+      border-bottom: 3px solid #c9a227;
+      padding: 24px 20px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.6'%3E%3Crect x='4' y='4' width='72' height='72'/%3E%3Crect x='16' y='16' width='48' height='48'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23c9a227'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .header-inner { position: relative; z-index: 1; }
+
+    .header-badge {
+      display: inline-block;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #c9a227;
+      border: 1px solid #c9a227;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: clamp(17px, 4vw, 25px);
+      font-weight: 900;
+      color: #fdf6e3;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .header h1 span { color: #c9a227; }
+
+    .header-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      color: rgba(253,246,227,0.7);
+      letter-spacing: 0.08em;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+    .btn-back { background: #3a2000; color: #c9a227; border: 2px solid #c9a227; }
+    .btn-print { background: #c9a227; color: #3a2000; }
+
+    .section-block {
+      background: #fff;
+      border: 1px solid #e8d5a0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 6px rgba(201,162,39,0.08);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #3a2000;
+      border-left: 4px solid #c9a227;
+      padding-left: 12px;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .category-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #5c3500;
+      background: #fdf0c8;
+      border-left: 3px solid #c9a227;
+      padding: 6px 12px;
+      margin: 16px 0 8px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .category-label:first-of-type { margin-top: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      min-width: 600px;
+    }
+
+    thead th {
+      background: #3a2000;
+      color: #c9a227;
+      font-weight: 700;
+      padding: 10px 12px;
+      text-align: left;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    thead th.num { text-align: right; }
+
+    tbody tr { border-bottom: 1px solid #e8d5a0; }
+    tbody tr:hover { background: #fffbee; }
+
+    tbody td {
+      padding: 9px 12px;
+      color: #3a2000;
+      vertical-align: middle;
+    }
+
+    tbody td.num { text-align: right; }
+
+    tr.subtotal-row td {
+      background: #fdf0c8;
+      font-weight: 700;
+      color: #5c3500;
+      font-size: 12px;
+    }
+
+    tr.total-row td {
+      background: #3a2000;
+      color: #c9a227;
+      font-weight: 700;
+      border-top: 2px solid #c9a227;
+    }
+
+    /* Judgment badges */
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .badge-green  { background: #e6f5e6; color: #1a6600; border: 1px solid #66bb00; }
+    .badge-orange { background: #fff3e0; color: #b54000; border: 1px solid #e67e00; }
+    .badge-red    { background: #fde8e8; color: #aa0000; border: 1px solid #cc2200; }
+
+    /* Variable cost table */
+    .var-table { min-width: 580px; }
+
+    /* Waste section */
+    .waste-section { margin-bottom: 28px; }
+
+    .priority-block {
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      border-left: 5px solid;
+    }
+
+    .priority-1 {
+      background: #fde8e8;
+      border-color: #cc2200;
+    }
+
+    .priority-2 {
+      background: #fff3e0;
+      border-color: #e67e00;
+    }
+
+    .priority-3 {
+      background: #fffbee;
+      border-color: #c9a227;
+    }
+
+    .priority-title {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .priority-1 .priority-title { color: #aa0000; }
+    .priority-2 .priority-title { color: #b54000; }
+    .priority-3 .priority-title { color: #8b6000; }
+
+    .waste-item {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      color: #3a2000;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(58,32,0,0.1);
+      line-height: 1.6;
+    }
+
+    .waste-item:last-child { border-bottom: none; }
+
+    .waste-item strong { font-weight: 700; }
+
+    .waste-arrow {
+      color: #8b3a00;
+      font-weight: 700;
+      margin: 0 4px;
+    }
+
+    .waste-desc {
+      font-size: 12px;
+      color: #8b6000;
+      margin-top: 2px;
+    }
+
+    /* Simulation Box */
+    .sim-box {
+      background: linear-gradient(135deg, #3a2000, #5c3500);
+      border: 1px solid #c9a227;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .sim-title {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #c9a227;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .sim-card {
+      background: rgba(253,246,227,0.08);
+      border: 1px solid rgba(201,162,39,0.4);
+      border-radius: 6px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .sim-card-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      color: rgba(253,246,227,0.6);
+      margin-bottom: 6px;
+    }
+
+    .sim-card-value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 900;
+      color: #fdf6e3;
+    }
+
+    .sim-card-value.best { color: #c9a227; }
+
+    .sim-arrow {
+      font-size: 20px;
+      color: #c9a227;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Action List */
+    .action-list {
+      list-style: none;
+      counter-reset: action-counter;
+    }
+
+    .action-list li {
+      counter-increment: action-counter;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #e8d5a0;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      color: #3a2000;
+      line-height: 1.6;
+    }
+
+    .action-list li:last-child { border-bottom: none; }
+
+    .action-list li::before {
+      content: counter(action-counter);
+      min-width: 28px;
+      height: 28px;
+      background: #c9a227;
+      color: #3a2000;
+      font-weight: 900;
+      font-size: 13px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    @media print {
+      .btn-row { display: none; }
+      body { background: #fff; }
+      .header { background: #3a2000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .priority-1, .priority-2, .priority-3 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-badge">AI財務部 / Cost Analysis</div>
+    <h1>AILE SHIGA｜<span>固定費・変動費分析</span></h1>
+    <p class="header-sub">クレジットカード明細から抽出｜2025年1月〜2026年3月</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <a href="../index.html" class="btn btn-back">← バーチャルオフィスへ戻る</a>
+    <button class="btn btn-print" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <!-- Section 1: Fixed Costs -->
+  <div class="section-block">
+    <div class="section-title">Section 1｜固定費一覧（毎月発生）</div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>カテゴリ</th>
+            <th>サービス名</th>
+            <th class="num">月額</th>
+            <th class="num">年間換算</th>
+            <th>見直し判定</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- 広告費 -->
+          <tr><td colspan="5" style="padding:0;"><div class="category-label">【広告費】　合計：約180,000円/月</div></td></tr>
+          <tr>
+            <td>広告費</td>
+            <td>Google Ads</td>
+            <td class="num">〜65,000円</td>
+            <td class="num">780,000円</td>
+            <td><span class="badge badge-orange">要ROI計測</span></td>
+          </tr>
+          <tr>
+            <td>広告費</td>
+            <td>Facebook Ads（変動大）</td>
+            <td class="num">〜60,000円</td>
+            <td class="num">720,000円</td>
+            <td><span class="badge badge-orange">要ROI計測</span></td>
+          </tr>
+          <tr>
+            <td>広告費</td>
+            <td>トリドリマーケティング BtoB</td>
+            <td class="num">55,000円</td>
+            <td class="num">660,000円</td>
+            <td><span class="badge badge-green">継続</span></td>
+          </tr>
+
+          <!-- ECツール -->
+          <tr><td colspan="5" style="padding:0;"><div class="category-label">【ECツール】　合計：約178,000円/月</div></td></tr>
+          <tr>
+            <td>ECツール</td>
+            <td>株式会社MARLO</td>
+            <td class="num">41,667円</td>
+            <td class="num">500,004円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+          <tr>
+            <td>ECツール</td>
+            <td>SP YO-KI-HI</td>
+            <td class="num" style="color:#aa0000;font-weight:700;">〜97,680円</td>
+            <td class="num" style="color:#aa0000;font-weight:700;">1,172,160円</td>
+            <td><span class="badge badge-red">⚠️ 高額・要精査</span></td>
+          </tr>
+          <tr>
+            <td>ECツール</td>
+            <td>プロモスト</td>
+            <td class="num">38,500円</td>
+            <td class="num">462,000円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+
+          <!-- システム費 -->
+          <tr><td colspan="5" style="padding:0;"><div class="category-label">【システム費】　合計：約61,000円/月</div></td></tr>
+          <tr>
+            <td>システム費</td>
+            <td>UTAGE（システム）</td>
+            <td class="num">21,670円</td>
+            <td class="num">260,040円</td>
+            <td><span class="badge badge-green">継続</span></td>
+          </tr>
+          <tr>
+            <td>システム費</td>
+            <td>Esthe Pro Labo BtoB</td>
+            <td class="num">〜15,000円</td>
+            <td class="num">180,000円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+          <tr>
+            <td>システム費</td>
+            <td>AF南草津野路</td>
+            <td class="num">7,480円</td>
+            <td class="num">89,760円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+          <tr>
+            <td>システム費</td>
+            <td>ROBOT PAYMENT</td>
+            <td class="num">6,600円</td>
+            <td class="num">79,200円</td>
+            <td><span class="badge badge-green">継続</span></td>
+          </tr>
+          <tr>
+            <td>システム費</td>
+            <td>LINE公式アカウント</td>
+            <td class="num">5,500円</td>
+            <td class="num">66,000円</td>
+            <td><span class="badge badge-green">継続</span></td>
+          </tr>
+
+          <!-- コンサル費 -->
+          <tr><td colspan="5" style="padding:0;"><div class="category-label">【コンサル費】　合計：約45,000円/月</div></td></tr>
+          <tr>
+            <td>コンサル費</td>
+            <td>PAYPAL *HATSUMOU（発毛）</td>
+            <td class="num">9,800円</td>
+            <td class="num">117,600円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+          <tr>
+            <td>コンサル費</td>
+            <td>CreativeHacks</td>
+            <td class="num">11,000円</td>
+            <td class="num">132,000円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+          <tr>
+            <td>コンサル費</td>
+            <td>KADOMORI ONLINE SCHOOL</td>
+            <td class="num" style="color:#b54000;font-weight:700;">〜19,000円</td>
+            <td class="num" style="color:#b54000;font-weight:700;">228,000円</td>
+            <td><span class="badge badge-red">⚠️ 効果測定を</span></td>
+          </tr>
+          <tr>
+            <td>コンサル費</td>
+            <td>Next Innovation</td>
+            <td class="num">5,500円</td>
+            <td class="num">66,000円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+
+          <!-- 通信・IT費 -->
+          <tr><td colspan="5" style="padding:0;"><div class="category-label">【通信・IT費】　合計：約26,000円/月</div></td></tr>
+          <tr>
+            <td>通信・IT費</td>
+            <td>ソフトバンクM</td>
+            <td class="num">〜15,000円</td>
+            <td class="num">180,000円</td>
+            <td><span class="badge badge-green">継続</span></td>
+          </tr>
+          <tr>
+            <td>通信・IT費</td>
+            <td>Adobe Illustrator CC</td>
+            <td class="num">3,280円</td>
+            <td class="num">39,360円</td>
+            <td><span class="badge badge-green">継続</span></td>
+          </tr>
+          <tr>
+            <td>通信・IT費</td>
+            <td>OpenAI ChatGPT</td>
+            <td class="num">3,500円</td>
+            <td class="num">42,000円</td>
+            <td><span class="badge badge-green">継続</span></td>
+          </tr>
+          <tr>
+            <td>通信・IT費</td>
+            <td>KIM.SENSEI</td>
+            <td class="num">980円</td>
+            <td class="num">11,760円</td>
+            <td><span class="badge badge-orange">要確認</span></td>
+          </tr>
+
+          <!-- 接待交際費 -->
+          <tr><td colspan="5" style="padding:0;"><div class="category-label">【接待交際費（毎月）】　合計：約120,000円/月</div></td></tr>
+          <tr>
+            <td>接待交際費</td>
+            <td>ゴルフ会員制クラブ（複数）</td>
+            <td class="num" style="color:#aa0000;font-weight:700;">〜20,000円</td>
+            <td class="num" style="color:#aa0000;font-weight:700;">240,000円</td>
+            <td><span class="badge badge-red">⚠️ 事業目的確認</span></td>
+          </tr>
+          <tr>
+            <td>接待交際費</td>
+            <td>飲食・接待</td>
+            <td class="num" style="color:#aa0000;font-weight:700;">〜100,000円</td>
+            <td class="num" style="color:#aa0000;font-weight:700;">1,200,000円</td>
+            <td><span class="badge badge-red">⚠️ 個人消費分離を</span></td>
+          </tr>
+
+          <!-- 人件費 -->
+          <tr><td colspan="5" style="padding:0;"><div class="category-label">【人件費（推定）】</div></td></tr>
+          <tr>
+            <td>人件費</td>
+            <td>スタッフ給与（4名）</td>
+            <td class="num">〜400,000円</td>
+            <td class="num">4,800,000円</td>
+            <td><span class="badge badge-green">適正</span></td>
+          </tr>
+
+          <!-- Total -->
+          <tr class="total-row">
+            <td colspan="2" style="font-weight:700;">固定費合計（人件費含む）</td>
+            <td class="num" style="color:#c9a227;font-weight:700;text-align:right;">約1,010,000円/月</td>
+            <td class="num" style="color:#c9a227;font-weight:700;text-align:right;">約12,120,000円/年</td>
+            <td></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 2: Variable Costs -->
+  <div class="section-block">
+    <div class="section-title">Section 2｜変動費（スポット支出）</div>
+    <div class="table-wrap">
+      <table class="var-table">
+        <thead>
+          <tr>
+            <th>日付</th>
+            <th>内容</th>
+            <th class="num">金額</th>
+            <th>分類</th>
+            <th>コメント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2025/4</td>
+            <td>AMEX年会費</td>
+            <td class="num">49,500円</td>
+            <td>カード費用</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">法人カード化で節約可能</td>
+          </tr>
+          <tr>
+            <td>2025/7</td>
+            <td>アチーブメント（研修）</td>
+            <td class="num" style="color:#b54000;font-weight:700;">313,500円</td>
+            <td>研修・自己投資</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">効果の振り返りを</td>
+          </tr>
+          <tr>
+            <td>2025/8〜9</td>
+            <td>沖縄旅行</td>
+            <td class="num">推定100,000円</td>
+            <td>接待・旅費</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">事業目的確認</td>
+          </tr>
+          <tr>
+            <td>2025/9</td>
+            <td>合同会社BTS（コンサル外注）</td>
+            <td class="num" style="color:#b54000;font-weight:700;">165,000円</td>
+            <td>コンサル外注</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">成果の確認を</td>
+          </tr>
+          <tr>
+            <td>2025/9</td>
+            <td>ベースコンディショニングラボ</td>
+            <td class="num">100,000円</td>
+            <td>施術・研修</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">2回実施</td>
+          </tr>
+          <tr>
+            <td>2025/10</td>
+            <td>福岡出張</td>
+            <td class="num">推定80,000円</td>
+            <td>交通・宿泊</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">事業目的確認</td>
+          </tr>
+          <tr>
+            <td>2025/11</td>
+            <td>シーオーエルストアフォープロ</td>
+            <td class="num" style="color:#aa0000;font-weight:700;">205,920円</td>
+            <td>通信販売（物販仕入？）</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">在庫確認</td>
+          </tr>
+          <tr>
+            <td>2026/2</td>
+            <td>ベースコンディショニング Air</td>
+            <td class="num">100,000円</td>
+            <td>施術・研修</td>
+            <td style="font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#8b6000;">2回目</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Section 3: Waste Analysis -->
+  <div class="section-block">
+    <div class="section-title">Section 3｜⚠️ 無駄な経費・見直し提案（重要）</div>
+
+    <!-- Priority 1 -->
+    <div class="priority-block priority-1">
+      <div class="priority-title">Priority 1｜削減可能額 大（今すぐ確認）</div>
+
+      <div class="waste-item">
+        <strong>SP YO-KI-HI</strong>：月97,680円
+        <span class="waste-arrow">→</span>
+        利用状況・成果を確認。不要なら年間<strong style="color:#aa0000;">117万円削減</strong>
+      </div>
+
+      <div class="waste-item">
+        <strong>接待飲食費</strong>：月100,000円
+        <span class="waste-arrow">→</span>
+        事業目的と個人消費を分離。法人経費として計上できるものを明確化
+      </div>
+
+      <div class="waste-item">
+        <strong>KADOMORI ONLINE SCHOOL</strong>：月19,000円
+        <span class="waste-arrow">→</span>
+        卒業済みなら解約。年間<strong style="color:#aa0000;">23万円削減</strong>
+      </div>
+    </div>
+
+    <!-- Priority 2 -->
+    <div class="priority-block priority-2">
+      <div class="priority-title">Priority 2｜要確認（内容把握から始める）</div>
+
+      <div class="waste-item">
+        <strong>AF南草津野路</strong>：月7,480円
+        <span class="waste-arrow">→</span>
+        何のサービスか確認。不明なら解約
+      </div>
+
+      <div class="waste-item">
+        <strong>MARLO・プロモスト</strong>：合計月80,167円
+        <span class="waste-arrow">→</span>
+        ECツールの重複使用がないか確認
+      </div>
+
+      <div class="waste-item">
+        <strong>ゴルフ会員制クラブ（複数）</strong>：月20,000円+
+        <span class="waste-arrow">→</span>
+        何クラブ加入か確認。事業目的があるか整理
+      </div>
+    </div>
+
+    <!-- Priority 3 -->
+    <div class="priority-block priority-3">
+      <div class="priority-title">Priority 3｜まず整理（数値化が先）</div>
+
+      <div class="waste-item">
+        <strong>広告費ROI未計測</strong>：月180,000円
+        <span class="waste-arrow">→</span>
+        Google・Facebook・トリドリの成果を数値化。ROI低いものを停止
+      </div>
+
+      <div class="waste-item">
+        <strong>コンサル費重複</strong>：4社計 月45,300円
+        <span class="waste-arrow">→</span>
+        並行契約の効果検証
+      </div>
+    </div>
+
+    <!-- Simulation Box -->
+    <div class="sim-box">
+      <div class="sim-title">削減シミュレーション</div>
+      <div class="sim-grid">
+        <div class="sim-card">
+          <div class="sim-card-label">最大削減可能額（全見直し項目）</div>
+          <div class="sim-card-value best">月 約300,000円</div>
+          <div style="font-family:'Noto Sans JP',sans-serif;font-size:11px;color:rgba(253,246,227,0.5);margin-top:4px;">年間 3,600,000円</div>
+        </div>
+        <div class="sim-card">
+          <div class="sim-card-label">現実的な削減目標</div>
+          <div class="sim-card-value">月 約100,000円</div>
+          <div style="font-family:'Noto Sans JP',sans-serif;font-size:11px;color:rgba(253,246,227,0.5);margin-top:4px;">年間 1,200,000円</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Action Items -->
+  <div class="section-block">
+    <div class="section-title">Section 4｜今すぐやること</div>
+    <ol class="action-list">
+      <li>SP YO-KI-HIの契約内容・利用状況を確認する</li>
+      <li>広告費（Google / Facebook）に対して新規顧客獲得数を紐付ける</li>
+      <li>ゴルフ会員制クラブのリストアップ（何クラブ、月いくら）</li>
+      <li>KADOMORI ONLINE SCHOOLが継続必要か確認</li>
+      <li>飲食費のうち接待と個人消費を分けて記録し始める</li>
+    </ol>
+  </div>
+
+  <!-- Back Button -->
+  <div class="btn-row">
+    <a href="../index.html" class="btn btn-back">← バーチャルオフィスへ戻る</a>
+    <button class="btn btn-print" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+</div>
+
+</body>
+</html>

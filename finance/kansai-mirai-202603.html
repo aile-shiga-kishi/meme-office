@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>関西みらい銀行 入出金明細｜2026年1月〜4月</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.7; }
+
+    /* ヘッダー */
+    .header { background: #fff; border-bottom: 3px solid #b8965a; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header-left h1 { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 900; color: #2a2a2a; }
+    .header-left p { font-size: 0.72rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .back-btn:hover { background: #b8965a; color: #fff; border-color: #b8965a; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* 口座情報 */
+    .account-info { background: #fff; border: 1.5px solid #e8e2d8; border-left: 4px solid #b8965a; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; display: flex; gap: 32px; flex-wrap: wrap; font-size: 0.78rem; }
+    .account-info dt { color: #888; font-size: 0.68rem; }
+    .account-info dd { font-weight: 700; margin-bottom: 8px; }
+
+    /* 月別一覧カード */
+    .month-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .month-card { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 12px; padding: 20px; transition: all 0.2s; cursor: pointer; }
+    .month-card:hover { border-color: #b8965a; box-shadow: 0 4px 16px rgba(184,150,90,0.15); transform: translateY(-2px); }
+    .month-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .month-card-title { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; font-weight: 900; }
+    .month-card-badge { font-size: 0.65rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+    .badge-deficit { color: #c04040; background: rgba(192,64,64,0.1); border: 1px solid rgba(192,64,64,0.25); }
+    .badge-surplus { color: #3a6b4a; background: rgba(58,107,74,0.1); border: 1px solid rgba(58,107,74,0.25); }
+    .month-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .month-card-label { font-size: 0.65rem; color: #888; }
+    .month-card-value { font-size: 0.9rem; font-weight: 900; }
+    .month-card-value.red { color: #c04040; }
+    .month-card-value.green { color: #3a6b4a; }
+    .month-card-value.gold { color: #b8965a; }
+    .month-card-arrow { text-align: center; margin-top: 12px; font-size: 0.72rem; color: #b8965a; font-weight: 700; }
+
+    /* アコーディオン */
+    .month-accordion { margin-bottom: 20px; }
+    .month-banner { background: linear-gradient(135deg, #3a3f4a, #4a5568); color: #fff; padding: 16px 24px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; user-select: none; }
+    .month-banner:hover { background: linear-gradient(135deg, #8a6a2a, #b8965a); }
+    .month-banner-left { display: flex; align-items: center; gap: 16px; }
+    .month-banner-title { font-family: 'Noto Serif JP', serif; font-size: 1.05rem; font-weight: 900; }
+    .month-banner-stats { display: flex; gap: 16px; font-size: 0.72rem; opacity: 0.85; }
+    .month-banner-arrow { font-size: 1.3rem; transition: transform 0.3s; }
+    .month-banner.open .month-banner-arrow { transform: rotate(180deg); }
+    .month-detail { display: none; background: #fff; border: 1.5px solid #e8e2d8; border-top: none; border-radius: 0 0 10px 10px; overflow: hidden; animation: slideDown 0.3s ease; }
+    .month-detail.show { display: block; }
+    @keyframes slideDown { from { opacity: 0; } to { opacity: 1; } }
+
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 20px; }
+    .kpi-card { background: #faf7f2; border: 1px solid #e8e2d8; border-radius: 8px; padding: 14px; text-align: center; }
+    .kpi-label { font-size: 0.65rem; color: #888; margin-bottom: 2px; }
+    .kpi-value { font-size: 1rem; font-weight: 900; }
+    .kpi-value.green { color: #3a6b4a; }
+    .kpi-value.red { color: #c04040; }
+    .kpi-value.gold { color: #b8965a; }
+    .kpi-note { font-size: 0.6rem; color: #aaa; margin-top: 2px; }
+
+    /* テーブル */
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    thead th { background: #fdf8f0; padding: 10px 12px; text-align: center; font-weight: 700; color: #7a6040; border-bottom: 2px solid #e8dcc8; font-size: 0.7rem; white-space: nowrap; }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid #f0ebe3; vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    .td-date { white-space: nowrap; color: #555; font-weight: 500; font-size: 0.75rem; }
+    .td-type { white-space: nowrap; font-size: 0.72rem; }
+    .td-detail { font-size: 0.73rem; color: #555; }
+    .td-out { text-align: right; color: #c04040; font-weight: 700; white-space: nowrap; }
+    .td-in { text-align: right; color: #3a6b4a; font-weight: 700; white-space: nowrap; }
+    .td-balance { text-align: right; font-weight: 700; color: #2a2a2a; white-space: nowrap; }
+    .row-in { background: #f6fbf7; }
+    .row-fee { background: #fdfcfa; }
+    .row-fee td { color: #bbb; font-size: 0.7rem; }
+    .row-fee .td-out { color: #ccc; font-weight: 400; }
+    .row-fee .td-balance { color: #ccc; font-weight: 400; }
+    .row-subtotal { background: #fdf8f0; }
+    .row-subtotal td { font-weight: 900; border-top: 2px solid #e8dcc8; }
+    .row-bf td { font-style: italic; color: #aaa; border-bottom: 2px solid #e8dcc8; }
+
+    /* アイデンティティバッジ */
+    .identity { display: inline-block; font-size: 0.6rem; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-left: 5px; vertical-align: middle; white-space: nowrap; }
+    .identity-salary  { background: #e8f5eb; color: #27ae60; border: 1px solid #a8d4b0; }
+    .identity-ad      { background: #e8f0fa; color: #2980b9; border: 1px solid #a0c4e0; }
+    .identity-rent    { background: #fef0e8; color: #e67e22; border: 1px solid #f0b87a; }
+    .identity-outsource { background: #f5eef8; color: #8e44ad; border: 1px solid #c4a0d4; }
+    .identity-self    { background: #e8f8f5; color: #16a085; border: 1px solid #7ecdc2; }
+    .identity-atm     { background: #f2f3f4; color: #7f8c8d; border: 1px solid #ccc; }
+    .identity-fee     { background: #f8f9fa; color: #bbb; border: 1px solid #ddd; }
+    .identity-income  { background: #fef9e7; color: #f39c12; border: 1px solid #f5d38a; }
+    .identity-other   { background: #f4f4f4; color: #555; border: 1px solid #ccc; }
+
+    /* カテゴリ */
+    .cat-section-title { font-size: 0.82rem; font-weight: 700; color: #2a2a2a; padding: 16px 20px 8px; border-top: 1px solid #f0ebe3; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 8px 20px 20px; }
+    .cat-card { background: #faf7f2; border-radius: 8px; padding: 14px; }
+    .cat-name { font-size: 0.78rem; font-weight: 700; color: #2a2a2a; margin-bottom: 4px; }
+    .cat-amount { font-size: 1rem; font-weight: 900; color: #c04040; }
+    .cat-amount.income { color: #3a6b4a; }
+    .cat-detail { font-size: 0.65rem; color: #999; margin-top: 4px; line-height: 1.5; }
+
+    .note-box { background: #fffcf5; border: 1px solid #f0e8d4; border-radius: 6px; padding: 14px 18px; margin-top: 24px; font-size: 0.72rem; color: #8a7a5a; line-height: 1.8; }
+    .note-title { font-weight: 700; margin-bottom: 4px; color: #6a5a3a; }
+    .source-note { text-align: center; font-size: 0.65rem; color: #aaa; margin-top: 24px; }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid { grid-template-columns: 1fr; }
+      .month-banner-stats { display: none; }
+      .month-overview { grid-template-columns: repeat(2, 1fr); }
+      table { font-size: 0.68rem; }
+      .account-info { gap: 16px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .header { border-bottom: 2px solid #b8965a; }
+      .back-btn { display: none; }
+      .month-detail { display: block !important; }
+      .month-banner-arrow { display: none; }
+      .month-accordion { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>関西みらい銀行 入出金明細</h1>
+    <p>財務部｜堅田支店 普通預金 0011721｜ｷｼ ﾕｳｷ｜2026年1月〜4月</p>
+  </div>
+  <a href="../index.html" class="back-btn">&#8592; トップへ戻る</a>
+</div>
+
+<div class="container">
+
+  <!-- 口座情報 -->
+  <dl class="account-info">
+    <div><dt>銀行名</dt><dd>関西みらい銀行</dd></div>
+    <div><dt>支店</dt><dd>堅田支店</dd></div>
+    <div><dt>種別</dt><dd>普通預金</dd></div>
+    <div><dt>口座番号</dt><dd>0011721</dd></div>
+    <div><dt>名義</dt><dd>ｷｼ ﾕｳｷ</dd></div>
+    <div><dt>用途</dt><dd>給与振込・外注費・経費支払い</dd></div>
+  </dl>
+
+  <!-- ===== 月別一覧カード ===== -->
+  <div class="month-overview">
+
+    <div class="month-card" onclick="openMonth('jan')">
+      <div class="month-card-header">
+        <div class="month-card-title">2026年1月</div>
+        <span class="month-card-badge badge-surplus">黒字</span>
+      </div>
+      <div class="month-card-grid">
+        <div>
+          <div class="month-card-label">出金合計</div>
+          <div class="month-card-value red">&yen;2,699,496</div>
+        </div>
+        <div>
+          <div class="month-card-label">入金合計</div>
+          <div class="month-card-value green">&yen;3,173,911</div>
+        </div>
+        <div>
+          <div class="month-card-label">収支</div>
+          <div class="month-card-value green">+&yen;474,415</div>
+        </div>
+        <div>
+          <div class="month-card-label">月末残高</div>
+          <div class="month-card-value gold">&yen;937,336</div>
+        </div>
+      </div>
+      <div class="month-card-arrow">&#9660; 詳細を見る</div>
+    </div>
+
+    <div class="month-card" onclick="openMonth('feb')">
+      <div class="month-card-header">
+        <div class="month-card-title">2026年2月</div>
+        <span class="month-card-badge badge-deficit">赤字</span>
+      </div>
+      <div class="month-card-grid">
+        <div>
+          <div class="month-card-label">出金合計</div>
+          <div class="month-card-value red">&yen;3,843,268</div>
+        </div>
+        <div>
+          <div class="month-card-label">入金合計</div>
+          <div class="month-card-value green">&yen;3,622,171</div>
+        </div>
+        <div>
+          <div class="month-card-label">収支</div>
+          <div class="month-card-value red">-&yen;221,097</div>
+        </div>
+        <div>
+          <div class="month-card-label">月末残高</div>
+          <div class="month-card-value gold">&yen;716,239</div>
+        </div>
+      </div>
+      <div class="month-card-arrow">&#9660; 詳細を見る</div>
+    </div>
+
+    <div class="month-card" onclick="openMonth('mar')">
+      <div class="month-card-header">
+        <div class="month-card-title">2026年3月</div>
+        <span class="month-card-badge badge-deficit">赤字</span>
+      </div>
+      <div class="month-card-grid">
+        <div>
+          <div class="month-card-label">出金合計</div>
+          <div class="month-card-value red">&yen;2,855,143</div>
+        </div>
+        <div>
+          <div class="month-card-label">入金合計</div>
+          <div class="month-card-value green">&yen;2,805,739</div>
+        </div>
+        <div>
+          <div class="month-card-label">収支</div>
+          <div class="month-card-value red">-&yen;49,404</div>
+        </div>
+        <div>
+          <div class="month-card-label">月末残高</div>
+          <div class="month-card-value gold">&yen;666,835</div>
+        </div>
+      </div>
+      <div class="month-card-arrow">&#9660; 詳細を見る</div>
+    </div>
+
+    <div class="month-card" onclick="openMonth('apr')">
+      <div class="month-card-header">
+        <div class="month-card-title">2026年4月</div>
+        <span class="month-card-badge badge-deficit">赤字</span>
+      </div>
+      <div class="month-card-grid">
+        <div>
+          <div class="month-card-label">出金合計</div>
+          <div class="month-card-value red">&yen;3,585,636</div>
+        </div>
+        <div>
+          <div class="month-card-label">入金合計</div>
+          <div class="month-card-value green">&yen;2,960,000</div>
+        </div>
+        <div>
+          <div class="month-card-label">収支</div>
+          <div class="month-card-value red">-&yen;625,636</div>
+        </div>
+        <div>
+          <div class="month-card-label">月末残高</div>
+          <div class="month-card-value gold">&yen;41,199</div>
+        </div>
+      </div>
+      <div class="month-card-arrow">&#9660; 詳細を見る</div>
+    </div>
+
+  </div><!-- /month-overview -->
+
+
+  <!-- ===== 1月 アコーディオン ===== -->
+  <div class="month-accordion" id="jan">
+    <div class="month-banner" onclick="toggleMonth('jan')">
+      <div class="month-banner-left">
+        <div class="month-banner-title">2026年1月</div>
+        <div class="month-banner-stats">
+          <span>出金 &yen;2,699,496</span>
+          <span>入金 &yen;3,173,911</span>
+          <span>月末残高 &yen;937,336</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail" id="jan-detail">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">総出金</div>
+          <div class="kpi-value red">&yen;2,699,496</div>
+          <div class="kpi-note">送金・振替 23件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総入金</div>
+          <div class="kpi-value green">&yen;3,173,911</div>
+          <div class="kpi-note">給与入金・ATM 9件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">収支</div>
+          <div class="kpi-value green">+&yen;474,415</div>
+          <div class="kpi-note">入超</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">月末残高</div>
+          <div class="kpi-value gold">&yen;937,336</div>
+          <div class="kpi-note">1/30時点</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>日付</th><th>種別</th><th>摘要・取引先</th><th>出金</th><th>入金</th><th>残高</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-bf"><td></td><td></td><td>12月末残高（前月繰越）</td><td></td><td></td><td class="td-balance">&yen;462,838</td></tr>
+
+          <tr class="row-in">
+            <td class="td-date">01/05</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南支店）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;910,000</td><td class="td-balance">&yen;1,372,838</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/06</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾈﾂﾄﾌﾟﾛ<span class="identity identity-outsource">外注/IT</span></td>
+            <td class="td-out">&yen;606,161</td><td></td><td class="td-balance">&yen;766,677</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/06</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;766,595</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">01/15</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚ(ｶ<span class="identity identity-income">自社(マイレア)</span></td>
+            <td></td><td class="td-in">&yen;141,900</td><td class="td-balance">&yen;908,495</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">01/15</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｴｺﾙ(ｶ<span class="identity identity-income">自社(エコル)</span></td>
+            <td></td><td class="td-in">&yen;121,455</td><td class="td-balance">&yen;1,029,950</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">01/15</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｴﾊ(ｶ<span class="identity identity-income">自社(エハ)</span></td>
+            <td></td><td class="td-in">&yen;49,101</td><td class="td-balance">&yen;1,079,051</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">01/15</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｶﾉｱ(ｶ<span class="identity identity-income">自社(カノア)</span></td>
+            <td></td><td class="td-in">&yen;121,455</td><td class="td-balance">&yen;1,200,506</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾔﾏｸﾞﾁ ﾏﾋﾛ<span class="identity identity-salary">給与：ヤマグチ マヒロ</span></td>
+            <td class="td-out">&yen;226,395</td><td></td><td class="td-balance">&yen;974,111</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;974,029</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾅｶﾉ ｼﾝﾔ<span class="identity identity-salary">給与：ナカノ シンヤ</span></td>
+            <td class="td-out">&yen;261,282</td><td></td><td class="td-balance">&yen;712,747</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;712,665</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｵｸﾑﾗ ﾕｳﾏ<span class="identity identity-salary">給与：オクムラ ユウマ</span></td>
+            <td class="td-out">&yen;306,467</td><td></td><td class="td-balance">&yen;406,198</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;406,033</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">01/15</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（LANS-217546）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;200,000</td><td class="td-balance">&yen;606,033</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/15</td><td>手数料</td>
+            <td class="td-detail">ATM手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;220</td><td></td><td class="td-balance">&yen;605,813</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｲﾅﾐ ﾄﾓﾅﾘ<span class="identity identity-salary">給与：イナミ トモナリ</span></td>
+            <td class="td-out">&yen;485,057</td><td></td><td class="td-balance">&yen;120,756</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;120,591</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾄﾓﾐ<span class="identity identity-salary">給与：キシ トモミ</span></td>
+            <td class="td-out">&yen;115,730</td><td></td><td class="td-balance">&yen;4,861</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;4,696</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">01/16</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;610,000</td><td class="td-balance">&yen;614,696</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾗｸ-ﾝﾌｲ<span class="identity identity-outsource">決済サービス</span></td>
+            <td class="td-out">&yen;11,000</td><td></td><td class="td-balance">&yen;603,696</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;603,531</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｱﾁ-ﾌﾞﾒﾝﾄ(<span class="identity identity-other">研修/セミナー</span></td>
+            <td class="td-out">&yen;3,300</td><td></td><td class="td-balance">&yen;600,231</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;600,066</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/19</td><td class="td-type">支払</td>
+            <td class="td-detail">振替 ｼﾖｳｷﾎﾞｷｷﾞﾖｳｷ<span class="identity identity-other">小規模企業共済</span></td>
+            <td class="td-out">&yen;70,000</td><td></td><td class="td-balance">&yen;530,066</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/20</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾕｳｷ<span class="identity identity-self">役員報酬</span></td>
+            <td class="td-out">&yen;450,000</td><td></td><td class="td-balance">&yen;80,066</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">01/28</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;600,000</td><td class="td-balance">&yen;680,066</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/28</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾈｸｽﾄｲﾉﾍ<span class="identity identity-outsource">コンサル/外注</span></td>
+            <td class="td-out">&yen;100,800</td><td></td><td class="td-balance">&yen;579,266</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/28</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;579,101</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">01/28</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ｻﾂﾄｳ<span class="identity identity-outsource">外注</span></td>
+            <td class="td-out">&yen;61,600</td><td></td><td class="td-balance">&yen;517,501</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">01/28</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;517,336</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">01/30</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;420,000</td><td class="td-balance">&yen;937,336</td>
+          </tr>
+
+          <tr class="row-subtotal">
+            <td></td><td></td><td>1月 合計</td>
+            <td class="td-out">&yen;2,699,496</td>
+            <td class="td-in">&yen;3,173,911</td>
+            <td class="td-balance">&yen;937,336</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cat-section-title">支出カテゴリ分析</div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-name">給与振込（5名）</div>
+          <div class="cat-amount">&yen;1,394,931</div>
+          <div class="cat-detail">
+            イナミ トモナリ &yen;485,057<br>
+            オクムラ ユウマ &yen;306,467<br>
+            ナカノ シンヤ &yen;261,282<br>
+            ヤマグチ マヒロ &yen;226,395<br>
+            キシ トモミ &yen;115,730
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">役員報酬（キシ ユウキ）</div>
+          <div class="cat-amount">&yen;450,000</div>
+          <div class="cat-detail">01/20 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">外注/IT（ネットプロ）</div>
+          <div class="cat-amount">&yen;606,161</div>
+          <div class="cat-detail">01/06 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">コンサル（ネクストイノベ）</div>
+          <div class="cat-amount">&yen;100,800</div>
+          <div class="cat-detail">01/28 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">外注（サツトウ）</div>
+          <div class="cat-amount">&yen;61,600</div>
+          <div class="cat-detail">01/28 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">小規模企業共済</div>
+          <div class="cat-amount">&yen;70,000</div>
+          <div class="cat-detail">01/19 振替</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">決済サービス（ラクーン）</div>
+          <div class="cat-amount">&yen;11,000</div>
+          <div class="cat-detail">01/16 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">研修（アチーブメント）</div>
+          <div class="cat-amount">&yen;3,300</div>
+          <div class="cat-detail">01/16 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">入金合計</div>
+          <div class="cat-amount income">&yen;3,173,911</div>
+          <div class="cat-detail">
+            給与入金（4社）&yen;433,911<br>
+            ATM現金入金 &yen;2,740,000
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /jan -->
+
+
+  <!-- ===== 2月 アコーディオン ===== -->
+  <div class="month-accordion" id="feb">
+    <div class="month-banner" onclick="toggleMonth('feb')">
+      <div class="month-banner-left">
+        <div class="month-banner-title">2026年2月</div>
+        <div class="month-banner-stats">
+          <span>出金 &yen;3,843,268</span>
+          <span>入金 &yen;3,622,171</span>
+          <span>月末残高 &yen;716,239</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail" id="feb-detail">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">総出金</div>
+          <div class="kpi-value red">&yen;3,843,268</div>
+          <div class="kpi-note">送金・振替多数</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総入金</div>
+          <div class="kpi-value green">&yen;3,622,171</div>
+          <div class="kpi-note">給与・ATM・利息等</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">収支</div>
+          <div class="kpi-value red">-&yen;221,097</div>
+          <div class="kpi-note">出超</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">月末残高</div>
+          <div class="kpi-value gold">&yen;716,239</div>
+          <div class="kpi-note">2/27時点</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>日付</th><th>種別</th><th>摘要・取引先</th><th>出金</th><th>入金</th><th>残高</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-bf"><td></td><td></td><td>1月末残高（前月繰越）</td><td></td><td></td><td class="td-balance">&yen;937,336</td></tr>
+
+          <tr>
+            <td class="td-date">02/01</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾈﾂﾄﾌﾟﾛ<span class="identity identity-outsource">外注/IT</span></td>
+            <td class="td-out">&yen;581,266</td><td></td><td class="td-balance">&yen;356,070</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/01</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;355,988</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">02/02</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;870,000</td><td class="td-balance">&yen;1,225,988</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/02</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾏｲﾚ(ｶ<span class="identity identity-self">自社(マイレア)</span></td>
+            <td class="td-out">&yen;419,312</td><td></td><td class="td-balance">&yen;806,676</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/02</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;806,594</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">02/03</td><td class="td-type">入金</td>
+            <td class="td-detail">振込 ｸﾗﾌﾞﾄｸﾃﾝ<span class="identity identity-other">クラブ特典ポイント</span></td>
+            <td></td><td class="td-in">&yen;220</td><td class="td-balance">&yen;806,814</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/03</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾗｸﾃﾝｶ-ﾄﾞ(<span class="identity identity-other">クレカ支払</span></td>
+            <td class="td-out">&yen;164,501</td><td></td><td class="td-balance">&yen;642,313</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/03</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;642,231</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/03</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ｻﾂﾄｳ<span class="identity identity-outsource">外注</span></td>
+            <td class="td-out">&yen;72,600</td><td></td><td class="td-balance">&yen;569,631</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/03</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;569,466</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/03</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ｻﾂﾄｳ<span class="identity identity-outsource">外注</span></td>
+            <td class="td-out">&yen;61,600</td><td></td><td class="td-balance">&yen;507,866</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/03</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;507,701</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/04</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾍﾞﾝｺﾞｼﾎｳｼ<span class="identity identity-other">弁護士法人/法務費用</span></td>
+            <td class="td-out">&yen;122,000</td><td></td><td class="td-balance">&yen;385,701</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/04</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;385,536</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">02/09</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;610,000</td><td class="td-balance">&yen;995,536</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">02/13</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;790,000</td><td class="td-balance">&yen;1,785,536</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/13</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾈｸｽﾄｲﾉﾍ<span class="identity identity-outsource">コンサル/外注</span></td>
+            <td class="td-out">&yen;298,000</td><td></td><td class="td-balance">&yen;1,487,536</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/13</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,487,371</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/13</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾘｱﾙﾀ-ｿﾘ<span class="identity identity-outsource">リアルターソリューション</span></td>
+            <td class="td-out">&yen;110,000</td><td></td><td class="td-balance">&yen;1,377,371</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/13</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,377,206</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/13</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾘｱﾙﾀ-ｿﾘ<span class="identity identity-outsource">リアルターソリューション</span></td>
+            <td class="td-out">&yen;110,000</td><td></td><td class="td-balance">&yen;1,267,206</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/13</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,267,041</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">02/14</td><td class="td-type">入金</td>
+            <td class="td-detail">利息 08-02-13まで<span class="identity identity-other">普通預金利息</span></td>
+            <td></td><td class="td-in">&yen;412</td><td class="td-balance">&yen;1,267,453</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">02/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚ(ｶ<span class="identity identity-income">自社(マイレア)</span></td>
+            <td></td><td class="td-in">&yen;141,900</td><td class="td-balance">&yen;1,409,353</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">02/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｴｺﾙ(ｶ<span class="identity identity-income">自社(エコル)</span></td>
+            <td></td><td class="td-in">&yen;121,455</td><td class="td-balance">&yen;1,530,808</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">02/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｴﾊ(ｶ<span class="identity identity-income">自社(エハ)</span></td>
+            <td></td><td class="td-in">&yen;36,729</td><td class="td-balance">&yen;1,567,537</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">02/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｶﾉｱ(ｶ<span class="identity identity-income">自社(カノア)</span></td>
+            <td></td><td class="td-in">&yen;121,455</td><td class="td-balance">&yen;1,688,992</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾔﾏｸﾞﾁ ﾏﾋﾛ<span class="identity identity-salary">給与：ヤマグチ マヒロ</span></td>
+            <td class="td-out">&yen;251,317</td><td></td><td class="td-balance">&yen;1,437,675</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,437,510</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾅｶﾉ ｼﾝﾔ<span class="identity identity-salary">給与：ナカノ シンヤ</span></td>
+            <td class="td-out">&yen;289,707</td><td></td><td class="td-balance">&yen;1,147,803</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,147,638</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｵｸﾑﾗ ﾕｳﾏ<span class="identity identity-salary">給与：オクムラ ユウマ</span></td>
+            <td class="td-out">&yen;302,172</td><td></td><td class="td-balance">&yen;845,466</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;845,301</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｲﾅﾐ ﾄﾓﾅﾘ<span class="identity identity-salary">給与：イナミ トモナリ</span></td>
+            <td class="td-out">&yen;367,102</td><td></td><td class="td-balance">&yen;478,199</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;478,034</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾄﾓﾐ<span class="identity identity-salary">給与：キシ トモミ</span></td>
+            <td class="td-out">&yen;102,000</td><td></td><td class="td-balance">&yen;376,034</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;375,869</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/18</td><td class="td-type">支払</td>
+            <td class="td-detail">振替 ｼﾖｳｷﾎﾞｷｷﾞﾖｳｷ<span class="identity identity-other">小規模企業共済</span></td>
+            <td class="td-out">&yen;70,000</td><td></td><td class="td-balance">&yen;305,869</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">02/18</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（瀬田駅前）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;360,000</td><td class="td-balance">&yen;665,869</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/19</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾕｳｷ<span class="identity identity-self">役員報酬</span></td>
+            <td class="td-out">&yen;450,000</td><td></td><td class="td-balance">&yen;215,869</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/19</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｱﾁ-ﾌﾞﾒﾝﾄ(<span class="identity identity-other">研修/セミナー</span></td>
+            <td class="td-out">&yen;3,300</td><td></td><td class="td-balance">&yen;212,569</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/19</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;212,404</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">02/24</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;570,000</td><td class="td-balance">&yen;782,404</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">02/27</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾘｸﾙ-ﾄ<span class="identity identity-ad">求人広告費</span></td>
+            <td class="td-out">&yen;66,000</td><td></td><td class="td-balance">&yen;716,404</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">02/27</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;716,239</td>
+          </tr>
+
+          <tr class="row-subtotal">
+            <td></td><td></td><td>2月 合計</td>
+            <td class="td-out">&yen;3,843,268</td>
+            <td class="td-in">&yen;3,622,171</td>
+            <td class="td-balance">&yen;716,239</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cat-section-title">支出カテゴリ分析</div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-name">給与振込（5名）</div>
+          <div class="cat-amount">&yen;1,312,298</div>
+          <div class="cat-detail">
+            イナミ トモナリ &yen;367,102<br>
+            ナカノ シンヤ &yen;289,707<br>
+            オクムラ ユウマ &yen;302,172<br>
+            ヤマグチ マヒロ &yen;251,317<br>
+            キシ トモミ &yen;102,000
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">役員報酬（キシ ユウキ）</div>
+          <div class="cat-amount">&yen;450,000</div>
+          <div class="cat-detail">02/19 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">外注/IT（ネットプロ）</div>
+          <div class="cat-amount">&yen;581,266</div>
+          <div class="cat-detail">02/01 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">自社送金（マイレア）</div>
+          <div class="cat-amount">&yen;419,312</div>
+          <div class="cat-detail">02/02 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">コンサル（ネクストイノベ）</div>
+          <div class="cat-amount">&yen;298,000</div>
+          <div class="cat-detail">02/13 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">外注（リアルターソリューション）</div>
+          <div class="cat-amount">&yen;220,000</div>
+          <div class="cat-detail">02/13 &yen;110,000 × 2件</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">法務費用（弁護士法人）</div>
+          <div class="cat-amount">&yen;122,000</div>
+          <div class="cat-detail">02/04 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">外注（サツトウ）</div>
+          <div class="cat-amount">&yen;134,200</div>
+          <div class="cat-detail">02/03 &yen;72,600 + &yen;61,600</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">クレカ支払（楽天カード）</div>
+          <div class="cat-amount">&yen;164,501</div>
+          <div class="cat-detail">02/03 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">求人広告（リクルート）</div>
+          <div class="cat-amount">&yen;66,000</div>
+          <div class="cat-detail">02/27 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">小規模企業共済</div>
+          <div class="cat-amount">&yen;70,000</div>
+          <div class="cat-detail">02/18 振替</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /feb -->
+
+
+  <!-- ===== 3月 アコーディオン ===== -->
+  <div class="month-accordion" id="mar">
+    <div class="month-banner" onclick="toggleMonth('mar')">
+      <div class="month-banner-left">
+        <div class="month-banner-title">2026年3月</div>
+        <div class="month-banner-stats">
+          <span>出金 &yen;2,855,143</span>
+          <span>入金 &yen;2,805,739</span>
+          <span>月末残高 &yen;666,835</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail" id="mar-detail">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">総出金</div>
+          <div class="kpi-value red">&yen;2,855,143</div>
+          <div class="kpi-note">送金・振替多数</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総入金</div>
+          <div class="kpi-value green">&yen;2,805,739</div>
+          <div class="kpi-note">給与・ATM 9件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">収支</div>
+          <div class="kpi-value red">-&yen;49,404</div>
+          <div class="kpi-note">出超</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">月末残高</div>
+          <div class="kpi-value gold">&yen;666,835</div>
+          <div class="kpi-note">3/31時点</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>日付</th><th>種別</th><th>摘要・取引先</th><th>出金</th><th>入金</th><th>残高</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-bf"><td></td><td></td><td>2月末残高（前月繰越）</td><td></td><td></td><td class="td-balance">&yen;716,239</td></tr>
+
+          <tr>
+            <td class="td-date">03/02</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾈｸｽﾄｲﾉﾍ<span class="identity identity-outsource">コンサル/外注</span></td>
+            <td class="td-out">&yen;100,800</td><td></td><td class="td-balance">&yen;615,439</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/02</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;615,357</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/03</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ｻﾂﾄｳ<span class="identity identity-outsource">外注</span></td>
+            <td class="td-out">&yen;61,600</td><td></td><td class="td-balance">&yen;553,757</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/03</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;553,675</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/06</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾘｱﾙｴｽﾃ-<span class="identity identity-rent">賃貸/不動産</span></td>
+            <td class="td-out">&yen;148,500</td><td></td><td class="td-balance">&yen;405,175</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/06</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;405,093</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/10</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾆﾕ-ｷﾔﾘｱ<span class="identity identity-outsource">求人/人材</span></td>
+            <td class="td-out">&yen;330,000</td><td></td><td class="td-balance">&yen;75,093</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/10</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;74,928</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">03/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｴｺﾙ(ｶ<span class="identity identity-income">自社(エコル)</span></td>
+            <td></td><td class="td-in">&yen;121,455</td><td class="td-balance">&yen;196,383</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">03/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｶﾉｱ(ｶ<span class="identity identity-income">自社(カノア)</span></td>
+            <td></td><td class="td-in">&yen;121,455</td><td class="td-balance">&yen;317,838</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">03/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚ(ｶ<span class="identity identity-income">自社(マイレア)</span></td>
+            <td></td><td class="td-in">&yen;71,100</td><td class="td-balance">&yen;388,938</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">03/16</td><td class="td-type">入金</td>
+            <td class="td-detail">給与 ﾏｲﾚｴﾊ(ｶ<span class="identity identity-income">自社(エハ)</span></td>
+            <td></td><td class="td-in">&yen;36,729</td><td class="td-balance">&yen;425,667</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">03/16</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;1,000,000</td><td class="td-balance">&yen;1,425,667</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">03/16</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;220,000</td><td class="td-balance">&yen;1,645,667</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾔﾏｸﾞﾁ ﾏﾋﾛ<span class="identity identity-salary">給与：ヤマグチ マヒロ</span></td>
+            <td class="td-out">&yen;251,317</td><td></td><td class="td-balance">&yen;1,394,350</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,394,185</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾅｶﾉ ｼﾝﾔ<span class="identity identity-salary">給与：ナカノ シンヤ</span></td>
+            <td class="td-out">&yen;289,707</td><td></td><td class="td-balance">&yen;1,104,478</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,104,313</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｵｸﾑﾗ ﾕｳﾏ<span class="identity identity-salary">給与：オクムラ ユウマ</span></td>
+            <td class="td-out">&yen;321,762</td><td></td><td class="td-balance">&yen;782,551</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;782,386</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｲﾅﾐ ﾄﾓﾅﾘ<span class="identity identity-salary">給与：イナミ トモナリ</span></td>
+            <td class="td-out">&yen;367,102</td><td></td><td class="td-balance">&yen;415,284</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;415,119</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/16</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾄﾓﾐ<span class="identity identity-salary">給与：キシ トモミ</span></td>
+            <td class="td-out">&yen;98,700</td><td></td><td class="td-balance">&yen;316,419</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/16</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;316,254</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/18</td><td class="td-type">支払</td>
+            <td class="td-detail">振替 ｼﾖｳｷﾎﾞｷｷﾞﾖｳｷ<span class="identity identity-other">小規模企業共済</span></td>
+            <td class="td-out">&yen;70,000</td><td></td><td class="td-balance">&yen;246,254</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">03/19</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;385,000</td><td class="td-balance">&yen;631,254</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/19</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾈﾂﾄﾌﾟﾛ<span class="identity identity-outsource">外注/IT</span></td>
+            <td class="td-out">&yen;252,720</td><td></td><td class="td-balance">&yen;378,534</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/19</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;378,369</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">03/21</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（瀬田駅前）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;250,000</td><td class="td-balance">&yen;628,369</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/22</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾕｳｷ<span class="identity identity-self">役員報酬</span></td>
+            <td class="td-out">&yen;450,000</td><td></td><td class="td-balance">&yen;178,369</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">03/30</td><td class="td-type">入金</td>
+            <td class="td-detail">預金機（草津南）<span class="identity identity-atm">ATM預金機</span></td>
+            <td></td><td class="td-in">&yen;600,000</td><td class="td-balance">&yen;778,369</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">03/31</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾘｸﾙ-ﾄ<span class="identity identity-ad">求人広告費</span></td>
+            <td class="td-out">&yen;67,204</td><td></td><td class="td-balance">&yen;711,165</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/31</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;711,000</td>
+          </tr>
+          <tr>
+            <td class="td-date">03/31</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾘｸﾙ-ﾄ<span class="identity identity-ad">求人広告費</span></td>
+            <td class="td-out">&yen;44,000</td><td></td><td class="td-balance">&yen;667,000</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">03/31</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;666,835</td>
+          </tr>
+
+          <tr class="row-subtotal">
+            <td></td><td></td><td>3月 合計</td>
+            <td class="td-out">&yen;2,855,143</td>
+            <td class="td-in">&yen;2,805,739</td>
+            <td class="td-balance">&yen;666,835</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cat-section-title">支出カテゴリ分析</div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-name">給与振込（5名）</div>
+          <div class="cat-amount">&yen;1,328,588</div>
+          <div class="cat-detail">
+            イナミ トモナリ &yen;367,102<br>
+            ナカノ シンヤ &yen;289,707<br>
+            オクムラ ユウマ &yen;321,762<br>
+            ヤマグチ マヒロ &yen;251,317<br>
+            キシ トモミ &yen;98,700
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">役員報酬（キシ ユウキ）</div>
+          <div class="cat-amount">&yen;450,000</div>
+          <div class="cat-detail">03/22 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">外注/IT（ネットプロ）</div>
+          <div class="cat-amount">&yen;252,720</div>
+          <div class="cat-detail">03/19 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">求人/人材（ニューキャリア）</div>
+          <div class="cat-amount">&yen;330,000</div>
+          <div class="cat-detail">03/10 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">賃貸/不動産（リアルエステート）</div>
+          <div class="cat-amount">&yen;148,500</div>
+          <div class="cat-detail">03/06 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">コンサル（ネクストイノベ）</div>
+          <div class="cat-amount">&yen;100,800</div>
+          <div class="cat-detail">03/02 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">求人広告（リクルート）</div>
+          <div class="cat-amount">&yen;111,204</div>
+          <div class="cat-detail">03/31 &yen;67,204 + &yen;44,000</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">外注（サツトウ）</div>
+          <div class="cat-amount">&yen;61,600</div>
+          <div class="cat-detail">03/03 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">小規模企業共済</div>
+          <div class="cat-amount">&yen;70,000</div>
+          <div class="cat-detail">03/18 振替</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /mar -->
+
+
+  <!-- ===== 4月 アコーディオン ===== -->
+  <div class="month-accordion" id="apr">
+    <div class="month-banner" onclick="toggleMonth('apr')">
+      <div class="month-banner-left">
+        <div class="month-banner-title">2026年4月</div>
+        <div class="month-banner-stats">
+          <span>出金 &yen;3,585,636</span>
+          <span>入金 &yen;2,960,000</span>
+          <span>月末残高 &yen;41,199</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail" id="apr-detail">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">総出金</div>
+          <div class="kpi-value red">&yen;3,585,636</div>
+          <div class="kpi-note">送金・手数料 32件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総入金</div>
+          <div class="kpi-value green">&yen;2,960,000</div>
+          <div class="kpi-note">ATM入金 5件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">収支</div>
+          <div class="kpi-value red">-&yen;625,636</div>
+          <div class="kpi-note">出超</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">月末残高</div>
+          <div class="kpi-value gold">&yen;41,199</div>
+          <div class="kpi-note">4/30時点</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>日付</th><th>種別</th><th>摘要・取引先</th><th>出金</th><th>入金</th><th>残高</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-bf"><td></td><td></td><td>3月末残高（前月繰越）</td><td></td><td></td><td class="td-balance">&yen;666,835</td></tr>
+
+          <tr>
+            <td class="td-date">04/03</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾘｸﾙ-ﾄ<span class="identity identity-ad">求人広告費</span></td>
+            <td class="td-out">&yen;66,000</td><td></td><td class="td-balance">&yen;600,835</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/03</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;600,753</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/03</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ) ﾘｸﾙ-ﾄ<span class="identity identity-ad">求人広告費</span></td>
+            <td class="td-out">&yen;44,000</td><td></td><td class="td-balance">&yen;556,753</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/03</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;556,671</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/03</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ｱｲﾌﾗﾂｸﾞ<span class="identity identity-ad">広告費(アイフラッグ)</span></td>
+            <td class="td-out">&yen;68,640</td><td></td><td class="td-balance">&yen;488,031</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/08</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾏｲﾚ(ｶ<span class="identity identity-self">自社(マイレア)</span></td>
+            <td class="td-out">&yen;453,763</td><td></td><td class="td-balance">&yen;34,268</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/08</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;82</td><td></td><td class="td-balance">&yen;34,186</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">04/09</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（瀬田駅前）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;730,000</td><td class="td-balance">&yen;764,186</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/10</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾕｳｷ<span class="identity identity-self">役員報酬</span></td>
+            <td class="td-out">&yen;500,000</td><td></td><td class="td-balance">&yen;264,186</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/10</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;264,021</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">04/14</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;750,000</td><td class="td-balance">&yen;1,014,021</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">04/14</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;450,000</td><td class="td-balance">&yen;1,464,021</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾔﾏｸﾞﾁ ﾏﾋﾛ<span class="identity identity-salary">給与：ヤマグチ マヒロ</span></td>
+            <td class="td-out">&yen;203,392</td><td></td><td class="td-balance">&yen;1,260,629</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,260,464</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾅｶﾉ ｼﾝﾔ<span class="identity identity-salary">給与：ナカノ シンヤ</span></td>
+            <td class="td-out">&yen;245,192</td><td></td><td class="td-balance">&yen;1,015,272</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;1,015,107</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｲﾅﾐ ﾄﾓﾅﾘ<span class="identity identity-salary">給与：イナミ トモナリ</span></td>
+            <td class="td-out">&yen;324,797</td><td></td><td class="td-balance">&yen;690,310</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;690,145</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｵｸﾑﾗ ﾕｳﾏ<span class="identity identity-salary">給与：オクムラ ユウマ</span></td>
+            <td class="td-out">&yen;279,207</td><td></td><td class="td-balance">&yen;410,938</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;410,773</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾄﾓﾐ<span class="identity identity-salary">給与：キシ トモミ</span></td>
+            <td class="td-out">&yen;100,200</td><td></td><td class="td-balance">&yen;310,573</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/15</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;310,408</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/15</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｵﾁｱｲ ﾘｵ<span class="identity identity-salary">給与：オチアイ リオ</span></td>
+            <td class="td-out">&yen;83,366</td><td></td><td class="td-balance">&yen;227,042</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/17</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｷｼ ﾕｳｷ<span class="identity identity-self">役員報酬（追加）</span></td>
+            <td class="td-out">&yen;220,000</td><td></td><td class="td-balance">&yen;7,042</td>
+          </tr>
+
+          <tr class="row-in">
+            <td class="td-date">04/27</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;830,000</td><td class="td-balance">&yen;837,042</td>
+          </tr>
+          <tr class="row-in">
+            <td class="td-date">04/28</td><td class="td-type">入金</td>
+            <td class="td-detail">カード ATM入金（草津南）<span class="identity identity-atm">ATM</span></td>
+            <td></td><td class="td-in">&yen;200,000</td><td class="td-balance">&yen;1,037,042</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/29</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾘｱﾙｴｽﾃ-<span class="identity identity-rent">賃貸/不動産</span></td>
+            <td class="td-out">&yen;615,453</td><td></td><td class="td-balance">&yen;421,589</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/29</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;421,424</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/30</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ｶ)ﾆﾕ-ｷﾔﾘｱ<span class="identity identity-outsource">求人/人材</span></td>
+            <td class="td-out">&yen;330,000</td><td></td><td class="td-balance">&yen;91,424</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/30</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;91,259</td>
+          </tr>
+
+          <tr>
+            <td class="td-date">04/30</td><td class="td-type">支払</td>
+            <td class="td-detail">送金 IB ﾜｷﾔﾏ ﾐﾗｲ<span class="identity identity-salary">給与：ワキヤマ ミライ</span></td>
+            <td class="td-out">&yen;49,895</td><td></td><td class="td-balance">&yen;41,364</td>
+          </tr>
+          <tr class="row-fee">
+            <td class="td-date">04/30</td><td>手数料</td>
+            <td class="td-detail">振込手数料（他行）<span class="identity identity-fee">手数料</span></td>
+            <td class="td-out">&yen;165</td><td></td><td class="td-balance">&yen;41,199</td>
+          </tr>
+
+          <tr class="row-subtotal">
+            <td></td><td></td><td>4月 合計</td>
+            <td class="td-out">&yen;3,585,636</td>
+            <td class="td-in">&yen;2,960,000</td>
+            <td class="td-balance">&yen;41,199</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cat-section-title">支出カテゴリ分析</div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-name">給与振込（6名）</div>
+          <div class="cat-amount">&yen;961,852</div>
+          <div class="cat-detail">
+            イナミ トモナリ &yen;324,797<br>
+            オクムラ ユウマ &yen;279,207<br>
+            ナカノ シンヤ &yen;245,192<br>
+            ヤマグチ マヒロ &yen;203,392<br>
+            キシ トモミ &yen;100,200<br>
+            オチアイ リオ &yen;83,366<br>
+            ワキヤマ ミライ &yen;49,895
+          </div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">役員報酬（キシ ユウキ）</div>
+          <div class="cat-amount">&yen;720,000</div>
+          <div class="cat-detail">04/10 &yen;500,000<br>04/17 &yen;220,000</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">自社送金（マイレア）</div>
+          <div class="cat-amount">&yen;453,763</div>
+          <div class="cat-detail">04/08 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">賃貸/不動産（リアルエステート）</div>
+          <div class="cat-amount">&yen;615,453</div>
+          <div class="cat-detail">04/29 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">求人/人材（ニューキャリア）</div>
+          <div class="cat-amount">&yen;330,000</div>
+          <div class="cat-detail">04/30 IB送金</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">広告費（リクルート）</div>
+          <div class="cat-amount">&yen;110,000</div>
+          <div class="cat-detail">04/03 &yen;66,000 + &yen;44,000</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">広告費（アイフラッグ）</div>
+          <div class="cat-amount">&yen;68,640</div>
+          <div class="cat-detail">04/03 IB送金</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /apr -->
+
+
+  <!-- 注意事項 -->
+  <div class="note-box">
+    <div class="note-title">データ補足・確認事項</div>
+    - 全残高はCSVデータの連鎖チェック済み。金額・日付は原本（CSV）と照合してください。<br>
+    - 各月の「入金」は主に複数口座からのATM現金入金および自社法人（マイレア系）からの給与入金です。<br>
+    - ｶ) ﾘｸﾙ-ﾄ は リクルート（ホットペッパービューティー等の求人広告費）と判断しています。<br>
+    - ｶ)ﾆﾕ-ｷﾔﾘｱ は ニューキャリア（求人・人材関連）です。<br>
+    - ｶ) ﾈﾂﾄﾌﾟﾛ はネットプロ（外注/IT）、ｶ)ﾈｸｽﾄｲﾉﾍ はネクストイノベーション（コンサル）です。<br>
+    - 手数料 &yen;82 = 同行宛て、&yen;165 = 他行宛て振込手数料（推定）。<br>
+    - 1月の前月末残高（12月末）= &yen;462,838（1/5入金 &yen;910,000 → 残高 &yen;1,372,838 から逆算）。
+  </div>
+
+  <div class="source-note">
+    関西みらい銀行 堅田支店 普通預金 0011721｜ｷｼ ﾕｳｷ<br>
+    データ対象期間：2026年1月〜4月｜転記日：2026年5月5日｜財務部
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function toggleMonth(id) {
+  const detail = document.getElementById(id + '-detail');
+  const banner = detail.previousElementSibling;
+  detail.classList.toggle('show');
+  banner.classList.toggle('open');
+}
+
+function openMonth(id) {
+  const detail = document.getElementById(id + '-detail');
+  const banner = detail.previousElementSibling;
+  if (!detail.classList.contains('show')) {
+    detail.classList.add('show');
+    banner.classList.add('open');
+  }
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>

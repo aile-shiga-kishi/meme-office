@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE特典｜SNS無料特典 ファイル一覧</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f5f3ee;
+      color: #2a2a2a;
+      min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(135deg, #06c755 0%, #059a42 100%);
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(6,199,85,0.2);
+    }
+    .header h1 { font-size: 1.4rem; font-weight: 900; color: #fff; letter-spacing: 2px; }
+    .header p { font-size: 0.78rem; color: rgba(255,255,255,0.8); margin-top: 6px; }
+    .container { max-width: 900px; margin: 0 auto; padding: 32px 24px 60px; }
+    .section { margin-bottom: 36px; }
+    .section-title {
+      font-size: 0.88rem; font-weight: 900; color: #3a3a3a;
+      margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 2px solid #e0ddd4;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title .icon { font-size: 1.2rem; }
+    .file-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .file-card {
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #e8e4da; padding: 18px 20px;
+      text-decoration: none; color: inherit;
+      transition: all 0.2s; display: block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .file-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border-color: #06c755;
+    }
+    .file-name { font-size: 0.82rem; font-weight: 900; color: #2a2a2a; margin-bottom: 4px; }
+    .file-desc { font-size: 0.68rem; color: #8a8a7a; line-height: 1.6; }
+    .file-badge {
+      display: inline-block; font-size: 0.55rem; font-weight: 900;
+      padding: 2px 8px; border-radius: 4px; color: #fff; margin-top: 8px;
+    }
+    .badge-banner { background: #c45585; }
+    .badge-gift { background: #e8a040; }
+    .badge-strategy { background: #2a6cb8; }
+    .badge-image { background: #58b878; }
+    .note {
+      background: #fff; border-radius: 12px; border: 1.5px solid #e8e4da;
+      padding: 20px 24px; font-size: 0.72rem; color: #6a6a5a; line-height: 1.8;
+    }
+    .note strong { color: #3a3a3a; }
+    .tree { font-family: monospace; font-size: 0.72rem; color: #5a5a4a; line-height: 2; background: #faf8f4; border-radius: 10px; padding: 20px 24px; border: 1px solid #e8e4da; }
+    @media (max-width: 640px) { .file-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <h1>LINE特典｜SNS無料特典</h1>
+  <p>AILE SHIGA @seitai_shiga ― B2C LINE登録キャンペーン用ファイル一覧</p>
+</header>
+
+<div class="container">
+
+  <!-- フォルダ構成 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📁</span> フォルダ構成</div>
+    <div class="tree">
+line-tokuten/<br>
+├── index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← このファイル（一覧）<br>
+├── banners/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← SNS・広告用バナー画像（HTML）<br>
+│&nbsp;&nbsp; ├── banner-01-3tokuten-dark.html<br>
+│&nbsp;&nbsp; ├── banner-02-3step-green.html<br>
+│&nbsp;&nbsp; ├── banner-03-3tokuten-card.html<br>
+│&nbsp;&nbsp; └── banner-04-step-tokuten.html<br>
+├── gifts/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← 特典コンテンツ本体<br>
+│&nbsp;&nbsp; ├── gift-01-type-shindan.html<br>
+│&nbsp;&nbsp; ├── gift-02-type-habits.html<br>
+│&nbsp;&nbsp; ├── gift-03-7day-program.html<br>
+│&nbsp;&nbsp; └── present-3tokuten-lp.html<br>
+├── strategy/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← LINE戦略・ファネル設計<br>
+│&nbsp;&nbsp; ├── strategy-line-tokuten.html<br>
+│&nbsp;&nbsp; ├── line-funnel-proposal.html<br>
+│&nbsp;&nbsp; └── line-step-delivery.html<br>
+└── images/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← 画像素材<br>
+&nbsp;&nbsp;&nbsp; ├── kishi-sensei-line-banner.png<br>
+&nbsp;&nbsp;&nbsp; ├── kishi-sensei-sejutsu.png<br>
+&nbsp;&nbsp;&nbsp; └── reference/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ← 参考画像（イングリッシュおさる等）<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── ref-osaru-step-banner.jpg<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └── ref-osaru-tokuten-banner.jpg
+    </div>
+  </div>
+
+  <!-- バナー -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🖼️</span> バナー（banners/）</div>
+    <div class="file-grid">
+      <a class="file-card" href="banners/banner-01-3tokuten-dark.html">
+        <div class="file-name">banner-01-3tokuten-dark.html</div>
+        <div class="file-desc">3大プレゼント紹介バナー（1080x1080）<br>ダークピンク背景・ゴールドタイトル</div>
+        <span class="file-badge badge-banner">バナー</span>
+      </a>
+      <a class="file-card" href="banners/banner-02-3step-green.html">
+        <div class="file-name">banner-02-3step-green.html</div>
+        <div class="file-desc">受け取り3ステップバナー（1080x1080）<br>ダークグリーン背景・ステップフロー</div>
+        <span class="file-badge badge-banner">バナー</span>
+      </a>
+      <a class="file-card" href="banners/banner-03-3tokuten-card.html">
+        <div class="file-name">banner-03-3tokuten-card.html</div>
+        <div class="file-desc">3大特典カード形式バナー<br>特典ごとのカード表示</div>
+        <span class="file-badge badge-banner">バナー</span>
+      </a>
+      <a class="file-card" href="banners/banner-04-step-tokuten.html">
+        <div class="file-name">banner-04-step-tokuten.html</div>
+        <div class="file-desc">STEP導線＋特典訴求バナー（参考画像ベース）<br>左STEP / 右特典の2カラム構成</div>
+        <span class="file-badge badge-banner">バナー</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 特典コンテンツ -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🎁</span> 特典コンテンツ（gifts/）</div>
+    <div class="file-grid">
+      <a class="file-card" href="gifts/gift-01-type-shindan.html">
+        <div class="file-name">gift-01-type-shindan.html</div>
+        <div class="file-desc">特典①：ヒップ・お腹がたるむ原因タイプ診断<br>5問・3タイプ・1分で結果</div>
+        <span class="file-badge badge-gift">特典</span>
+      </a>
+      <a class="file-card" href="gifts/gift-02-type-habits.html">
+        <div class="file-name">gift-02-type-habits.html</div>
+        <div class="file-desc">特典②：タイプ別｜ヒップ・お腹を変える3つの習慣<br>10〜12分動画解説</div>
+        <span class="file-badge badge-gift">特典</span>
+      </a>
+      <a class="file-card" href="gifts/gift-03-7day-program.html">
+        <div class="file-name">gift-03-7day-program.html</div>
+        <div class="file-desc">特典③：ヒップ・お腹が変わる7日間プログラム<br>1日1分・チェック形式・個別FB付き</div>
+        <span class="file-badge badge-gift">特典</span>
+      </a>
+      <a class="file-card" href="gifts/present-3tokuten-lp.html">
+        <div class="file-name">present-3tokuten-lp.html</div>
+        <div class="file-desc">3大プレゼントLP（ランディングページ）<br>特典全体の紹介・CTA・ステップフロー</div>
+        <span class="file-badge badge-gift">LP</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 戦略・設計 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📊</span> 戦略・設計（strategy/）</div>
+    <div class="file-grid">
+      <a class="file-card" href="strategy/strategy-line-tokuten.html">
+        <div class="file-name">strategy-line-tokuten.html</div>
+        <div class="file-desc">LINE特典戦略の全体設計<br>ファネル構造・特典配置・KPI設計</div>
+        <span class="file-badge badge-strategy">戦略</span>
+      </a>
+      <a class="file-card" href="strategy/line-funnel-proposal.html">
+        <div class="file-name">line-funnel-proposal.html</div>
+        <div class="file-desc">LINEファネル提案書<br>登録→教育→予約の導線設計</div>
+        <span class="file-badge badge-strategy">戦略</span>
+      </a>
+      <a class="file-card" href="strategy/line-step-delivery.html">
+        <div class="file-name">line-step-delivery.html</div>
+        <div class="file-desc">ステップ配信設計<br>日別メッセージ・特典配布タイミング</div>
+        <span class="file-badge badge-strategy">戦略</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 画像素材 -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📷</span> 画像素材（images/）</div>
+    <div class="file-grid">
+      <div class="file-card">
+        <div class="file-name">kishi-sensei-line-banner.png</div>
+        <div class="file-desc">きし先生 公式LINEバナー画像<br>特典3つ+施術写真+CTA構成</div>
+        <span class="file-badge badge-image">画像</span>
+      </div>
+      <div class="file-card">
+        <div class="file-name">kishi-sensei-sejutsu.png</div>
+        <div class="file-desc">きし先生 施術写真（背景透過）<br>バナー・LP素材用</div>
+        <span class="file-badge badge-image">画像</span>
+      </div>
+      <div class="file-card">
+        <div class="file-name">reference/ref-osaru-step-banner.jpg</div>
+        <div class="file-desc">参考：イングリッシュおさる STEP導線バナー<br>※デザイン参考用（流用不可）</div>
+        <span class="file-badge" style="background:#aaa;">参考</span>
+      </div>
+      <div class="file-card">
+        <div class="file-name">reference/ref-osaru-tokuten-banner.jpg</div>
+        <div class="file-desc">参考：イングリッシュおさる 特典一覧バナー<br>※デザイン参考用（流用不可）</div>
+        <span class="file-badge" style="background:#aaa;">参考</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 使い方メモ -->
+  <div class="section">
+    <div class="note">
+      <strong>使い方</strong><br>
+      ・バナーHTMLはブラウザで開き、スクリーンショットで画像化してSNS・広告に使用<br>
+      ・特典コンテンツはLINE登録後に配布するページとして使用<br>
+      ・戦略ファイルは社内共有・方針確認用<br>
+      ・参考画像（reference/）はデザインの方向性確認用。本番では使用しない<br><br>
+      <strong>ブランド情報</strong><br>
+      ・アカウント：AILE SHIGA（@seitai_shiga）<br>
+      ・ターゲット：30〜50代女性 / ヒップ・お腹のたるみ / ダイエット悩み<br>
+      ・トーン：高級感・信頼感 / 安っぽくしない / 反応が取れるデザイン
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

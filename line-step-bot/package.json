@@ -1,0 +1,9 @@
+{
+  "name": "kishi-line-step-bot",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "node-fetch": "^2.7.0"
+  }
+}

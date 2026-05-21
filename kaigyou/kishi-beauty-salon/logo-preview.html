@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KISHI BEAUTY SALON - Logo Final (E1)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f5f3ef; color: #2a2a2a; padding: 40px 20px;
+    }
+    h1 {
+      text-align: center; font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; letter-spacing: 8px; color: #b8965a; margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center; font-size: 0.85rem; color: #999;
+      margin-bottom: 50px; letter-spacing: 2px;
+    }
+    .logo-list {
+      max-width: 960px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 40px; align-items: center;
+    }
+    .logo-card {
+      background: white; border: 1px solid #e8e2d8; border-radius: 12px;
+      overflow: hidden; width: 100%;
+    }
+    .logo-info {
+      padding: 18px 28px; border-top: 1px solid #e8e2d8; background: #fdfbf7;
+    }
+    .logo-info-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .logo-number { font-size: 0.75rem; color: #b8965a; letter-spacing: 3px; font-weight: 600; }
+    .logo-title { font-size: 0.88rem; font-weight: 700; }
+    .logo-desc { font-size: 0.78rem; color: #6a6a6a; line-height: 1.7; margin-top: 2px; }
+    .size-info { font-size: 0.7rem; color: #b8965a; margin-top: 4px; letter-spacing: 1px; }
+    .link-btn {
+      display: inline-block; margin-top: 8px; padding: 6px 16px;
+      background: #b8965a; color: white; text-decoration: none;
+      font-size: 0.75rem; letter-spacing: 2px; border-radius: 4px;
+    }
+
+    /* 600x3000 プレビュー */
+    .preview-wide {
+      width: 100%; aspect-ratio: 600/3000;
+      max-height: 400px;
+      display: flex; align-items: center; justify-content: center;
+      background: white; padding: 30px;
+      border: 2px dashed #e8e2d8;
+      position: relative;
+    }
+    .preview-wide::after {
+      content: '600 × 3000px';
+      position: absolute; top: 8px; right: 12px;
+      font-size: 10px; color: #ccc; letter-spacing: 1px;
+    }
+
+    /* 364x515 プレビュー */
+    .preview-square {
+      width: 364px; height: 515px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      background: white; padding: 20px;
+      border: 2px dashed #e8e2d8;
+      position: relative;
+    }
+    .preview-square::after {
+      content: '364 × 515px';
+      position: absolute; top: 8px; right: 12px;
+      font-size: 10px; color: #ccc; letter-spacing: 1px;
+    }
+
+    /* 横型ロゴ */
+    .logo-h {
+      display: flex; align-items: center; gap: 24px;
+    }
+    .logo-h .wing-img { width: 105px; flex-shrink: 0; }
+    .logo-h .divider { width: 1px; height: 110px; background: #b8965a; opacity: 0.3; flex-shrink: 0; }
+    .logo-h .text-area { display: flex; flex-direction: column; }
+
+    /* 縦型ロゴ */
+    .logo-v {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 10px;
+    }
+    .logo-v .wing-img { width: 90px; }
+    .logo-v .brand-line-v { width: 120px; height: 1px; background: #b8965a; opacity: 0.3; }
+    .logo-v .brand-tag { font-size: 16px; }
+    .logo-v .brand-main { font-size: 36px; }
+    .logo-v .brand-sub { font-size: 13px; letter-spacing: 8px; }
+
+    /* テキスト共通 */
+    .brand-tag {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 21px; color: #2a2a2a; letter-spacing: 4px; font-weight: 700; margin-bottom: 2px;
+    }
+    .brand-tag span { color: #b8965a; }
+    .brand-line { width: 100%; height: 1px; background: #b8965a; opacity: 0.3; margin: 6px 0; }
+    .brand-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px; color: #2a2a2a; letter-spacing: 8px; font-weight: 600;
+    }
+    .brand-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; color: #b8965a; letter-spacing: 10px; margin-top: 2px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<h1>LOGO FINAL</h1>
+<p class="subtitle">E1 Design - 2 Size Variations</p>
+
+<div class="logo-list">
+
+  <!-- 600x3000 -->
+  <div class="logo-card">
+    <div class="preview-wide">
+      <div class="logo-h">
+        <img src="images/wing-logo.jpeg" alt="Wings" class="wing-img">
+        <div class="divider"></div>
+        <div class="text-area">
+          <div class="brand-tag">小顔 <span>×</span> 姿勢改善</div>
+          <div class="brand-line"></div>
+          <div class="brand-main">KISHI</div>
+          <div class="brand-sub">BEAUTY SALON</div>
+        </div>
+      </div>
+    </div>
+    <div class="logo-info">
+      <div class="logo-info-top">
+        <div class="logo-number">SIZE 1</div>
+        <div class="logo-title">600 × 3000 px（横長バナー）</div>
+      </div>
+      <div class="logo-desc">看板・Web横長バナー向け。横型レイアウト。</div>
+      <div class="size-info">実寸ページ: <a href="logo-600x3000.html" class="link-btn">600×3000 を開く</a></div>
+    </div>
+  </div>
+
+  <!-- 364x515 -->
+  <div class="logo-card">
+    <div style="padding: 30px; background: white; display: flex; justify-content: center;">
+      <div class="preview-square">
+        <div class="logo-v">
+          <div class="brand-tag" style="font-size:16px;">小顔 <span>×</span> 姿勢改善</div>
+          <div class="brand-line-v"></div>
+          <img src="images/wing-logo.jpeg" alt="Wings" class="wing-img">
+          <div class="brand-main" style="font-size:36px;">KISHI</div>
+          <div class="brand-sub" style="font-size:13px; letter-spacing:8px;">BEAUTY SALON</div>
+        </div>
+      </div>
+    </div>
+    <div class="logo-info">
+      <div class="logo-info-top">
+        <div class="logo-number">SIZE 2</div>
+        <div class="logo-title">364 × 515 px（縦型）</div>
+      </div>
+      <div class="logo-desc">SNS・名刺・ショップカード向け。縦型レイアウト。</div>
+      <div class="size-info">実寸ページ: <a href="logo-364x515.html" class="link-btn">364×515 を開く</a></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

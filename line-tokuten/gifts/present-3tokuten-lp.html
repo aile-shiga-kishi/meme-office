@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE登録特典｜ヒップ・お腹たるみ診断＆体が変わる習慣講座 3大プレゼント</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c45585;
+      --primary-light: #f8e8ef;
+      --primary-soft: #e8a0bf;
+      --accent-gold: #c9956b;
+      --accent-green: #5ba88c;
+      --bg-cream: #fdfaf7;
+      --bg-white: #ffffff;
+      --text-dark: #3a2a2e;
+      --text-mid: #6b555a;
+      --text-light: #9a848a;
+      --border-soft: #f0e0e6;
+      --shadow-soft: 0 4px 20px rgba(196,85,133,0.08);
+      --line-green: #06c755;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .line-gift-section {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ===== ① ヘッダー ===== */
+    .gift-header {
+      background: linear-gradient(180deg, #fff8f0 0%, #fff 60%, var(--bg-cream) 100%);
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+    }
+    .gift-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-soft), var(--primary), var(--primary-soft));
+    }
+    .gift-header-inner { max-width: 700px; margin: 0 auto; }
+
+    .gift-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--line-green); color: #fff;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.5px;
+      padding: 8px 24px; border-radius: 99px; margin-bottom: 24px;
+      box-shadow: 0 3px 12px rgba(6,199,85,0.25);
+    }
+
+    .gift-header h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.35;
+      margin-bottom: 20px;
+    }
+    .gift-header h2 .highlight {
+      color: var(--primary);
+      position: relative;
+    }
+    .gift-header h2 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 8px;
+      background: rgba(196,85,133,0.15);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .gift-subtitle {
+      font-size: 0.95rem; color: var(--text-mid);
+      line-height: 1.9;
+    }
+    .gift-subtitle strong {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* ===== ② 特典カード（3列） ===== */
+    .gift-cards-section {
+      padding: 48px 24px 20px;
+      background: var(--bg-white);
+    }
+    .gift-cards-inner { max-width: 880px; margin: 0 auto; }
+
+    .sec-eyecatch {
+      text-align: center;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .sec-heading {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      font-weight: 900;
+      text-align: center;
+      color: var(--text-dark);
+      margin-bottom: 36px;
+      line-height: 1.45;
+    }
+    .sec-heading .pink { color: var(--primary); }
+    .sec-heading .gold { color: var(--accent-gold); }
+
+    .gift-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 700px) {
+      .gift-cards { grid-template-columns: 1fr; }
+    }
+
+    .gift-card {
+      background: var(--bg-white);
+      border-radius: 18px;
+      border: 1.5px solid var(--border-soft);
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gift-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--card-accent);
+      border-radius: 18px 18px 0 0;
+    }
+    .gift-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(196,85,133,0.12);
+    }
+
+    .gift-card-01 { --card-accent: var(--accent-gold); --card-accent-light: #fdf3e8; --card-accent-text: #a0744a; }
+    .gift-card-02 { --card-accent: var(--accent-green); --card-accent-light: #eaf6f0; --card-accent-text: #3d8a6a; }
+    .gift-card-03 { --card-accent: var(--primary); --card-accent-light: var(--primary-light); --card-accent-text: var(--primary); }
+
+    .card-num {
+      font-size: 0.6rem; font-weight: 900; letter-spacing: 4px;
+      color: var(--card-accent);
+    }
+    .card-title {
+      font-size: clamp(0.9rem, 2vw, 1.02rem);
+      font-weight: 900; color: var(--text-dark); line-height: 1.5;
+    }
+    .card-big { text-align: center; padding: 10px 0; }
+    .card-big-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--text-light); margin-bottom: 4px;
+    }
+    .card-big-num {
+      font-size: clamp(3.2rem, 9vw, 4.5rem);
+      font-weight: 900; line-height: 1;
+      letter-spacing: -2px;
+      color: var(--card-accent);
+    }
+    .card-big-unit {
+      font-size: 1.1rem; font-weight: 900;
+      color: var(--text-mid);
+      margin-left: 2px;
+    }
+
+    .card-details {
+      font-size: 0.73rem; color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .card-details li { list-style: none; margin-bottom: 3px; }
+    .card-details li::before { content: "✔ "; color: var(--card-accent); font-size: 0.65rem; }
+
+    .card-price-badge {
+      display: inline-block; align-self: flex-start;
+      font-size: 0.62rem; font-weight: 700;
+      padding: 5px 14px; border-radius: 99px;
+      background: var(--card-accent-light);
+      color: var(--card-accent-text);
+    }
+
+    /* ===== サブ情報（3列ミニ） ===== */
+    .gift-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 500px) { .gift-sub-grid { grid-template-columns: 1fr 1fr; } }
+
+    .gift-sub-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .gift-sub-card:hover { transform: translateY(-2px); }
+    .gift-sub-icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .gift-sub-title { font-size: 0.78rem; font-weight: 900; color: var(--text-dark); line-height: 1.45; margin-bottom: 3px; }
+    .gift-sub-detail { font-size: 0.62rem; color: var(--text-light); }
+
+    /* ===== 価値バー ===== */
+    .gift-value-bar {
+      max-width: 880px; margin: 0 auto 0;
+      background: linear-gradient(135deg, #fff8f0, #fff5f8);
+      border: 1.5px solid var(--primary-soft);
+      border-radius: 16px;
+      padding: 22px 28px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap; text-align: center;
+    }
+    .original-price {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+    .gift-value-bar .arrow {
+      font-size: 1.6rem; color: var(--primary); font-weight: 900;
+    }
+    .free-badge {
+      font-size: clamp(1.3rem, 4.5vw, 1.8rem);
+      font-weight: 900; color: var(--primary);
+    }
+
+    /* ===== ③ ステップフロー ===== */
+    .gift-steps-section {
+      background: var(--bg-cream);
+      padding: 52px 24px 48px;
+    }
+    .gift-steps-inner { max-width: 700px; margin: 0 auto; }
+
+    .steps-eyecatch {
+      text-align: center;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .steps-heading {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.2rem, 4vw, 1.7rem);
+      font-weight: 900;
+      text-align: center;
+      color: var(--text-dark);
+      margin-bottom: 40px;
+      line-height: 1.45;
+    }
+    .steps-heading span { color: var(--primary); }
+
+    .gift-steps {
+      display: flex; align-items: flex-start; justify-content: center;
+      gap: 0;
+    }
+    .step {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; gap: 14px; text-align: center;
+      position: relative;
+    }
+    .step + .step::before {
+      content: '→';
+      position: absolute; left: -14px; top: 26px;
+      font-size: 1.5rem; color: var(--primary-soft); font-weight: 900;
+    }
+    @media (max-width: 540px) {
+      .gift-steps { flex-direction: column; align-items: center; gap: 28px; }
+      .step { width: 200px; }
+      .step + .step::before { content: '↓'; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .step-circle {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary), #d06a95);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(196,85,133,0.25);
+      transition: transform 0.2s;
+    }
+    .step-circle:hover { transform: scale(1.05); }
+    .step-label { font-size: 0.46rem; font-weight: 700; color: rgba(255,255,255,0.8); letter-spacing: 1px; }
+    .step-icon { font-size: 1.8rem; line-height: 1; }
+    .step-name { font-size: 0.92rem; font-weight: 900; color: var(--text-dark); line-height: 1.45; }
+    .step-desc { font-size: 0.72rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ===== 悩み帯 ===== */
+    .nayami-band {
+      background: var(--bg-white);
+      padding: 48px 24px 44px;
+      text-align: center;
+    }
+    .nayami-band h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem; font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+    .nayami-band h3 span { color: var(--primary); }
+    .nayami-grid {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; max-width: 680px; margin: 0 auto 24px;
+    }
+    .nayami-item {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      font-weight: 500;
+    }
+    .nayami-item::before { content: "😔 "; }
+    .nayami-arrow { font-size: 1.8rem; color: var(--primary); margin: 6px 0; }
+    .nayami-result {
+      background: linear-gradient(135deg, var(--primary), #d06a95);
+      color: #fff;
+      font-size: 1rem; font-weight: 900;
+      padding: 14px 32px;
+      border-radius: 12px;
+      display: inline-block;
+      box-shadow: 0 4px 16px rgba(196,85,133,0.2);
+    }
+
+    /* ===== 特典詳細 ===== */
+    .detail-section {
+      background: var(--bg-cream);
+      padding: 52px 24px 56px;
+    }
+    .detail-inner { max-width: 740px; margin: 0 auto; }
+
+    .tokuten-card {
+      background: var(--bg-white);
+      border-radius: 18px;
+      border: 1.5px solid var(--border-soft);
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tokuten-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 32px rgba(196,85,133,0.1);
+    }
+
+    .tok-head {
+      padding: 20px 24px 16px;
+      display: flex; align-items: center; gap: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .tok-badge {
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      flex-shrink: 0; color: #fff;
+    }
+    .tok-badge .tb-l { font-size: 0.42rem; font-weight: 700; opacity: 0.85; }
+    .tok-badge .tb-n { font-size: 1.35rem; font-weight: 900; line-height: 1; }
+    .tok-meta { flex: 1; }
+    .tok-type { font-size: 0.58rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 3px; }
+    .tok-name { font-size: clamp(0.92rem, 2.5vw, 1.02rem); font-weight: 900; color: var(--text-dark); line-height: 1.45; }
+    .tok-price {
+      flex-shrink: 0;
+      font-size: 0.6rem; font-weight: 700;
+      padding: 4px 12px; border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .tok-body { padding: 20px 24px 24px; }
+
+    .tok-nums { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tok-num-box {
+      flex: 1; min-width: 80px;
+      border-radius: 12px; padding: 12px 10px; text-align: center;
+    }
+    .tnb-n {
+      font-size: clamp(1.7rem, 4.5vw, 2rem);
+      font-weight: 900; line-height: 1; margin-bottom: 3px;
+    }
+    .tnb-l { font-size: 0.6rem; color: var(--text-light); }
+
+    .tok-goal {
+      font-size: 0.74rem; font-weight: 600;
+      background: var(--bg-cream);
+      border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 16px;
+      color: var(--text-mid); line-height: 1.75;
+    }
+
+    .tok-points { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .tok-point {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 0.76rem; color: var(--text-mid);
+      background: var(--bg-cream);
+      border-radius: 10px; padding: 12px 14px;
+      line-height: 1.7;
+    }
+    .tp-i { flex-shrink: 0; }
+    .tp-t strong { font-weight: 900; color: var(--text-dark); }
+
+    .tok-flow {
+      border-left: 3px solid;
+      border-radius: 0 10px 10px 0;
+      background: var(--bg-cream);
+      padding: 14px 18px;
+      font-size: 0.74rem; color: var(--text-mid); line-height: 1.9;
+    }
+    .tok-flow .tf-l { font-size: 0.58rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px; }
+
+    /* カラー① ゴールド */
+    .tc1 .tok-head { background: linear-gradient(135deg, #fdf8f0, #fff); }
+    .tc1 .tok-badge { background: linear-gradient(145deg, #c9956b, #daa87e); }
+    .tc1 .tok-type { color: var(--accent-gold); }
+    .tc1 .tok-price { background: #fdf3e8; border: 1px solid #e8d0b8; color: var(--accent-gold); }
+    .tc1 .tok-num-box { background: #fdf3e8; }
+    .tc1 .tnb-n { color: var(--accent-gold); }
+    .tc1 .tp-t strong { color: #a0744a; }
+    .tc1 .tok-flow { border-color: var(--accent-gold); }
+    .tc1 .tok-flow .tf-l { color: var(--accent-gold); }
+
+    /* カラー② グリーン */
+    .tc2 .tok-head { background: linear-gradient(135deg, #f0faf5, #fff); }
+    .tc2 .tok-badge { background: linear-gradient(145deg, #4a9a74, #5ba88c); }
+    .tc2 .tok-type { color: var(--accent-green); }
+    .tc2 .tok-price { background: #eaf6f0; border: 1px solid #c0e0d0; color: var(--accent-green); }
+    .tc2 .tok-num-box { background: #eaf6f0; }
+    .tc2 .tnb-n { color: var(--accent-green); }
+    .tc2 .tp-t strong { color: #3d8a6a; }
+    .tc2 .tok-flow { border-color: var(--accent-green); }
+    .tc2 .tok-flow .tf-l { color: var(--accent-green); }
+
+    /* カラー③ ピンク */
+    .tc3 .tok-head { background: linear-gradient(135deg, #fef5f8, #fff); }
+    .tc3 .tok-badge { background: linear-gradient(145deg, var(--primary), #d06a95); }
+    .tc3 .tok-type { color: var(--primary); }
+    .tc3 .tok-price { background: var(--primary-light); border: 1px solid #e8c0d4; color: var(--primary); }
+    .tc3 .tok-num-box { background: var(--primary-light); }
+    .tc3 .tnb-n { color: var(--primary); }
+    .tc3 .tp-t strong { color: var(--primary); }
+    .tc3 .tok-flow { border-color: var(--primary); }
+    .tc3 .tok-flow .tf-l { color: var(--primary); }
+
+    /* ===== プロフィール ===== */
+    .profile-box {
+      background: var(--bg-white);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .profile-box h3 {
+      font-size: 0.88rem; font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 14px;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+    .profile-content {
+      font-size: 0.78rem; color: var(--text-mid);
+      line-height: 1.95;
+    }
+    .profile-content strong { color: var(--primary); }
+
+    /* ===== ⑤ 最終CTA ===== */
+    .gift-cta-section {
+      background: linear-gradient(180deg, var(--bg-cream) 0%, #fff5f0 50%, var(--primary-light) 100%);
+      padding: 48px 24px 60px;
+    }
+    .gift-cta-inner { max-width: 700px; margin: 0 auto; }
+
+    .gift-value-summary {
+      background: var(--bg-white);
+      border: 1.5px solid var(--primary-soft);
+      border-radius: 18px;
+      padding: 28px 28px;
+      text-align: center;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-soft);
+    }
+    .gvs-label {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+    .gvs-main {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .gvs-original {
+      font-size: 1.3rem; font-weight: 900;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+    .gvs-arrow { font-size: 1.6rem; color: var(--primary); }
+    .gvs-free {
+      font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .gvs-note { font-size: 0.68rem; color: var(--text-light); }
+
+    .gift-cta {
+      background: var(--bg-white);
+      border-radius: 20px;
+      padding: 40px 28px;
+      text-align: center;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 8px 32px rgba(196,85,133,0.1);
+    }
+    .gift-cta h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .gift-cta p.cta-sub {
+      font-size: 0.8rem; color: var(--text-mid);
+      margin-bottom: 28px; line-height: 1.9;
+    }
+
+    .gift-cta a.cta-btn {
+      display: block; max-width: 440px; margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--line-green), #05b34a);
+      color: #fff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.05rem; font-weight: 900;
+      padding: 18px 32px; border-radius: 99px;
+      text-decoration: none; text-align: center;
+      box-shadow: 0 6px 24px rgba(6,199,85,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .gift-cta a.cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(6,199,85,0.35);
+    }
+    .gift-cta p.cta-note {
+      font-size: 0.66rem; color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* ===== 印刷用 ===== */
+    @media print {
+      body { background: #fff; }
+      .gift-header { break-after: avoid; }
+      .gift-card:hover, .tokuten-card:hover, .step-circle:hover { transform: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="line-gift-section">
+
+  <!-- ① ヘッダー -->
+  <div class="gift-header">
+    <div class="gift-header-inner">
+      <span class="gift-badge">🟢 LINE登録 完全無料プレゼント</span>
+      <h2>
+        LINE登録するだけで<br>
+        <span class="highlight">有料級特典 3つ</span>を<br>
+        全てプレゼント！
+      </h2>
+      <p class="gift-subtitle">
+        通常 <strong>60,000円相当</strong> の特典が今すぐ無料で受け取れます<br>
+        12店舗・数千人を見てきた美容整体師が届ける、体が変わる習慣の全て
+      </p>
+    </div>
+  </div>
+
+  <!-- ② 特典カード（3列） -->
+  <div class="gift-cards-section">
+    <div class="gift-cards-inner">
+      <div class="sec-eyecatch">FREE GIFT</div>
+      <div class="sec-heading">
+        LINE登録で受け取れる<br>
+        <span class="pink">3大特典</span>の内容
+      </div>
+
+      <div class="gift-cards">
+        <!-- 特典01 -->
+        <div class="gift-card gift-card-01">
+          <div class="card-num">GIFT 01</div>
+          <div class="card-title">「ヒップ・お腹がたるむ<br>原因タイプ診断」</div>
+          <div class="card-big">
+            <div class="card-big-label">たった</div>
+            <span class="card-big-num count-target" data-target="6">0</span>
+            <span class="card-big-unit">問で判明</span>
+          </div>
+          <ul class="card-details">
+            <li>たるみの原因は3タイプに分かれます</li>
+            <li>「私はこのタイプだ」と自分の原因がわかる</li>
+            <li>1分で完了・スマホでそのまま診断OK</li>
+          </ul>
+          <span class="card-price-badge">通常 20,000円相当</span>
+        </div>
+
+        <!-- 特典02 -->
+        <div class="gift-card gift-card-02">
+          <div class="card-num">GIFT 02</div>
+          <div class="card-title">「あなたのタイプ別｜<br>ヒップ・お腹を変える3つの習慣」</div>
+          <div class="card-big">
+            <div class="card-big-label">タイプ別の習慣</div>
+            <span class="card-big-num count-target" data-target="3">0</span>
+            <span class="card-big-unit">つ</span>
+          </div>
+          <ul class="card-details">
+            <li>特典①の診断結果と完全連動</li>
+            <li>1つ30秒〜1分・道具不要・家でできる</li>
+            <li>朝・日中・夜のタイミングまで明確</li>
+          </ul>
+          <span class="card-price-badge">通常 30,000円相当</span>
+        </div>
+
+        <!-- 特典03 -->
+        <div class="gift-card gift-card-03">
+          <div class="card-num">GIFT 03</div>
+          <div class="card-title">「ヒップ・お腹が変わる<br>7日間プログラム」</div>
+          <div class="card-big">
+            <div class="card-big-label">変化体験までの期間</div>
+            <span class="card-big-num count-target" data-target="7">0</span>
+            <span class="card-big-unit">日間</span>
+          </div>
+          <ul class="card-details">
+            <li>1日1つ・たった1分で体が変わる</li>
+            <li>タイプ別プログラム＋個別FB付き</li>
+            <li>Day1でその場で変化を体感</li>
+          </ul>
+          <span class="card-price-badge">通常 10,000円相当</span>
+        </div>
+      </div>
+
+      <!-- サブ情報 -->
+      <div class="gift-sub-grid">
+        <div class="gift-sub-card">
+          <div class="gift-sub-icon">📱</div>
+          <div class="gift-sub-title">スマホで<br>すぐ視聴</div>
+          <div class="gift-sub-detail">Wi-Fi不要・移動中もOK</div>
+        </div>
+        <div class="gift-sub-card">
+          <div class="gift-sub-icon">🏥</div>
+          <div class="gift-sub-title">12店舗<br>実績ベース</div>
+          <div class="gift-sub-detail">数千人を見てきた知識</div>
+        </div>
+        <div class="gift-sub-card">
+          <div class="gift-sub-icon">💬</div>
+          <div class="gift-sub-title">個別<br>フィードバック</div>
+          <div class="gift-sub-detail">LINEで丁寧に返信</div>
+        </div>
+      </div>
+
+      <!-- 価値バー -->
+      <div class="gift-value-bar">
+        <span class="original-price">合計価値 60,000円</span>
+        <span class="arrow">→</span>
+        <span class="free-badge">LINE登録だけで 全て無料！</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ③ ステップフロー -->
+  <div class="gift-steps-section">
+    <div class="gift-steps-inner">
+      <div class="steps-eyecatch">HOW TO GET</div>
+      <div class="steps-heading"><span>3ステップ</span>で今すぐ受け取れます</div>
+      <div class="gift-steps">
+        <div class="step">
+          <div class="step-circle">
+            <div class="step-label">STEP 1</div>
+            <div class="step-icon">📱</div>
+          </div>
+          <div class="step-name">LINEを<br>友だち追加</div>
+          <div class="step-desc">ボタンをタップするだけ<br>10秒で完了</div>
+        </div>
+        <div class="step">
+          <div class="step-circle">
+            <div class="step-label">STEP 2</div>
+            <div class="step-icon">🎁</div>
+          </div>
+          <div class="step-name">すぐに特典を<br>受け取る</div>
+          <div class="step-desc">登録直後に<br>自動でお届け</div>
+        </div>
+        <div class="step">
+          <div class="step-circle">
+            <div class="step-label">STEP 3</div>
+            <div class="step-icon">✨</div>
+          </div>
+          <div class="step-name">今日から<br>習慣が変わる</div>
+          <div class="step-desc">7日間で小さな変化を<br>体感できます</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 悩み帯 -->
+  <div class="nayami-band">
+    <h3>こんな<span>お悩み</span>ありませんか？</h3>
+    <div class="nayami-grid">
+      <div class="nayami-item">お腹がぽっこり出て、何をしても凹まない</div>
+      <div class="nayami-item">お尻が年々下がってきた気がする</div>
+      <div class="nayami-item">頑張っても痩せにくくなった</div>
+      <div class="nayami-item">下半身だけ太く見える</div>
+      <div class="nayami-item">自分に合うやり方がわからない</div>
+      <div class="nayami-item">昔と同じことをしても体型が変わらない</div>
+    </div>
+    <div class="nayami-arrow">↓</div>
+    <div class="nayami-result">その悩み、この3つの特典で解決します</div>
+  </div>
+
+  <!-- ⑤ 特典詳細 -->
+  <div class="detail-section">
+    <div class="detail-inner">
+      <div class="sec-eyecatch">GIFT DETAILS</div>
+      <div class="sec-heading">各特典の<span class="pink">詳しい内容</span></div>
+
+      <!-- 特典① タイプ診断 -->
+      <div class="tokuten-card tc1">
+        <div class="tok-head">
+          <div class="tok-badge"><div class="tb-l">特典</div><div class="tb-n">①</div></div>
+          <div class="tok-meta">
+            <div class="tok-type">TYPE DIAGNOSIS ／ タイプ診断</div>
+            <div class="tok-name">「ヒップ・お腹がたるむ<br>原因タイプ診断」</div>
+          </div>
+          <div class="tok-price">通常 20,000円相当</div>
+        </div>
+        <div class="tok-body">
+          <div class="tok-nums">
+            <div class="tok-num-box"><div class="tnb-n">6</div><div class="tnb-l">問で完了</div></div>
+            <div class="tok-num-box"><div class="tnb-n">3</div><div class="tnb-l">タイプに分類</div></div>
+            <div class="tok-num-box"><div class="tnb-n">1</div><div class="tnb-l">分で結果がわかる</div></div>
+          </div>
+          <div class="tok-goal">🎯 ゴール：「私がたるむ原因はこれだったんだ」と自分ごと化し、「改善方法が知りたい」と思わせる</div>
+
+          <!-- 導入文 -->
+          <div class="tok-points" style="margin-bottom:18px;">
+            <div class="tok-point" style="background:linear-gradient(135deg,#fdf8f0,#fff5f0);border:1px solid #e8d0b8;"><span class="tp-i">💬</span><span class="tp-t">お腹やヒップがたるむのは、<strong>「太っているから」じゃありません。</strong><br>実は、たるみの原因は大きく<strong>3タイプ</strong>に分かれます。<br>そして——<strong>タイプを間違えたまま頑張っても、体は変わりません。</strong></span></div>
+            <div class="tok-point" style="background:linear-gradient(135deg,#fdf8f0,#fff5f0);border:1px solid #e8d0b8;"><span class="tp-i">🔍</span><span class="tp-t">自分のタイプがわかれば、<strong>やるべきことが明確</strong>になります。<br>たった6つの質問に答えるだけ。<br>1分であなたの"たるみタイプ"がわかります</span></div>
+          </div>
+
+          <!-- 診断の質問 -->
+          <div class="tok-flow" style="margin-bottom:16px;">
+            <div class="tf-l">📋 診断の質問（6問・Yes/No形式）</div>
+            <strong>Q1.</strong> デスクワークや家事中、気づくと<strong>背中が丸まっている</strong><br>
+            <strong>Q2.</strong> 階段を上るとき、お尻よりも<strong>太ももの前側ばかり疲れる</strong><br>
+            <strong>Q3.</strong> 夕方になると<strong>脚がむくみやすく</strong>、靴下の跡がくっきり残る<br>
+            <strong>Q4.</strong> 立っているとき、無意識に<strong>お腹を突き出すように</strong>立っている<br>
+            <strong>Q5.</strong> お風呂に入ってもなかなか体が温まらない、<strong>冷え性</strong>だと思う<br>
+            <strong>Q6.</strong> 鏡で見たとき、<strong>お腹やヒップのラインが以前より崩れた</strong>と感じる
+          </div>
+
+          <!-- 3タイプ分類 -->
+          <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
+
+            <!-- タイプA -->
+            <div style="background:linear-gradient(135deg,#fdf3e8,#fff);border:1.5px solid #e8d0b8;border-radius:14px;padding:16px 18px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <span style="background:var(--accent-gold);color:#fff;font-size:0.6rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE A</span>
+                <span style="font-size:0.92rem;font-weight:900;color:#a0744a;">姿勢くずれタイプ</span>
+              </div>
+              <div style="font-size:0.82rem;font-weight:900;color:#904020;margin-bottom:6px;line-height:1.5;">
+                このタイプは、<strong>ヒップの位置が年々下がり続けます。</strong>
+              </div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--accent-gold);margin-bottom:8px;">「支えるべき筋肉がサボっている体」</div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.8;margin-bottom:8px;">
+                猫背・反り腰など、<strong style="color:#a0744a;">骨盤の前傾・後傾</strong>（骨盤が前や後ろに倒れた状態）がたるみの根本原因。<br>
+                本来お腹とお尻を支えるはずの<strong style="color:#a0744a;">インナーマッスル</strong>（体の深いところにある筋肉）がサボり、<br>
+                お腹がゆるみ、お尻が下がった状態が「普通」になっています。<br>
+                座り仕事が多い方、スマホを長時間見る方に多いタイプです。
+              </div>
+              <div style="font-size:0.72rem;color:#a04040;line-height:1.7;margin-bottom:6px;font-weight:600;">
+                ⚠ このままだと → ぽっこりお腹と垂れ尻が<strong>年々加速</strong>。<br>
+                　腰痛や肩こりも慢性化し、<strong>何をしても戻りにくい体</strong>になります
+              </div>
+              <div style="font-size:0.76rem;color:var(--accent-gold);font-weight:700;">
+                ✨ でも大丈夫。姿勢を整えるだけで、お腹もヒップも<strong>見違えるほど変わります</strong>
+              </div>
+            </div>
+
+            <!-- タイプB -->
+            <div style="background:linear-gradient(135deg,#eaf6f0,#fff);border:1.5px solid #c0e0d0;border-radius:14px;padding:16px 18px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <span style="background:var(--accent-green);color:#fff;font-size:0.6rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE B</span>
+                <span style="font-size:0.92rem;font-weight:900;color:#3d8a6a;">眠り筋タイプ</span>
+              </div>
+              <div style="font-size:0.82rem;font-weight:900;color:#205040;margin-bottom:6px;line-height:1.5;">
+                このタイプは、<strong>運動しても体型が変わらない状態が続きます。</strong>
+              </div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--accent-green);margin-bottom:8px;">「動いているのに、効いていない体」</div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.8;margin-bottom:8px;">
+                歩いても、運動しても、本来使うべきお尻やお腹の<strong style="color:#3d8a6a;">インナーマッスル</strong>（深層筋）が<strong style="color:#3d8a6a;">眠ったまま</strong>。<br>
+                代わりに太ももの前や腰ばかりに負担がかかり、<br>
+                <strong style="color:#3d8a6a;">頑張っているのにシルエットが変わりません。</strong><br>
+                「運動しているのに体型が変わらない」と感じている方はこのタイプの可能性大。
+              </div>
+              <div style="font-size:0.72rem;color:#a04040;line-height:1.7;margin-bottom:6px;font-weight:600;">
+                ⚠ このままだと → <strong>太ももだけ太くなり</strong>、お尻はどんどん平らに。<br>
+                　お腹は筋トレしても凹まず、<strong>疲れやすい体</strong>になっていきます
+              </div>
+              <div style="font-size:0.76rem;color:var(--accent-green);font-weight:700;">
+                ✨ でも大丈夫。「眠っている筋肉」を起こすだけで、<strong>同じ運動でも結果がまるで変わります</strong>
+              </div>
+            </div>
+
+            <!-- タイプC -->
+            <div style="background:linear-gradient(135deg,#fef5f8,#fff);border:1.5px solid #e8c0d4;border-radius:14px;padding:16px 18px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <span style="background:var(--primary);color:#fff;font-size:0.6rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE C</span>
+                <span style="font-size:0.92rem;font-weight:900;color:var(--primary);">めぐり停滞タイプ</span>
+              </div>
+              <div style="font-size:0.82rem;font-weight:900;color:#602040;margin-bottom:6px;line-height:1.5;">
+                このタイプは、<strong>お腹だけが最後まで残る体型になりやすいです。</strong>
+              </div>
+              <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:8px;">「溜めやすく、流せない体」</div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.8;margin-bottom:8px;">
+                <strong style="color:var(--primary);">血流やリンパの流れ</strong>（体の中を巡る水分・栄養の通り道）が滞り、<br>
+                <strong style="color:var(--primary);">老廃物・水分・脂肪が腰まわりやお腹に溜まりやすい</strong>状態。<br>
+                冷え性・むくみ・便秘を感じている方に多く、食事を減らしても体がスッキリしません。<br>
+                <strong style="color:var(--primary);">代謝が落ちている</strong>ため、頑張っても「燃えない体」になっています。
+              </div>
+              <div style="font-size:0.72rem;color:#a04040;line-height:1.7;margin-bottom:6px;font-weight:600;">
+                ⚠ このままだと → むくみが定着し、<strong>下半身が重くなる一方</strong>。<br>
+                　セルライトも目立ちやすくなり、<strong>代謝はさらに落ち続けます</strong>
+              </div>
+              <div style="font-size:0.76rem;color:var(--primary);font-weight:700;">
+                ✨ でも大丈夫。巡りを整えるだけで、<strong>体が軽くなり、自然とサイズダウンが始まります</strong>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 診断後の導線強化 -->
+          <div class="tok-points" style="margin-bottom:14px;">
+            <div class="tok-point" style="background:linear-gradient(135deg,#fff5f0,#fef5f8);border:1.5px solid #e0b0b0;">
+              <span class="tp-i">⚠️</span>
+              <span class="tp-t" style="font-size:0.78rem;line-height:1.7;">
+                <strong style="color:#903030;">自分のタイプに合わない方法を続けても、正直変わりません。</strong><br>
+                多くの人がここを間違えているから、<strong>頑張っているのに結果が出ないまま</strong>になっています。<br><br>
+                でも、安心してください。<br>
+                <strong style="color:var(--accent-gold);">あなたのタイプに合った改善方法を、このあとの特典でお伝えします。</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="tok-flow">
+            <div class="tf-l">🔗 診断後の流れ</div>
+            ① あなたのタイプに合った<strong>改善の方向性</strong>がわかる<br>
+            ② 特典②の動画で<strong>具体的な改善習慣</strong>を学べる<br>
+            ③ 特典③のシートで<strong>7日間実践</strong>して変化を体感<br>
+            ④ もっと詳しく知りたい方は<strong>無料Zoom相談</strong>へ
+          </div>
+          <div style="text-align:center;margin-top:20px;">
+            <a href="https://kishi-gifts.vercel.app/gift-01-type-shindan.html" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#c9956b,#daa87e);color:#fff;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(201,149,107,0.3);">▶ 特典①を受け取る</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 特典② タイプ別習慣 -->
+      <div class="tokuten-card tc2">
+        <div class="tok-head">
+          <div class="tok-badge"><div class="tb-l">特典</div><div class="tb-n">②</div></div>
+          <div class="tok-meta">
+            <div class="tok-type">TYPE-BASED HABITS ／ タイプ別・実践習慣</div>
+            <div class="tok-name">「あなたのタイプ別｜<br>ヒップ・お腹を変える3つの習慣」</div>
+          </div>
+          <div class="tok-price">通常 30,000円相当</div>
+        </div>
+        <div class="tok-body">
+          <div class="tok-nums">
+            <div class="tok-num-box"><div class="tnb-n">3</div><div class="tnb-l">タイプ別に設計</div></div>
+            <div class="tok-num-box"><div class="tnb-n">30秒</div><div class="tnb-l">〜1分/1つ</div></div>
+            <div class="tok-num-box"><div class="tnb-n">0</div><div class="tnb-l">円・道具不要</div></div>
+          </div>
+
+          <div class="tok-goal">🎯 ゴール：特典①で判明した自分のタイプに合った習慣を「今日やる」状態にする</div>
+
+          <!-- ===== 冒頭文 ===== -->
+          <div style="background:linear-gradient(135deg,#f0faf5,#f8fdfb);border:1.5px solid #b0d8c0;border-radius:14px;padding:18px 20px;margin-bottom:20px;">
+            <div style="font-size:0.82rem;font-weight:900;color:#2a6a4a;line-height:1.7;margin-bottom:10px;">
+              特典①で、あなたの「たるみタイプ」がわかりました。<br>
+              次にやることは、たった1つ。
+            </div>
+            <div style="font-size:0.88rem;font-weight:900;color:#205838;line-height:1.6;margin-bottom:10px;">
+              <strong>あなたのタイプに合った習慣を、今日1つだけやってみること。</strong>
+            </div>
+            <div style="font-size:0.74rem;color:#4a7a60;line-height:1.8;">
+              タイプに合わないことを続けても、<strong>正直、体は変わりません。</strong><br>
+              逆に、タイプに合った習慣をたった1つ続けるだけで、<br>
+              <strong>ヒップの位置が上がり、お腹の力が入りやすくなり、</strong><br>
+              見た目に変化が出はじめます。<br><br>
+              すべて<strong>30秒〜1分</strong>。道具もジムも不要。<br>
+              家で、今日から、すぐできる内容だけを選びました。
+            </div>
+          </div>
+
+          <!-- ============================================ -->
+          <!-- TYPE A：姿勢くずれタイプの3習慣 -->
+          <!-- ============================================ -->
+          <div style="background:linear-gradient(135deg,#fdf3e8,#fff);border:1.5px solid #e8d0b8;border-radius:16px;padding:20px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span style="background:var(--accent-gold);color:#fff;font-size:0.58rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE A</span>
+              <span style="font-size:0.95rem;font-weight:900;color:#a0744a;">姿勢くずれタイプの3つの習慣</span>
+            </div>
+
+            <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.75;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e8d8c8;">
+              骨盤が前や後ろに倒れることで、お腹とお尻を支える筋肉がサボり続けています。<br>
+              このタイプは<strong style="color:#a0744a;">「姿勢を正す＝筋肉のスイッチを入れる」</strong>ことが最優先。<br>
+              姿勢が整うだけで、お腹が凹み、ヒップの位置が上がりはじめます。
+            </div>
+
+            <!-- 習慣A-1 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:#fdf3e8;color:var(--accent-gold);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">朝 ☀️</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#8a6040;">習慣① 壁ぴた背骨リセット</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                壁に「かかと・お尻・背中・後頭部」の4点をつけて、30秒そのまま立つ。<br><br>
+                <strong>いつ・どこで？</strong>　朝、歯を磨いた後に洗面所の壁で。<br>
+                <strong>どれくらい？</strong>　<strong style="color:#a0744a;">たった30秒。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                「正しい姿勢」を体に記憶させることで、日中の姿勢が変わりはじめます。<br>
+                <strong style="color:#a0744a;">1週間続けると、お腹に力が入りやすくなる感覚が出てきます。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                姿勢くずれタイプは「正しい姿勢がわからない」のが原因。毎朝リセットすることで、骨盤の位置が整い、お腹・ヒップを支える筋肉が自然に使われはじめます。
+              </div>
+            </div>
+
+            <!-- 習慣A-2 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:#fdf3e8;color:var(--accent-gold);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">日中 🏠</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#8a6040;">習慣② 座りながらお腹スイッチ</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                椅子に座ったまま、おへそを背骨に近づけるイメージで<br>
+                お腹をぐっと凹ませて5秒キープ。これを6回。<br><br>
+                <strong>いつ・どこで？</strong>　デスクワーク中、信号待ち、テレビ中など。気づいたときに。<br>
+                <strong>どれくらい？</strong>　<strong style="color:#a0744a;">5秒×6回＝約30秒。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                サボっていたお腹のインナーマッスルにスイッチが入ります。<br>
+                <strong style="color:#a0744a;">続けると「お腹の力の入れ方」を思い出し、ぽっこり感が減りはじめます。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                姿勢がくずれている人は、お腹の筋肉を「使うこと自体」を忘れています。座ったままスイッチを入れ直すことで、日常の中で自然とお腹が引き締まっていきます。
+              </div>
+            </div>
+
+            <!-- 習慣A-3 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:#fdf3e8;color:var(--accent-gold);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">夜 🌙</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#8a6040;">習慣③ 寝る前の骨盤ゆらし</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                仰向けに寝て、両ひざを立てる。<br>
+                そのまま両ひざをゆっくり左右に倒す（各5回）。<br><br>
+                <strong>いつ・どこで？</strong>　寝る直前、布団の上で。<br>
+                <strong>どれくらい？</strong>　<strong style="color:#a0744a;">左右5回ずつ＝約1分。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                1日固まった骨盤まわりの筋肉がほぐれ、骨盤が正しい位置に戻りやすくなります。<br>
+                <strong style="color:#a0744a;">翌朝、腰まわりがスッキリ軽い感覚を実感できます。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                姿勢くずれタイプは日中ずっと骨盤がゆがんだ状態。寝る前にリセットすることで、睡眠中に骨盤が整い、翌朝の姿勢が変わります。
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================ -->
+          <!-- TYPE B：眠り筋タイプの3習慣 -->
+          <!-- ============================================ -->
+          <div style="background:linear-gradient(135deg,#eaf6f0,#fff);border:1.5px solid #c0e0d0;border-radius:16px;padding:20px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span style="background:var(--accent-green);color:#fff;font-size:0.58rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE B</span>
+              <span style="font-size:0.95rem;font-weight:900;color:#3d8a6a;">眠り筋タイプの3つの習慣</span>
+            </div>
+
+            <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.75;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #c8e0d0;">
+              歩いても、運動しても、お尻とお腹の深層筋が「眠ったまま」使われていません。<br>
+              このタイプは<strong style="color:#3d8a6a;">「眠っている筋肉を起こす」</strong>ことが最優先。<br>
+              正しい筋肉が動きはじめると、同じ生活でも見た目が変わりはじめます。
+            </div>
+
+            <!-- 習慣B-1 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:#eaf6f0;color:var(--accent-green);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">朝 ☀️</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#2a7058;">習慣① お尻キュッと目覚めスクワット</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                足を肩幅に開き、お尻を後ろに引くように腰を落とす。<br>
+                立ち上がるとき、お尻をキュッと締める。これを10回。<br><br>
+                <strong>いつ・どこで？</strong>　朝、顔を洗った後にその場で。<br>
+                <strong>どれくらい？</strong>　<strong style="color:#3d8a6a;">10回＝約40秒。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                お尻の筋肉に「今日も使うよ」と指令が入り、日中の歩行でもお尻が使われやすくなります。<br>
+                <strong style="color:#3d8a6a;">1週間で「お尻に力が入る感覚」がわかるようになります。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                眠り筋タイプは、お尻の筋肉を動かす「神経回路」が弱まっています。朝イチで起こすことで、1日中お尻が使われる体に変わります。
+              </div>
+            </div>
+
+            <!-- 習慣B-2 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:#eaf6f0;color:var(--accent-green);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">日中 🏠</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#2a7058;">習慣② 立ちながらヒップリフト</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                立った状態で、片足を後ろに5cmだけ持ち上げる。<br>
+                お尻の筋肉がキュッと縮まるのを感じながら3秒キープ。左右5回ずつ。<br><br>
+                <strong>いつ・どこで？</strong>　料理中、歯磨き中、レジ待ちの間に。<br>
+                <strong>どれくらい？</strong>　<strong style="color:#3d8a6a;">左右5回ずつ＝約1分。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                日常の中でお尻の筋肉に「効かせる」感覚が身につきます。<br>
+                <strong style="color:#3d8a6a;">ヒップの位置が上がりはじめ、後ろ姿のシルエットが変わります。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                眠り筋タイプは「大きな運動」をしても深層筋に届きません。小さな動きでピンポイントに刺激することで、眠っている筋肉だけを確実に起こせます。
+              </div>
+            </div>
+
+            <!-- 習慣B-3 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:#eaf6f0;color:var(--accent-green);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">夜 🌙</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#2a7058;">習慣③ 仰向けお尻上げ（ヒップブリッジ）</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                仰向けで両ひざを立て、お尻をゆっくり持ち上げて3秒キープ。<br>
+                下ろすときは床ギリギリで止める。これを8回。<br><br>
+                <strong>いつ・どこで？</strong>　寝る前、布団の上で。<br>
+                <strong>どれくらい？</strong>　<strong style="color:#3d8a6a;">8回＝約1分。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                お尻とお腹の深層筋を同時に鍛えられる、最も効率のいいエクササイズ。<br>
+                <strong style="color:#3d8a6a;">2週間でお尻の丸みが戻りはじめ、「お尻が上がった」と実感する方が多いです。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                眠り筋タイプに最も効くのが「お尻と体幹を同時に動かす」動き。ヒップブリッジはまさにそれ。寝たまま、静かに、でも確実に眠った筋肉を起こせます。
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================ -->
+          <!-- TYPE C：めぐり停滞タイプの3習慣 -->
+          <!-- ============================================ -->
+          <div style="background:linear-gradient(135deg,#fef5f8,#fff);border:1.5px solid #e8c0d4;border-radius:16px;padding:20px;margin-bottom:20px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span style="background:var(--primary);color:#fff;font-size:0.58rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE C</span>
+              <span style="font-size:0.95rem;font-weight:900;color:var(--primary);">めぐり停滞タイプの3つの習慣</span>
+            </div>
+
+            <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.75;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e0c0d0;">
+              血流・リンパの流れが滞り、老廃物や水分がお腹・腰まわりに溜まっています。<br>
+              このタイプは<strong style="color:var(--primary);">「巡りを良くして、溜めない体をつくる」</strong>ことが最優先。<br>
+              巡りが整うだけで、むくみが取れ、体が軽くなり、自然とサイズダウンが始まります。
+            </div>
+
+            <!-- 習慣C-1 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:var(--primary-light);color:var(--primary);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">朝 ☀️</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#8a3060;">習慣① 朝イチの白湯＋お腹マッサージ</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                朝起きたら、白湯（50〜60℃のお湯）をコップ1杯飲む。<br>
+                飲みながら、おへそのまわりを時計回りにゆっくり10周さする。<br><br>
+                <strong>いつ・どこで？</strong>　起床後すぐ、キッチンで。レンジで1分半でOK。<br>
+                <strong>どれくらい？</strong>　<strong style="color:var(--primary);">白湯を飲む時間＋マッサージ＝約1分。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                体温が上がり、腸が動きはじめ、お通じが改善。むくみ予防にもなります。<br>
+                <strong style="color:var(--primary);">3日目くらいから、朝のお腹のスッキリ感が変わります。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                めぐり停滞タイプは、朝の体温が上がりにくく、内臓の動きも鈍い状態。白湯で内側から温め、マッサージで物理的に巡りを促すことで、1日の代謝がまるで変わります。
+              </div>
+            </div>
+
+            <!-- 習慣C-2 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:var(--primary-light);color:var(--primary);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">日中 🏠</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#8a3060;">習慣② 座ったまま足首ポンプ</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                椅子に座ったまま、つま先を上げる→下げるを繰り返す。<br>
+                ふくらはぎが「ギュッ、フワッ」と動く感覚で、20回。<br><br>
+                <strong>いつ・どこで？</strong>　デスクワーク中、テレビ中。気づいたときにいつでも。<br>
+                <strong>どれくらい？</strong>　<strong style="color:var(--primary);">20回＝約30秒。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                ふくらはぎは「第二の心臓」。ポンプ運動で下半身に溜まった水分・血液を押し戻します。<br>
+                <strong style="color:var(--primary);">夕方の脚のむくみ・だるさが明らかに軽くなります。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                めぐり停滞タイプは下半身に水分が溜まりやすい体質。日中にこまめにポンプを動かすことで、むくみの「溜まり」を防ぎ、巡りを保てます。
+              </div>
+            </div>
+
+            <!-- 習慣C-3 -->
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <span style="background:var(--primary-light);color:var(--primary);font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">夜 🌙</span>
+                <span style="font-size:0.82rem;font-weight:900;color:#8a3060;">習慣③ お風呂上がりの鼠径部リンパ流し</span>
+              </div>
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>何をする？</strong><br>
+                お風呂上がりに、太もものつけ根（鼠径部）を<br>
+                内側から外側に向かって、手のひらでやさしく10回さする。左右それぞれ。<br><br>
+                <strong>いつ・どこで？</strong>　お風呂上がり、体が温まっているうちに。<br>
+                <strong>どれくらい？</strong>　<strong style="color:var(--primary);">左右10回ずつ＝約1分。</strong><br><br>
+                <strong>やるとどう変わる？</strong><br>
+                鼠径部はリンパの「大きな合流地点」。ここを流すだけで下半身の巡りが一気に良くなります。<br>
+                <strong style="color:var(--primary);">翌朝、脚がスッキリ軽い感覚に変わります。お腹まわりもスッキリしやすくなります。</strong><br><br>
+                <strong>なぜこのタイプに合ってる？</strong><br>
+                めぐり停滞タイプは、リンパの流れが特に滞りやすい。体が温まっているお風呂上がりに最大の「詰まりポイント」を流すことで、巡りの改善効果が最も高くなります。
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 行動促進＋次の特典への導線 ===== -->
+          <div style="background:linear-gradient(135deg,#f0faf5,#f8f0f5);border:2px solid var(--accent-green);border-radius:14px;padding:20px;margin-bottom:16px;">
+            <div style="font-size:0.88rem;font-weight:900;color:#2a5a40;text-align:center;line-height:1.6;margin-bottom:12px;">
+              まずは1つだけ。<br>
+              今日、寝る前にやってみてください。
+            </div>
+            <div style="font-size:0.74rem;color:var(--text-mid);line-height:1.85;text-align:center;">
+              全部やらなくて大丈夫です。<br>
+              <strong>あなたのタイプの「夜の習慣」を1つだけ。</strong><br>
+              それだけで、<strong style="color:#3d8a6a;">明日の朝、体が少し違って感じるはず</strong>です。<br><br>
+              1つできたら、翌日は「朝の習慣」を足してみる。<br>
+              それだけで、<strong>1週間後の体は確実に変わりはじめます。</strong>
+            </div>
+          </div>
+
+          <div class="tok-flow">
+            <div class="tf-l">🔗 でも、もっと大事なことがあります</div>
+            <strong>正しい習慣も、続かなければ意味がありません。</strong><br><br>
+            「やる気」は3日で消えます。<br>
+            大事なのは、やる気がなくても<strong>自動的に続く「仕組み」</strong>を作ること。<br><br>
+            次の<strong>特典③「7日間習慣チェックシート」</strong>では、<br>
+            この3つの習慣を<strong>確実に7日間続けるための仕組み</strong>をお渡しします。<br>
+            さらに、記入して送ってくれた方には<strong>個別フィードバック</strong>もお返しします。
+          </div>
+          <div style="text-align:center;margin-top:20px;">
+            <a href="https://kishi-gifts.vercel.app/gift-02-type-habits.html" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#4a9a74,#5ba88c);color:#fff;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(91,168,140,0.3);">▶ 特典②を受け取る</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 特典③ 7日間プログラム -->
+      <div class="tokuten-card tc3">
+        <div class="tok-head">
+          <div class="tok-badge"><div class="tb-l">特典</div><div class="tb-n">③</div></div>
+          <div class="tok-meta">
+            <div class="tok-type">7-DAY PROGRAM ／ 変化体験プログラム</div>
+            <div class="tok-name">「ヒップ・お腹が変わる<br>7日間プログラム」</div>
+          </div>
+          <div class="tok-price">通常 10,000円相当</div>
+        </div>
+        <div class="tok-body">
+          <div class="tok-nums">
+            <div class="tok-num-box"><div class="tnb-n">7</div><div class="tnb-l">日間で変化体験</div></div>
+            <div class="tok-num-box"><div class="tnb-n">1</div><div class="tnb-l">分/日でOK</div></div>
+            <div class="tok-num-box"><div class="tnb-n">個別</div><div class="tnb-l">FBをお返しします</div></div>
+          </div>
+
+          <div class="tok-goal">🎯 ゴール：7日間で「体が変わる実感」を作り、「この人に任せたら変われる」という信頼を築く</div>
+
+          <!-- ===== 表紙イメージ ===== -->
+          <div style="background:linear-gradient(135deg,#fef5f8,#fff8f0);border:2px solid var(--primary-soft);border-radius:16px;padding:22px 20px;margin-bottom:18px;text-align:center;">
+            <div style="font-size:0.58rem;font-weight:700;letter-spacing:3px;color:var(--primary);margin-bottom:6px;">SPECIAL PROGRAM</div>
+            <div style="font-family:'Noto Serif JP',serif;font-size:1.15rem;font-weight:900;color:var(--text-dark);line-height:1.45;margin-bottom:6px;">
+              ヒップ・お腹が変わる<br>7日間プログラム
+            </div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--primary);margin-bottom:12px;">
+              — 1日1分で体が変わる —
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;">
+              <span style="background:var(--primary-light);color:var(--primary);font-size:0.62rem;font-weight:700;padding:4px 12px;border-radius:99px;">パンツのラインが変わる</span>
+              <span style="background:var(--primary-light);color:var(--primary);font-size:0.62rem;font-weight:700;padding:4px 12px;border-radius:99px;">横からのシルエットが変わる</span>
+              <span style="background:var(--primary-light);color:var(--primary);font-size:0.62rem;font-weight:700;padding:4px 12px;border-radius:99px;">鏡を見るのが楽しくなる</span>
+            </div>
+            <div style="font-size:0.64rem;color:var(--text-light);">
+              整骨院12店舗・数千人の施術で実際に使っている内容をベースに設計
+            </div>
+          </div>
+
+          <!-- ===== 使い方 ===== -->
+          <div style="background:var(--bg-cream);border-radius:14px;padding:16px 18px;margin-bottom:18px;">
+            <div style="font-size:0.78rem;font-weight:900;color:var(--text-dark);margin-bottom:10px;text-align:center;">📖 このプログラムの使い方</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+              <div style="background:#fff;border-radius:10px;padding:10px 12px;text-align:center;">
+                <div style="font-size:1rem;margin-bottom:2px;">1️⃣</div>
+                <div style="font-size:0.7rem;font-weight:700;color:var(--text-dark);">1日1つやるだけ</div>
+                <div style="font-size:0.6rem;color:var(--text-light);">全部やらなくてOK</div>
+              </div>
+              <div style="background:#fff;border-radius:10px;padding:10px 12px;text-align:center;">
+                <div style="font-size:1rem;margin-bottom:2px;">2️⃣</div>
+                <div style="font-size:0.7rem;font-weight:700;color:var(--text-dark);">たった1分でOK</div>
+                <div style="font-size:0.6rem;color:var(--text-light);">30秒でも十分です</div>
+              </div>
+              <div style="background:#fff;border-radius:10px;padding:10px 12px;text-align:center;">
+                <div style="font-size:1rem;margin-bottom:2px;">3️⃣</div>
+                <div style="font-size:0.7rem;font-weight:700;color:var(--text-dark);">☑ チェックするだけ</div>
+                <div style="font-size:0.6rem;color:var(--text-light);">やったら印をつける</div>
+              </div>
+              <div style="background:#fff;border-radius:10px;padding:10px 12px;text-align:center;">
+                <div style="font-size:1rem;margin-bottom:2px;">4️⃣</div>
+                <div style="font-size:0.7rem;font-weight:700;color:var(--text-dark);">難しいことゼロ</div>
+                <div style="font-size:0.6rem;color:var(--text-light);">道具もジムも不要</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Day1（全員共通・最重要） ===== -->
+          <div style="background:linear-gradient(135deg,#fff8f0,#fef5f8);border:2px solid var(--primary);border-radius:16px;padding:20px;margin-bottom:14px;position:relative;">
+            <div style="position:absolute;top:-10px;left:16px;background:var(--primary);color:#fff;font-size:0.55rem;font-weight:900;padding:3px 14px;border-radius:99px;letter-spacing:2px;">MOST IMPORTANT</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;margin-top:4px;">
+              <span style="background:var(--primary);color:#fff;font-size:0.7rem;font-weight:900;padding:4px 12px;border-radius:8px;">Day 1</span>
+              <span style="font-size:0.92rem;font-weight:900;color:var(--text-dark);">姿勢リセット（全タイプ共通）</span>
+            </div>
+            <div style="font-size:0.78rem;font-weight:900;color:var(--primary);margin-bottom:10px;">
+              ⚡ 30秒で「ヒップの位置が変わる」を体感してください
+            </div>
+            <div style="background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--border-soft);">
+              <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.85;">
+                <strong>やること：</strong><br>
+                壁に「かかと・お尻・背中・後頭部」の4点をつけて<strong>30秒</strong>立つ。<br>
+                そのまま、お腹をへこませるように軽く力を入れる。<br><br>
+                <strong>タイミング：</strong>今すぐ。読んだら壁に立ってください。<br>
+                <strong>時間：</strong><strong style="color:var(--primary);">たった30秒。</strong><br><br>
+                <strong style="color:var(--primary);">期待できる変化：</strong><br>
+                壁から離れた後、<strong>お尻がキュッと上がった感覚</strong>がわかります。<br>
+                横から見た<strong>お腹のラインも、少し引き締まったシルエット</strong>になります。<br><br>
+                これが「正しい姿勢の力」です。<br>
+                <strong>これを7日間続けるだけで、体は確実に変わりはじめます。</strong>
+              </div>
+            </div>
+            <div style="background:var(--primary);color:#fff;border-radius:10px;padding:12px 16px;text-align:center;font-size:0.82rem;font-weight:900;">
+              ✋ 今すぐ壁に立って、30秒やってみてください
+            </div>
+            <div style="text-align:center;margin-top:10px;">
+              <span style="font-size:1.2rem;">☐</span>
+              <span style="font-size:0.72rem;font-weight:700;color:var(--text-mid);margin-left:4px;">Day1 やりました！</span>
+            </div>
+          </div>
+
+          <!-- ===== タイプ分岐ページ ===== -->
+          <div style="background:linear-gradient(135deg,#f8f0ff,#f0f8ff);border:1.5px solid #d0c0e0;border-radius:14px;padding:18px 20px;margin-bottom:16px;text-align:center;">
+            <div style="font-size:0.82rem;font-weight:900;color:var(--text-dark);margin-bottom:10px;">
+              🔀 Day2からは<strong>「あなた専用プログラム」</strong>に分岐します
+            </div>
+            <div style="font-size:0.72rem;color:var(--text-mid);line-height:1.7;margin-bottom:14px;">
+              特典①の診断結果に合わせて、<strong>あなたのタイプに最適なメニュー</strong>を<br>
+              Day2〜Day7までご用意しました。
+            </div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <span style="background:#fdf3e8;color:#a0744a;font-size:0.68rem;font-weight:900;padding:6px 14px;border-radius:10px;border:1px solid #e8d0b8;">TYPE A 姿勢くずれ →</span>
+              <span style="background:#eaf6f0;color:#3d8a6a;font-size:0.68rem;font-weight:900;padding:6px 14px;border-radius:10px;border:1px solid #c0e0d0;">TYPE B 眠り筋 →</span>
+              <span style="background:var(--primary-light);color:var(--primary);font-size:0.68rem;font-weight:900;padding:6px 14px;border-radius:10px;border:1px solid #e8c0d4;">TYPE C めぐり停滞 →</span>
+            </div>
+          </div>
+
+          <!-- ============================================ -->
+          <!-- TYPE A：姿勢くずれタイプ Day2〜7 -->
+          <!-- ============================================ -->
+          <div style="background:linear-gradient(135deg,#fdf3e8,#fff);border:1.5px solid #e8d0b8;border-radius:16px;padding:20px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+              <span style="background:var(--accent-gold);color:#fff;font-size:0.58rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE A</span>
+              <span style="font-size:0.92rem;font-weight:900;color:#a0744a;">姿勢くずれタイプ｜Day2〜7</span>
+            </div>
+
+            <!-- Day2 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-gold);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day2</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a6040;">座りながらお腹スイッチ</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>椅子に座り、おへそを背骨に近づけるように凹ませて5秒キープ×6回<br>
+                <strong>タイミング：</strong>日中どこでも　<strong>時間：</strong>30秒<br>
+                <strong style="color:#a0744a;">変化：お腹に力が入る感覚が戻りはじめ、ぽっこり感が減りはじめます</strong>
+              </div>
+            </div>
+
+            <!-- Day3 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-gold);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day3</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a6040;">寝る前の骨盤ゆらし</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>仰向けで両ひざを立て、ゆっくり左右に倒す。各5回<br>
+                <strong>タイミング：</strong>寝る前・布団の上で　<strong>時間：</strong>1分<br>
+                <strong style="color:#a0744a;">変化：翌朝、腰まわりがスッキリ軽い。骨盤が正しい位置に戻りやすくなります</strong>
+              </div>
+            </div>
+
+            <!-- Day4 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-gold);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day4</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a6040;">壁ぴた＋お腹スイッチ（復習）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>Day1の壁ぴた30秒 → そのままDay2のお腹スイッチ6回<br>
+                <strong>タイミング：</strong>朝　<strong>時間：</strong>1分<br>
+                <strong style="color:#a0744a;">変化：2つの組み合わせで姿勢の記憶が定着。お腹のラインがさらにスッキリ</strong>
+              </div>
+            </div>
+
+            <!-- Day5 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-gold);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day5</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a6040;">立ちながらヒップ締め</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>立った状態でお尻をキュッと5秒締める×6回。信号待ちや歯磨き中に<br>
+                <strong>タイミング：</strong>日中いつでも　<strong>時間：</strong>30秒<br>
+                <strong style="color:#a0744a;">変化：ヒップの位置が上がりはじめ、後ろ姿のラインが変わりはじめます</strong>
+              </div>
+            </div>
+
+            <!-- Day6 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-gold);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day6</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a6040;">骨盤ゆらし＋ヒップ締め（復習）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>Day3の骨盤ゆらし → Day5のヒップ締めを連続で<br>
+                <strong>タイミング：</strong>寝る前　<strong>時間：</strong>1分半<br>
+                <strong style="color:#a0744a;">変化：骨盤＋ヒップを同時にケアすることで、パンツのラインが変わる実感が出てきます</strong>
+              </div>
+            </div>
+
+            <!-- Day7 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #f0e0d0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-gold);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day7</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a6040;">全メニュー通し（仕上げ）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>朝：壁ぴた＋お腹スイッチ → 日中：ヒップ締め → 夜：骨盤ゆらし<br>
+                <strong>タイミング：</strong>朝・日中・夜　<strong>時間：</strong>合計3分<br>
+                <strong style="color:#a0744a;">変化：1週間の集大成。鏡で横から見てください。お腹とヒップのシルエットが変わっています</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================ -->
+          <!-- TYPE B：眠り筋タイプ Day2〜7 -->
+          <!-- ============================================ -->
+          <div style="background:linear-gradient(135deg,#eaf6f0,#fff);border:1.5px solid #c0e0d0;border-radius:16px;padding:20px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+              <span style="background:var(--accent-green);color:#fff;font-size:0.58rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE B</span>
+              <span style="font-size:0.92rem;font-weight:900;color:#3d8a6a;">眠り筋タイプ｜Day2〜7</span>
+            </div>
+
+            <!-- Day2 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-green);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day2</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#2a7058;">お尻キュッと目覚めスクワット</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>足を肩幅に開き、お尻を後ろに引いて腰を落とす。立つときお尻をキュッと締める×10回<br>
+                <strong>タイミング：</strong>朝・顔を洗った後に　<strong>時間：</strong>40秒<br>
+                <strong style="color:#3d8a6a;">変化：お尻の筋肉に「使うよ」の信号が入り、日中の歩行でもお尻が使われやすくなります</strong>
+              </div>
+            </div>
+
+            <!-- Day3 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-green);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day3</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#2a7058;">立ちながらヒップリフト</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>立った状態で片足を後ろに5cm持ち上げ、お尻の収縮を感じて3秒キープ。左右5回<br>
+                <strong>タイミング：</strong>料理中・歯磨き中に　<strong>時間：</strong>1分<br>
+                <strong style="color:#3d8a6a;">変化：ヒップの位置が上がりはじめ、後ろ姿のシルエットが変わります</strong>
+              </div>
+            </div>
+
+            <!-- Day4 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-green);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day4</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#2a7058;">仰向けお尻上げ（ヒップブリッジ）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>仰向けで両ひざを立て、お尻を持ち上げて3秒キープ。床ギリギリで止める×8回<br>
+                <strong>タイミング：</strong>寝る前・布団の上で　<strong>時間：</strong>1分<br>
+                <strong style="color:#3d8a6a;">変化：お尻の丸みが戻りはじめます。ヒップと体幹を同時に鍛える最も効率のいい動き</strong>
+              </div>
+            </div>
+
+            <!-- Day5 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-green);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day5</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#2a7058;">スクワット＋ヒップリフト（復習）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>Day2のスクワット10回 → Day3のヒップリフト左右5回を連続で<br>
+                <strong>タイミング：</strong>朝　<strong>時間：</strong>1分半<br>
+                <strong style="color:#3d8a6a;">変化：お尻の筋肉が「起きている状態」を長く保てるようになります</strong>
+              </div>
+            </div>
+
+            <!-- Day6 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-green);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day6</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#2a7058;">お尻上げ片足バージョン</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>Day4のお尻上げの姿勢で、片足を天井に伸ばして3秒キープ。左右4回ずつ<br>
+                <strong>タイミング：</strong>寝る前　<strong>時間：</strong>1分<br>
+                <strong style="color:#3d8a6a;">変化：片足にすることで左右のバランスが整い、ヒップのシルエットに丸みが出ます</strong>
+              </div>
+            </div>
+
+            <!-- Day7 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #d0e8d8;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--accent-green);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day7</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#2a7058;">全メニュー通し（仕上げ）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>朝：スクワット10回 → 日中：ヒップリフト左右5回 → 夜：お尻上げ8回<br>
+                <strong>タイミング：</strong>朝・日中・夜　<strong>時間：</strong>合計3分<br>
+                <strong style="color:#3d8a6a;">変化：パンツを履いて横から見てください。ヒップの高さとお腹のラインが確実に変わっています</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================ -->
+          <!-- TYPE C：めぐり停滞タイプ Day2〜7 -->
+          <!-- ============================================ -->
+          <div style="background:linear-gradient(135deg,#fef5f8,#fff);border:1.5px solid #e8c0d4;border-radius:16px;padding:20px;margin-bottom:18px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+              <span style="background:var(--primary);color:#fff;font-size:0.58rem;font-weight:900;padding:3px 10px;border-radius:99px;letter-spacing:1px;">TYPE C</span>
+              <span style="font-size:0.92rem;font-weight:900;color:var(--primary);">めぐり停滞タイプ｜Day2〜7</span>
+            </div>
+
+            <!-- Day2 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--primary);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day2</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a3060;">朝イチの白湯＋お腹マッサージ</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>白湯をコップ1杯。飲みながらおへそのまわりを時計回りに10周さする<br>
+                <strong>タイミング：</strong>起床後すぐ　<strong>時間：</strong>1分<br>
+                <strong style="color:var(--primary);">変化：3日目から朝のお腹のスッキリ感が変わります。体温UP・お通じ改善・むくみ予防に</strong>
+              </div>
+            </div>
+
+            <!-- Day3 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--primary);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day3</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a3060;">座ったまま足首ポンプ</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>椅子に座り、つま先を上げる→下げるを繰り返す。ふくらはぎを意識して20回<br>
+                <strong>タイミング：</strong>デスクワーク中・テレビ中に　<strong>時間：</strong>30秒<br>
+                <strong style="color:var(--primary);">変化：夕方の脚のむくみ・だるさが明らかに軽くなります</strong>
+              </div>
+            </div>
+
+            <!-- Day4 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--primary);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day4</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a3060;">鼠径部リンパ流し</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>お風呂上がりに太もものつけ根を内側→外側にやさしく10回さする。左右<br>
+                <strong>タイミング：</strong>お風呂上がり　<strong>時間：</strong>1分<br>
+                <strong style="color:var(--primary);">変化：翌朝、脚がスッキリ軽い感覚に。お腹まわりもスッキリしやすくなります</strong>
+              </div>
+            </div>
+
+            <!-- Day5 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--primary);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day5</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a3060;">白湯＋足首ポンプ（復習）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>朝の白湯＋お腹マッサージ → 日中に足首ポンプ20回を連続で<br>
+                <strong>タイミング：</strong>朝＋日中　<strong>時間：</strong>1分半<br>
+                <strong style="color:var(--primary);">変化：「朝の温め」と「日中の流し」のダブル効果で1日中巡りが良い状態をキープ</strong>
+              </div>
+            </div>
+
+            <!-- Day6 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:8px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--primary);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day6</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a3060;">お腹ねじりストレッチ</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>仰向けで両ひざを立て、揃えたまま左右にゆっくり倒す。お腹のねじれを感じて各5回<br>
+                <strong>タイミング：</strong>寝る前　<strong>時間：</strong>1分<br>
+                <strong style="color:var(--primary);">変化：お腹まわりの血流が一気に良くなり、内臓の動きが活発に。お腹のハリ感が軽くなります</strong>
+              </div>
+            </div>
+
+            <!-- Day7 -->
+            <div style="background:#fff;border-radius:10px;padding:12px 14px;border:1px solid #e0c8d4;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="background:var(--primary);color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:6px;">Day7</span>
+                  <span style="font-size:0.78rem;font-weight:900;color:#8a3060;">全メニュー通し（仕上げ）</span>
+                </div>
+                <span style="font-size:1rem;">☐</span>
+              </div>
+              <div style="font-size:0.68rem;color:var(--text-mid);line-height:1.75;">
+                <strong>やり方：</strong>朝：白湯＋お腹マッサージ → 日中：足首ポンプ → 夜：リンパ流し＋お腹ねじり<br>
+                <strong>タイミング：</strong>朝・日中・夜　<strong>時間：</strong>合計3分半<br>
+                <strong style="color:var(--primary);">変化：1週間の集大成。体が軽くなり、下半身のスッキリ感が明らかに違います</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== ビフォーアフターイメージ ===== -->
+          <div style="background:var(--bg-cream);border-radius:14px;padding:16px 18px;margin-bottom:16px;">
+            <div style="font-size:0.78rem;font-weight:900;color:var(--text-dark);text-align:center;margin-bottom:12px;">📸 7日後にチェックしてほしいポイント</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+              <div style="background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border-soft);">
+                <div style="font-size:1.2rem;margin-bottom:4px;">👖</div>
+                <div style="font-size:0.72rem;font-weight:900;color:var(--text-dark);">パンツのライン</div>
+                <div style="font-size:0.62rem;color:var(--text-light);">ヒップの位置が変わると<br>パンツのシルエットが変わる</div>
+              </div>
+              <div style="background:#fff;border-radius:10px;padding:12px;text-align:center;border:1px solid var(--border-soft);">
+                <div style="font-size:1.2rem;margin-bottom:4px;">🪞</div>
+                <div style="font-size:0.72rem;font-weight:900;color:var(--text-dark);">横からのシルエット</div>
+                <div style="font-size:0.62rem;color:var(--text-light);">お腹の出方とヒップの高さ<br>を横から確認してみて</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 軽いリスク提示 ===== -->
+          <div style="background:#fff8f0;border-left:3px solid #e0a060;border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:16px;">
+            <div style="font-size:0.72rem;color:#8a6030;line-height:1.8;">
+              <strong>⚠ ひとつだけ、知っておいてほしいこと。</strong><br><br>
+              ヒップは、何もしなければ<strong>年々下がり続けます。</strong><br>
+              お腹のたるみも、年齢とともに<strong>落ちにくくなる一方</strong>です。<br><br>
+              でも——<br>
+              <strong>正しい習慣を始めた人から、体は変わっていきます。</strong><br>
+              7日間で「きっかけ」を作ることが、何より大切です。
+            </div>
+          </div>
+
+          <!-- ===== 締め＋相談導線 ===== -->
+          <div style="background:linear-gradient(135deg,#f0faf5,#f8f0f5);border:2px solid var(--primary);border-radius:14px;padding:20px;margin-bottom:14px;text-align:center;">
+            <div style="font-size:0.92rem;font-weight:900;color:var(--text-dark);line-height:1.6;margin-bottom:10px;">
+              7日間やりきった方へ。<br>
+              <strong style="color:var(--primary);">ここからがスタートです。</strong>
+            </div>
+            <div style="font-size:0.74rem;color:var(--text-mid);line-height:1.85;margin-bottom:14px;">
+              7日間で感じた変化は、<strong>本物の第一歩</strong>です。<br>
+              多くの方が、ここで「もっと変わりたい」と感じます。<br><br>
+              ただ、ここからさらに変わるには、<br>
+              <strong>あなたの体に合った「順番」と「やり方」</strong>が必要です。<br><br>
+              「しっかり変えたい」と思った方は、<br>
+              ぜひ一度、<strong style="color:var(--primary);">無料のZoom体型診断</strong>でお話ししましょう。<br><br>
+              30分で、あなた専用の<br>
+              <strong>「次に何をすべきか」のロードマップ</strong>をお渡しします。
+            </div>
+            <div style="font-size:0.68rem;color:var(--text-light);">
+              ※ 完全無料・売り込みなし・カメラOFFでOK
+            </div>
+          </div>
+
+          <div class="tok-flow">
+            <div class="tf-l">📩 7日間の記録を送ってくれた方へ</div>
+            チェックシートの写真をLINEで送ってください。<br>
+            <strong>あなたの結果を見て、個別フィードバック</strong>をお返しします。<br><br>
+            「ここが良くなっている」「次はこれをやるといい」<br>
+            など、<strong>プロの視点であなた専用のアドバイス</strong>をお伝えします。
+          </div>
+          <div style="text-align:center;margin-top:20px;">
+            <a href="https://kishi-gifts.vercel.app/gift-03-7day-program.html" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#c45585,#d4699a);color:#fff;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(196,85,133,0.3);">▶ 特典③を受け取る</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- プロフィール -->
+      <div class="profile-box">
+        <h3>この特典を届ける人について</h3>
+        <div class="profile-content">
+          整骨院<strong>12店舗の副代表</strong>として、これまで<strong>数千人の体と向き合ってきました。</strong><br><br>
+          「体型を変えたい」と思っている方のほとんどは、意志が弱いわけでも、怠け者なわけでもない。
+          ただ、<strong>「正しい方法」と「続けられる環境」に出会えていないだけ</strong>だということを、
+          数千人を見てきた中で確信しています。<br><br>
+          この特典は、まずその「正しい方向性」を知ってもらうために作りました。
+          難しいことは何もありません。今日から3分だけ、一緒に始めてみましょう。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ⑥ 最終CTA -->
+  <div class="gift-cta-section">
+    <div class="gift-cta-inner">
+
+      <div class="gift-value-summary">
+        <div class="gvs-label">3大特典の合計価値</div>
+        <div class="gvs-main">
+          <span class="gvs-original">通常 60,000円相当</span>
+          <span class="gvs-arrow">→</span>
+          <span class="gvs-free">LINE登録で 無料！</span>
+        </div>
+        <div class="gvs-note">タイプ診断（20,000円相当）＋ タイプ別習慣（30,000円相当）＋ 7日間プログラム（10,000円相当）</div>
+      </div>
+
+      <div class="gift-cta">
+        <h3>
+          今すぐLINEに登録して<br>
+          3大特典（60,000円相当）を受け取る
+        </h3>
+        <p class="cta-sub">
+          登録後、すぐに特典をお届けします。<br>
+          不要になったらいつでもブロック・退会できます。<br>
+          勧誘・売り込みは一切ありません。
+        </p>
+        <a class="cta-btn" href="https://kishi-gifts.vercel.app/gift-01-type-shindan.html">▶ まずは特典①から受け取る（無料）</a>
+        <p class="cta-note">
+          ※ 完全無料・いつでも解除OK<br>
+          ※ 本特典はいつ終了するかわかりません。今すぐ受け取ることをお勧めします。
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== JavaScript: カウントアップ ===== -->
+<script>
+  (function () {
+    const targets = document.querySelectorAll('.count-target');
+
+    function animateCount(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 800;
+      const start = performance.now();
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+      el.classList.add('counted');
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+          animateCount(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    targets.forEach(t => observer.observe(t));
+  })();
+</script>
+
+</body>
+</html>

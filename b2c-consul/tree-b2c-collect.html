@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>集客・LINE部門 構造ツリー｜B2Cダイエットコンサル</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f4e4c1;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(196,168,130,0.07) 40px, rgba(196,168,130,0.07) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(196,168,130,0.07) 40px, rgba(196,168,130,0.07) 41px);
+      min-height: 100vh;
+      padding: 32px 20px 80px;
+    }
+
+    /* ヘッダー */
+    .page-header { text-align: center; margin-bottom: 28px; }
+    .page-title {
+      font-size: 1.15rem; font-weight: 900; color: #3a2000;
+      letter-spacing: 4px; margin-bottom: 6px;
+    }
+    .page-sub {
+      font-size: 0.72rem; color: #8a6a30; letter-spacing: 2px;
+    }
+    .target-badge {
+      display: inline-block; margin-top: 10px;
+      background: linear-gradient(135deg, #2d1b0e, #1a0a00);
+      color: #f0d9a0; font-size: 0.68rem; font-weight: 700;
+      padding: 5px 18px; border-radius: 99px; border: 1px solid #c9a227;
+      letter-spacing: 2px;
+    }
+
+    /* レベルラベル */
+    .level-bar {
+      display: flex;
+      padding-left: 15px;
+      margin-bottom: 8px;
+      max-width: 1100px;
+      margin-left: auto; margin-right: auto;
+    }
+    .level-tag {
+      text-align: center; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 2px; padding: 5px 0; border-radius: 4px;
+      line-height: 1.4;
+    }
+
+    /* ツリースクロール */
+    .tree-scroll { overflow-x: auto; max-width: 100%; }
+
+    .tree-container {
+      position: relative;
+      width: 1100px;
+      height: 930px;
+      margin: 0 auto;
+    }
+
+    /* SVGオーバーレイ */
+    .lines-svg {
+      position: absolute; left: 0; top: 0;
+      width: 1100px; height: 930px;
+      pointer-events: none;
+    }
+
+    /* ===== ノード共通 ===== */
+    .node { position: absolute; border-radius: 6px; }
+
+    /* ルートノード */
+    .node-root {
+      left: 15px; top: 407px;
+      width: 148px; height: 130px;
+      background: linear-gradient(145deg, #2d1b0e, #1a0a00);
+      border: 2px solid #c9a227;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 10px;
+    }
+    .root-dept { font-size: 0.95rem; font-weight: 900; color: #f0d9a0; letter-spacing: 2px; line-height: 1.3; margin-bottom: 5px; }
+    .root-goal { font-size: 0.6rem; color: #c4a882; line-height: 1.6; }
+    .root-target { font-size: 0.58rem; color: #c9a227; margin-top: 6px; background: rgba(201,162,39,0.2); padding: 2px 8px; border-radius: 3px; font-weight: 700; }
+
+    /* 中間ノード */
+    .node-mid {
+      left: 215px; width: 165px; height: 80px;
+      border: 2px solid;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 8px 10px;
+    }
+    .node-mid.instagram { top: 130px; background: linear-gradient(145deg,#fff0f6,#ffe4f0); border-color: #f093fb; color: #7b2d6e; }
+    .node-mid.line-dep  { top: 447px; background: linear-gradient(145deg,#f0fff4,#e0fae8); border-color: #06c755; color: #1a6b3a; }
+    .node-mid.zoom      { top: 733px; background: linear-gradient(145deg,#f0f4ff,#e4eaff); border-color: #4a6cf7; color: #1a2d7a; }
+
+    .mid-name    { font-size: 0.86rem; font-weight: 900; letter-spacing: 1px; }
+    .mid-purpose { font-size: 0.58rem; opacity: 0.75; margin-top: 2px; line-height: 1.4; }
+    .kpi-tag     { font-size: 0.54rem; font-weight: 600; padding: 2px 7px; border-radius: 3px; margin-top: 5px; }
+    .instagram .kpi-tag { background: rgba(240,147,251,0.15); color: #9b3d8e; }
+    .line-dep   .kpi-tag { background: rgba(6,199,85,0.12);   color: #1a6b3a; }
+    .zoom       .kpi-tag { background: rgba(74,108,247,0.12);  color: #1a2d7a; }
+
+    /* 具体ノード */
+    .node-con {
+      left: 430px; width: 210px;
+      border: 1.5px solid; border-radius: 5px;
+      padding: 8px 11px;
+    }
+    .node-con.instagram { background: #fff8fc; border-color: #f0b0e0; color: #5a2050; }
+    .node-con.line-dep  { background: #f5fff8; border-color: #98e8b8; color: #1a5030; }
+    .node-con.zoom      { background: #f5f7ff; border-color: #a8b8f8; color: #1a2060; }
+
+    .con-title  { font-size: 0.74rem; font-weight: 700; margin-bottom: 4px; }
+    .con-detail { font-size: 0.6rem; line-height: 1.6; opacity: 0.82; }
+
+    /* Instagram具体ノード位置 */
+    .c-reel    { top:  50px; height: 95px; }
+    .c-story   { top: 157px; height: 90px; }
+    .c-profile { top: 259px; height: 72px; }
+
+    /* LINE具体ノード位置 */
+    .c-gift    { top: 355px; height: 60px; }
+    .c-day07   { top: 425px; height: 110px; }
+    .c-day821  { top: 545px; height: 60px; }
+    .c-segment { top: 615px; height: 60px; }
+
+    /* Zoom具体ノード位置 */
+    .c-cta     { top: 700px; height: 60px; }
+    .c-form    { top: 770px; height: 60px; }
+    .c-handoff { top: 840px; height: 60px; }
+
+    /* ===== リールネタ ===== */
+    .reel-section { max-width: 1100px; margin: 44px auto 0; }
+    .reel-header {
+      font-size: 0.9rem; font-weight: 900; color: #3a2000;
+      letter-spacing: 3px; margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(196,162,39,0.4);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .reel-card {
+      background: linear-gradient(145deg, #fdf6e3, #f5e8c8);
+      border: 1.5px solid #c9a227; border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .reel-no   { font-size: 0.58rem; color: #8a6a30; margin-bottom: 4px; font-weight: 600; letter-spacing: 1px; }
+    .reel-text { font-size: 0.73rem; font-weight: 700; color: #3a2000; line-height: 1.4; }
+
+    .footer-text {
+      text-align: center; margin-top: 40px;
+      font-size: 0.65rem; color: #c4a882; letter-spacing: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<div class="page-header">
+  <div class="page-title">📣 集客・LINE部門 構造ツリー</div>
+  <div class="page-sub">B2Cダイエットコンサル ｜ 抽象（ゴール）→ 中間（施策）→ 具体（アクション）</div>
+  <div class="target-badge">対象：35〜50歳女性 ｜「今さら」「無理しない」「変われた」に反応する層</div>
+</div>
+
+<!-- レベルラベル -->
+<div class="level-bar" style="max-width:660px;">
+  <div class="level-tag" style="width:148px; background:rgba(26,10,0,0.09); color:#3a2000;">抽象レベル<br>（ゴール）</div>
+  <div style="width:52px;"></div>
+  <div class="level-tag" style="width:165px; background:rgba(196,162,39,0.13); color:#6a4800;">中間レベル<br>（施策）</div>
+  <div style="width:50px;"></div>
+  <div class="level-tag" style="width:210px; background:rgba(74,108,247,0.09); color:#2a3a8a;">具体レベル<br>（アクション）</div>
+</div>
+
+<!-- ツリー本体 -->
+<div class="tree-scroll">
+<div class="tree-container">
+
+  <!-- ===== SVG 接続線 ===== -->
+  <svg class="lines-svg" xmlns="http://www.w3.org/2000/svg">
+
+    <!-- ルート → メイン幹 -->
+    <line x1="163" y1="472" x2="195" y2="472" stroke="#c9a227" stroke-width="2"/>
+    <!-- メイン幹（縦） -->
+    <line x1="195" y1="170" x2="195" y2="773" stroke="#c9a227" stroke-width="2"/>
+    <!-- 幹 → 中間ノード -->
+    <line x1="195" y1="170" x2="215" y2="170" stroke="#c9a227" stroke-width="2"/>
+    <line x1="195" y1="487" x2="215" y2="487" stroke="#c9a227" stroke-width="2"/>
+    <line x1="195" y1="773" x2="215" y2="773" stroke="#c9a227" stroke-width="2"/>
+
+    <!-- Instagram: 中間右 → サブ幹 -->
+    <line x1="380" y1="170" x2="415" y2="170" stroke="#f093fb" stroke-width="1.5"/>
+    <!-- Instagram: サブ幹（縦）  y1=97(リール中心) y2=295(プロフィール中心) -->
+    <line x1="415" y1="97"  x2="415" y2="295" stroke="#f093fb" stroke-width="1.5"/>
+    <!-- Instagram: サブ幹 → 具体ノード -->
+    <line x1="415" y1="97"  x2="430" y2="97"  stroke="#f093fb" stroke-width="1.5"/>
+    <line x1="415" y1="202" x2="430" y2="202" stroke="#f093fb" stroke-width="1.5"/>
+    <line x1="415" y1="295" x2="430" y2="295" stroke="#f093fb" stroke-width="1.5"/>
+
+    <!-- LINE: 中間右 → サブ幹 -->
+    <line x1="380" y1="487" x2="415" y2="487" stroke="#06c755" stroke-width="1.5"/>
+    <!-- LINE: サブ幹（縦）  y1=385(無料特典) y2=645(見込み分類) -->
+    <line x1="415" y1="385" x2="415" y2="645" stroke="#06c755" stroke-width="1.5"/>
+    <!-- LINE: サブ幹 → 具体ノード -->
+    <line x1="415" y1="385" x2="430" y2="385" stroke="#06c755" stroke-width="1.5"/>
+    <line x1="415" y1="480" x2="430" y2="480" stroke="#06c755" stroke-width="1.5"/>
+    <line x1="415" y1="575" x2="430" y2="575" stroke="#06c755" stroke-width="1.5"/>
+    <line x1="415" y1="645" x2="430" y2="645" stroke="#06c755" stroke-width="1.5"/>
+
+    <!-- Zoom: 中間右 → サブ幹 -->
+    <line x1="380" y1="773" x2="415" y2="773" stroke="#4a6cf7" stroke-width="1.5"/>
+    <!-- Zoom: サブ幹（縦）  y1=730(CTA) y2=870(引継) -->
+    <line x1="415" y1="730" x2="415" y2="870" stroke="#4a6cf7" stroke-width="1.5"/>
+    <!-- Zoom: サブ幹 → 具体ノード -->
+    <line x1="415" y1="730" x2="430" y2="730" stroke="#4a6cf7" stroke-width="1.5"/>
+    <line x1="415" y1="800" x2="430" y2="800" stroke="#4a6cf7" stroke-width="1.5"/>
+    <line x1="415" y1="870" x2="430" y2="870" stroke="#4a6cf7" stroke-width="1.5"/>
+
+  </svg>
+
+  <!-- ===== ルートノード ===== -->
+  <div class="node node-root">
+    <div class="root-dept">集客・LINE<br>部門</div>
+    <div class="root-goal">「痩せたい人」を<br>LINEに集め<br>Zoom相談へ繋ぐ</div>
+    <div class="root-target">35〜50歳女性</div>
+  </div>
+
+  <!-- ===== 中間ノード ===== -->
+  <div class="node node-mid instagram">
+    <div class="mid-name">📸 Instagram集客</div>
+    <div class="mid-purpose">認知拡大 ＋ LINE登録誘導</div>
+    <div class="kpi-tag">KPI: 再生数｜プロフィールPV</div>
+  </div>
+
+  <div class="node node-mid line-dep">
+    <div class="mid-name">💬 LINE育成</div>
+    <div class="mid-purpose">信頼構築 → Zoom相談誘導</div>
+    <div class="kpi-tag">KPI: 開封率｜返信率｜予約数</div>
+  </div>
+
+  <div class="node node-mid zoom">
+    <div class="mid-name">🎥 Zoom誘導</div>
+    <div class="mid-purpose">本気度確認 → セールス引継</div>
+    <div class="kpi-tag">KPI: 相談予約数｜参加率</div>
+  </div>
+
+  <!-- ===== 具体ノード：Instagram ===== -->
+
+  <div class="node node-con instagram c-reel">
+    <div class="con-title">🎬 リール投稿（週3〜5本）</div>
+    <div class="con-detail">
+      型①共感→解決：「頑張っているのに変わらない本当の理由」<br>
+      型②ビフォーアフター：「3ヶ月で−8kg」
+    </div>
+  </div>
+
+  <div class="node node-con instagram c-story">
+    <div class="con-title">📖 ストーリー投稿（毎日）</div>
+    <div class="con-detail">
+      朝：今日の一言（接触頻度UP）<br>
+      昼：リールシェア（再生数UP）<br>
+      夜：質問BOX・アンケート（エンゲージメント）
+    </div>
+  </div>
+
+  <div class="node node-con instagram c-profile">
+    <div class="con-title">👤 プロフィール最適化</div>
+    <div class="con-detail">
+      LINE誘導リンクを最上部に設置｜「40代専門」特化ワード記載
+    </div>
+  </div>
+
+  <!-- ===== 具体ノード：LINE育成 ===== -->
+
+  <div class="node node-con line-dep c-gift">
+    <div class="con-title">🎁 無料特典：ダイエットガイドPDF</div>
+    <div class="con-detail">登録直後に配布（5P以内・すぐ実践できる内容）</div>
+  </div>
+
+  <div class="node node-con line-dep c-day07">
+    <div class="con-title">✉️ Day0〜7：信頼構築配信</div>
+    <div class="con-detail">
+      Day0：特典配布 ＋ 自己紹介<br>
+      Day1〜3：よくある失敗と解決策<br>
+      Day4〜6：成功事例・ビフォーアフター<br>
+      Day7：Zoom相談への誘導
+    </div>
+  </div>
+
+  <div class="node node-con line-dep c-day821">
+    <div class="con-title">📚 Day8〜21：教育コンテンツ配信</div>
+    <div class="con-detail">整体×ダイエット知識・習慣化サポート継続</div>
+  </div>
+
+  <div class="node node-con line-dep c-segment">
+    <div class="con-title">📊 見込み分類管理</div>
+    <div class="con-detail">🔥返信あり ｜ ✨開封あり ｜ 🌫️反応なし</div>
+  </div>
+
+  <!-- ===== 具体ノード：Zoom誘導 ===== -->
+
+  <div class="node node-con zoom c-cta">
+    <div class="con-title">📢 CTA文言</div>
+    <div class="con-detail">「無料で体型診断します」締切・限定感で申込促進</div>
+  </div>
+
+  <div class="node node-con zoom c-form">
+    <div class="con-title">📋 申込フォーム</div>
+    <div class="con-detail">Googleフォーム or LINE内フォーム → カレンダー予約</div>
+  </div>
+
+  <div class="node node-con zoom c-handoff">
+    <div class="con-title">🤝 セールス部門へ引継</div>
+    <div class="con-detail">ヒアリングシート共有・ホットリスト（🔥）送付</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ===== リールネタ10本 ===== -->
+<div class="reel-section">
+  <div class="reel-header">
+    🎬 リールネタ10本（35〜50歳女性向け）
+    <span style="font-size:0.62rem; font-weight:400; color:#8a6a30; letter-spacing:1px;">型①共感→解決 / 型②ビフォーアフター で使い回せる</span>
+  </div>
+  <div class="reel-grid">
+    <div class="reel-card">
+      <div class="reel-no">No.1 ｜ 型①共感→解決</div>
+      <div class="reel-text">「頑張っているのに変わらない本当の理由、知ってる？」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.2 ｜ 型①共感→解決</div>
+      <div class="reel-text">「更年期太りは○○を整えるだけ」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.3 ｜ 型②ビフォーアフター</div>
+      <div class="reel-text">「50代から始めて−10kg落とした人の習慣」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.4 ｜ 型②ビフォーアフター</div>
+      <div class="reel-text">「運動嫌いな私が痩せた唯一の方法」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.5 ｜ 型①共感→解決</div>
+      <div class="reel-text">「食べてないのに太る人の特徴3つ」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.6 ｜ 型①共感→解決</div>
+      <div class="reel-text">「寝る前30秒で代謝が変わる」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.7 ｜ 型①専門家ノウハウ</div>
+      <div class="reel-text">「整体師だけが知ってる痩せツボ」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.8 ｜ 型①共感→解決</div>
+      <div class="reel-text">「ダイエット成功者がやめた3つのこと」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.9 ｜ 型①共感→解決</div>
+      <div class="reel-text">「頑張っても体型が戻る、原因は○○」</div>
+    </div>
+    <div class="reel-card">
+      <div class="reel-no">No.10 ｜ 型①インパクト系</div>
+      <div class="reel-text">「痩せたいなら絶対やめて」</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-text">AILE SHIGA ｜ B2Cコンサル事業部 集客・LINE部門</div>
+
+</body>
+</html>

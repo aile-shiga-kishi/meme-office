@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>集客データ分析ツール｜店舗集客の見える化</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+</script>
+<style>
+:root {
+  --bg:#f5f6fa;--card:#fff;--border:#e8eaf0;
+  --text:#2d3436;--text2:#636e72;--text3:#b2bec3;
+  --primary:#6c5ce7;--primary-light:#a29bfe;--primary-bg:#f0eeff;
+  --green:#00b894;--green-bg:#e8f8f5;
+  --red:#e17055;--red-bg:#fef5f0;
+  --blue:#0984e3;--blue-bg:#edf5fd;
+  --orange:#fdcb6e;--orange-bg:#fef9e7;
+  --pink:#e84393;--pink-bg:#fdf2f8;
+  --shadow:0 2px 12px rgba(0,0,0,0.06);
+  --shadow2:0 4px 20px rgba(0,0,0,0.1);
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+/* ===== ヘッダー ===== */
+.app-header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.2);}
+.app-title{display:flex;align-items:center;gap:10px;}
+.app-title h1{font-size:1.05rem;font-weight:900;letter-spacing:1px;}
+.app-title .badge{font-size:0.55rem;background:var(--primary);padding:3px 10px;border-radius:99px;font-weight:700;}
+.header-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.btn{padding:7px 14px;border-radius:10px;border:none;cursor:pointer;font-family:inherit;font-size:0.68rem;font-weight:700;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+.btn-save{background:var(--green);color:#fff;}.btn-save:hover{background:#00a381;transform:translateY(-1px);}
+.btn-export{background:var(--blue);color:#fff;}.btn-export:hover{background:#0770c4;transform:translateY(-1px);}
+.btn-ocr{background:linear-gradient(135deg,#e84393,#fd79a8);color:#fff;}.btn-ocr:hover{transform:translateY(-1px);}
+.btn-reset{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.25);}.btn-reset:hover{background:rgba(255,255,255,0.2);}
+
+/* ===== タブナビ ===== */
+.tab-nav{background:var(--card);padding:0 24px;display:flex;gap:0;border-bottom:2px solid var(--border);overflow-x:auto;position:sticky;top:56px;z-index:90;}
+.tab-btn{padding:12px 16px;border:none;background:none;cursor:pointer;font-family:inherit;font-size:0.72rem;font-weight:700;color:var(--text3);white-space:nowrap;position:relative;transition:color 0.2s;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--primary);}
+.tab-btn.active::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:3px;background:var(--primary);border-radius:3px 3px 0 0;}
+
+/* ===== メイン ===== */
+.main{padding:20px 24px 80px;max-width:1400px;margin:0 auto;}
+.tab-content{display:none;}.tab-content.active{display:block;}
+
+/* ===== サマリーカード ===== */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:20px;}
+.summary-card{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);border-left:4px solid var(--primary);transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;position:relative;overflow:hidden;}
+.summary-card:hover{transform:translateY(-2px);box-shadow:var(--shadow2);}
+.sc-label{font-size:0.58rem;font-weight:700;color:var(--text3);letter-spacing:1px;margin-bottom:4px;}
+.sc-value{font-size:1.5rem;font-weight:900;color:var(--text);line-height:1;}
+.sc-sub{font-size:0.55rem;color:var(--text2);margin-top:4px;}
+.sc-trend{position:absolute;top:12px;right:14px;font-size:0.6rem;font-weight:700;padding:2px 8px;border-radius:6px;}
+.sc-trend.up{background:var(--green-bg);color:var(--green);}
+.sc-trend.down{background:var(--red-bg);color:var(--red);}
+.sc-green{border-left-color:var(--green);}.sc-green .sc-value{color:var(--green);}
+.sc-red{border-left-color:var(--red);}.sc-red .sc-value{color:var(--red);}
+.sc-blue{border-left-color:var(--blue);}.sc-blue .sc-value{color:var(--blue);}
+.sc-pink{border-left-color:var(--pink);}.sc-pink .sc-value{color:var(--pink);}
+.sc-orange{border-left-color:var(--orange);}
+
+/* ===== グラフエリア ===== */
+.chart-area{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+@media(max-width:900px){.chart-area{grid-template-columns:1fr;}}
+.chart-card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);}
+.chart-card h3{font-size:0.78rem;font-weight:900;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.chart-card canvas{width:100%!important;max-height:260px;}
+
+/* ===== テーブル ===== */
+.table-section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;}
+.table-header{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.table-title{font-size:0.8rem;font-weight:900;display:flex;align-items:center;gap:8px;}
+.table-badge{font-size:0.52rem;padding:3px 8px;border-radius:6px;font-weight:700;}
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:600px;}
+th,td{padding:9px 12px;font-size:0.7rem;border-bottom:1px solid var(--border);text-align:center;white-space:nowrap;}
+th{background:#f8f9fc;font-weight:700;color:var(--text2);font-size:0.6rem;letter-spacing:0.5px;position:sticky;top:0;}
+th:first-child{text-align:left;position:sticky;left:0;z-index:5;background:#f8f9fc;}
+td:first-child{text-align:left;font-weight:600;position:sticky;left:0;background:var(--card);z-index:4;max-width:200px;overflow:hidden;text-overflow:ellipsis;}
+tr:hover td{background:#fafbff;}
+td[contenteditable]{cursor:text;transition:background 0.15s;min-width:65px;}
+td[contenteditable]:hover{background:var(--primary-bg)!important;}
+td[contenteditable]:focus{background:#fff!important;outline:2px solid var(--primary);outline-offset:-2px;border-radius:4px;}
+td.auto-calc{background:#f0faf5;color:var(--green);font-weight:700;}
+
+/* 数値入力済みセルのハイライト */
+td[contenteditable]:not(:empty){font-weight:700;color:var(--text);}
+
+/* チャネル行 */
+.channel-row{cursor:pointer;transition:background 0.15s;}
+.channel-row:hover td{background:var(--primary-bg)!important;}
+.channel-icon{margin-right:6px;}
+
+/* ===== 画像貼付エリア ===== */
+.ocr-section{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden;}
+.ocr-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.ocr-header h3{font-size:0.8rem;font-weight:900;display:flex;align-items:center;gap:8px;}
+.ocr-toggle{font-size:0.65rem;color:var(--primary);cursor:pointer;font-weight:700;border:none;background:none;font-family:inherit;}
+.ocr-body{padding:20px;display:none;}
+.ocr-body.open{display:block;}
+.ocr-drop{
+  border:2.5px dashed var(--border);border-radius:var(--radius);padding:40px 20px;text-align:center;
+  transition:all 0.2s;cursor:pointer;position:relative;min-height:160px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+}
+.ocr-drop:hover,.ocr-drop.drag-over{border-color:var(--primary);background:var(--primary-bg);}
+.ocr-drop-icon{font-size:2.5rem;opacity:0.4;}
+.ocr-drop-text{font-size:0.78rem;font-weight:700;color:var(--text2);}
+.ocr-drop-sub{font-size:0.62rem;color:var(--text3);}
+.ocr-preview{max-width:100%;max-height:300px;border-radius:10px;margin-top:12px;box-shadow:var(--shadow);}
+.ocr-result{margin-top:16px;padding:16px;background:var(--bg);border-radius:10px;font-size:0.72rem;line-height:1.8;white-space:pre-wrap;max-height:300px;overflow-y:auto;display:none;}
+.ocr-result.show{display:block;}
+.ocr-actions{margin-top:12px;display:flex;gap:8px;justify-content:center;display:none;}
+.ocr-actions.show{display:flex;}
+.ocr-loading{display:none;align-items:center;gap:10px;justify-content:center;margin-top:16px;font-size:0.75rem;color:var(--primary);font-weight:600;}
+.ocr-loading.show{display:flex;}
+.spinner{width:20px;height:20px;border:3px solid var(--primary-bg);border-top-color:var(--primary);border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ===== 分析パネル ===== */
+.analysis-panel{background:linear-gradient(135deg,#f8f9ff,#f0f5ff);border:1.5px solid #d0d8f0;border-radius:var(--radius);padding:18px;margin-bottom:20px;}
+.analysis-title{font-size:0.75rem;font-weight:900;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
+.analysis-item{background:var(--card);border-radius:10px;padding:12px 14px;box-shadow:0 1px 6px rgba(0,0,0,0.04);}
+.ai-label{font-size:0.58rem;font-weight:700;color:var(--text3);margin-bottom:2px;}
+.ai-value{font-size:0.82rem;font-weight:700;color:var(--text);}
+.ai-note{font-size:0.58rem;color:var(--text2);margin-top:2px;}
+
+/* ===== トースト ===== */
+.toast{position:fixed;bottom:24px;right:24px;background:#1a1a2e;color:#fff;padding:12px 24px;border-radius:12px;font-size:0.72rem;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,0.25);transform:translateY(100px);opacity:0;transition:all 0.3s;z-index:200;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ===== ガイドバー ===== */
+.guide-bar{background:linear-gradient(135deg,var(--primary-bg),var(--blue-bg));border:1.5px solid var(--primary-light);border-radius:var(--radius);padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;gap:8px;font-size:0.68rem;color:var(--text2);}
+.guide-bar strong{color:var(--primary);font-weight:700;}
+
+/* ===== モバイル ===== */
+@media(max-width:768px){
+  .app-header{padding:12px 14px;}.main{padding:12px 10px 60px;}
+  .summary-grid{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .chart-area{grid-template-columns:1fr;}
+}
+@media print{.app-header,.tab-nav,.guide-bar,.ocr-section,.header-actions{display:none;}.tab-content{display:block!important;}.main{padding:0;}body{background:#fff;}}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-title">
+    <h1>📊 集客データ分析ツール</h1>
+    <span class="badge">v2.0 グラフ＋OCR対応</span>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ocr" onclick="toggleOCR()">📷 画像・PDFから入力</button>
+    <button class="btn btn-save" onclick="saveData()">💾 保存</button>
+    <button class="btn btn-export" onclick="exportCSV()">📥 CSV</button>
+    <button class="btn btn-reset" onclick="resetData()">🔄 リセット</button>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="summary">📋 サマリー</button>
+  <button class="tab-btn" data-tab="meo">📍 MEO</button>
+  <button class="tab-btn" data-tab="seo">🔍 SEO</button>
+  <button class="tab-btn" data-tab="hpb-seitai">🦴 HPB整体</button>
+  <button class="tab-btn" data-tab="hpb-biyo">✨ HPB美容</button>
+  <button class="tab-btn" data-tab="meta">📱 メタ広告</button>
+  <button class="tab-btn" data-tab="epark">🏥 Eパーク</button>
+  <button class="tab-btn" data-tab="shokai">🤝 紹介</button>
+</nav>
+
+<main class="main">
+
+<!-- ===== OCRエリア ===== -->
+<div class="ocr-section" id="ocr-section">
+  <div class="ocr-header">
+    <h3>📷 画像・PDFから数値を自動読取</h3>
+    <button class="ocr-toggle" onclick="toggleOCR()">▼ 開く/閉じる</button>
+  </div>
+  <div class="ocr-body" id="ocr-body">
+    <div class="ocr-drop" id="ocr-drop" onclick="document.getElementById('ocr-file-img').click()">
+      <div class="ocr-drop-icon">📋</div>
+      <div class="ocr-drop-text">画像をここにドラッグ＆ドロップ / Ctrl+V で貼り付け / クリックして選択</div>
+      <div class="ocr-drop-sub">スクリーンショット・写真をそのまま貼り付けできます</div>
+      <input type="file" id="ocr-file-img" accept="image/*" style="display:none" onchange="handleFile(this.files[0])">
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:12px;">
+      <div style="flex:1;height:1px;background:var(--border);"></div>
+      <span style="font-size:0.65rem;color:var(--text3);font-weight:700;">または</span>
+      <div style="flex:1;height:1px;background:var(--border);"></div>
+    </div>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="btn" style="background:linear-gradient(135deg,#e17055,#d63031);color:#fff;font-size:0.75rem;padding:12px 28px;" onclick="document.getElementById('ocr-file-pdf').click()">
+        📄 PDFファイルを選択して読み込む
+      </button>
+      <input type="file" id="ocr-file-pdf" accept=".pdf,application/pdf" style="display:none" onchange="handleFile(this.files[0])">
+      <div style="font-size:0.6rem;color:var(--text3);margin-top:6px;">Hot Pepper Beauty・Googleビジネス等のPDF資料に対応</div>
+    </div>
+    <img id="ocr-preview" class="ocr-preview" style="display:none">
+    <div id="ocr-pdf-preview" style="display:none;margin-top:12px;"></div>
+    <div id="ocr-page-status" style="display:none;text-align:center;font-size:0.72rem;color:var(--primary);font-weight:700;margin-top:10px;padding:8px;background:var(--primary-bg);border-radius:8px;"></div>
+    <div class="ocr-loading" id="ocr-loading"><div class="spinner"></div><span id="ocr-loading-text">読み取り中... 少々お待ちください</span></div>
+    <div class="ocr-result" id="ocr-result"></div>
+    <div class="ocr-actions" id="ocr-actions">
+      <button class="btn btn-save" onclick="applyOCRData()">🔄 再解析して反映</button>
+      <button class="btn btn-reset" style="background:var(--bg);color:var(--text2);border:1px solid var(--border);" onclick="clearOCR()">クリア</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ガイド ===== -->
+<div class="guide-bar">
+  💡 <strong>📷画像・PDFを貼付（Ctrl+V）</strong>するだけで数値を自動反映 / <strong>セルをクリック</strong>して直接入力も可 / <strong>Cmd+S</strong>で保存
+</div>
+
+<!-- ===== サマリータブ ===== -->
+<div class="tab-content active" id="tab-summary">
+  <div class="summary-grid" id="summary-cards">
+    <div class="summary-card" onclick="showChart('new')"><div class="sc-label">総新規数</div><div class="sc-value" id="total-new">—</div><div class="sc-sub">全チャネル合計</div></div>
+    <div class="summary-card sc-green" onclick="showChart('sales')"><div class="sc-label">総売上</div><div class="sc-value" id="total-sales">—</div><div class="sc-sub">全チャネル合計</div></div>
+    <div class="summary-card sc-blue" onclick="showChart('unit')"><div class="sc-label">平均客単価</div><div class="sc-value" id="avg-unit">—</div><div class="sc-sub">売上÷新規数</div></div>
+    <div class="summary-card sc-red" onclick="showChart('cost')"><div class="sc-label">総消費金額</div><div class="sc-value" id="total-cost">—</div><div class="sc-sub">広告費合計</div></div>
+    <div class="summary-card sc-pink" onclick="showChart('cpa')"><div class="sc-label">平均CPA</div><div class="sc-value" id="avg-cpa">—</div><div class="sc-sub">消費÷新規数</div></div>
+    <div class="summary-card sc-orange" onclick="showChart('repeat')"><div class="sc-label">平均リピート率</div><div class="sc-value" id="avg-repeat">—</div><div class="sc-sub">全チャネル平均</div></div>
+  </div>
+
+  <!-- グラフエリア -->
+  <div class="chart-area">
+    <div class="chart-card"><h3>📊 媒体別 新規数</h3><canvas id="chart-channel-new"></canvas></div>
+    <div class="chart-card"><h3>💰 媒体別 売上</h3><canvas id="chart-channel-sales"></canvas></div>
+    <div class="chart-card"><h3>📈 媒体別 CPA比較</h3><canvas id="chart-channel-cpa"></canvas></div>
+    <div class="chart-card"><h3>🔄 媒体別 リピート率</h3><canvas id="chart-channel-repeat"></canvas></div>
+  </div>
+
+  <!-- 分析パネル -->
+  <div class="analysis-panel" id="analysis-panel">
+    <div class="analysis-title">🤖 自動分析サマリー</div>
+    <div class="analysis-grid" id="analysis-grid">
+      <div class="analysis-item"><div class="ai-label">最も効率の良い媒体</div><div class="ai-value" id="ai-best-cpa">データ入力後に表示</div><div class="ai-note">CPA（獲得単価）が最も低い媒体</div></div>
+      <div class="analysis-item"><div class="ai-label">最も新規が多い媒体</div><div class="ai-value" id="ai-best-new">データ入力後に表示</div><div class="ai-note">新規獲得数が最も多い媒体</div></div>
+      <div class="analysis-item"><div class="ai-label">最もリピート率が高い媒体</div><div class="ai-value" id="ai-best-repeat">データ入力後に表示</div><div class="ai-note">再来院率が最も高い媒体</div></div>
+      <div class="analysis-item"><div class="ai-label">改善ポイント</div><div class="ai-value" id="ai-improve">データ入力後に表示</div><div class="ai-note">CPAが高い or リピート率が低い媒体</div></div>
+    </div>
+  </div>
+
+  <!-- サマリーテーブル -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">📋 媒体別サマリー <span class="table-badge" style="background:var(--primary-bg);color:var(--primary);">クリックで詳細へ</span></div>
+    </div>
+    <div class="table-wrap">
+      <table id="summary-table">
+        <thead><tr><th>媒体</th><th>消費金額</th><th>新規数</th><th>売り上げ</th><th>客単価</th><th>CPA</th><th>リピート率</th></tr></thead>
+        <tbody>
+          <tr class="channel-row" onclick="switchTab('meo')"><td><span class="channel-icon">📍</span>MEO</td><td contenteditable="true" data-key="sum-meo-cost"></td><td contenteditable="true" data-key="sum-meo-new"></td><td contenteditable="true" data-key="sum-meo-sales"></td><td class="auto-calc" data-calc="unit" data-src="sum-meo">—</td><td class="auto-calc" data-calc="cpa" data-src="sum-meo">—</td><td contenteditable="true" data-key="sum-meo-repeat"></td></tr>
+          <tr class="channel-row" onclick="switchTab('seo')"><td><span class="channel-icon">🔍</span>SEO</td><td contenteditable="true" data-key="sum-seo-cost"></td><td contenteditable="true" data-key="sum-seo-new"></td><td contenteditable="true" data-key="sum-seo-sales"></td><td class="auto-calc" data-calc="unit" data-src="sum-seo">—</td><td class="auto-calc" data-calc="cpa" data-src="sum-seo">—</td><td contenteditable="true" data-key="sum-seo-repeat"></td></tr>
+          <tr class="channel-row" onclick="switchTab('hpb-seitai')"><td><span class="channel-icon">🦴</span>HPB（整体）</td><td contenteditable="true" data-key="sum-hpbs-cost"></td><td contenteditable="true" data-key="sum-hpbs-new"></td><td contenteditable="true" data-key="sum-hpbs-sales"></td><td class="auto-calc" data-calc="unit" data-src="sum-hpbs">—</td><td class="auto-calc" data-calc="cpa" data-src="sum-hpbs">—</td><td contenteditable="true" data-key="sum-hpbs-repeat"></td></tr>
+          <tr class="channel-row" onclick="switchTab('hpb-biyo')"><td><span class="channel-icon">✨</span>HPB（美容）</td><td contenteditable="true" data-key="sum-hpbb-cost"></td><td contenteditable="true" data-key="sum-hpbb-new"></td><td contenteditable="true" data-key="sum-hpbb-sales"></td><td class="auto-calc" data-calc="unit" data-src="sum-hpbb">—</td><td class="auto-calc" data-calc="cpa" data-src="sum-hpbb">—</td><td contenteditable="true" data-key="sum-hpbb-repeat"></td></tr>
+          <tr class="channel-row" onclick="switchTab('meta')"><td><span class="channel-icon">📱</span>メタ</td><td contenteditable="true" data-key="sum-meta-cost"></td><td contenteditable="true" data-key="sum-meta-new"></td><td contenteditable="true" data-key="sum-meta-sales"></td><td class="auto-calc" data-calc="unit" data-src="sum-meta">—</td><td class="auto-calc" data-calc="cpa" data-src="sum-meta">—</td><td contenteditable="true" data-key="sum-meta-repeat"></td></tr>
+          <tr class="channel-row" onclick="switchTab('epark')"><td><span class="channel-icon">🏥</span>Eパーク</td><td contenteditable="true" data-key="sum-epark-cost"></td><td contenteditable="true" data-key="sum-epark-new"></td><td contenteditable="true" data-key="sum-epark-sales"></td><td class="auto-calc" data-calc="unit" data-src="sum-epark">—</td><td class="auto-calc" data-calc="cpa" data-src="sum-epark">—</td><td contenteditable="true" data-key="sum-epark-repeat"></td></tr>
+          <tr class="channel-row" onclick="switchTab('shokai')"><td><span class="channel-icon">🤝</span>紹介</td><td contenteditable="true" data-key="sum-shokai-cost"></td><td contenteditable="true" data-key="sum-shokai-new"></td><td contenteditable="true" data-key="sum-shokai-sales"></td><td class="auto-calc" data-calc="unit" data-src="sum-shokai">—</td><td class="auto-calc" data-calc="cpa" data-src="sum-shokai">—</td><td contenteditable="true" data-key="sum-shokai-repeat"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 各チャネルタブ（テンプレートで生成） ===== -->
+<div class="tab-content" id="tab-meo"></div>
+<!-- ===== SEO + Google広告 分析タブ ===== -->
+<div class="tab-content" id="tab-seo">
+
+  <!-- Google広告 サマリーカード -->
+  <div class="guide-bar">
+    <strong>🔍 SEO & Google広告</strong> オーガニック検索 + Google Ads のパフォーマンスを一元管理
+  </div>
+
+  <div class="summary-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));">
+    <div class="summary-card sc-blue">
+      <div class="sc-label">広告 表示回数</div>
+      <div class="sc-value" id="gads-imp-val">—</div>
+      <div class="sc-sub">検索+ディスプレイ</div>
+    </div>
+    <div class="summary-card sc-green">
+      <div class="sc-label">広告 クリック数</div>
+      <div class="sc-value" id="gads-click-val">—</div>
+      <div class="sc-sub">CTR: <span id="gads-ctr-val">—</span></div>
+    </div>
+    <div class="summary-card sc-pink">
+      <div class="sc-label">コンバージョン数</div>
+      <div class="sc-value" id="gads-cv-val">—</div>
+      <div class="sc-sub">CVR: <span id="gads-cvr-val">—</span></div>
+    </div>
+    <div class="summary-card sc-red">
+      <div class="sc-label">広告費</div>
+      <div class="sc-value" id="gads-cost-val">—</div>
+      <div class="sc-sub">CPC: <span id="gads-cpc-val">—</span></div>
+    </div>
+    <div class="summary-card sc-orange">
+      <div class="sc-label">CPA（広告）</div>
+      <div class="sc-value" id="gads-cpa-val">—</div>
+      <div class="sc-sub">広告費÷CV</div>
+    </div>
+    <div class="summary-card" style="border-left-color:#6c5ce7;">
+      <div class="sc-label">最適化スコア</div>
+      <div class="sc-value" id="gads-optscore-val" style="color:#6c5ce7;">—</div>
+      <div class="sc-sub">Google推奨</div>
+    </div>
+  </div>
+
+  <!-- グラフ -->
+  <div class="chart-area">
+    <div class="chart-card"><h3>🔍 SEO オーガニック月別推移</h3><canvas id="chart-seo-organic"></canvas></div>
+    <div class="chart-card"><h3>💰 Google広告 月別推移</h3><canvas id="chart-gads-monthly"></canvas></div>
+    <div class="chart-card"><h3>📊 デバイス別 構成比</h3><canvas id="chart-gads-device"></canvas></div>
+    <div class="chart-card"><h3>🎯 CVファネル</h3><canvas id="chart-gads-funnel"></canvas></div>
+  </div>
+
+  <!-- 自動分析パネル -->
+  <div class="analysis-panel">
+    <div class="analysis-title">🤖 SEO & Google広告 自動分析</div>
+    <div class="analysis-grid">
+      <div class="analysis-item"><div class="ai-label">広告効率</div><div class="ai-value" id="seo-ai-efficiency">データ入力後に表示</div></div>
+      <div class="analysis-item"><div class="ai-label">ベストキーワード</div><div class="ai-value" id="seo-ai-keyword">データ入力後に表示</div></div>
+      <div class="analysis-item"><div class="ai-label">デバイス傾向</div><div class="ai-value" id="seo-ai-device">データ入力後に表示</div></div>
+      <div class="analysis-item"><div class="ai-label">改善ポイント</div><div class="ai-value" id="seo-ai-improve">データ入力後に表示</div></div>
+    </div>
+  </div>
+
+  <!-- SEOオーガニック月別テーブル -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">🔍 SEO オーガニック検索 <span class="table-badge" style="background:var(--blue-bg);color:var(--blue);">月別推移</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指標</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr></thead>
+        <tbody>
+          <tr><td>表示回数</td><td contenteditable="true" data-key="seo-imp-3"></td><td contenteditable="true" data-key="seo-imp-4"></td><td contenteditable="true" data-key="seo-imp-5"></td><td contenteditable="true" data-key="seo-imp-6"></td><td contenteditable="true" data-key="seo-imp-7"></td><td contenteditable="true" data-key="seo-imp-8"></td><td contenteditable="true" data-key="seo-imp-9"></td><td contenteditable="true" data-key="seo-imp-10"></td><td contenteditable="true" data-key="seo-imp-11"></td><td contenteditable="true" data-key="seo-imp-12"></td></tr>
+          <tr><td>クリック数</td><td contenteditable="true" data-key="seo-click-3"></td><td contenteditable="true" data-key="seo-click-4"></td><td contenteditable="true" data-key="seo-click-5"></td><td contenteditable="true" data-key="seo-click-6"></td><td contenteditable="true" data-key="seo-click-7"></td><td contenteditable="true" data-key="seo-click-8"></td><td contenteditable="true" data-key="seo-click-9"></td><td contenteditable="true" data-key="seo-click-10"></td><td contenteditable="true" data-key="seo-click-11"></td><td contenteditable="true" data-key="seo-click-12"></td></tr>
+          <tr><td>CTR</td><td contenteditable="true" data-key="seo-ctr-3"></td><td contenteditable="true" data-key="seo-ctr-4"></td><td contenteditable="true" data-key="seo-ctr-5"></td><td contenteditable="true" data-key="seo-ctr-6"></td><td contenteditable="true" data-key="seo-ctr-7"></td><td contenteditable="true" data-key="seo-ctr-8"></td><td contenteditable="true" data-key="seo-ctr-9"></td><td contenteditable="true" data-key="seo-ctr-10"></td><td contenteditable="true" data-key="seo-ctr-11"></td><td contenteditable="true" data-key="seo-ctr-12"></td></tr>
+          <tr><td>平均順位</td><td contenteditable="true" data-key="seo-rank-3"></td><td contenteditable="true" data-key="seo-rank-4"></td><td contenteditable="true" data-key="seo-rank-5"></td><td contenteditable="true" data-key="seo-rank-6"></td><td contenteditable="true" data-key="seo-rank-7"></td><td contenteditable="true" data-key="seo-rank-8"></td><td contenteditable="true" data-key="seo-rank-9"></td><td contenteditable="true" data-key="seo-rank-10"></td><td contenteditable="true" data-key="seo-rank-11"></td><td contenteditable="true" data-key="seo-rank-12"></td></tr>
+          <tr><td>流入数</td><td contenteditable="true" data-key="seo-traffic-3"></td><td contenteditable="true" data-key="seo-traffic-4"></td><td contenteditable="true" data-key="seo-traffic-5"></td><td contenteditable="true" data-key="seo-traffic-6"></td><td contenteditable="true" data-key="seo-traffic-7"></td><td contenteditable="true" data-key="seo-traffic-8"></td><td contenteditable="true" data-key="seo-traffic-9"></td><td contenteditable="true" data-key="seo-traffic-10"></td><td contenteditable="true" data-key="seo-traffic-11"></td><td contenteditable="true" data-key="seo-traffic-12"></td></tr>
+          <tr><td>LINE追加数</td><td contenteditable="true" data-key="seo-line-3"></td><td contenteditable="true" data-key="seo-line-4"></td><td contenteditable="true" data-key="seo-line-5"></td><td contenteditable="true" data-key="seo-line-6"></td><td contenteditable="true" data-key="seo-line-7"></td><td contenteditable="true" data-key="seo-line-8"></td><td contenteditable="true" data-key="seo-line-9"></td><td contenteditable="true" data-key="seo-line-10"></td><td contenteditable="true" data-key="seo-line-11"></td><td contenteditable="true" data-key="seo-line-12"></td></tr>
+          <tr><td>予約数</td><td contenteditable="true" data-key="seo-rsv-3"></td><td contenteditable="true" data-key="seo-rsv-4"></td><td contenteditable="true" data-key="seo-rsv-5"></td><td contenteditable="true" data-key="seo-rsv-6"></td><td contenteditable="true" data-key="seo-rsv-7"></td><td contenteditable="true" data-key="seo-rsv-8"></td><td contenteditable="true" data-key="seo-rsv-9"></td><td contenteditable="true" data-key="seo-rsv-10"></td><td contenteditable="true" data-key="seo-rsv-11"></td><td contenteditable="true" data-key="seo-rsv-12"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Google広告 月別テーブル -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">💰 Google広告 月別パフォーマンス <span class="table-badge" style="background:var(--red-bg);color:var(--red);">Google Ads</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指標</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr></thead>
+        <tbody>
+          <tr><td>表示回数</td><td contenteditable="true" data-key="gads-imp-3"></td><td contenteditable="true" data-key="gads-imp-4"></td><td contenteditable="true" data-key="gads-imp-5"></td><td contenteditable="true" data-key="gads-imp-6"></td><td contenteditable="true" data-key="gads-imp-7"></td><td contenteditable="true" data-key="gads-imp-8"></td><td contenteditable="true" data-key="gads-imp-9"></td><td contenteditable="true" data-key="gads-imp-10"></td><td contenteditable="true" data-key="gads-imp-11"></td><td contenteditable="true" data-key="gads-imp-12"></td></tr>
+          <tr><td>クリック数</td><td contenteditable="true" data-key="gads-click-3"></td><td contenteditable="true" data-key="gads-click-4"></td><td contenteditable="true" data-key="gads-click-5"></td><td contenteditable="true" data-key="gads-click-6"></td><td contenteditable="true" data-key="gads-click-7"></td><td contenteditable="true" data-key="gads-click-8"></td><td contenteditable="true" data-key="gads-click-9"></td><td contenteditable="true" data-key="gads-click-10"></td><td contenteditable="true" data-key="gads-click-11"></td><td contenteditable="true" data-key="gads-click-12"></td></tr>
+          <tr><td>CTR（%）</td><td class="auto-calc" id="gads-ctr-m-3">—</td><td class="auto-calc" id="gads-ctr-m-4">—</td><td class="auto-calc" id="gads-ctr-m-5">—</td><td class="auto-calc" id="gads-ctr-m-6">—</td><td class="auto-calc" id="gads-ctr-m-7">—</td><td class="auto-calc" id="gads-ctr-m-8">—</td><td class="auto-calc" id="gads-ctr-m-9">—</td><td class="auto-calc" id="gads-ctr-m-10">—</td><td class="auto-calc" id="gads-ctr-m-11">—</td><td class="auto-calc" id="gads-ctr-m-12">—</td></tr>
+          <tr><td>コンバージョン数</td><td contenteditable="true" data-key="gads-cv-3"></td><td contenteditable="true" data-key="gads-cv-4"></td><td contenteditable="true" data-key="gads-cv-5"></td><td contenteditable="true" data-key="gads-cv-6"></td><td contenteditable="true" data-key="gads-cv-7"></td><td contenteditable="true" data-key="gads-cv-8"></td><td contenteditable="true" data-key="gads-cv-9"></td><td contenteditable="true" data-key="gads-cv-10"></td><td contenteditable="true" data-key="gads-cv-11"></td><td contenteditable="true" data-key="gads-cv-12"></td></tr>
+          <tr><td>CVR（%）</td><td class="auto-calc" id="gads-cvr-m-3">—</td><td class="auto-calc" id="gads-cvr-m-4">—</td><td class="auto-calc" id="gads-cvr-m-5">—</td><td class="auto-calc" id="gads-cvr-m-6">—</td><td class="auto-calc" id="gads-cvr-m-7">—</td><td class="auto-calc" id="gads-cvr-m-8">—</td><td class="auto-calc" id="gads-cvr-m-9">—</td><td class="auto-calc" id="gads-cvr-m-10">—</td><td class="auto-calc" id="gads-cvr-m-11">—</td><td class="auto-calc" id="gads-cvr-m-12">—</td></tr>
+          <tr><td>広告費（円）</td><td contenteditable="true" data-key="gads-cost-3"></td><td contenteditable="true" data-key="gads-cost-4"></td><td contenteditable="true" data-key="gads-cost-5"></td><td contenteditable="true" data-key="gads-cost-6"></td><td contenteditable="true" data-key="gads-cost-7"></td><td contenteditable="true" data-key="gads-cost-8"></td><td contenteditable="true" data-key="gads-cost-9"></td><td contenteditable="true" data-key="gads-cost-10"></td><td contenteditable="true" data-key="gads-cost-11"></td><td contenteditable="true" data-key="gads-cost-12"></td></tr>
+          <tr><td>CPC（円）</td><td class="auto-calc" id="gads-cpc-m-3">—</td><td class="auto-calc" id="gads-cpc-m-4">—</td><td class="auto-calc" id="gads-cpc-m-5">—</td><td class="auto-calc" id="gads-cpc-m-6">—</td><td class="auto-calc" id="gads-cpc-m-7">—</td><td class="auto-calc" id="gads-cpc-m-8">—</td><td class="auto-calc" id="gads-cpc-m-9">—</td><td class="auto-calc" id="gads-cpc-m-10">—</td><td class="auto-calc" id="gads-cpc-m-11">—</td><td class="auto-calc" id="gads-cpc-m-12">—</td></tr>
+          <tr><td>CPA（円）</td><td class="auto-calc" id="gads-cpa-m-3">—</td><td class="auto-calc" id="gads-cpa-m-4">—</td><td class="auto-calc" id="gads-cpa-m-5">—</td><td class="auto-calc" id="gads-cpa-m-6">—</td><td class="auto-calc" id="gads-cpa-m-7">—</td><td class="auto-calc" id="gads-cpa-m-8">—</td><td class="auto-calc" id="gads-cpa-m-9">—</td><td class="auto-calc" id="gads-cpa-m-10">—</td><td class="auto-calc" id="gads-cpa-m-11">—</td><td class="auto-calc" id="gads-cpa-m-12">—</td></tr>
+          <tr><td>最適化スコア（%）</td><td contenteditable="true" data-key="gads-opt-3"></td><td contenteditable="true" data-key="gads-opt-4"></td><td contenteditable="true" data-key="gads-opt-5"></td><td contenteditable="true" data-key="gads-opt-6"></td><td contenteditable="true" data-key="gads-opt-7"></td><td contenteditable="true" data-key="gads-opt-8"></td><td contenteditable="true" data-key="gads-opt-9"></td><td contenteditable="true" data-key="gads-opt-10"></td><td contenteditable="true" data-key="gads-opt-11"></td><td contenteditable="true" data-key="gads-opt-12"></td></tr>
+          <tr><td>月間予算（円）</td><td contenteditable="true" data-key="gads-budget-3"></td><td contenteditable="true" data-key="gads-budget-4"></td><td contenteditable="true" data-key="gads-budget-5"></td><td contenteditable="true" data-key="gads-budget-6"></td><td contenteditable="true" data-key="gads-budget-7"></td><td contenteditable="true" data-key="gads-budget-8"></td><td contenteditable="true" data-key="gads-budget-9"></td><td contenteditable="true" data-key="gads-budget-10"></td><td contenteditable="true" data-key="gads-budget-11"></td><td contenteditable="true" data-key="gads-budget-12"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- キャンペーン別パフォーマンス -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">🎯 キャンペーン別パフォーマンス <span class="table-badge" style="background:var(--green-bg);color:var(--green);">キャンペーン管理</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="min-width:220px">キャンペーン名</th><th>費用（円）</th><th>表示回数</th><th>クリック数</th><th>CTR</th><th>CV数</th><th>CPA</th><th>状態</th></tr></thead>
+        <tbody id="gads-campaign-body"></tbody>
+        <tfoot>
+          <tr style="font-weight:900;background:#f0faf5;">
+            <td>合計</td>
+            <td class="auto-calc" id="gads-camp-total-cost">—</td>
+            <td class="auto-calc" id="gads-camp-total-imp">—</td>
+            <td class="auto-calc" id="gads-camp-total-click">—</td>
+            <td class="auto-calc" id="gads-camp-total-ctr">—</td>
+            <td class="auto-calc" id="gads-camp-total-cv">—</td>
+            <td class="auto-calc" id="gads-camp-total-cpa">—</td>
+            <td>—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- キーワード別パフォーマンス -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">🔑 キーワード別パフォーマンス <span class="table-badge" style="background:var(--primary-bg);color:var(--primary);">検索語句分析</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="min-width:220px">キーワード</th><th>費用（円）</th><th>表示回数</th><th>クリック数</th><th>CTR</th><th>CV数</th><th>CPA</th></tr></thead>
+        <tbody id="gads-keyword-body"></tbody>
+        <tfoot>
+          <tr style="font-weight:900;background:#f0faf5;">
+            <td>合計</td>
+            <td class="auto-calc" id="gads-kw-total-cost">—</td>
+            <td class="auto-calc" id="gads-kw-total-imp">—</td>
+            <td class="auto-calc" id="gads-kw-total-click">—</td>
+            <td class="auto-calc" id="gads-kw-total-ctr">—</td>
+            <td class="auto-calc" id="gads-kw-total-cv">—</td>
+            <td class="auto-calc" id="gads-kw-total-cpa">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- デバイス別パフォーマンス -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">📱 デバイス別パフォーマンス <span class="table-badge" style="background:var(--orange-bg);color:#e17055;">デバイス分析</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>デバイス</th><th>費用（円）</th><th>表示回数</th><th>クリック数</th><th>CTR</th><th>CV数</th><th>CVR</th><th>CPC</th></tr></thead>
+        <tbody>
+          <tr><td>📱 モバイル</td><td contenteditable="true" data-key="gads-dev-mobile-cost"></td><td contenteditable="true" data-key="gads-dev-mobile-imp"></td><td contenteditable="true" data-key="gads-dev-mobile-click"></td><td class="auto-calc" id="gads-dev-mobile-ctr">—</td><td contenteditable="true" data-key="gads-dev-mobile-cv"></td><td class="auto-calc" id="gads-dev-mobile-cvr">—</td><td class="auto-calc" id="gads-dev-mobile-cpc">—</td></tr>
+          <tr><td>💻 パソコン</td><td contenteditable="true" data-key="gads-dev-pc-cost"></td><td contenteditable="true" data-key="gads-dev-pc-imp"></td><td contenteditable="true" data-key="gads-dev-pc-click"></td><td class="auto-calc" id="gads-dev-pc-ctr">—</td><td contenteditable="true" data-key="gads-dev-pc-cv"></td><td class="auto-calc" id="gads-dev-pc-cvr">—</td><td class="auto-calc" id="gads-dev-pc-cpc">—</td></tr>
+          <tr><td>📋 タブレット</td><td contenteditable="true" data-key="gads-dev-tablet-cost"></td><td contenteditable="true" data-key="gads-dev-tablet-imp"></td><td contenteditable="true" data-key="gads-dev-tablet-click"></td><td class="auto-calc" id="gads-dev-tablet-ctr">—</td><td contenteditable="true" data-key="gads-dev-tablet-cv"></td><td class="auto-calc" id="gads-dev-tablet-cvr">—</td><td class="auto-calc" id="gads-dev-tablet-cpc">—</td></tr>
+        </tbody>
+        <tfoot>
+          <tr style="font-weight:900;background:#f0faf5;">
+            <td>合計</td>
+            <td class="auto-calc" id="gads-dev-total-cost">—</td>
+            <td class="auto-calc" id="gads-dev-total-imp">—</td>
+            <td class="auto-calc" id="gads-dev-total-click">—</td>
+            <td class="auto-calc" id="gads-dev-total-ctr">—</td>
+            <td class="auto-calc" id="gads-dev-total-cv">—</td>
+            <td class="auto-calc" id="gads-dev-total-cvr">—</td>
+            <td class="auto-calc" id="gads-dev-total-cpc">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- ユーザー属性 -->
+  <div class="chart-area">
+    <div class="chart-card">
+      <h3>👤 性別構成比</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>性別</th><th>クリック数</th><th>表示回数</th><th>CV数</th><th>構成比</th></tr></thead>
+          <tbody>
+            <tr><td>男性</td><td contenteditable="true" data-key="gads-gender-m-click"></td><td contenteditable="true" data-key="gads-gender-m-imp"></td><td contenteditable="true" data-key="gads-gender-m-cv"></td><td class="auto-calc" id="gads-gender-m-ratio">—</td></tr>
+            <tr><td>女性</td><td contenteditable="true" data-key="gads-gender-f-click"></td><td contenteditable="true" data-key="gads-gender-f-imp"></td><td contenteditable="true" data-key="gads-gender-f-cv"></td><td class="auto-calc" id="gads-gender-f-ratio">—</td></tr>
+            <tr><td>不明</td><td contenteditable="true" data-key="gads-gender-u-click"></td><td contenteditable="true" data-key="gads-gender-u-imp"></td><td contenteditable="true" data-key="gads-gender-u-cv"></td><td class="auto-calc" id="gads-gender-u-ratio">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>🎂 年齢層構成比</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>年齢層</th><th>クリック数</th><th>表示回数</th><th>CV数</th><th>構成比</th></tr></thead>
+          <tbody>
+            <tr><td>18-24</td><td contenteditable="true" data-key="gads-age-1824-click"></td><td contenteditable="true" data-key="gads-age-1824-imp"></td><td contenteditable="true" data-key="gads-age-1824-cv"></td><td class="auto-calc" id="gads-age-1824-ratio">—</td></tr>
+            <tr><td>25-34</td><td contenteditable="true" data-key="gads-age-2534-click"></td><td contenteditable="true" data-key="gads-age-2534-imp"></td><td contenteditable="true" data-key="gads-age-2534-cv"></td><td class="auto-calc" id="gads-age-2534-ratio">—</td></tr>
+            <tr><td>35-44</td><td contenteditable="true" data-key="gads-age-3544-click"></td><td contenteditable="true" data-key="gads-age-3544-imp"></td><td contenteditable="true" data-key="gads-age-3544-cv"></td><td class="auto-calc" id="gads-age-3544-ratio">—</td></tr>
+            <tr><td>45-54</td><td contenteditable="true" data-key="gads-age-4554-click"></td><td contenteditable="true" data-key="gads-age-4554-imp"></td><td contenteditable="true" data-key="gads-age-4554-cv"></td><td class="auto-calc" id="gads-age-4554-ratio">—</td></tr>
+            <tr><td>55-64</td><td contenteditable="true" data-key="gads-age-5564-click"></td><td contenteditable="true" data-key="gads-age-5564-imp"></td><td contenteditable="true" data-key="gads-age-5564-cv"></td><td class="auto-calc" id="gads-age-5564-ratio">—</td></tr>
+            <tr><td>65+</td><td contenteditable="true" data-key="gads-age-65p-click"></td><td contenteditable="true" data-key="gads-age-65p-imp"></td><td contenteditable="true" data-key="gads-age-65p-cv"></td><td class="auto-calc" id="gads-age-65p-ratio">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- コンバージョンファネル -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">📈 コンバージョンファネル <span class="table-badge" style="background:var(--pink-bg);color:var(--pink);">CV分析</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ステージ</th><th>数値</th><th>転換率</th></tr></thead>
+        <tbody>
+          <tr><td>広告インタラクション（クリック）</td><td contenteditable="true" data-key="gads-funnel-interaction"></td><td class="auto-calc">100%</td></tr>
+          <tr><td>有効な見込み客</td><td contenteditable="true" data-key="gads-funnel-prospect"></td><td class="auto-calc" id="gads-funnel-prospect-rate">—</td></tr>
+          <tr><td>コンバージョン</td><td contenteditable="true" data-key="gads-funnel-cv"></td><td class="auto-calc" id="gads-funnel-cv-rate">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+<div class="tab-content" id="tab-hpb-seitai"></div>
+<div class="tab-content" id="tab-hpb-biyo">
+<!-- 動的生成コンテンツがここに挿入される -->
+<!-- 以下: salonboard分析セクション -->
+<div id="hpbb-salon-section">
+
+  <div style="margin:24px 0 16px;padding:12px 18px;background:linear-gradient(135deg,#fdf2f8,#f0eeff);border:1.5px solid #e84393;border-radius:var(--radius);font-size:0.78rem;font-weight:900;color:#e84393;display:flex;align-items:center;gap:8px;">
+    💅 サロンボード分析（salonboard.com）
+  </div>
+
+  <!-- サマリーカード（自店 vs 周辺A平均） -->
+  <div class="summary-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));">
+    <div class="summary-card sc-pink">
+      <div class="sc-label">サロン情報PV数</div>
+      <div class="sc-value" id="hpbs-pv-value">—</div>
+      <div class="sc-sub">周辺A平均: <span id="hpbs-pv-avg">—</span></div>
+    </div>
+    <div class="summary-card sc-green">
+      <div class="sc-label">CVR（予約率）</div>
+      <div class="sc-value" id="hpbs-cvr-value">—</div>
+      <div class="sc-sub">周辺A平均: <span id="hpbs-cvr-avg">—</span></div>
+    </div>
+    <div class="summary-card sc-blue">
+      <div class="sc-label">ACR（来店率）</div>
+      <div class="sc-value" id="hpbs-acr-value">—</div>
+      <div class="sc-sub">周辺A平均: <span id="hpbs-acr-avg">—</span></div>
+    </div>
+    <div class="summary-card" style="border-left-color:#fdcb6e;">
+      <div class="sc-label">予約数</div>
+      <div class="sc-value" id="hpbs-rsv-value" style="color:#e17055;">—</div>
+      <div class="sc-sub">周辺A平均: <span id="hpbs-rsv-avg">—</span></div>
+    </div>
+    <div class="summary-card sc-green">
+      <div class="sc-label">予約売上高</div>
+      <div class="sc-value" id="hpbs-revenue-value">—</div>
+      <div class="sc-sub">周辺A平均: <span id="hpbs-revenue-avg">—</span></div>
+    </div>
+  </div>
+
+  <!-- グラフ -->
+  <div class="chart-area">
+    <div class="chart-card"><h3>💅 自店 vs 周辺A平均</h3><canvas id="chart-hpbs-compare"></canvas></div>
+    <div class="chart-card"><h3>📊 PV内訳</h3><canvas id="chart-hpbs-pv-breakdown"></canvas></div>
+  </div>
+
+  <!-- サマリ入力テーブル -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">📋 サロンボード分析サマリ <span class="table-badge" style="background:var(--pink-bg);color:var(--pink);">自店 vs 周辺A平均</span></div>
+    </div>
+    <div class="table-wrap">
+      <table id="hpbs-summary-table">
+        <thead><tr><th>指標</th><th>自店</th><th>周辺A平均</th><th>差分</th></tr></thead>
+        <tbody>
+          <tr><td>サロン情報PV数</td><td contenteditable="true" data-key="hpbs-sum-pv"></td><td contenteditable="true" data-key="hpbs-avg-pv"></td><td class="auto-calc" id="hpbs-diff-pv">—</td></tr>
+          <tr><td>CVR（予約率）</td><td contenteditable="true" data-key="hpbs-sum-cvr"></td><td contenteditable="true" data-key="hpbs-avg-cvr"></td><td class="auto-calc" id="hpbs-diff-cvr">—</td></tr>
+          <tr><td>ACR（来店率）</td><td contenteditable="true" data-key="hpbs-sum-acr"></td><td contenteditable="true" data-key="hpbs-avg-acr"></td><td class="auto-calc" id="hpbs-diff-acr">—</td></tr>
+          <tr><td>予約数</td><td contenteditable="true" data-key="hpbs-sum-rsv"></td><td contenteditable="true" data-key="hpbs-avg-rsv"></td><td class="auto-calc" id="hpbs-diff-rsv">—</td></tr>
+          <tr><td>予約売上高</td><td contenteditable="true" data-key="hpbs-sum-revenue"></td><td contenteditable="true" data-key="hpbs-avg-revenue"></td><td class="auto-calc" id="hpbs-diff-revenue">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PV数詳細 -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">📊 PV数 詳細内訳 <span class="table-badge" style="background:var(--blue-bg);color:var(--blue);">ページ別PV</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ページ種別</th><th>PV数</th><th>構成比</th></tr></thead>
+        <tbody id="hpbs-pv-body">
+          <tr><td>総PV数</td><td contenteditable="true" data-key="hpbs-pv-total" style="font-weight:900;"></td><td class="auto-calc" id="hpbs-pvr-total">—</td></tr>
+          <tr><td>サロン情報PV数</td><td contenteditable="true" data-key="hpbs-pv-salon"></td><td class="auto-calc" id="hpbs-pvr-salon">—</td></tr>
+          <tr><td>ブログPV数</td><td contenteditable="true" data-key="hpbs-pv-blog"></td><td class="auto-calc" id="hpbs-pvr-blog">—</td></tr>
+          <tr><td>クーポン/メニューPV数</td><td contenteditable="true" data-key="hpbs-pv-coupon"></td><td class="auto-calc" id="hpbs-pvr-coupon">—</td></tr>
+          <tr><td>フォトギャラリーPV数</td><td contenteditable="true" data-key="hpbs-pv-photo"></td><td class="auto-calc" id="hpbs-pvr-photo">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 月別売上 -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">💰 月別売上データ <span class="table-badge" style="background:var(--green-bg);color:var(--green);">salonboard</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>指標</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月</th><th>12月</th></tr></thead>
+        <tbody>
+          <tr><td>純売上</td><td contenteditable="true" data-key="hpbs-sales-1"></td><td contenteditable="true" data-key="hpbs-sales-2"></td><td contenteditable="true" data-key="hpbs-sales-3"></td><td contenteditable="true" data-key="hpbs-sales-4"></td><td contenteditable="true" data-key="hpbs-sales-5"></td><td contenteditable="true" data-key="hpbs-sales-6"></td><td contenteditable="true" data-key="hpbs-sales-7"></td><td contenteditable="true" data-key="hpbs-sales-8"></td><td contenteditable="true" data-key="hpbs-sales-9"></td><td contenteditable="true" data-key="hpbs-sales-10"></td><td contenteditable="true" data-key="hpbs-sales-11"></td><td contenteditable="true" data-key="hpbs-sales-12"></td></tr>
+          <tr><td>施術</td><td contenteditable="true" data-key="hpbs-sejutsu-1"></td><td contenteditable="true" data-key="hpbs-sejutsu-2"></td><td contenteditable="true" data-key="hpbs-sejutsu-3"></td><td contenteditable="true" data-key="hpbs-sejutsu-4"></td><td contenteditable="true" data-key="hpbs-sejutsu-5"></td><td contenteditable="true" data-key="hpbs-sejutsu-6"></td><td contenteditable="true" data-key="hpbs-sejutsu-7"></td><td contenteditable="true" data-key="hpbs-sejutsu-8"></td><td contenteditable="true" data-key="hpbs-sejutsu-9"></td><td contenteditable="true" data-key="hpbs-sejutsu-10"></td><td contenteditable="true" data-key="hpbs-sejutsu-11"></td><td contenteditable="true" data-key="hpbs-sejutsu-12"></td></tr>
+          <tr><td>店販</td><td contenteditable="true" data-key="hpbs-tenpan-1"></td><td contenteditable="true" data-key="hpbs-tenpan-2"></td><td contenteditable="true" data-key="hpbs-tenpan-3"></td><td contenteditable="true" data-key="hpbs-tenpan-4"></td><td contenteditable="true" data-key="hpbs-tenpan-5"></td><td contenteditable="true" data-key="hpbs-tenpan-6"></td><td contenteditable="true" data-key="hpbs-tenpan-7"></td><td contenteditable="true" data-key="hpbs-tenpan-8"></td><td contenteditable="true" data-key="hpbs-tenpan-9"></td><td contenteditable="true" data-key="hpbs-tenpan-10"></td><td contenteditable="true" data-key="hpbs-tenpan-11"></td><td contenteditable="true" data-key="hpbs-tenpan-12"></td></tr>
+          <tr><td>オプション</td><td contenteditable="true" data-key="hpbs-option-1"></td><td contenteditable="true" data-key="hpbs-option-2"></td><td contenteditable="true" data-key="hpbs-option-3"></td><td contenteditable="true" data-key="hpbs-option-4"></td><td contenteditable="true" data-key="hpbs-option-5"></td><td contenteditable="true" data-key="hpbs-option-6"></td><td contenteditable="true" data-key="hpbs-option-7"></td><td contenteditable="true" data-key="hpbs-option-8"></td><td contenteditable="true" data-key="hpbs-option-9"></td><td contenteditable="true" data-key="hpbs-option-10"></td><td contenteditable="true" data-key="hpbs-option-11"></td><td contenteditable="true" data-key="hpbs-option-12"></td></tr>
+          <tr style="background:#f0faf5;font-weight:700;"><td>総売上</td><td class="auto-calc" id="hpbs-total-1">—</td><td class="auto-calc" id="hpbs-total-2">—</td><td class="auto-calc" id="hpbs-total-3">—</td><td class="auto-calc" id="hpbs-total-4">—</td><td class="auto-calc" id="hpbs-total-5">—</td><td class="auto-calc" id="hpbs-total-6">—</td><td class="auto-calc" id="hpbs-total-7">—</td><td class="auto-calc" id="hpbs-total-8">—</td><td class="auto-calc" id="hpbs-total-9">—</td><td class="auto-calc" id="hpbs-total-10">—</td><td class="auto-calc" id="hpbs-total-11">—</td><td class="auto-calc" id="hpbs-total-12">—</td></tr>
+          <tr><td>割引</td><td contenteditable="true" data-key="hpbs-disc-1"></td><td contenteditable="true" data-key="hpbs-disc-2"></td><td contenteditable="true" data-key="hpbs-disc-3"></td><td contenteditable="true" data-key="hpbs-disc-4"></td><td contenteditable="true" data-key="hpbs-disc-5"></td><td contenteditable="true" data-key="hpbs-disc-6"></td><td contenteditable="true" data-key="hpbs-disc-7"></td><td contenteditable="true" data-key="hpbs-disc-8"></td><td contenteditable="true" data-key="hpbs-disc-9"></td><td contenteditable="true" data-key="hpbs-disc-10"></td><td contenteditable="true" data-key="hpbs-disc-11"></td><td contenteditable="true" data-key="hpbs-disc-12"></td></tr>
+          <tr><td>総客数</td><td contenteditable="true" data-key="hpbs-cust-1"></td><td contenteditable="true" data-key="hpbs-cust-2"></td><td contenteditable="true" data-key="hpbs-cust-3"></td><td contenteditable="true" data-key="hpbs-cust-4"></td><td contenteditable="true" data-key="hpbs-cust-5"></td><td contenteditable="true" data-key="hpbs-cust-6"></td><td contenteditable="true" data-key="hpbs-cust-7"></td><td contenteditable="true" data-key="hpbs-cust-8"></td><td contenteditable="true" data-key="hpbs-cust-9"></td><td contenteditable="true" data-key="hpbs-cust-10"></td><td contenteditable="true" data-key="hpbs-cust-11"></td><td contenteditable="true" data-key="hpbs-cust-12"></td></tr>
+          <tr><td>├ 新規</td><td contenteditable="true" data-key="hpbs-new-1"></td><td contenteditable="true" data-key="hpbs-new-2"></td><td contenteditable="true" data-key="hpbs-new-3"></td><td contenteditable="true" data-key="hpbs-new-4"></td><td contenteditable="true" data-key="hpbs-new-5"></td><td contenteditable="true" data-key="hpbs-new-6"></td><td contenteditable="true" data-key="hpbs-new-7"></td><td contenteditable="true" data-key="hpbs-new-8"></td><td contenteditable="true" data-key="hpbs-new-9"></td><td contenteditable="true" data-key="hpbs-new-10"></td><td contenteditable="true" data-key="hpbs-new-11"></td><td contenteditable="true" data-key="hpbs-new-12"></td></tr>
+          <tr><td>└ 再来</td><td contenteditable="true" data-key="hpbs-return-1"></td><td contenteditable="true" data-key="hpbs-return-2"></td><td contenteditable="true" data-key="hpbs-return-3"></td><td contenteditable="true" data-key="hpbs-return-4"></td><td contenteditable="true" data-key="hpbs-return-5"></td><td contenteditable="true" data-key="hpbs-return-6"></td><td contenteditable="true" data-key="hpbs-return-7"></td><td contenteditable="true" data-key="hpbs-return-8"></td><td contenteditable="true" data-key="hpbs-return-9"></td><td contenteditable="true" data-key="hpbs-return-10"></td><td contenteditable="true" data-key="hpbs-return-11"></td><td contenteditable="true" data-key="hpbs-return-12"></td></tr>
+          <tr><td>指名売上</td><td contenteditable="true" data-key="hpbs-shimei-1"></td><td contenteditable="true" data-key="hpbs-shimei-2"></td><td contenteditable="true" data-key="hpbs-shimei-3"></td><td contenteditable="true" data-key="hpbs-shimei-4"></td><td contenteditable="true" data-key="hpbs-shimei-5"></td><td contenteditable="true" data-key="hpbs-shimei-6"></td><td contenteditable="true" data-key="hpbs-shimei-7"></td><td contenteditable="true" data-key="hpbs-shimei-8"></td><td contenteditable="true" data-key="hpbs-shimei-9"></td><td contenteditable="true" data-key="hpbs-shimei-10"></td><td contenteditable="true" data-key="hpbs-shimei-11"></td><td contenteditable="true" data-key="hpbs-shimei-12"></td></tr>
+          <tr style="background:#f0faf5;font-weight:700;"><td>客単価</td><td class="auto-calc" id="hpbs-unitp-1">—</td><td class="auto-calc" id="hpbs-unitp-2">—</td><td class="auto-calc" id="hpbs-unitp-3">—</td><td class="auto-calc" id="hpbs-unitp-4">—</td><td class="auto-calc" id="hpbs-unitp-5">—</td><td class="auto-calc" id="hpbs-unitp-6">—</td><td class="auto-calc" id="hpbs-unitp-7">—</td><td class="auto-calc" id="hpbs-unitp-8">—</td><td class="auto-calc" id="hpbs-unitp-9">—</td><td class="auto-calc" id="hpbs-unitp-10">—</td><td class="auto-calc" id="hpbs-unitp-11">—</td><td class="auto-calc" id="hpbs-unitp-12">—</td></tr>
+          <tr style="background:#fdf2f8;font-weight:700;"><td>新規比率</td><td class="auto-calc" id="hpbs-newrate-1">—</td><td class="auto-calc" id="hpbs-newrate-2">—</td><td class="auto-calc" id="hpbs-newrate-3">—</td><td class="auto-calc" id="hpbs-newrate-4">—</td><td class="auto-calc" id="hpbs-newrate-5">—</td><td class="auto-calc" id="hpbs-newrate-6">—</td><td class="auto-calc" id="hpbs-newrate-7">—</td><td class="auto-calc" id="hpbs-newrate-8">—</td><td class="auto-calc" id="hpbs-newrate-9">—</td><td class="auto-calc" id="hpbs-newrate-10">—</td><td class="auto-calc" id="hpbs-newrate-11">—</td><td class="auto-calc" id="hpbs-newrate-12">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 月別売上グラフ -->
+  <div class="chart-area">
+    <div class="chart-card"><h3>💰 月別売上推移</h3><canvas id="chart-hpbs-monthly-sales"></canvas></div>
+    <div class="chart-card"><h3>👥 月別客数（新規/再来）</h3><canvas id="chart-hpbs-monthly-cust"></canvas></div>
+  </div>
+
+  <!-- メニュー月別集計 -->
+  <div class="table-section">
+    <div class="table-header">
+      <div class="table-title">🎫 メニュー月別集計 <span class="table-badge" style="background:var(--orange-bg);color:#e17055;">エステカテゴリ</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="min-width:280px">メニュー名</th><th>売上合計</th><th>件数</th><th>客単価</th></tr></thead>
+        <tbody id="hpbs-menu-body"></tbody>
+        <tfoot>
+          <tr style="background:#f0faf5;font-weight:900;">
+            <td>合計</td>
+            <td class="auto-calc" id="hpbs-menu-total-sales">—</td>
+            <td class="auto-calc" id="hpbs-menu-total-count">—</td>
+            <td class="auto-calc" id="hpbs-menu-total-unit">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- 分析パネル -->
+  <div class="analysis-panel">
+    <div class="analysis-title">🤖 HPB美容 サロンボード 自動分析</div>
+    <div class="analysis-grid">
+      <div class="analysis-item"><div class="ai-label">CVR評価</div><div class="ai-value" id="hpbs-ai-cvr">データ入力後に表示</div><div class="ai-note">周辺A平均との比較</div></div>
+      <div class="analysis-item"><div class="ai-label">新規比率</div><div class="ai-value" id="hpbs-ai-new">データ入力後に表示</div><div class="ai-note">総客数に占める新規の割合</div></div>
+      <div class="analysis-item"><div class="ai-label">人気メニュー</div><div class="ai-value" id="hpbs-ai-menu">データ入力後に表示</div><div class="ai-note">売上が最も高いメニュー</div></div>
+      <div class="analysis-item"><div class="ai-label">改善ポイント</div><div class="ai-value" id="hpbs-ai-improve">データ入力後に表示</div><div class="ai-note">数値から読み取れる課題</div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+<div class="tab-content" id="tab-meta"></div>
+<div class="tab-content" id="tab-epark"></div>
+<div class="tab-content" id="tab-shokai"></div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== チャネル定義 =====
+const CHANNELS = {
+  meo: {
+    name: 'MEO', icon: '📍', color: '#00b894', months: [3,4,5,6,7,8,9,10,11,12],
+    metrics: ['表示回数','検索数','ルート検索数','電話タップ数','HPクリック数','予約数','口コミ数','評価（平均）'],
+    keys: ['views','search','route','phone','hp','rsv','review','rating']
+  },
+  seo: {
+    name: 'SEO', icon: '🔍', color: '#0984e3', months: [3,4,5,6,7,8,9,10,11,12],
+    metrics: ['表示回数','クリック数','CTR','平均順位','流入数','LINE追加数','予約数'],
+    keys: ['imp','click','ctr','rank','traffic','line','rsv']
+  },
+  'hpb-seitai': {
+    name: 'HPB（整体）', icon: '🦴', color: '#e17055', months: [3,4,5,6,7,8,9,10,11,12],
+    metrics: ['PV','クーポン閲覧数','予約数','売り上げ','客単価','掲載費','CPA','口コミ数','評価（平均）'],
+    keys: ['pv','cpv','rsv','sales','unit','fee','cpa','review','rating'],
+    coupons: ['肩首スッキリ矯正60分 1,980','猫背・巻き肩集中矯正60分 1,980','骨盤の歪み・産後矯正60分 1,980','本気の腰痛改善60分 1,980','O脚ゆがみ×骨盤から根本改善 1,980','O脚×下半身太り美脚ライン 1,980','慢性頭痛やガチガチ首こり60分 1,980','腰痛・坐骨お尻の痛みケア 1,980','重くて辛い慢性肩こり60分 1,980','腰痛を繰り返さない身体へ 8,800','腰痛から卒業 賢く通う 6,600','腰痛から卒業 賢く通う 5,500','慢性肩こりから卒業へ 8,800','肩こりから卒業 賢く通う 6,600','肩こりから卒業 賢く通う 5,500']
+  },
+  'hpb-biyo': {
+    name: 'HPB（美容）', icon: '✨', color: '#e84393', months: [3,4,5,6,7,8,9,10,11,12],
+    metrics: ['PV','クーポン閲覧数','予約数','売り上げ','客単価','掲載費','CPA','口コミ数','評価（平均）'],
+    keys: ['pv','cpv','rsv','sales','unit','fee','cpa','review','rating'],
+    coupons: ['むくみたるみ改善×小顔矯正60分 2,980','エラ張り改善 小顔矯正60分 1,980','顔の歪み改善 小顔矯正60分 1,980','花嫁様人気 小顔矯正＋美顔60分 2,980','学割U24 小顔矯正+美顔40分 1,980','背中/ボディ黒ずみ・ニキビケア 23,500','肩首スッキリ矯正60分 2,980','猫背・巻き肩集中矯正60分 2,980','骨盤の歪み・産後矯正60分 2,980','本気の腰痛改善60分 2,980','O脚×下半身太り美脚ライン 2,980','慢性頭痛やガチガチ首こり60分 2,980','腰痛・坐骨お尻の痛みケア 2,980','SNS限定 小顔矯正 2,850','SNS限定 猫背×肩こり 2,850','HP予約限定 小顔矯正 2,850','スマホ首・肩こり撃退40分 1,980','猫背卒業！背中シャキッと矯正 2,850','頭痛/眼精疲労＋小顔矯正60分 2,980']
+  },
+  meta: {
+    name: 'メタ広告', icon: '📱', color: '#fdcb6e', months: [3,4,5,6,7,8],
+    subChannels: [
+      { name: 'リピっと', prefix: 'meta-r', metrics: ['CTR','CPC','CPM'], keys: ['ctr','cpc','cpm'] },
+      { name: 'HPB', prefix: 'meta-h', metrics: ['CTR','CPC','CPM'], keys: ['ctr','cpc','cpm'] }
+    ],
+    adSlots: 5
+  },
+  epark: {
+    name: 'Eパーク', icon: '🏥', color: '#00b894', months: [2,3,4,5,6,7,8,9,10,11,12],
+    metrics: ['新規数','PV','SS','UU','CV率'],
+    keys: ['new','pv','ss','uu','cv'],
+    defaults: {'ep-pv-2':'102','ep-pv-3':'94','ep-ss-2':'60','ep-ss-3':'63','ep-uu-2':'50','ep-uu-3':'56','ep-cv-2':'6.70%','ep-cv-3':'1.60%'},
+    coupons: ['腰痛改善プログラム','首肩こり改善プログラム','猫背/巻き肩/反り腰改善','お顔むくみ・たるみ/小顔矯正','スマホ首/ストレートネック改善','寝違えぎっくり腰改善','四十肩五十肩改善','坐骨神経痛改善','頭痛/不眠/眼精疲労改善','膝痛/股関節痛改善','産後のお悩み改善']
+  },
+  shokai: {
+    name: '紹介・SNS', icon: '🤝', color: '#6c5ce7', months: [3,4,5,6,7,8,9,10,11,12],
+    metrics: ['紹介声掛け人数','来院人数','インスタフォロワー','アカウントリーチ','インタラクション','プロフィールアクティビティ','投稿シェア人数'],
+    keys: ['voice','visit','follower','reach','interact','profile','share']
+  }
+};
+
+const prefixMap = {meo:'meo','seo':'seo','hpb-seitai':'hpbs','hpb-biyo':'hpbb',epark:'ep',shokai:'sk'};
+
+// ===== チャネルタブ生成 =====
+function buildChannelTab(id, ch) {
+  const container = document.getElementById('tab-' + id);
+  if (!container || id === 'seo') return; // SEOはカスタムHTML
+  const prefix = prefixMap[id] || id;
+  let html = '';
+
+  // グラフ
+  html += `<div class="chart-area"><div class="chart-card"><h3>${ch.icon} ${ch.name} 月別推移</h3><canvas id="chart-${id}-main"></canvas></div><div class="chart-card"><h3>📊 指標比較</h3><canvas id="chart-${id}-bar"></canvas></div></div>`;
+
+  if (ch.subChannels) {
+    // メタ広告の特殊構造
+    ch.subChannels.forEach(sub => {
+      html += buildTableHTML(sub.name, sub.prefix, sub.metrics, sub.keys, ch.months, `${ch.icon} メタ広告（${sub.name}）`, id === 'meta' ? '目標: CPC30円 / CTR3%' : '');
+    });
+    // 広告クリエイティブ別
+    ['r','h'].forEach(t => {
+      const label = t === 'r' ? 'リピっと' : 'HPB';
+      html += `<div class="table-section"><div class="table-header"><div class="table-title">📊 広告クリエイティブ別（${label}）</div></div><div class="table-wrap"><table><thead><tr><th style="min-width:200px">広告名</th><th>CTR</th><th>CPC</th><th>CPM</th></tr></thead><tbody id="meta-${t}-ads-body"></tbody></table></div></div>`;
+    });
+  } else {
+    html += buildTableHTML(ch.name, prefix, ch.metrics, ch.keys, ch.months, `${ch.icon} ${ch.name}`, '月別推移');
+    if (ch.coupons) {
+      html += `<div class="table-section"><div class="table-header"><div class="table-title">🎫 クーポン別予約数</div></div><div class="table-wrap"><table><thead><tr><th style="min-width:250px">クーポン名</th>${ch.months.map(m=>`<th>${m}月</th>`).join('')}</tr></thead><tbody id="${prefix}-coupon-body"></tbody></table></div></div>`;
+    }
+  }
+  // hpb-biyoの場合はサロンボードセクションを残してprepend
+  const salonSection = container.querySelector('#hpbb-salon-section');
+  if (salonSection) {
+    salonSection.insertAdjacentHTML('beforebegin', html);
+  } else {
+    container.innerHTML = html;
+  }
+
+  // クーポンテーブル生成
+  if (ch.coupons) {
+    const tbody = document.getElementById(prefix + '-coupon-body');
+    ch.coupons.forEach((name, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td title="${name}">${name}</td>` + ch.months.map(m => `<td contenteditable="true" data-key="${prefix}-c${i}-${m}"></td>`).join('');
+      tbody.appendChild(tr);
+    });
+  }
+
+  // メタ広告スロット
+  if (ch.adSlots) {
+    ['r','h'].forEach(t => {
+      const tbody = document.getElementById(`meta-${t}-ads-body`);
+      if (!tbody) return;
+      for (let i = 0; i < ch.adSlots; i++) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = ['name','ctr','cpc','cpm'].map(col =>
+          `<td contenteditable="true" data-key="meta${t}-ad${i}-${col}" ${col==='name'?'style="text-align:left"':''}></td>`
+        ).join('');
+        tbody.appendChild(tr);
+      }
+    });
+  }
+
+  // デフォルト値
+  if (ch.defaults) {
+    Object.entries(ch.defaults).forEach(([key, val]) => {
+      const td = document.querySelector(`td[data-key="${key}"]`);
+      if (td && !td.textContent) td.textContent = val;
+    });
+  }
+}
+
+function buildTableHTML(name, prefix, metrics, keys, months, title, badge) {
+  return `<div class="table-section"><div class="table-header"><div class="table-title">${title} <span class="table-badge" style="background:var(--primary-bg);color:var(--primary);">${badge}</span></div></div><div class="table-wrap"><table><thead><tr><th>指標</th>${months.map(m=>`<th>${m}月</th>`).join('')}</tr></thead><tbody>${metrics.map((m,i) => `<tr><td>${m}</td>${months.map(mo => `<td contenteditable="true" data-key="${prefix}-${keys[i]}-${mo}"></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+}
+
+// 全チャネル生成
+Object.entries(CHANNELS).forEach(([id, ch]) => buildChannelTab(id, ch));
+
+// ===== タブ切り替え =====
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${tabId}"]`)?.classList.add('active');
+  document.getElementById('tab-' + tabId)?.classList.add('active');
+  updateChannelCharts(tabId);
+}
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+// ===== 自動計算 =====
+const channelIds = ['meo','seo','hpbs','hpbb','meta','epark','shokai'];
+const channelNames = ['MEO','SEO','HPB整体','HPB美容','メタ','Eパーク','紹介'];
+const channelColors = ['#00b894','#0984e3','#e17055','#e84393','#fdcb6e','#55efc4','#6c5ce7'];
+
+function getVal(key) {
+  const el = document.querySelector(`[data-key="${key}"]`);
+  return parseFloat((el?.textContent || '').replace(/[^0-9.-]/g, '')) || 0;
+}
+
+function calcSummary() {
+  let totalNew=0,totalSales=0,totalCost=0,repeatSum=0,repeatCount=0;
+  const newArr=[],salesArr=[],cpaArr=[],repeatArr=[];
+
+  channelIds.forEach(ch => {
+    const cost=getVal(`sum-${ch}-cost`), nv=getVal(`sum-${ch}-new`), sales=getVal(`sum-${ch}-sales`), repeat=getVal(`sum-${ch}-repeat`);
+    const unitEl=document.querySelector(`[data-calc="unit"][data-src="sum-${ch}"]`);
+    const cpaEl=document.querySelector(`[data-calc="cpa"][data-src="sum-${ch}"]`);
+    if(unitEl) unitEl.textContent=nv>0?Math.round(sales/nv).toLocaleString()+'円':'—';
+    if(cpaEl) cpaEl.textContent=nv>0&&cost>0?Math.round(cost/nv).toLocaleString()+'円':'—';
+    totalNew+=nv;totalSales+=sales;totalCost+=cost;
+    if(repeat>0){repeatSum+=repeat;repeatCount++;}
+    newArr.push(nv);salesArr.push(sales);
+    cpaArr.push(nv>0&&cost>0?Math.round(cost/nv):0);
+    repeatArr.push(repeat);
+  });
+
+  document.getElementById('total-new').textContent=totalNew>0?totalNew.toLocaleString()+'人':'—';
+  document.getElementById('total-sales').textContent=totalSales>0?'¥'+totalSales.toLocaleString():'—';
+  document.getElementById('total-cost').textContent=totalCost>0?'¥'+totalCost.toLocaleString():'—';
+  document.getElementById('avg-unit').textContent=totalNew>0?'¥'+Math.round(totalSales/totalNew).toLocaleString():'—';
+  document.getElementById('avg-cpa').textContent=totalNew>0&&totalCost>0?'¥'+Math.round(totalCost/totalNew).toLocaleString():'—';
+  document.getElementById('avg-repeat').textContent=repeatCount>0?(repeatSum/repeatCount).toFixed(1)+'%':'—';
+
+  updateSummaryCharts(newArr, salesArr, cpaArr, repeatArr);
+  updateAnalysis(newArr, salesArr, cpaArr, repeatArr);
+}
+
+document.addEventListener('input', e => { if(e.target.matches('td[contenteditable]')) calcSummary(); });
+
+// ===== グラフ =====
+let summaryCharts = {};
+let channelChartInstances = {};
+
+function updateSummaryCharts(newArr, salesArr, cpaArr, repeatArr) {
+  const labels = channelNames;
+  const hasData = newArr.some(v=>v>0) || salesArr.some(v=>v>0);
+  if(!hasData) return;
+
+  const makeOrUpdate = (id, type, data, colors, label) => {
+    const ctx = document.getElementById(id);
+    if(!ctx) return;
+    if(summaryCharts[id]) { summaryCharts[id].data.datasets[0].data=data; summaryCharts[id].update(); return; }
+    summaryCharts[id] = new Chart(ctx, {
+      type, data: { labels, datasets: [{ label, data, backgroundColor: colors || channelColors, borderColor: type==='line'?channelColors[0]:undefined, borderWidth: type==='line'?2:0, borderRadius:6, tension:0.3 }] },
+      options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,ticks:{font:{size:10}}},x:{ticks:{font:{size:10}}}} }
+    });
+  };
+  makeOrUpdate('chart-channel-new','bar',newArr,channelColors,'新規数');
+  makeOrUpdate('chart-channel-sales','bar',salesArr,channelColors,'売上');
+  makeOrUpdate('chart-channel-cpa','bar',cpaArr,channelColors,'CPA');
+  makeOrUpdate('chart-channel-repeat','bar',repeatArr,channelColors,'リピート率');
+}
+
+function updateChannelCharts(tabId) {
+  const ch = CHANNELS[tabId];
+  if(!ch || ch.subChannels) return;
+  const prefix = prefixMap[tabId] || tabId;
+
+  setTimeout(() => {
+    const mainCtx = document.getElementById(`chart-${tabId}-main`);
+    const barCtx = document.getElementById(`chart-${tabId}-bar`);
+    if(!mainCtx || !barCtx) return;
+
+    // メインチャート：主要指標の月別推移
+    const keyMetric = ch.keys[ch.keys.indexOf('rsv') !== -1 ? ch.keys.indexOf('rsv') : 0];
+    const lineData = ch.months.map(m => getVal(`${prefix}-${keyMetric}-${m}`));
+    const hasLineData = lineData.some(v=>v>0);
+
+    if(channelChartInstances[`${tabId}-main`]) channelChartInstances[`${tabId}-main`].destroy();
+    if(hasLineData) {
+      channelChartInstances[`${tabId}-main`] = new Chart(mainCtx, {
+        type:'line', data:{labels:ch.months.map(m=>m+'月'),datasets:[{label:ch.metrics[ch.keys.indexOf(keyMetric)],data:lineData,borderColor:ch.color,backgroundColor:ch.color+'20',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:ch.color}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{font:{size:11}}}},scales:{y:{beginAtZero:true}}}
+      });
+    }
+
+    // バーチャート：全指標の最新月比較
+    const lastMonth = ch.months[ch.months.length-1];
+    const barData = ch.keys.map(k => getVal(`${prefix}-${k}-${lastMonth}`));
+    const hasBarData = barData.some(v=>v>0);
+
+    if(channelChartInstances[`${tabId}-bar`]) channelChartInstances[`${tabId}-bar`].destroy();
+    if(hasBarData) {
+      channelChartInstances[`${tabId}-bar`] = new Chart(barCtx, {
+        type:'bar', data:{labels:ch.metrics,datasets:[{label:lastMonth+'月',data:barData,backgroundColor:ch.color+'80',borderColor:ch.color,borderWidth:1,borderRadius:6}]},
+        options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}
+      });
+    }
+  }, 100);
+}
+
+// ===== 自動分析 =====
+function updateAnalysis(newArr, salesArr, cpaArr, repeatArr) {
+  const hasData = newArr.some(v=>v>0);
+  if(!hasData) return;
+
+  // CPA最良
+  let bestCpaIdx=-1,bestCpa=Infinity;
+  cpaArr.forEach((v,i)=>{if(v>0&&v<bestCpa){bestCpa=v;bestCpaIdx=i;}});
+  document.getElementById('ai-best-cpa').textContent = bestCpaIdx>=0 ? `${channelNames[bestCpaIdx]}（¥${bestCpa.toLocaleString()}）` : '—';
+
+  // 新規最多
+  let bestNewIdx=newArr.indexOf(Math.max(...newArr));
+  document.getElementById('ai-best-new').textContent = newArr[bestNewIdx]>0 ? `${channelNames[bestNewIdx]}（${newArr[bestNewIdx]}人）` : '—';
+
+  // リピート最高
+  let bestRepIdx=-1,bestRep=0;
+  repeatArr.forEach((v,i)=>{if(v>bestRep){bestRep=v;bestRepIdx=i;}});
+  document.getElementById('ai-best-repeat').textContent = bestRepIdx>=0 ? `${channelNames[bestRepIdx]}（${bestRep}%）` : '—';
+
+  // 改善ポイント
+  let worstCpaIdx=-1,worstCpa=0;
+  cpaArr.forEach((v,i)=>{if(v>worstCpa){worstCpa=v;worstCpaIdx=i;}});
+  document.getElementById('ai-improve').textContent = worstCpaIdx>=0 ? `${channelNames[worstCpaIdx]}のCPAが高い（¥${worstCpa.toLocaleString()}）→ 改善検討` : '—';
+}
+
+// ===== OCR機能（自動反映対応 + PDF対応） =====
+let ocrImageData = null;
+let ocrAllText = '';
+
+function toggleOCR() {
+  document.getElementById('ocr-body').classList.toggle('open');
+}
+
+function setLoadingText(msg) {
+  const el = document.getElementById('ocr-loading-text');
+  if(el) el.textContent = msg;
+}
+
+// ペースト対応（画像）
+document.addEventListener('paste', async (e) => {
+  const items = e.clipboardData?.items;
+  if(!items) return;
+  let handled = false;
+  for(const item of items) {
+    if(item.type.startsWith('image/')) {
+      e.preventDefault();
+      handleFile(item.getAsFile());
+      document.getElementById('ocr-body').classList.add('open');
+      handled = true;
+      break;
+    }
+  }
+  // filesプロパティもチェック（PDF含む）
+  if(!handled && e.clipboardData?.files?.length > 0) {
+    const file = e.clipboardData.files[0];
+    if(file.type.startsWith('image/') || file.type === 'application/pdf' || file.name?.endsWith('.pdf')) {
+      e.preventDefault();
+      handleFile(file);
+      document.getElementById('ocr-body').classList.add('open');
+    }
+  }
+});
+
+// ドラッグ＆ドロップ（画像＋PDF）
+const dropZone = document.getElementById('ocr-drop');
+if(dropZone) {
+  // ドロップゾーンだけでなくbody全体でもPDFドロップ受付
+  const handleDrop = (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer?.files?.[0];
+    if(file) {
+      handleFile(file);
+      document.getElementById('ocr-body').classList.add('open');
+    }
+  };
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+  dropZone.addEventListener('drop', handleDrop);
+}
+
+// ===== メインファイルハンドラ =====
+async function handleFile(file) {
+  if(!file) return;
+  console.log('[OCR] handleFile:', file.name, file.type, file.size);
+
+  // UIリセット
+  document.getElementById('ocr-loading').classList.add('show');
+  document.getElementById('ocr-result').classList.remove('show');
+  document.getElementById('ocr-actions').classList.remove('show');
+  document.getElementById('ocr-preview').style.display = 'none';
+  document.getElementById('ocr-pdf-preview').style.display = 'none';
+  document.getElementById('ocr-page-status').style.display = 'none';
+  ocrAllText = '';
+
+  const isPDF = file.type === 'application/pdf' || (file.name && file.name.toLowerCase().endsWith('.pdf'));
+
+  try {
+    if(isPDF) {
+      setLoadingText('PDF読み込み中...');
+      await handlePDF(file);
+    } else {
+      setLoadingText('画像読み取り中...');
+      await handleImage(file);
+    }
+  } catch(err) {
+    console.error('[OCR] Error:', err);
+    document.getElementById('ocr-result').textContent = '読み取りエラー: ' + err.message + '\n\n' + (isPDF ? 'ヒント: PDFボタンからファイルを選択してください' : '');
+    document.getElementById('ocr-result').classList.add('show');
+    document.getElementById('ocr-loading').classList.remove('show');
+  }
+}
+
+// ===== 画像OCR処理 =====
+async function handleImage(file) {
+  const dataUrl = await readFileAsDataURL(file);
+  document.getElementById('ocr-preview').src = dataUrl;
+  document.getElementById('ocr-preview').style.display = 'block';
+  ocrImageData = dataUrl;
+
+  setLoadingText('OCR解析中... 少々お待ちください');
+  const text = await runOCR(dataUrl);
+  ocrAllText = text;
+  finishOCR(text);
+}
+
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ===== PDF処理 =====
+async function handlePDF(file) {
+  // pdf.jsが無い場合、動的ロードを試みる
+  if(!window.pdfjsLib) {
+    setLoadingText('PDF.jsを読み込み中...');
+    await loadPdfJs();
+  }
+  if(!window.pdfjsLib) {
+    throw new Error('PDF.jsの読み込みに失敗しました。ページを再読み込みしてお試しください。');
+  }
+
+  setLoadingText('PDFを解析中...');
+  const arrayBuffer = await file.arrayBuffer();
+
+  let pdf;
+  try {
+    pdf = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) }).promise;
+  } catch(e) {
+    throw new Error('PDFの解析に失敗しました: ' + e.message);
+  }
+
+  const totalPages = pdf.numPages;
+  const statusEl = document.getElementById('ocr-page-status');
+  const pdfPreview = document.getElementById('ocr-pdf-preview');
+  statusEl.style.display = 'block';
+  pdfPreview.style.display = 'block';
+  pdfPreview.innerHTML = '';
+
+  let allText = '';
+  let usedOCR = false;
+  let ocrWorker = null;
+
+  for(let i = 1; i <= totalPages; i++) {
+    statusEl.textContent = `📄 読み取り中... ${i} / ${totalPages} ページ`;
+    setLoadingText(`PDF ${i}/${totalPages} ページ処理中...`);
+
+    const page = await pdf.getPage(i);
+
+    // 1) まずテキストレイヤーから直接抽出
+    const textContent = await page.getTextContent();
+    let pageText = '';
+
+    if(textContent.items.length > 0) {
+      // テキストアイテムを位置情報を使って行ごとに整理
+      const items = textContent.items.filter(item => item.str.trim());
+      if(items.length > 0) {
+        // Y座標でグループ化して行を再構成
+        const lines = [];
+        let currentY = null;
+        let currentLine = [];
+
+        items.sort((a, b) => {
+          const yDiff = b.transform[5] - a.transform[5]; // Y降順（上から下）
+          if(Math.abs(yDiff) < 5) return a.transform[4] - b.transform[4]; // 同じ行ならX昇順
+          return yDiff;
+        });
+
+        items.forEach(item => {
+          const y = Math.round(item.transform[5]);
+          if(currentY === null || Math.abs(y - currentY) > 5) {
+            if(currentLine.length > 0) lines.push(currentLine.join(' '));
+            currentLine = [item.str];
+            currentY = y;
+          } else {
+            currentLine.push(item.str);
+          }
+        });
+        if(currentLine.length > 0) lines.push(currentLine.join(' '));
+
+        pageText = lines.join('\n');
+      }
+    }
+
+    // テキストが十分取れた場合はそのまま使用
+    if(pageText.trim().length > 10) {
+      allText += `\n--- ページ ${i} ---\n` + pageText;
+    } else {
+      // 2) テキストが取れない → 画像としてOCR
+      if(!ocrWorker) {
+        setLoadingText(`OCRエンジン起動中...`);
+        ocrWorker = await Tesseract.createWorker('jpn+eng');
+      }
+      usedOCR = true;
+
+      const scale = 2.0;
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport }).promise;
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const { data: { text } } = await ocrWorker.recognize(dataUrl);
+      allText += `\n--- ページ ${i} (OCR) ---\n` + text;
+    }
+
+    // プレビュー（最初の2ページ）
+    if(i <= 2) {
+      const scale = 1.2;
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.style.maxWidth = '100%';
+      canvas.style.borderRadius = '8px';
+      canvas.style.marginBottom = '8px';
+      canvas.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+      canvas.style.border = '1px solid var(--border)';
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      pdfPreview.appendChild(canvas);
+    }
+  }
+
+  if(ocrWorker) await ocrWorker.terminate();
+
+  const method = usedOCR ? 'テキスト抽出 + OCR' : 'テキスト直接抽出（高速）';
+  statusEl.textContent = `✅ PDF ${totalPages}ページ読み取り完了（${method}）`;
+
+  ocrAllText = allText;
+  finishOCR(allText);
+}
+
+// pdf.js 動的ロード
+function loadPdfJs() {
+  return new Promise((resolve) => {
+    if(window.pdfjsLib) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => {
+      if(window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+      resolve();
+    };
+    s.onerror = () => resolve(); // エラーでも続行
+    document.head.appendChild(s);
+  });
+}
+
+// ===== OCR実行（単一画像） =====
+async function runOCR(imageData) {
+  const worker = await Tesseract.createWorker('jpn+eng');
+  const { data: { text } } = await worker.recognize(imageData);
+  await worker.terminate();
+  return text;
+}
+
+// ===== OCR結果を反映 =====
+function finishOCR(text) {
+  const result = autoMapOCR(text);
+  const resultEl = document.getElementById('ocr-result');
+  resultEl.textContent = `＝ 読み取り結果 ＝\n\n${text}\n\n＝ 自動反映結果（${result.source}）＝\n\n${result.log}`;
+  resultEl.classList.add('show');
+  document.getElementById('ocr-actions').classList.add('show');
+  document.getElementById('ocr-loading').classList.remove('show');
+
+  if(result.count > 0) {
+    showToast(`✅ ${result.source}から ${result.count}件 の数値を自動反映しました`);
+    calcSummary();
+    saveData();
+  } else {
+    showToast('⚠️ 数値の自動判別ができませんでした。手動入力してください');
+  }
+}
+
+// ===== 数値抽出ヘルパー =====
+function extractNum(text) {
+  // カンマ区切り数値、%付き数値、小数点数値を抽出
+  const m = text.replace(/\s/g,'').match(/[\d,]+\.?\d*/);
+  return m ? m[0].replace(/,/g, '') : null;
+}
+
+function extractPercent(text) {
+  const m = text.replace(/\s/g,'').match(/([\d.]+)\s*%/);
+  return m ? m[1] : null;
+}
+
+function setCell(key, value) {
+  const td = document.querySelector(`td[data-key="${key}"]`);
+  if(td && value !== null && value !== undefined) {
+    td.textContent = value;
+    return true;
+  }
+  return false;
+}
+
+// 現在のアクティブタブを取得
+function getActiveTab() {
+  const btn = document.querySelector('.tab-btn.active');
+  return btn ? btn.dataset.tab : 'summary';
+}
+
+// ===== OCR自動マッピングエンジン =====
+function autoMapOCR(text) {
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+  let log = '';
+  let count = 0;
+  let sources = [];
+
+  // ===== PDFなど複数セクションを含む場合: セクションに分割して各々処理 =====
+  const sections = splitIntoSections(lines);
+
+  for(const section of sections) {
+    const sLines = section.lines;
+    const sText = sLines.join(' ');
+    if(sLines.length === 0) continue;
+
+    // --- 各セクション判定（全チャネルを順番に試行） ---
+
+    // MEO
+    if(section.type === 'meo' || sText.match(/MEO|Googleビジネスプロフィール/i)) {
+      const r = mapSectionGeneric(sLines, 'meo', CHANNELS.meo);
+      if(r.count > 0) { log += `\n📍 MEO:\n${r.log}`; count += r.count; sources.push('MEO'); }
+    }
+    // SEO
+    if(section.type === 'seo' || sText.match(/SEO|自然検索/i)) {
+      const r = mapSectionGeneric(sLines, 'seo', CHANNELS.seo);
+      if(r.count > 0) { log += `\n🔍 SEO:\n${r.log}`; count += r.count; sources.push('SEO'); }
+    }
+    // HPB整体
+    if(section.type === 'hpb-seitai' || (sText.match(/HPB.*整体|整体/) && !sText.match(/美容/))) {
+      const r = mapSectionGeneric(sLines, 'hpb-seitai', CHANNELS['hpb-seitai']);
+      if(r.count > 0) { log += `\n🦴 HPB整体:\n${r.log}`; count += r.count; sources.push('HPB整体'); }
+    }
+    // HPB美容
+    if(section.type === 'hpb-biyo' || sText.match(/HPB.*美容|美容/)) {
+      const r = mapSectionGeneric(sLines, 'hpb-biyo', CHANNELS['hpb-biyo']);
+      if(r.count > 0) { log += `\n✨ HPB美容:\n${r.log}`; count += r.count; sources.push('HPB美容'); }
+    }
+    // メタ広告
+    if(section.type === 'meta' || sText.match(/メタ広告|Meta広告/i)) {
+      const r = mapSectionGeneric(sLines, 'meta-r', { metrics:['CTR','CPC','CPM'], keys:['ctr','cpc','cpm'], months:[3,4,5,6,7,8] });
+      if(r.count > 0) { log += `\n📱 メタ広告:\n${r.log}`; count += r.count; sources.push('メタ広告'); }
+    }
+    // Eパーク
+    if(section.type === 'epark' || sText.match(/Eパーク|EPARK/i)) {
+      const r = mapSectionGeneric(sLines, 'epark', CHANNELS.epark);
+      if(r.count > 0) { log += `\n🏥 Eパーク:\n${r.log}`; count += r.count; sources.push('Eパーク'); }
+    }
+    // 紹介・SNS
+    if(section.type === 'shokai' || sText.match(/紹介.*SNS|紹介・SNS/)) {
+      const r = mapSectionGeneric(sLines, 'shokai', CHANNELS.shokai);
+      if(r.count > 0) { log += `\n🤝 紹介・SNS:\n${r.log}`; count += r.count; sources.push('紹介・SNS'); }
+    }
+
+    // サロンボード系
+    if(sText.match(/サロン情報PV|CVR|ACR|予約売上高|周辺A平均/)) {
+      const r = mapSalonboardSummary(sLines);
+      if(r.count > 0) { log += `\n💅 サロンボードサマリ:\n${r.log}`; count += r.count; sources.push('サロンボード'); }
+    }
+    if(sText.match(/総PV数|ブログPV|フォトギャラリーPV/)) {
+      const r = mapSalonboardPV(sLines);
+      if(r.count > 0) { log += `\n📊 サロンボードPV:\n${r.log}`; count += r.count; sources.push('サロンボードPV'); }
+    }
+    if(sText.match(/純売上/) && sText.match(/施術|店販|割引/)) {
+      const r = mapSalonboardMonthlySales(sLines);
+      if(r.count > 0) { log += `\n💰 サロンボード月別売上:\n${r.log}`; count += r.count; sources.push('サロンボード売上'); }
+    }
+    // SALON BOARD 月別売上集計PDF（全体がこの形式の場合）
+    if(section.type === 'salonboard-monthly' || sText.match(/月別売上集計|SALON\s*BOARD/i)) {
+      const r = mapSalonboardMonthlySales(sLines);
+      if(r.count > 0) { log += `\n💰 SALON BOARD月別売上:\n${r.log}`; count += r.count; sources.push('SALON BOARD月別売上'); }
+    }
+  }
+
+  // SALON BOARD 月別売上集計（全文でも試行 - セクション分割で漏れた場合のフォールバック）
+  if(count === 0) {
+    const fullText = lines.join(' ');
+    if(fullText.match(/月別売上集計|SALON\s*BOARD/i) || fullText.match(/\d{4}年\d{1,2}月.*円.*円/)) {
+      const r = mapSalonboardMonthlySales(lines);
+      if(r.count > 0) { log += `\n💰 SALON BOARD月別売上（全文）:\n${r.log}`; count += r.count; sources.push('SALON BOARD月別売上'); }
+    }
+  }
+
+  // 媒体別サマリーテーブル（消費金額・新規数・売り上げ）
+  const sumR = mapSummaryTable(lines);
+  if(sumR.count > 0) { log += `\n📋 媒体別サマリー:\n${sumR.log}`; count += sumR.count; sources.push('サマリー'); }
+
+  const source = sources.length > 0 ? sources.join('・') : '不明';
+  if(count === 0) log += '自動判別に一致するデータが見つかりませんでした。\n数値がない空のテーブルの場合は正常です。\n';
+  return { source, count, log };
+}
+
+// ===== テキストをセクションに分割 =====
+function splitIntoSections(lines) {
+  const sectionHeaders = [
+    { pattern: /MEO|Googleビジネスプロフィール/, type: 'meo' },
+    { pattern: /SEO.*自然検索|SEO/, type: 'seo' },
+    { pattern: /HPB.*整体|HPB（整体）/, type: 'hpb-seitai' },
+    { pattern: /HPB.*美容|HPB（美容）/, type: 'hpb-biyo' },
+    { pattern: /メタ広告.*リピっと/, type: 'meta-r' },
+    { pattern: /メタ広告.*HPB|メタ広告（HPB）/, type: 'meta-h' },
+    { pattern: /メタ広告/, type: 'meta' },
+    { pattern: /Eパーク|EPARK/, type: 'epark' },
+    { pattern: /紹介.*SNS|紹介・SNS/, type: 'shokai' },
+    { pattern: /クーポン別予約数.*整体/, type: 'coupon-seitai' },
+    { pattern: /クーポン別予約数.*美容/, type: 'coupon-biyo' },
+    { pattern: /広告クリエイティブ/, type: 'meta-creative' },
+    { pattern: /サロンボード分析|salonboard/, type: 'salonboard' },
+    { pattern: /月別売上集計|SALON\s*BOARD.*月別/, type: 'salonboard-monthly' },
+    { pattern: /媒体別サマリー/, type: 'summary-table' },
+    { pattern: /--- ページ \d+/, type: 'page-break' },
+  ];
+
+  const sections = [];
+  let current = { type: 'unknown', lines: [] };
+
+  for(const line of lines) {
+    let matched = false;
+    for(const h of sectionHeaders) {
+      if(h.pattern.test(line)) {
+        // 前セクション保存
+        if(current.lines.length > 0) sections.push(current);
+        current = { type: h.type, lines: [line] };
+        matched = true;
+        break;
+      }
+    }
+    if(!matched) {
+      current.lines.push(line);
+    }
+  }
+  if(current.lines.length > 0) sections.push(current);
+
+  // セクションが1つだけならそのまま返す（単一画像の場合）
+  if(sections.length <= 1) return [{ type: 'auto', lines }];
+  return sections;
+}
+
+// ===== 汎用セクションマッパー（テーブル形式: ヘッダー月＋指標行） =====
+function mapSectionGeneric(lines, chId, ch) {
+  let log = '', count = 0;
+  if(!ch || !ch.metrics || !ch.keys) return { log: '', count: 0 };
+  const prefix = prefixMap[chId] || chId;
+
+  // ヘッダー行から月を検出
+  let headerMonths = [];
+  for(const line of lines) {
+    const monthMatches = line.match(/\d{1,2}月/g);
+    if(monthMatches && monthMatches.length >= 2) {
+      headerMonths = monthMatches.map(m => parseInt(m));
+      break;
+    }
+  }
+  if(headerMonths.length === 0 && ch.months) {
+    // ヘッダーが見つからない場合、チャネル定義の月を使う
+    headerMonths = ch.months;
+  }
+
+  // 各指標行を検索
+  for(const line of lines) {
+    for(let mi = 0; mi < ch.metrics.length; mi++) {
+      const metric = ch.metrics[mi];
+      const key = ch.keys[mi];
+      if(line.includes(metric)) {
+        // 指標名の後の数値を全て抽出
+        const afterMetric = line.substring(line.indexOf(metric) + metric.length);
+        const nums = afterMetric.match(/[\d,]+\.?\d*%?/g);
+        if(nums && nums.length > 0) {
+          nums.forEach((val, vi) => {
+            if(vi < headerMonths.length) {
+              const m = headerMonths[vi];
+              const cleanVal = val.replace(/,/g, '');
+              if(cleanVal && cleanVal !== '0' && setCell(`${prefix}-${key}-${m}`, cleanVal)) {
+                log += `  ✅ ${metric} ${m}月: ${cleanVal}\n`;
+                count++;
+              }
+            }
+          });
+        }
+        break; // この指標は処理済み
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== 媒体別サマリーテーブル =====
+function mapSummaryTable(lines) {
+  let log = '', count = 0;
+  const channelMap = [
+    { label: 'MEO', prefix: 'sum-meo' },
+    { label: 'SEO', prefix: 'sum-seo' },
+    { label: 'HPB（整体）', prefix: 'sum-hpbs' },
+    { label: 'HPB（美容）', prefix: 'sum-hpbb' },
+    { label: 'メタ', prefix: 'sum-meta' },
+    { label: 'Eパーク', prefix: 'sum-epark' },
+    { label: '紹介', prefix: 'sum-shokai' },
+  ];
+  const fields = ['cost', 'new', 'sales'];
+
+  for(const line of lines) {
+    for(const ch of channelMap) {
+      if(line.includes(ch.label)) {
+        const afterLabel = line.substring(line.indexOf(ch.label) + ch.label.length);
+        const nums = afterLabel.match(/[\d,]+/g);
+        if(nums) {
+          nums.forEach((val, i) => {
+            if(i < fields.length) {
+              const cleanVal = val.replace(/,/g, '');
+              if(cleanVal && cleanVal !== '0' && setCell(`${ch.prefix}-${fields[i]}`, cleanVal)) {
+                log += `  ✅ ${ch.label} ${['消費金額','新規数','売上'][i]}: ${cleanVal}\n`;
+                count++;
+              }
+            }
+          });
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// --- 月を検出するヘルパー ---
+function detectMonth(text) {
+  const m = text.match(/(\d{1,2})\s*月/);
+  return m ? parseInt(m[1]) : null;
+}
+
+function detectMonthFromLines(lines) {
+  for(const l of lines) {
+    const m = l.match(/(\d{4})\s*年\s*(\d{1,2})\s*月/);
+    if(m) return parseInt(m[2]);
+    const m2 = l.match(/(\d{1,2})\s*月/);
+    if(m2 && !l.match(/\d+月\s*\d+月/)) return parseInt(m2[1]);
+  }
+  return null;
+}
+
+// ===== サロンボード サマリ =====
+function mapSalonboardSummary(lines) {
+  let log = '', count = 0;
+  const patterns = [
+    { key: 'hpbs-sum-pv', labels: ['サロン情報PV', 'サロンPV'], isPercent: false },
+    { key: 'hpbs-sum-cvr', labels: ['CVR', '予約率'], isPercent: true },
+    { key: 'hpbs-sum-acr', labels: ['ACR', '来店率'], isPercent: true },
+    { key: 'hpbs-sum-rsv', labels: ['予約数'], isPercent: false },
+    { key: 'hpbs-sum-revenue', labels: ['予約売上高', '予約売上'], isPercent: false },
+  ];
+
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = p.isPercent ? extractPercent(line) : extractNum(line);
+        if(val && setCell(p.key, val + (p.isPercent ? '%' : ''))) {
+          log += `✅ ${p.labels[0]}: ${val}${p.isPercent ? '%' : ''} → ${p.key}\n`;
+          count++;
+        }
+        // 周辺A平均も同じ行or次行にあるかチェック
+        const avgKey = p.key.replace('sum-', 'avg-');
+        const avgMatch = line.match(/周辺.*?A.*?([\d,.]+)/);
+        if(avgMatch) {
+          const avgVal = avgMatch[1].replace(/,/g, '');
+          if(setCell(avgKey, avgVal + (p.isPercent ? '%' : ''))) {
+            log += `✅ ${p.labels[0]}(周辺A平均): ${avgVal}${p.isPercent ? '%' : ''} → ${avgKey}\n`;
+            count++;
+          }
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== サロンボード PV詳細 =====
+function mapSalonboardPV(lines) {
+  let log = '', count = 0;
+  const patterns = [
+    { key: 'hpbs-pv-total', labels: ['総PV数', '総PV'] },
+    { key: 'hpbs-pv-salon', labels: ['サロン情報PV'] },
+    { key: 'hpbs-pv-blog', labels: ['ブログPV'] },
+    { key: 'hpbs-pv-coupon', labels: ['クーポンメニューPV', 'クーポン/メニューPV', 'クーポンPV'] },
+    { key: 'hpbs-pv-photo', labels: ['フォトギャラリーPV', 'フォトPV', 'ギャラリーPV'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = extractNum(line);
+        if(val && setCell(p.key, val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== サロンボード 月別売上 =====
+function mapSalonboardMonthlySales(lines) {
+  let log = '', count = 0;
+  const fullText = lines.join(' ');
+
+  // ===== パターンA: SALON BOARD 月別売上集計 PDF形式 =====
+  // 各行が「2025年4月 113,840円 113,840円 0円 0円 113,840円 0円 3,450円 33 33 0 0円」
+  // 列順: 純売上, 施術, 店販, オプション, 総売上, 割引, 客単価, 総客数, 新規, 再来, 指名売上
+  if(fullText.match(/月別売上集計|SALON\s*BOARD/i) || fullText.match(/\d{4}年\d{1,2}月.*円.*円.*円/) || fullText.match(/\d{4}年\d{1,2}月[\s\S]*?純売上/)) {
+    log += '📄 SALON BOARD 月別売上集計 形式を検出\n';
+
+    // PDF抽出で行が分断される場合があるため、「YYYY年M月」で始まる行と
+    // 次の「YYYY年M月」or空行の間を結合して1行にする前処理
+    const mergedLines = [];
+    let buffer = '';
+    for(const line of lines) {
+      if(line.match(/(\d{4})年(\d{1,2})月/)) {
+        if(buffer) mergedLines.push(buffer);
+        buffer = line;
+      } else if(buffer && line.trim() && !line.match(/^(純売上|施術|店販|オプション|総売上|割引|客単価|総客数|新規|再来|指名|月$|集計)/)) {
+        // 月データの続きっぽい行（数値や円が含まれる）
+        if(line.match(/[\d円,]/) && !line.match(/ページ|SALON|サロン|月別/i)) {
+          buffer += ' ' + line;
+        } else {
+          if(buffer) mergedLines.push(buffer);
+          buffer = '';
+        }
+      } else {
+        if(buffer) mergedLines.push(buffer);
+        buffer = '';
+      }
+    }
+    if(buffer) mergedLines.push(buffer);
+
+    // マージした行と元の行の両方から処理（どちらかでマッチすればOK）
+    const processLines = mergedLines.length > 0 ? mergedLines : lines;
+
+    for(const line of processLines) {
+      // 「2025年4月」or「2026年1月」パターンの行を検出
+      const monthMatch = line.match(/(\d{4})年(\d{1,2})月/);
+      if(!monthMatch) continue;
+      if(line.includes('合計')) continue; // 合計行はスキップ
+      if(line.includes('集計期間')) continue; // ヘッダー行はスキップ
+
+      const month = parseInt(monthMatch[2]);
+
+      // 「円」を除去してから数値抽出（PDF抽出で「113,840円」となる場合への対応）
+      const cleaned = line.replace(/(\d{4})年(\d{1,2})月/, '').replace(/円/g, '');
+      const rawNums = cleaned.match(/-?[\d,]+/g);
+      if(!rawNums || rawNums.length < 6) continue;
+
+      const nums = rawNums.map(n => n.replace(/,/g, ''));
+      // 列マッピング: [純売上, 施術, 店販, オプション, 総売上, 割引, 客単価, 総客数, 新規, 再来, 指名売上]
+      const mapping = [
+        { key: `hpbs-sales-${month}`, label: '純売上' },
+        { key: `hpbs-sejutsu-${month}`, label: '施術' },
+        { key: `hpbs-tenpan-${month}`, label: '店販' },
+        { key: `hpbs-option-${month}`, label: 'オプション' },
+        // 総売上はスキップ（自動計算）
+        null,
+        { key: `hpbs-disc-${month}`, label: '割引' },
+        // 客単価はスキップ（自動計算）
+        null,
+        { key: `hpbs-cust-${month}`, label: '総客数' },
+        { key: `hpbs-new-${month}`, label: '新規' },
+        { key: `hpbs-return-${month}`, label: '再来' },
+        { key: `hpbs-shimei-${month}`, label: '指名売上' },
+      ];
+
+      for(let i = 0; i < Math.min(nums.length, mapping.length); i++) {
+        const m = mapping[i];
+        if(!m) continue;
+        const val = nums[i];
+        if(val && setCell(m.key, val)) {
+          log += `  ✅ ${month}月 ${m.label}: ${val}\n`;
+          count++;
+        }
+      }
+    }
+    return { log, count };
+  }
+
+  // ===== パターンB: 単月データ（従来形式） =====
+  const month = detectMonthFromLines(lines);
+  if(!month) { return { log: '⚠️ 月が特定できませんでした\n', count: 0 }; }
+  log += `📅 対象月: ${month}月\n`;
+
+  const patterns = [
+    { key: `hpbs-sales-${month}`, labels: ['純売上'] },
+    { key: `hpbs-sejutsu-${month}`, labels: ['施術'] },
+    { key: `hpbs-tenpan-${month}`, labels: ['店販'] },
+    { key: `hpbs-option-${month}`, labels: ['オプション'] },
+    { key: `hpbs-disc-${month}`, labels: ['割引'] },
+    { key: `hpbs-cust-${month}`, labels: ['総客数'] },
+    { key: `hpbs-new-${month}`, labels: ['新規'] },
+    { key: `hpbs-return-${month}`, labels: ['再来'] },
+    { key: `hpbs-shimei-${month}`, labels: ['指名売上', '指名'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l)) && !line.match(/総売上/)) {
+        if(p.labels[0] === '新規' && line.includes('総客数')) continue;
+        const val = extractNum(line);
+        if(val && setCell(p.key, val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== サロンボード メニュー集計 =====
+function mapSalonboardMenu(lines) {
+  let log = '', count = 0;
+  const menuBody = document.getElementById('hpbs-menu-body');
+  if(!menuBody) return { log: 'メニューテーブルが見つかりません\n', count: 0 };
+  const menuRows = menuBody.querySelectorAll('tr');
+
+  for(const line of lines) {
+    // 金額パターン: メニュー名 数字円 or 数字
+    const priceMatch = line.match(/([\d,]+)\s*円?$/);
+    if(!priceMatch) continue;
+    const price = priceMatch[1].replace(/,/g, '');
+
+    // メニュー行とマッチ
+    for(let i = 0; i < menuRows.length; i++) {
+      const menuName = menuRows[i].querySelector('td')?.textContent || '';
+      // メニュー名の一部（最初の6文字程度）がOCRテキストに含まれるか
+      const shortName = menuName.substring(0, 8);
+      if(shortName && line.includes(shortName)) {
+        if(setCell(`hpbs-menu-sales-${i}`, price)) {
+          log += `✅ ${menuName}: ¥${price} → hpbs-menu-sales-${i}\n`;
+          count++;
+        }
+        break;
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== MEO =====
+function mapMEO(lines) {
+  let log = '', count = 0;
+  const month = detectMonthFromLines(lines);
+  if(!month) {
+    // ヘッダー行から月を読む or アクティブタブの最新月を使用
+    return mapSectionGeneric(lines, 'meo', CHANNELS.meo);
+  }
+  const patterns = [
+    { key: `meo-views-${month}`, labels: ['表示回数'] },
+    { key: `meo-search-${month}`, labels: ['検索数'] },
+    { key: `meo-route-${month}`, labels: ['ルート検索'] },
+    { key: `meo-phone-${month}`, labels: ['電話タップ', '電話'] },
+    { key: `meo-hp-${month}`, labels: ['HPクリック', 'ウェブサイト'] },
+    { key: `meo-rsv-${month}`, labels: ['予約数'] },
+    { key: `meo-review-${month}`, labels: ['口コミ数', '口コミ'] },
+    { key: `meo-rating-${month}`, labels: ['評価', '平均評価'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = extractNum(line);
+        if(val && setCell(p.key, val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== SEO =====
+function mapSEO(lines) {
+  let log = '', count = 0;
+  const month = detectMonthFromLines(lines);
+  if(!month) return mapSectionGeneric(lines, 'seo', CHANNELS.seo);
+  const patterns = [
+    { key: `seo-imp-${month}`, labels: ['表示回数'] },
+    { key: `seo-click-${month}`, labels: ['クリック数'] },
+    { key: `seo-ctr-${month}`, labels: ['CTR'] },
+    { key: `seo-rank-${month}`, labels: ['平均順位'] },
+    { key: `seo-traffic-${month}`, labels: ['流入数'] },
+    { key: `seo-line-${month}`, labels: ['LINE追加', 'LINE'] },
+    { key: `seo-rsv-${month}`, labels: ['予約数'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = extractNum(line);
+        if(val && setCell(p.key, val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== HPB 月別（整体・美容共通） =====
+function mapHPBMonthly(lines, prefix) {
+  let log = '', count = 0;
+  const ch = prefix === 'hpbb' ? CHANNELS['hpb-biyo'] : CHANNELS['hpb-seitai'];
+  const month = detectMonthFromLines(lines);
+  if(!month) return mapSectionGeneric(lines, prefix === 'hpbb' ? 'hpb-biyo' : 'hpb-seitai', ch);
+
+  const patterns = [
+    { key: `${prefix}-pv-${month}`, labels: ['PV'] },
+    { key: `${prefix}-cpv-${month}`, labels: ['クーポン閲覧'] },
+    { key: `${prefix}-rsv-${month}`, labels: ['予約数'] },
+    { key: `${prefix}-sales-${month}`, labels: ['売り上げ', '売上'] },
+    { key: `${prefix}-unit-${month}`, labels: ['客単価'] },
+    { key: `${prefix}-fee-${month}`, labels: ['掲載費'] },
+    { key: `${prefix}-cpa-${month}`, labels: ['CPA'] },
+    { key: `${prefix}-review-${month}`, labels: ['口コミ数', '口コミ'] },
+    { key: `${prefix}-rating-${month}`, labels: ['評価'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = extractNum(line);
+        if(val && setCell(p.key, val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== メタ広告 =====
+function mapMeta(lines) {
+  let log = '', count = 0;
+  const isRipitto = lines.join(' ').match(/リピっと/);
+  const prefix = isRipitto ? 'meta-r' : 'meta-h';
+  const month = detectMonthFromLines(lines);
+  if(!month) return { log: '⚠️ 月が特定できませんでした\n', count: 0 };
+
+  const patterns = [
+    { key: `${prefix}-ctr-${month}`, labels: ['CTR'] },
+    { key: `${prefix}-cpc-${month}`, labels: ['CPC'] },
+    { key: `${prefix}-cpm-${month}`, labels: ['CPM'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = extractNum(line);
+        if(val && setCell(p.key, val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== Eパーク =====
+function mapEpark(lines) {
+  let log = '', count = 0;
+  const month = detectMonthFromLines(lines);
+  if(!month) return mapSectionGeneric(lines, 'epark', CHANNELS.epark);
+
+  const patterns = [
+    { key: `ep-new-${month}`, labels: ['新規数', '新規'] },
+    { key: `ep-pv-${month}`, labels: ['PV'] },
+    { key: `ep-ss-${month}`, labels: ['SS'] },
+    { key: `ep-uu-${month}`, labels: ['UU'] },
+    { key: `ep-cv-${month}`, labels: ['CV率', 'CV'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = extractNum(line);
+        if(val && setCell(p.key, p.labels[0].includes('CV') ? val + '%' : val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// ===== 紹介・SNS =====
+function mapShokai(lines) {
+  let log = '', count = 0;
+  const month = detectMonthFromLines(lines);
+  if(!month) return mapSectionGeneric(lines, 'shokai', CHANNELS.shokai);
+
+  const patterns = [
+    { key: `sk-voice-${month}`, labels: ['紹介声掛', '声掛け'] },
+    { key: `sk-visit-${month}`, labels: ['来院人数', '来院'] },
+    { key: `sk-follower-${month}`, labels: ['フォロワー'] },
+    { key: `sk-reach-${month}`, labels: ['リーチ', 'アカウントリーチ'] },
+    { key: `sk-interact-${month}`, labels: ['インタラクション'] },
+    { key: `sk-profile-${month}`, labels: ['プロフィールアクティビティ', 'プロフィール'] },
+    { key: `sk-share-${month}`, labels: ['投稿シェア', 'シェア'] },
+  ];
+  for(const line of lines) {
+    for(const p of patterns) {
+      if(p.labels.some(l => line.includes(l))) {
+        const val = extractNum(line);
+        if(val && setCell(p.key, val)) {
+          log += `✅ ${p.labels[0]}: ${val} → ${p.key}\n`;
+          count++;
+        }
+      }
+    }
+  }
+  return { log, count };
+}
+
+// mapGenericTable は mapSectionGeneric に統合済み
+
+function applyOCRData() {
+  // 保持テキストから再解析して反映（手動ボタン押下用）
+  const text = ocrAllText || '';
+  if(text) {
+    const result = autoMapOCR(text);
+    const resultEl = document.getElementById('ocr-result');
+    resultEl.textContent = `＝ 読み取り結果 ＝\n\n${text}\n\n＝ 自動反映結果 ＝\n\n${result.log}`;
+    if(result.count > 0) {
+      showToast(`✅ ${result.source}から ${result.count}件 の数値を再反映しました`);
+      calcSummary();
+      saveData();
+    }
+  }
+}
+
+function clearOCR() {
+  document.getElementById('ocr-preview').style.display = 'none';
+  document.getElementById('ocr-pdf-preview').style.display = 'none';
+  document.getElementById('ocr-pdf-preview').innerHTML = '';
+  document.getElementById('ocr-page-status').style.display = 'none';
+  document.getElementById('ocr-result').classList.remove('show');
+  document.getElementById('ocr-actions').classList.remove('show');
+  ocrImageData = null;
+  ocrAllText = '';
+}
+
+// ===== 保存・読込 =====
+const STORAGE_KEY = 'shukkyaku-analytics-v2';
+
+function saveData() {
+  const data = {};
+  document.querySelectorAll('td[data-key]').forEach(td => {
+    const val = td.textContent.trim();
+    if(val) data[td.dataset.key] = val;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  showToast('💾 保存しました');
+}
+
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return;
+  const data = JSON.parse(raw);
+  Object.entries(data).forEach(([key, val]) => {
+    const td = document.querySelector(`td[data-key="${key}"]`);
+    if(td) td.textContent = val;
+  });
+}
+
+function resetData() {
+  if(!confirm('全データをクリアしますか？')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.querySelectorAll('td[data-key]').forEach(td => td.textContent = '');
+  // Eパークのデフォルト値を再設定
+  const ep = CHANNELS.epark;
+  if(ep?.defaults) Object.entries(ep.defaults).forEach(([k,v])=>{const td=document.querySelector(`td[data-key="${k}"]`);if(td)td.textContent=v;});
+  calcSummary();
+  showToast('🔄 リセットしました');
+}
+
+function exportCSV() {
+  const activeTab = document.querySelector('.tab-content.active');
+  const tables = activeTab.querySelectorAll('table');
+  let csv = '\uFEFF';
+  tables.forEach((table,ti) => {
+    if(ti>0) csv += '\n\n';
+    table.querySelectorAll('tr').forEach(tr => {
+      const cells = [];
+      tr.querySelectorAll('th,td').forEach(cell => cells.push('"'+(cell.textContent||'').replace(/"/g,'""')+'"'));
+      csv += cells.join(',') + '\n';
+    });
+  });
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `集客データ_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast('📥 CSVダウンロード完了');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ===== HPBサロンボード =====
+const HPBS_MENUS = [
+  '残り3名【新生活応援】てくみたる〜',
+  '【残り3名】顔の大きさ・エラ張りつらい方',
+  '【新規】むくみたるみ改善×小顔矯正60分',
+  '花嫁様人気 小顔矯正＋美顔60分',
+  '学割U24 小顔矯正+美顔40分',
+  'エラ張り改善 小顔矯正60分',
+  '顔の歪み改善 小顔矯正60分',
+  'SNS限定 小顔矯正',
+  'HP予約限定 小顔矯正',
+  'むくみたるみ改善×小顔矯正60分',
+  '頭痛/眼精疲労＋小顔矯正60分',
+  'スマホ首・肩こり撃退40分',
+  '背中/ボディ黒ずみ・ニキビケア'
+];
+
+// メニューテーブル生成
+(function buildMenuTable() {
+  const tbody = document.getElementById('hpbs-menu-body');
+  if (!tbody) return;
+  HPBS_MENUS.forEach((name, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td title="${name}">${name}</td><td contenteditable="true" data-key="hpbs-menu-sales-${i}"></td><td contenteditable="true" data-key="hpbs-menu-count-${i}"></td><td class="auto-calc" id="hpbs-menu-unit-${i}">—</td>`;
+    tbody.appendChild(tr);
+  });
+})();
+
+let hpbsCharts = {};
+
+function calcHpbsSalon() {
+  // サマリカード更新
+  const fields = ['pv','cvr','acr','rsv','revenue'];
+  fields.forEach(f => {
+    const self = getVal(`hpbs-sum-${f}`);
+    const avg = getVal(`hpbs-avg-${f}`);
+    const valEl = document.getElementById(`hpbs-${f}-value`);
+    const avgEl = document.getElementById(`hpbs-${f}-avg`);
+    const diffEl = document.getElementById(`hpbs-diff-${f}`);
+    const isPercent = (f === 'cvr' || f === 'acr');
+    const isMoney = (f === 'revenue');
+
+    if (valEl) valEl.textContent = self > 0 ? (isMoney ? '¥' + self.toLocaleString() : isPercent ? self + '%' : self.toLocaleString()) : '—';
+    if (avgEl) avgEl.textContent = avg > 0 ? (isMoney ? '¥' + avg.toLocaleString() : isPercent ? avg + '%' : avg.toLocaleString()) : '—';
+    if (diffEl) {
+      if (self > 0 && avg > 0) {
+        const diff = self - avg;
+        const prefix = diff > 0 ? '+' : '';
+        diffEl.textContent = prefix + (isMoney ? '¥' + diff.toLocaleString() : isPercent ? diff.toFixed(1) + '%' : diff.toLocaleString());
+        diffEl.style.color = diff >= 0 ? 'var(--green)' : 'var(--red)';
+      } else {
+        diffEl.textContent = '—';
+      }
+    }
+  });
+
+  // PV構成比
+  const pvTotal = getVal('hpbs-pv-total');
+  ['salon','blog','coupon','photo'].forEach(k => {
+    const v = getVal(`hpbs-pv-${k}`);
+    const el = document.getElementById(`hpbs-pvr-${k}`);
+    if (el) el.textContent = pvTotal > 0 && v > 0 ? (v / pvTotal * 100).toFixed(1) + '%' : '—';
+  });
+  const totalEl = document.getElementById('hpbs-pvr-total');
+  if (totalEl) totalEl.textContent = '100%';
+
+  // 月別売上合計・客単価・新規比率
+  for (let m = 1; m <= 12; m++) {
+    const sales = getVal(`hpbs-sales-${m}`);
+    const sejutsu = getVal(`hpbs-sejutsu-${m}`);
+    const tenpan = getVal(`hpbs-tenpan-${m}`);
+    const option = getVal(`hpbs-option-${m}`);
+    const total = sejutsu + tenpan + option;
+    const cust = getVal(`hpbs-cust-${m}`);
+    const nw = getVal(`hpbs-new-${m}`);
+
+    const totalEl = document.getElementById(`hpbs-total-${m}`);
+    if (totalEl) totalEl.textContent = total > 0 ? '¥' + total.toLocaleString() : (sales > 0 ? '¥' + sales.toLocaleString() : '—');
+
+    const unitEl = document.getElementById(`hpbs-unitp-${m}`);
+    const effectiveTotal = total > 0 ? total : sales;
+    if (unitEl) unitEl.textContent = cust > 0 && effectiveTotal > 0 ? '¥' + Math.round(effectiveTotal / cust).toLocaleString() : '—';
+
+    const nrEl = document.getElementById(`hpbs-newrate-${m}`);
+    if (nrEl) nrEl.textContent = cust > 0 && nw > 0 ? (nw / cust * 100).toFixed(1) + '%' : '—';
+  }
+
+  // メニュー集計
+  let menuTotalSales = 0, menuTotalCount = 0;
+  HPBS_MENUS.forEach((_, i) => {
+    const s = getVal(`hpbs-menu-sales-${i}`);
+    const c = getVal(`hpbs-menu-count-${i}`);
+    menuTotalSales += s;
+    menuTotalCount += c;
+    const unitEl = document.getElementById(`hpbs-menu-unit-${i}`);
+    if (unitEl) unitEl.textContent = c > 0 && s > 0 ? '¥' + Math.round(s / c).toLocaleString() : '—';
+  });
+  const mtse = document.getElementById('hpbs-menu-total-sales');
+  const mtce = document.getElementById('hpbs-menu-total-count');
+  const mtue = document.getElementById('hpbs-menu-total-unit');
+  if (mtse) mtse.textContent = menuTotalSales > 0 ? '¥' + menuTotalSales.toLocaleString() : '—';
+  if (mtce) mtce.textContent = menuTotalCount > 0 ? menuTotalCount : '—';
+  if (mtue) mtue.textContent = menuTotalCount > 0 && menuTotalSales > 0 ? '¥' + Math.round(menuTotalSales / menuTotalCount).toLocaleString() : '—';
+
+  // 自動分析
+  updateHpbsAnalysis(menuTotalSales);
+
+  // グラフ更新
+  updateHpbsCharts();
+}
+
+function updateHpbsAnalysis(menuTotalSales) {
+  const cvr = getVal('hpbs-sum-cvr');
+  const cvrAvg = getVal('hpbs-avg-cvr');
+  const cvrEl = document.getElementById('hpbs-ai-cvr');
+  if (cvrEl) {
+    if (cvr > 0 && cvrAvg > 0) {
+      const diff = cvr - cvrAvg;
+      cvrEl.textContent = diff >= 0 ? `周辺平均+${diff.toFixed(1)}% 良好` : `周辺平均${diff.toFixed(1)}% 要改善`;
+      cvrEl.style.color = diff >= 0 ? 'var(--green)' : 'var(--red)';
+    } else { cvrEl.textContent = 'データ入力後に表示'; }
+  }
+
+  // 直近月の新規比率
+  let latestMonth = 0;
+  for (let m = 12; m >= 1; m--) { if (getVal(`hpbs-cust-${m}`) > 0) { latestMonth = m; break; } }
+  const newEl = document.getElementById('hpbs-ai-new');
+  if (newEl) {
+    if (latestMonth > 0) {
+      const cust = getVal(`hpbs-cust-${latestMonth}`);
+      const nw = getVal(`hpbs-new-${latestMonth}`);
+      const rate = cust > 0 ? (nw / cust * 100).toFixed(1) : 0;
+      newEl.textContent = `${latestMonth}月: 新規${nw}人/${cust}人（${rate}%）`;
+      newEl.style.color = rate > 80 ? 'var(--red)' : 'var(--green)';
+    } else { newEl.textContent = 'データ入力後に表示'; }
+  }
+
+  // 人気メニュー
+  const menuEl = document.getElementById('hpbs-ai-menu');
+  if (menuEl) {
+    let bestIdx = -1, bestSales = 0;
+    HPBS_MENUS.forEach((_, i) => {
+      const s = getVal(`hpbs-menu-sales-${i}`);
+      if (s > bestSales) { bestSales = s; bestIdx = i; }
+    });
+    menuEl.textContent = bestIdx >= 0 ? `${HPBS_MENUS[bestIdx]}（¥${bestSales.toLocaleString()}）` : 'データ入力後に表示';
+  }
+
+  // 改善ポイント
+  const impEl = document.getElementById('hpbs-ai-improve');
+  if (impEl) {
+    const acr = getVal('hpbs-sum-acr');
+    const acrAvg = getVal('hpbs-avg-acr');
+    const ret = latestMonth > 0 ? getVal(`hpbs-return-${latestMonth}`) : 0;
+    const cust = latestMonth > 0 ? getVal(`hpbs-cust-${latestMonth}`) : 0;
+
+    if (acr > 0 && acrAvg > 0 && acr < acrAvg) {
+      impEl.textContent = `ACR（来店率）が周辺平均以下 → 予約後のフォロー強化`;
+    } else if (cust > 0 && ret / cust < 0.1) {
+      impEl.textContent = `再来率が低い → リピート施策・LINE活用を検討`;
+    } else if (cvr > 0 && cvrAvg > 0 && cvr < cvrAvg) {
+      impEl.textContent = `CVRが周辺平均以下 → クーポン・写真の見直し`;
+    } else {
+      impEl.textContent = 'データ入力後に表示';
+    }
+  }
+}
+
+function updateHpbsCharts() {
+  // 自店 vs 周辺A平均 バーチャート
+  const compareLabels = ['PV数','CVR(%)','ACR(%)','予約数','売上(万円)'];
+  const selfData = [getVal('hpbs-sum-pv'), getVal('hpbs-sum-cvr'), getVal('hpbs-sum-acr'), getVal('hpbs-sum-rsv'), getVal('hpbs-sum-revenue')/10000];
+  const avgData = [getVal('hpbs-avg-pv'), getVal('hpbs-avg-cvr'), getVal('hpbs-avg-acr'), getVal('hpbs-avg-rsv'), getVal('hpbs-avg-revenue')/10000];
+  const hasCompare = selfData.some(v => v > 0);
+
+  if (hasCompare) {
+    const ctx = document.getElementById('chart-hpbs-compare');
+    if (ctx) {
+      if (hpbsCharts.compare) hpbsCharts.compare.destroy();
+      hpbsCharts.compare = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: compareLabels,
+          datasets: [
+            { label: '自店', data: selfData, backgroundColor: '#e84393', borderRadius: 6 },
+            { label: '周辺A平均', data: avgData, backgroundColor: '#b2bec3', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top', labels: { font: { size: 11 } } } }, scales: { y: { beginAtZero: true } } }
+      });
+    }
+  }
+
+  // PV内訳ドーナツ
+  const pvData = [getVal('hpbs-pv-salon'), getVal('hpbs-pv-blog'), getVal('hpbs-pv-coupon'), getVal('hpbs-pv-photo')];
+  const hasPv = pvData.some(v => v > 0);
+  if (hasPv) {
+    const ctx = document.getElementById('chart-hpbs-pv-breakdown');
+    if (ctx) {
+      if (hpbsCharts.pvBreak) hpbsCharts.pvBreak.destroy();
+      hpbsCharts.pvBreak = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['サロン情報','ブログ','クーポン/メニュー','フォトギャラリー'],
+          datasets: [{ data: pvData, backgroundColor: ['#e84393','#0984e3','#fdcb6e','#00b894'], borderWidth: 2 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+      });
+    }
+  }
+
+  // 月別売上推移
+  const months = [], salesData = [], custData = [], newData = [], retData = [];
+  for (let m = 1; m <= 12; m++) {
+    const s = getVal(`hpbs-sales-${m}`);
+    const c = getVal(`hpbs-cust-${m}`);
+    if (s > 0 || c > 0) {
+      months.push(m + '月');
+      salesData.push(s);
+      custData.push(c);
+      newData.push(getVal(`hpbs-new-${m}`));
+      retData.push(getVal(`hpbs-return-${m}`));
+    }
+  }
+  if (months.length > 0) {
+    const ctx1 = document.getElementById('chart-hpbs-monthly-sales');
+    if (ctx1) {
+      if (hpbsCharts.monthlySales) hpbsCharts.monthlySales.destroy();
+      hpbsCharts.monthlySales = new Chart(ctx1, {
+        type: 'bar', data: { labels: months, datasets: [{ label: '売上', data: salesData, backgroundColor: '#e8439380', borderColor: '#e84393', borderWidth: 1, borderRadius: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+    }
+    const ctx2 = document.getElementById('chart-hpbs-monthly-cust');
+    if (ctx2) {
+      if (hpbsCharts.monthlyCust) hpbsCharts.monthlyCust.destroy();
+      hpbsCharts.monthlyCust = new Chart(ctx2, {
+        type: 'bar', data: { labels: months, datasets: [
+          { label: '新規', data: newData, backgroundColor: '#e84393', borderRadius: 6 },
+          { label: '再来', data: retData, backgroundColor: '#00b894', borderRadius: 6 }
+        ] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } }
+      });
+    }
+  }
+}
+
+// ===== SEO + Google広告 =====
+const GADS_CAMPAIGNS = 8;
+const GADS_KEYWORDS = 12;
+
+(function buildGadsTables() {
+  const campBody = document.getElementById('gads-campaign-body');
+  if (campBody) {
+    for (let i = 0; i < GADS_CAMPAIGNS; i++) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td contenteditable="true" data-key="gads-camp-name-${i}" style="text-align:left"></td><td contenteditable="true" data-key="gads-camp-cost-${i}"></td><td contenteditable="true" data-key="gads-camp-imp-${i}"></td><td contenteditable="true" data-key="gads-camp-click-${i}"></td><td class="auto-calc" id="gads-camp-ctr-${i}">—</td><td contenteditable="true" data-key="gads-camp-cv-${i}"></td><td class="auto-calc" id="gads-camp-cpa-${i}">—</td><td contenteditable="true" data-key="gads-camp-status-${i}"></td>`;
+      campBody.appendChild(tr);
+    }
+  }
+  const kwBody = document.getElementById('gads-keyword-body');
+  if (kwBody) {
+    for (let i = 0; i < GADS_KEYWORDS; i++) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td contenteditable="true" data-key="gads-kw-name-${i}" style="text-align:left"></td><td contenteditable="true" data-key="gads-kw-cost-${i}"></td><td contenteditable="true" data-key="gads-kw-imp-${i}"></td><td contenteditable="true" data-key="gads-kw-click-${i}"></td><td class="auto-calc" id="gads-kw-ctr-${i}">—</td><td contenteditable="true" data-key="gads-kw-cv-${i}"></td><td class="auto-calc" id="gads-kw-cpa-${i}">—</td>`;
+      kwBody.appendChild(tr);
+    }
+  }
+})();
+
+let gadsCharts = {};
+
+function calcGoogleAds() {
+  const months = [3,4,5,6,7,8,9,10,11,12];
+  let totalImp=0,totalClick=0,totalCv=0,totalCost=0,latestOpt=0;
+  months.forEach(m => {
+    const imp=getVal(`gads-imp-${m}`),click=getVal(`gads-click-${m}`),cv=getVal(`gads-cv-${m}`),cost=getVal(`gads-cost-${m}`),opt=getVal(`gads-opt-${m}`);
+    totalImp+=imp;totalClick+=click;totalCv+=cv;totalCost+=cost;
+    if(opt>0)latestOpt=opt;
+    const ctrEl=document.getElementById(`gads-ctr-m-${m}`);if(ctrEl)ctrEl.textContent=imp>0?(click/imp*100).toFixed(2)+'%':'—';
+    const cvrEl=document.getElementById(`gads-cvr-m-${m}`);if(cvrEl)cvrEl.textContent=click>0?(cv/click*100).toFixed(2)+'%':'—';
+    const cpcEl=document.getElementById(`gads-cpc-m-${m}`);if(cpcEl)cpcEl.textContent=click>0?'¥'+Math.round(cost/click).toLocaleString():'—';
+    const cpaEl=document.getElementById(`gads-cpa-m-${m}`);if(cpaEl)cpaEl.textContent=cv>0?'¥'+Math.round(cost/cv).toLocaleString():'—';
+  });
+  const se=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+  se('gads-imp-val',totalImp>0?totalImp.toLocaleString():'—');
+  se('gads-click-val',totalClick>0?totalClick.toLocaleString():'—');
+  se('gads-ctr-val',totalImp>0?(totalClick/totalImp*100).toFixed(2)+'%':'—');
+  se('gads-cv-val',totalCv>0?totalCv.toFixed(1):'—');
+  se('gads-cvr-val',totalClick>0?(totalCv/totalClick*100).toFixed(2)+'%':'—');
+  se('gads-cost-val',totalCost>0?'¥'+totalCost.toLocaleString():'—');
+  se('gads-cpc-val',totalClick>0?'¥'+Math.round(totalCost/totalClick).toLocaleString():'—');
+  se('gads-cpa-val',totalCv>0?'¥'+Math.round(totalCost/totalCv).toLocaleString():'—');
+  se('gads-optscore-val',latestOpt>0?latestOpt+'%':'—');
+
+  let campTotalCost=0,campTotalImp=0,campTotalClick=0,campTotalCv=0;
+  for(let i=0;i<GADS_CAMPAIGNS;i++){
+    const cost=getVal(`gads-camp-cost-${i}`),imp=getVal(`gads-camp-imp-${i}`),click=getVal(`gads-camp-click-${i}`),cv=getVal(`gads-camp-cv-${i}`);
+    campTotalCost+=cost;campTotalImp+=imp;campTotalClick+=click;campTotalCv+=cv;
+    const ctrE=document.getElementById(`gads-camp-ctr-${i}`);if(ctrE)ctrE.textContent=imp>0?(click/imp*100).toFixed(2)+'%':'—';
+    const cpaE=document.getElementById(`gads-camp-cpa-${i}`);if(cpaE)cpaE.textContent=cv>0?'¥'+Math.round(cost/cv).toLocaleString():'—';
+  }
+  se('gads-camp-total-cost',campTotalCost>0?'¥'+campTotalCost.toLocaleString():'—');
+  se('gads-camp-total-imp',campTotalImp>0?campTotalImp.toLocaleString():'—');
+  se('gads-camp-total-click',campTotalClick>0?campTotalClick.toLocaleString():'—');
+  se('gads-camp-total-ctr',campTotalImp>0?(campTotalClick/campTotalImp*100).toFixed(2)+'%':'—');
+  se('gads-camp-total-cv',campTotalCv>0?campTotalCv.toFixed(1):'—');
+  se('gads-camp-total-cpa',campTotalCv>0?'¥'+Math.round(campTotalCost/campTotalCv).toLocaleString():'—');
+
+  let kwTotalCost=0,kwTotalImp=0,kwTotalClick=0,kwTotalCv=0,bestKwIdx=-1,bestKwClick=0;
+  for(let i=0;i<GADS_KEYWORDS;i++){
+    const cost=getVal(`gads-kw-cost-${i}`),imp=getVal(`gads-kw-imp-${i}`),click=getVal(`gads-kw-click-${i}`),cv=getVal(`gads-kw-cv-${i}`);
+    kwTotalCost+=cost;kwTotalImp+=imp;kwTotalClick+=click;kwTotalCv+=cv;
+    if(click>bestKwClick){bestKwClick=click;bestKwIdx=i;}
+    const ctrE=document.getElementById(`gads-kw-ctr-${i}`);if(ctrE)ctrE.textContent=imp>0?(click/imp*100).toFixed(2)+'%':'—';
+    const cpaE=document.getElementById(`gads-kw-cpa-${i}`);if(cpaE)cpaE.textContent=cv>0?'¥'+Math.round(cost/cv).toLocaleString():'—';
+  }
+  se('gads-kw-total-cost',kwTotalCost>0?'¥'+kwTotalCost.toLocaleString():'—');
+  se('gads-kw-total-imp',kwTotalImp>0?kwTotalImp.toLocaleString():'—');
+  se('gads-kw-total-click',kwTotalClick>0?kwTotalClick.toLocaleString():'—');
+  se('gads-kw-total-ctr',kwTotalImp>0?(kwTotalClick/kwTotalImp*100).toFixed(2)+'%':'—');
+  se('gads-kw-total-cv',kwTotalCv>0?kwTotalCv.toFixed(1):'—');
+  se('gads-kw-total-cpa',kwTotalCv>0?'¥'+Math.round(kwTotalCost/kwTotalCv).toLocaleString():'—');
+
+  const devices=['mobile','pc','tablet'];
+  let devTotalCost=0,devTotalImp=0,devTotalClick=0,devTotalCv=0,bestDevName='',bestDevClick=0;
+  devices.forEach(d=>{
+    const cost=getVal(`gads-dev-${d}-cost`),imp=getVal(`gads-dev-${d}-imp`),click=getVal(`gads-dev-${d}-click`),cv=getVal(`gads-dev-${d}-cv`);
+    devTotalCost+=cost;devTotalImp+=imp;devTotalClick+=click;devTotalCv+=cv;
+    if(click>bestDevClick){bestDevClick=click;bestDevName=d==='mobile'?'モバイル':d==='pc'?'パソコン':'タブレット';}
+    const ctrE=document.getElementById(`gads-dev-${d}-ctr`);if(ctrE)ctrE.textContent=imp>0?(click/imp*100).toFixed(2)+'%':'—';
+    const cvrE=document.getElementById(`gads-dev-${d}-cvr`);if(cvrE)cvrE.textContent=click>0?(cv/click*100).toFixed(2)+'%':'—';
+    const cpcE=document.getElementById(`gads-dev-${d}-cpc`);if(cpcE)cpcE.textContent=click>0?'¥'+Math.round(cost/click).toLocaleString():'—';
+  });
+  se('gads-dev-total-cost',devTotalCost>0?'¥'+devTotalCost.toLocaleString():'—');
+  se('gads-dev-total-imp',devTotalImp>0?devTotalImp.toLocaleString():'—');
+  se('gads-dev-total-click',devTotalClick>0?devTotalClick.toLocaleString():'—');
+  se('gads-dev-total-ctr',devTotalImp>0?(devTotalClick/devTotalImp*100).toFixed(2)+'%':'—');
+  se('gads-dev-total-cv',devTotalCv>0?devTotalCv.toFixed(1):'—');
+  se('gads-dev-total-cvr',devTotalClick>0?(devTotalCv/devTotalClick*100).toFixed(2)+'%':'—');
+  se('gads-dev-total-cpc',devTotalClick>0?'¥'+Math.round(devTotalCost/devTotalClick).toLocaleString():'—');
+
+  let genderTotalClick=0;
+  ['m','f','u'].forEach(g=>genderTotalClick+=getVal(`gads-gender-${g}-click`));
+  ['m','f','u'].forEach(g=>{const click=getVal(`gads-gender-${g}-click`);const el=document.getElementById(`gads-gender-${g}-ratio`);if(el)el.textContent=genderTotalClick>0?(click/genderTotalClick*100).toFixed(1)+'%':'—';});
+
+  let ageTotalClick=0;
+  ['1824','2534','3544','4554','5564','65p'].forEach(a=>ageTotalClick+=getVal(`gads-age-${a}-click`));
+  ['1824','2534','3544','4554','5564','65p'].forEach(a=>{const click=getVal(`gads-age-${a}-click`);const el=document.getElementById(`gads-age-${a}-ratio`);if(el)el.textContent=ageTotalClick>0?(click/ageTotalClick*100).toFixed(1)+'%':'—';});
+
+  const fInt=getVal('gads-funnel-interaction'),fPros=getVal('gads-funnel-prospect'),fCv=getVal('gads-funnel-cv');
+  const fpEl=document.getElementById('gads-funnel-prospect-rate');if(fpEl)fpEl.textContent=fInt>0&&fPros>0?(fPros/fInt*100).toFixed(1)+'%':'—';
+  const fcvEl=document.getElementById('gads-funnel-cv-rate');if(fcvEl)fcvEl.textContent=fInt>0&&fCv>0?(fCv/fInt*100).toFixed(1)+'%':'—';
+
+  const effEl=document.getElementById('seo-ai-efficiency');
+  if(effEl){if(totalCost>0&&totalCv>0){const cpa=Math.round(totalCost/totalCv);effEl.textContent=`CPA ¥${cpa.toLocaleString()} / CPC ¥${totalClick>0?Math.round(totalCost/totalClick).toLocaleString():'—'}`;effEl.style.color=cpa<5000?'var(--green)':'var(--red)';}else effEl.textContent='データ入力後に表示';}
+  const kwEl=document.getElementById('seo-ai-keyword');
+  if(kwEl){if(bestKwIdx>=0){const name=document.querySelector(`[data-key="gads-kw-name-${bestKwIdx}"]`)?.textContent||'—';kwEl.textContent=`${name}（${bestKwClick}クリック）`;}else kwEl.textContent='データ入力後に表示';}
+  const devEl=document.getElementById('seo-ai-device');
+  if(devEl){if(bestDevName)devEl.textContent=`${bestDevName}が最多（${bestDevClick}クリック / ${devTotalClick>0?(bestDevClick/devTotalClick*100).toFixed(0):'—'}%）`;else devEl.textContent='データ入力後に表示';}
+  const impvEl=document.getElementById('seo-ai-improve');
+  if(impvEl){if(totalImp>0&&totalClick>0){const ctr=totalClick/totalImp*100;if(ctr<5)impvEl.textContent=`CTR ${ctr.toFixed(2)}% → 広告文・見出しの改善でCTR向上を`;else if(totalCv>0&&totalCv/totalClick*100<3)impvEl.textContent=`CVR低め → LP改善・キーワード見直し`;else if(latestOpt>0&&latestOpt<80)impvEl.textContent=`最適化スコア${latestOpt}% → Google推奨の改善案を適用`;else impvEl.textContent='現状良好 — 引き続きモニタリング';}else impvEl.textContent='データ入力後に表示';}
+
+  updateGadsCharts(months,devices);
+}
+
+function updateGadsCharts(months,devices) {
+  const labels=months.map(m=>m+'月');
+  const orgClick=months.map(m=>getVal(`seo-click-${m}`)),orgImp=months.map(m=>getVal(`seo-imp-${m}`));
+  if(orgClick.some(v=>v>0)){const ctx=document.getElementById('chart-seo-organic');if(ctx){if(gadsCharts.organic)gadsCharts.organic.destroy();gadsCharts.organic=new Chart(ctx,{type:'line',data:{labels,datasets:[{label:'クリック数',data:orgClick,borderColor:'#0984e3',backgroundColor:'#0984e320',fill:true,tension:0.4,pointRadius:4},{label:'表示回数',data:orgImp,borderColor:'#b2bec3',backgroundColor:'#b2bec310',fill:true,tension:0.4,pointRadius:3,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true,position:'left'},y1:{beginAtZero:true,position:'right',grid:{drawOnChartArea:false}}}}});}}
+  const adsClick=months.map(m=>getVal(`gads-click-${m}`)),adsCv=months.map(m=>getVal(`gads-cv-${m}`)),adsCost=months.map(m=>getVal(`gads-cost-${m}`));
+  if(adsClick.some(v=>v>0)||adsCost.some(v=>v>0)){const ctx=document.getElementById('chart-gads-monthly');if(ctx){if(gadsCharts.monthly)gadsCharts.monthly.destroy();gadsCharts.monthly=new Chart(ctx,{type:'bar',data:{labels,datasets:[{label:'クリック数',data:adsClick,backgroundColor:'#0984e380',borderColor:'#0984e3',borderWidth:1,borderRadius:6,yAxisID:'y'},{label:'CV数',data:adsCv,backgroundColor:'#e8439380',borderColor:'#e84393',borderWidth:1,borderRadius:6,yAxisID:'y'},{label:'広告費',data:adsCost,type:'line',borderColor:'#fdcb6e',backgroundColor:'transparent',tension:0.4,pointRadius:4,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top'}},scales:{y:{beginAtZero:true,position:'left'},y1:{beginAtZero:true,position:'right',grid:{drawOnChartArea:false}}}}});}}
+  const devData=devices.map(d=>getVal(`gads-dev-${d}-click`));
+  if(devData.some(v=>v>0)){const ctx=document.getElementById('chart-gads-device');if(ctx){if(gadsCharts.device)gadsCharts.device.destroy();gadsCharts.device=new Chart(ctx,{type:'doughnut',data:{labels:['モバイル','パソコン','タブレット'],datasets:[{data:devData,backgroundColor:['#e84393','#0984e3','#fdcb6e'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});}}
+  const fInt=getVal('gads-funnel-interaction'),fPros=getVal('gads-funnel-prospect'),fCv2=getVal('gads-funnel-cv');
+  if(fInt>0){const ctx=document.getElementById('chart-gads-funnel');if(ctx){if(gadsCharts.funnel)gadsCharts.funnel.destroy();gadsCharts.funnel=new Chart(ctx,{type:'bar',data:{labels:['インタラクション','有効見込み','コンバージョン'],datasets:[{data:[fInt,fPros,fCv2],backgroundColor:['#0984e3','#fdcb6e','#00b894'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}});}}
+}
+
+// calcSummaryの後にHPBサロンボードとGoogle広告も実行
+const origCalcSummary = calcSummary;
+calcSummary = function() { origCalcSummary(); calcHpbsSalon(); calcGoogleAds(); };
+
+// ===== 初期化 =====
+loadData();
+calcSummary();
+document.addEventListener('keydown', e => { if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();saveData();} });
+</script>
+
+</body>
+</html>

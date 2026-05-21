@@ -1,0 +1,528 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #b8965a;
+  --gold-light: #d4b87c;
+  --gold-pale: #f5eed9;
+  --text: #2a2a2a;
+  --text-light: #6a6a6a;
+  --text-muted: #999;
+  --bg: #ffffff;
+  --bg-cream: #fdfbf7;
+  --bg-warm: #f9f6f1;
+  --border: #e8e2d8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Navigation ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232,226,216,0.5);
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 70px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+.nav-back {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-light);
+  text-decoration: none;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.nav-back:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ===== Menu Hero ===== */
+.menu-hero {
+  min-height: 50vh;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-cream);
+  position: relative;
+  padding-top: 70px;
+}
+.menu-hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(184,150,90,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(184,150,90,0.04) 0%, transparent 60%);
+}
+.menu-hero.premium::before {
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(184,150,90,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(184,150,90,0.08) 0%, transparent 60%);
+}
+.menu-hero-content {
+  text-align: center;
+  padding: 60px 32px;
+  position: relative; z-index: 1;
+}
+.menu-hero-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.menu-hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 4px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+.menu-hero-line {
+  width: 40px; height: 1px;
+  background: var(--gold);
+  margin: 0 auto 24px;
+}
+.menu-hero-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 2px;
+}
+.menu-hero-price .tax {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.menu-hero-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  letter-spacing: 2px;
+}
+
+/* ===== Section ===== */
+.section {
+  padding: 80px 32px;
+}
+.section-alt {
+  background: var(--bg-cream);
+}
+.section-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.section-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+.section-line {
+  width: 30px; height: 1px;
+  background: var(--gold);
+  margin: 0 auto 40px;
+}
+
+/* ===== Lead Text ===== */
+.lead-text {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  line-height: 2.4;
+  text-align: center;
+}
+.lead-text em {
+  font-style: normal;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ===== Recommend List ===== */
+.recommend-list {
+  list-style: none;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.recommend-list li {
+  font-size: 0.88rem;
+  color: var(--text);
+  padding: 14px 0 14px 28px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  line-height: 1.6;
+}
+.recommend-list li:last-child { border-bottom: none; }
+.recommend-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+  border: 2px solid var(--gold);
+}
+
+/* ===== Flow ===== */
+.flow-list {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.flow-item {
+  display: flex;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.flow-item:last-child { border-bottom: none; }
+.flow-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  flex-shrink: 0;
+  width: 40px;
+  line-height: 1;
+  padding-top: 4px;
+}
+.flow-body { flex: 1; }
+.flow-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+.flow-desc {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* ===== Price Card ===== */
+.price-card {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 40px 32px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.section-alt .price-card {
+  background: var(--bg);
+}
+.price-card-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+.price-card-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 2px;
+}
+.price-card-main .tax {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.price-card-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+.price-card-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Price Grid ===== */
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.price-card-ticket {
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--bg);
+  border: 1px solid var(--gold);
+  position: relative;
+}
+.section-alt .price-card-ticket {
+  background: var(--bg);
+}
+.price-card-ticket-badge {
+  position: absolute;
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 16px;
+  letter-spacing: 2px;
+}
+.price-card-ticket .price-card-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.price-card-ticket .price-card-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+.price-card-ticket .price-card-main .tax {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.price-card-ticket .price-card-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.price-card-ticket .price-card-note {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.price-card-saving {
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .price-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: var(--bg-warm);
+  padding: 80px 32px;
+  text-align: center;
+}
+.cta-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.cta-sub {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: 36px;
+}
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.cta-btn {
+  display: inline-block;
+  padding: 16px 40px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.cta-btn-primary {
+  background: var(--gold);
+  color: white;
+  border: 1px solid var(--gold);
+}
+.cta-btn-primary:hover { background: #a68549; }
+.cta-btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+.cta-btn-secondary:hover {
+  background: var(--gold);
+  color: white;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.5);
+  padding: 40px 32px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+.footer-copy {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+/* ===== Technique Detail ===== */
+.technique-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.technique-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+.section-alt .technique-card { background: var(--bg); }
+.technique-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.technique-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.technique-desc {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+.technique-time {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== First Price Badge ===== */
+.first-price-banner {
+  background: linear-gradient(135deg, #f0e6d4, #f5eed9);
+  border: 1px solid var(--gold-light);
+  border-radius: 8px;
+  padding: 16px 24px;
+  text-align: center;
+  margin-top: 16px;
+}
+.first-price-label {
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.first-price-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #b07040;
+}
+.first-price-value .tax {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.first-price-note {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ===== Included Tags ===== */
+.included-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.included-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--gold);
+  background: var(--gold-pale);
+  padding: 5px 14px;
+  border-radius: 99px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .section { padding: 60px 24px; }
+  .menu-hero-content { padding: 48px 24px; }
+  .nav-inner { padding: 0 20px; }
+  .nav-logo { font-size: 1rem; }
+  .technique-grid { grid-template-columns: 1fr; }
+}

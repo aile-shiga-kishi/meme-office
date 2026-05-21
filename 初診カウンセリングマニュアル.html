@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初診カウンセリングマニュアル｜AILE SHIGA 予防型整体院</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f7f7f5;
+  color: #2a2a2a;
+  line-height: 1.8;
+}
+
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== スライド共通 ===== */
+.slide {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  border: 1.5px solid #e8e4dc;
+  page-break-inside: avoid;
+}
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8e4dc;
+  font-size: 0.6rem;
+  color: #a09070;
+  letter-spacing: 0.15em;
+}
+
+.slide-header .section-badge {
+  padding: 3px 10px;
+  background: #3d7a3d;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.slide-header .section-badge.orange {
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+}
+
+.slide-body {
+  padding: 36px 32px;
+}
+
+/* ===== タイトルスライド ===== */
+.title-slide {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: 1.5px solid #e8e4dc;
+}
+
+.title-slide .title-top {
+  padding: 16px 28px;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8e4dc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.6rem;
+  color: #a09070;
+  letter-spacing: 0.1em;
+}
+
+.title-slide .title-main {
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+}
+
+.title-slide .title-main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(61,122,61,0.03) 0%, transparent 70%);
+}
+
+.title-kikan {
+  display: inline-block;
+  padding: 6px 20px;
+  background: #3d7a3d;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.title-main-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #2a2a2a;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.title-sub-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  letter-spacing: 0.1em;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.core-message-box {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  border-radius: 10px;
+  position: relative;
+}
+
+.core-message-label {
+  font-size: 0.5rem;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+
+.core-message-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+
+.title-slide .title-footer {
+  padding: 12px 28px;
+  background: #faf8f4;
+  border-top: 1px solid #e8e4dc;
+  text-align: right;
+  font-size: 0.5rem;
+  color: #bbb;
+  letter-spacing: 0.1em;
+}
+
+/* ===== セクションタイトル ===== */
+.section-title-bar {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #c9a227;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title-bar .sec-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.sec-icon.green { background: rgba(61,122,61,0.1); color: #3d7a3d; }
+.sec-icon.orange { background: rgba(201,162,39,0.12); color: #c9a227; }
+
+/* ===== カード系 ===== */
+.info-card {
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.info-card.green-light {
+  background: rgba(61,122,61,0.04);
+  border: 1px solid rgba(61,122,61,0.15);
+}
+
+.info-card.orange-light {
+  background: rgba(201,162,39,0.05);
+  border: 1px solid rgba(201,162,39,0.18);
+}
+
+.info-card.white-bordered {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+}
+
+.info-card.dark-green {
+  background: #3d7a3d;
+  border: none;
+  color: #fff;
+}
+
+.card-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.card-label.green { color: #3d7a3d; }
+.card-label.orange { color: #c9a227; }
+.card-label.white { color: rgba(255,255,255,0.7); }
+
+/* ===== ポイントボックス ===== */
+.point-box {
+  background: rgba(201,162,39,0.06);
+  border-left: 4px solid #c9a227;
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.point-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #c9a227;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.point-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  line-height: 1.8;
+}
+
+/* ===== quote ===== */
+.quote-green {
+  background: #3d7a3d;
+  color: #fff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.quote-green::before {
+  content: '\201C';
+  font-family: 'Noto Serif JP', serif;
+  font-size: 3rem;
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  color: rgba(255,255,255,0.15);
+  line-height: 1;
+}
+
+.quote-green-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+
+/* ===== トークスクリプトバブル ===== */
+.talk-bubble {
+  background: rgba(61,122,61,0.04);
+  border: 1px solid rgba(61,122,61,0.15);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.talk-bubble::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 24px;
+  width: 0; height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(61,122,61,0.15);
+}
+
+.talk-bubble::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 25px;
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid rgba(61,122,61,0.04);
+}
+
+.talk-label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.talk-text {
+  font-size: 0.82rem;
+  color: #333;
+  line-height: 1.9;
+}
+
+/* ===== VS比較 ===== */
+.vs-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .vs-container { grid-template-columns: 1fr; gap: 12px; }
+  .vs-divider { display: none; }
+}
+
+.vs-box { padding: 24px; border-radius: 12px; }
+.vs-box.left { background: rgba(220,80,60,0.04); border: 1.5px solid rgba(220,80,60,0.2); }
+.vs-box.right { background: rgba(61,122,61,0.04); border: 1.5px solid rgba(61,122,61,0.2); }
+
+.vs-box-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vs-box.left .vs-box-title { color: #dc503c; }
+.vs-box.right .vs-box-title { color: #3d7a3d; }
+
+.vs-box .vs-list { list-style: none; font-size: 0.78rem; color: #555; line-height: 2; }
+.vs-box .vs-list li::before { content: '\25CF'; font-size: 0.4rem; margin-right: 8px; vertical-align: middle; }
+.vs-box.left .vs-list li::before { color: #dc503c; }
+.vs-box.right .vs-list li::before { color: #3d7a3d; }
+
+.vs-divider { display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+
+.vs-badge {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  color: #fff;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ===== タイムライン ===== */
+.timeline-container { margin: 24px 0; }
+
+.timeline-item {
+  display: flex; gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f0ece4;
+}
+.timeline-item:last-child { border-bottom: none; }
+
+.timeline-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.timeline-icon.green { background: rgba(61,122,61,0.1); }
+.timeline-icon.orange { background: rgba(201,162,39,0.1); }
+
+.timeline-content { flex: 1; }
+.timeline-title { font-size: 0.82rem; font-weight: 700; color: #2a2a2a; margin-bottom: 4px; }
+.timeline-desc { font-size: 0.72rem; color: #666; line-height: 1.7; }
+
+/* ===== フロー概要 ===== */
+.flow-overview {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.flow-step-card {
+  flex: 1;
+  min-width: 140px;
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 12px;
+  padding: 20px 14px;
+  text-align: center;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.flow-step-card:hover {
+  border-color: rgba(61,122,61,0.4);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.flow-step-num {
+  display: inline-block;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: #3d7a3d;
+  color: #fff;
+  font-size: 0.7rem; font-weight: 900;
+  line-height: 32px;
+  margin-bottom: 10px;
+}
+
+.flow-step-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.flow-step-items {
+  font-size: 0.62rem;
+  color: #888;
+  line-height: 1.6;
+}
+
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.flow-arrow svg { width: 20px; height: 20px; }
+
+@media (max-width: 700px) {
+  .flow-overview { flex-direction: column; align-items: center; }
+  .flow-arrow { transform: rotate(90deg); width: auto; height: 32px; }
+  .flow-step-card { min-width: 100%; }
+}
+
+/* ===== アイテムカード ===== */
+.item-card {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.item-card:hover {
+  border-color: rgba(61,122,61,0.3);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.item-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8e4dc;
+}
+
+.item-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3d7a3d, #4a9a4a);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.item-purpose {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2a2a2a;
+}
+
+.item-card-body {
+  padding: 20px 24px;
+}
+
+/* ===== STEP見出しバナー ===== */
+.step-banner {
+  background: linear-gradient(135deg, #3d7a3d, #2d6a2d);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-banner::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+
+.step-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: -30px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+
+.step-num-badge {
+  display: inline-block;
+  padding: 4px 16px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.step-banner-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.step-banner-sub {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.75);
+  position: relative;
+}
+
+/* ===== チェックリスト ===== */
+.checklist { list-style: none; margin: 16px 0; }
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0ece4;
+  font-size: 0.8rem;
+  color: #444;
+  line-height: 1.7;
+}
+
+.checklist li:last-child { border-bottom: none; }
+
+.check-icon {
+  width: 20px; height: 20px;
+  border-radius: 4px;
+  border: 2px solid #3d7a3d;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 5ルール ===== */
+.rule-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+@media (max-width: 700px) {
+  .rule-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .rule-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.rule-item {
+  background: rgba(61,122,61,0.04);
+  border: 1px solid rgba(61,122,61,0.15);
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.rule-num {
+  display: inline-flex;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: #3d7a3d;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 900;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.rule-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  margin-bottom: 4px;
+}
+
+.rule-desc {
+  font-size: 0.6rem;
+  color: #888;
+  line-height: 1.5;
+}
+
+/* ===== 料金テーブル ===== */
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.78rem;
+}
+
+.price-table th {
+  background: #3d7a3d;
+  color: #fff;
+  padding: 10px 16px;
+  font-weight: 700;
+  text-align: left;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+
+.price-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #e8e4dc;
+  color: #444;
+}
+
+.price-table tr:nth-child(even) td { background: #faf8f4; }
+
+.price-table .price-highlight {
+  color: #c9a227;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ===== 印刷用 ===== */
+@media print {
+  body { background: #fff; }
+  .slide { box-shadow: none; break-inside: avoid; }
+  .page { max-width: 100%; padding: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="page" style="padding-top:40px; padding-bottom:60px;">
+
+<!-- ============================================================ -->
+<!-- タイトルスライド -->
+<!-- ============================================================ -->
+<div class="title-slide">
+  <div class="title-top">
+    <span>AILE SHIGA MANUAL</span>
+    <span>STAFF TRAINING</span>
+  </div>
+  <div class="title-main">
+    <div class="title-kikan">COUNSELING MANUAL</div>
+    <div class="title-main-text">初診カウンセリングマニュアル</div>
+    <div class="title-sub-text">AILE SHIGA 予防型整体院</div>
+    <div class="core-message-box">
+      <div class="core-message-label">MISSION</div>
+      <div class="core-message-text">2度その痛みを再発させない！ 一生涯の主治医として全力で診る</div>
+    </div>
+  </div>
+  <div class="title-footer">
+    <span>整体AILE SHIGA｜初診対応 全24項目・5STEP完全ガイド</span>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- フロー概要スライド -->
+<!-- ============================================================ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">OVERVIEW</span>
+    <span>初診カウンセリング 全体フロー（約60分）</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      5STEPで構成する初診カウンセリング
+    </div>
+
+    <div class="flow-overview">
+      <!-- STEP1 -->
+      <div class="flow-step-card">
+        <div class="flow-step-num">1</div>
+        <div class="flow-step-title">出迎え・検査<br>コンセプト説明</div>
+        <div class="flow-step-items">項目 1〜9</div>
+      </div>
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <!-- STEP2 -->
+      <div class="flow-step-card">
+        <div class="flow-step-num">2</div>
+        <div class="flow-step-title">問診・主訴<br>検査結果説明</div>
+        <div class="flow-step-items">項目 10〜12</div>
+      </div>
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <!-- STEP3 -->
+      <div class="flow-step-card">
+        <div class="flow-step-num">3</div>
+        <div class="flow-step-title">体感検査<br>骨盤ベルト</div>
+        <div class="flow-step-items">項目 13〜15</div>
+      </div>
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <!-- STEP4 -->
+      <div class="flow-step-card">
+        <div class="flow-step-num">4</div>
+        <div class="flow-step-title">施術・治療<br>方針説明</div>
+        <div class="flow-step-items">項目 16〜21</div>
+      </div>
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <!-- STEP5 -->
+      <div class="flow-step-card">
+        <div class="flow-step-num">5</div>
+        <div class="flow-step-title">料金説明<br>次回予約</div>
+        <div class="flow-step-items">項目 22〜24</div>
+      </div>
+    </div>
+
+    <div class="point-box" style="margin-top:20px;">
+      <div class="point-label">CORE CONCEPT</div>
+      <div class="point-text">「小さなYESを積み重ね、Before→Afterの体感で納得を生む」<br>検査・体感・説明を通じて、患者さん自身が"変わった"と実感するカウンセリング設計。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- キー原則スライド -->
+<!-- ============================================================ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge orange">PRINCIPLE</span>
+    <span>カウンセリングの重要原則</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon orange">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      成功するカウンセリング 4つの原則
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;">
+      <div class="info-card green-light">
+        <div class="card-label green">PRINCIPLE 01</div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.95rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">小さなYESの積み重ね</div>
+        <div style="font-size:0.75rem; color:#555; line-height:1.7;">荷物預かり・座る場所案内など、小さな提案に「はい」と言ってもらうことで、先生と患者さんの信頼関係を自然に構築する。</div>
+      </div>
+      <div class="info-card orange-light">
+        <div class="card-label orange">PRINCIPLE 02</div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.95rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">Before → After → Before</div>
+        <div style="font-size:0.75rem; color:#555; line-height:1.7;">骨盤ベルト・矯正の前後で体の変化を実感させ、さらにベルトを外して「戻る」体験で矯正の必要性を刷り込む。</div>
+      </div>
+      <div class="info-card green-light">
+        <div class="card-label green">PRINCIPLE 03</div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.95rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">感情の深掘り</div>
+        <div style="font-size:0.75rem; color:#555; line-height:1.7;">「何が嫌ですか？」「どうなっていれば嬉しいですか？」症状ではなく感情を引き出すことで、患者さん自身が"治す理由"を自覚する。</div>
+      </div>
+      <div class="info-card orange-light">
+        <div class="card-label orange">PRINCIPLE 04</div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.95rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">ネガティブは"伸びしろ"</div>
+        <div style="font-size:0.75rem; color:#555; line-height:1.7;">検査結果で悪い数値が出ても否定しない。「ここは伸びしろがある」と前向きに言い換え、改善への期待を高める。</div>
+      </div>
+    </div>
+
+    <div class="vs-container" style="margin-top:24px;">
+      <div class="vs-box left">
+        <div class="vs-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc503c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          NG対応
+        </div>
+        <ul class="vs-list">
+          <li>提案後の沈黙を埋めてしまう</li>
+          <li>「どうですか？」を繰り返す</li>
+          <li>ネガティブな数値をそのまま伝える</li>
+          <li>検査項目を一つずつ読み上げる</li>
+        </ul>
+      </div>
+      <div class="vs-divider">
+        <div class="vs-badge">VS</div>
+      </div>
+      <div class="vs-box right">
+        <div class="vs-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          理想の対応
+        </div>
+        <ul class="vs-list">
+          <li>沈黙OK、患者さんに考える時間を与える</li>
+          <li>患者さん自身の言葉で気づきを引き出す</li>
+          <li>「伸びしろ」として前向きに伝える</li>
+          <li>「何かありますか？」と一言で拾う</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- STEP 1 -->
+<!-- ============================================================ -->
+<div class="step-banner">
+  <div class="step-num-badge">STEP 1 / 5</div>
+  <div class="step-banner-title">出迎え・検査・コンセプト説明</div>
+  <div class="step-banner-sub">項目 1〜9 ｜ 来院から問診開始前までの流れ</div>
+</div>
+
+<!-- 項目1 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">1</div>
+    <div class="item-purpose">お出迎え・担当名乗り</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「はじめまして。本日担当する〇〇です。よろしくお願いします。」</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目2 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">2</div>
+    <div class="item-purpose">2つの検査の案内</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「まず2つ検査をしていきます。1つ目は体の内側の検査です。インボディという機械を使って測定します。2つ目は体の外側の検査です。姿勢を写真で撮っていきます。」</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目3 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">3</div>
+    <div class="item-purpose">インボディ測定（内側の検査）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「まずこちらの機械に裸足で乗っていただいて、持ち手を握ってください。30秒ほどで筋肉量・脂肪量・体重が分かります。」</div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">TOOL</div>
+      <div class="point-text">インボディ（体組成計）／裸足で乗り・持ち手を握る</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目4 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">4</div>
+    <div class="item-purpose">ベッドへ案内・お荷物預かり</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「では、ベッドにご案内します。お荷物はこちらにお預かりしますね。下に置いておきます。」</div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">小さなイエスを積み重ねる ― 荷物預かり・座る場所の案内など、自然な提案に「はい」を引き出す</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目5 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">5</div>
+    <div class="item-purpose">姿勢写真撮影（外側の検査）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「では、姿勢の写真を（いろんな姿勢の写真と動きの写真を）何枚か撮っていきますので、いつも通りの自然な姿勢でいてください」</div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">撮影項目</div>
+      <div class="point-text">
+        (a) 姿勢カルテ：立位の正面・横から、座位の横から 各1枚<br>
+        (b) 動作写真：腰部の前後屈、首の後屈 各1枚
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目6 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">6</div>
+    <div class="item-purpose">コンセプトの説明（スライド1）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="quote-green">
+      <div class="quote-green-text">
+        数多くある整体院の中から、当院「整体AILE SHIGA」を選んでいただきありがとうございます！<br><br>
+        2度その痛みを再発させない！<br>
+        "予防型整体院"<br><br>
+        私たちの使命は、地域の皆様の健康を守る治療院として"一生涯の主治医"という心構えで対応しております！<br>
+        一期一会を大切に、全力で診させていただきます！
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目7 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">7</div>
+    <div class="item-purpose">本日の流れ説明（スライド2）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT ― 本日の流れ
+      </div>
+      <div class="talk-text">
+        本日の流れについてご説明します。<br><br>
+        ・カウンセリング<br>
+        ・身体の確認（ビフォー）<br>
+        ・身体を治したい本当の目的<br>
+        ・状態の説明　検査<br>
+        ・施術体験<br>
+        ・動作の確認（アフター）<br>
+        ・感想（どうだったか？）<br>
+        ・治療方針と料金の説明<br><br>
+        トータル60分ほどとなります。<br>
+        お手洗いは大丈夫ですか？
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目8 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">8</div>
+    <div class="item-purpose">確認事項（スライド3）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「最初に何か伝えておかないといけないことはありますか？」</div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">スライドを見せながら一覧を確認。各項目を読み上げるのではなく「何かありますか？」と一言で拾う。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目9 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">9</div>
+    <div class="item-purpose">問診に入る前の前置き（スライド4）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        これから的確な治療をさせて頂く前に、最も大切な事があります。<br><br>
+        それは、体の状態をしっかりと<strong>【検査】</strong>と<strong>【治療内容の説明】</strong>させて頂くことです。<br><br>
+        なぜかというと、現在、体の辛さがどこが原因で出ているのか？普段の生活習慣の中でどこに原因があるのか？見極めることでちゃんとした治療をすることができますので、ご理解いただいた上で施術を受けて頂きたいので、まずはいくつかご質問させて頂きますが宜しいでしょうか？
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">スライド4でビジュアルを見せながら話すことで「なぜ問診が必要か」が患者さんに伝わりやすくなる。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- STEP 2 -->
+<!-- ============================================================ -->
+<div class="step-banner">
+  <div class="step-num-badge">STEP 2 / 5</div>
+  <div class="step-banner-title">問診・主訴ヒアリング → 検査結果の説明</div>
+  <div class="step-banner-sub">項目 10〜12 ｜ 患者さんの悩みと感情を引き出し、検査結果で裏付ける</div>
+</div>
+
+<!-- 項目10 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">10</div>
+    <div class="item-purpose">主訴の確認・感情の深掘り（スライド5）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT ― ヒアリング質問リスト
+      </div>
+      <div class="talk-text">
+        「今日一番気になっているのはどこですか？」<br>
+        「その悩みがあることで、<strong>何が嫌ですか？</strong>」<br>
+        「それはいつ頃からですか？」<br>
+        「その間にどこか行ったり、自分で何かやったことはありますか？」<br>
+        「実際になぜ今日来ようと思ったのですか？」<br>
+        「このまま5年、10年経った時に、<strong>どうなっているのが嫌ですか？</strong>」（嫌な未来を言葉にしてもらう）<br>
+        「逆に、<strong>どうなっていれば嬉しいですか？</strong>」（理想の未来を引き出す）
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">「姿勢が悪い」より「姿勢が悪いと思われたくない」「周りの目が気になる」という感情の方が刺さる。感情まで引き出せたら成功。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目11 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">11</div>
+    <div class="item-purpose">姿勢カルテの分析・原因説明</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        「では検査の結果をお伝えしますね。まず姿勢の写真を見てみましょう。」<br><br>
+        <strong>【重心の説明】</strong>「まず、黄色の線とオレンジの点が〇〇さんの重心です。本来は青色の線に重なっているのが理想的です」「実際にご覧になってみて、どうですか？」<br><br>
+        <strong>【施術者目線からの指摘】</strong><br>
+        (a) 正面：肩の高さの左右差／骨盤の傾き・姿勢のゆがみ／背骨と肩の位置関係のズレ<br>
+        (b) 横：反り腰／猫背・巻き肩／ストレートネック<br>
+        (c) 座位横：ストレートネック<br><br>
+        <strong>【動作写真3枚】</strong>前屈90度／後屈60度以上／首後屈90度以上と比較<br><br>
+        <strong>【締めくくり】</strong>「すべての原因はその姿勢にあるから、可動域も悪くなっているんですよ」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">まず患者さん本人の言葉で気づきを引き出す。最後に「姿勢→可動域低下→症状」の因果関係を印象づける。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目12 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">12</div>
+    <div class="item-purpose">インボディ結果の解説</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        「次に内側の結果です。まずこの中で見ていくのは体重、筋肉量、体脂肪量の部分です。」<br><br>
+        <strong>①全項目が低い場合</strong>「まず筋肉量を伸ばしていくことが大事です。」<br>
+        <strong>②全項目が高い場合</strong>「体の重りがあるので、人一倍疲れやすいです。」<br>
+        <strong>③体重に対して筋肉量が少ない場合（最多）</strong>「支えられる力よりもかかっている負担の方が大きいため、人一倍疲れやすいんですよ。」<br><br>
+        <strong>【タンパク質】</strong>「タンパク質が不足していると筋肉がつきにくいんです。ここは伸びしろがあるということなので、ケアと合わせて一緒に改善していきましょう！」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">ネガティブな数値は「伸びしろ」として前向きに伝える。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- STEP 3 -->
+<!-- ============================================================ -->
+<div class="step-banner">
+  <div class="step-num-badge">STEP 3 / 5</div>
+  <div class="step-banner-title">体感検査（骨盤ベルト）</div>
+  <div class="step-banner-sub">項目 13〜15 ｜ Before→After→Beforeで体感納得を生む最重要パート</div>
+</div>
+
+<!-- 項目13 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">13</div>
+    <div class="item-purpose">検査前の説明・ビフォー確認</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        「〇〇さんのお体の悩みは、骨盤から来ている可能性が高いです。ですので、実際に骨盤を正してあげると体がどういう風に変わるか、今からチェックしていきますね。」<br><br>
+        （猫背・首・肩こりの方）姿勢チェックと首・肩の可動域検査を行い、今の状態を確認。<br><br>
+        「今の状態を覚えておいてくださいね。」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">骨盤ベルト／Before→After→Before の順で進める。可動域・姿勢・痛みの出方など患者さん自身に感じてもらう。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目14 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">14</div>
+    <div class="item-purpose">骨盤ベルト装着後 アフター検査</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        「このベルトを使って体に変化が出た場合、〇〇さんの症状は骨盤に原因があるということが分かります。」<br><br>
+        ビフォーと同じ項目（姿勢・可動域・痛みなど）を再確認する。
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">患者さんの反応を待って共感する。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目15 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">15</div>
+    <div class="item-purpose">矯正方針の提示 → ベルトを外す → 再ビフォー</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        （体に変化が出ていた場合）「〇〇さんの場合はやはり骨盤から（症状が）来ていると言えるので、今日は骨盤を含めた全身の矯正をしっかり入れていきますね。」<br><br>
+        → ベルトを外す<br><br>
+        「ベルトを外すと元に戻るのが分かりますよね。だからこそ矯正でこの状態を身体に覚えさせていく必要があるんです。」
+      </div>
+    </div>
+    <div class="info-card dark-green" style="margin-top:8px;">
+      <div class="card-label white">CRITICAL POINT</div>
+      <div style="font-family:'Noto Serif JP',serif; font-size:0.95rem; font-weight:700; line-height:1.8;">
+        「体感」で納得させる最重要パート。患者さんが「楽！」「違う！」と言ったら成功。この体験があるとSTEP5の料金提示がスムーズになる。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- STEP 4 -->
+<!-- ============================================================ -->
+<div class="step-banner">
+  <div class="step-num-badge">STEP 4 / 5</div>
+  <div class="step-banner-title">治療・施術 → 治療方針の説明</div>
+  <div class="step-banner-sub">項目 16〜21 ｜ 施術体験からセルフケア・5つのルールまで</div>
+</div>
+
+<!-- 項目16 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">16</div>
+    <div class="item-purpose">施術体験＋治療中の会話</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        「では施術を体験してもらいます。ベッドにうつ伏せになってください。まず筋肉を緩めてから骨格を矯正していきます。力を抜いてリラックスしてください。」<br><br>
+        <strong>A. 仕事中の姿勢と負担</strong>「姿勢が崩れたり肩こりが出たりするのは、実際には何時間くらいその姿勢でいることが多いんですか？」<br>
+        <strong>B. 勤務時間</strong>「お仕事は何時から何時までですか？」<br>
+        <strong>C. 通院タイミング</strong>「お休みは土日なんですか？」「今日は仕事終わりですか？お休みだから来ていただけたんですか？」<br><br>
+        <strong>【圧痛の確認】</strong>「今押している強さはマックス10で『2』ぐらいです。本当は7、8割で何も感じない、あるいは『痛くて気持ちいい』ぐらいが理想」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">体の症状と仕事の状況を関連付けて自然に聞き出す。通いやすそうな時間帯を探る。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目17 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">17</div>
+    <div class="item-purpose">矯正前ビフォー確認（4項目）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT ― 4つのチェック項目
+      </div>
+      <div class="talk-text">
+        <strong>①骨盤の開き：</strong>下前腸骨棘に小指球を当て、左右の親指同士の間隔を確認。「理想は指0本から、第一関節同士が重なるぐらい」<br><br>
+        <strong>②反り腰：</strong>仰向けで治療師＆患者さん自身が腰の下に手を入れ、隙間確認。「腰の下に手が入らないのが理想」「反り腰の原因は骨盤の歪み＋お腹の筋力不足」<br><br>
+        <strong>③巻き肩：</strong>仰向けでベッドと肩の間に指を縦に入れ本数確認。「理想は0.5〜1本」<br><br>
+        <strong>④ストレートネック：</strong>首の下に手を入れ「手のひら1枚分が入るか入らないかが理想」
+      </div>
+    </div>
+    <div class="talk-bubble" style="border-color: rgba(201,162,39,0.3); background: rgba(201,162,39,0.04);">
+      <div class="talk-label" style="color:#c9a227;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        矯正前の声かけ
+      </div>
+      <div class="talk-text">「音が出ることがありますが、痛くないので安心してください。」</div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">インボディで筋肉不足の方には「お腹の筋力からつけていった方がいい」と伝える。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目18 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">18</div>
+    <div class="item-purpose">矯正後アフター確認＋ビフォーアフター写真比較</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        矯正後、ビフォーと同様に①骨盤の開き②反り腰③巻き肩④ストレートネックの4検査で変化を確認。<br><br>
+        再度姿勢写真を撮影しビフォー／アフター比較：<br>
+        「では、もう一度写真を撮ってビフォーアフターの確認をしましょう。」<br>
+        「<strong>どこが変わったか分かりますか？</strong>」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">まず患者さん自身に気づきを答えてもらう。反応が薄ければ治療師目線で「ここが変わりましたよ」と具体的に伝える。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目19 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">19</div>
+    <div class="item-purpose">お悩みの原因説明（スライド6〜8）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        「じゃあ実際に、その原因がなぜ起こるのかなどをお話ししていこうと思うのですが、大丈夫ですか？」<br>
+        「さっき変化が出たのは分かっていただけましたか？ただ、1回だけだとまた元に戻ってしまうんですよ。」<br><br>
+        <strong>【スライド6／歪みの原因】</strong>「歪みが出る原因は、立ったり座ったり寝たりといった日常的な生活動作の癖や、普段の姿勢にあります。足を組むなどの無意識な習慣が原因です。」<br><br>
+        <strong>【スライド7／お悩みが出る本当の原因】</strong>「今の状態が出ている理由は、日常生活で出る ①足組み・片側重心、②パソコン・スマホ姿勢、③筋肉の弱さ などの積み重ねが大きいです。あてはまるものはありますか？」<br><br>
+        <strong>【スライド8／長期間の蓄積】</strong>「これらは意図せず、数年から十数年という長い時間をかけて蓄積された結果、今の『癖』として定着しています。」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">「そういえば...」という共感を引き出す。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目20 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">20</div>
+    <div class="item-purpose">再発リスク／通院ペースの重要性（スライド9・10）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        <strong>【スライド9／再発リスク・定着までの目安】</strong><br>
+        「特に骨の歪みの癖は非常に強いものです。早い人で8回、時間がかかる人で12回、平均して10回ぐらい。この期間は再発のリスクが非常に高い状態です。逆に、正しい位置に骨が定着すれば、再発のリスクは大幅に低くなります。」<br><br>
+        「〇〇さんの場合は筋肉の硬さなどもありますが、これからさらに柔らかく、状態を良くしていけるので、まだ伸びしろはあると思っておいてください。」<br><br>
+        <strong>【スライド10／通院ペース】</strong><br>
+        「歪みの癖に負けないよう、体と頭に正しい状態を覚え込ませるためには、通院ペースが重要です。理想は最初は<strong>3日から7日に1回</strong>です。」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">全員が必ずこのペースで来られるわけではないので、難しい場合は遠慮なく相談してくださいと伝える。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目21 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">21</div>
+    <div class="item-purpose">セルフケア／5つのルール（スライド11・12）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">
+        <strong>【スライド11／セルフケア】</strong>「院での施術と合わせて、セルフケアも非常に大切になってきます。まずは簡単な方法からお伝えするので、1つずつやっていきましょう。もし難しかったらまた言ってください。」<br><br>
+        <strong>【スライド12／5ルール表】</strong>「今の悩みを改善するために『5つのルール』があります。」
+      </div>
+    </div>
+
+    <div class="rule-grid">
+      <div class="rule-item">
+        <div class="rule-num">1</div>
+        <div class="rule-title">歪み改善</div>
+        <div class="rule-desc">当院の矯正を受ける</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">2</div>
+        <div class="rule-title">キープ</div>
+        <div class="rule-desc">毎日セルフケアを行う</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">3</div>
+        <div class="rule-title">定着</div>
+        <div class="rule-desc">ペースを守る（3〜7日に1回）</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">4</div>
+        <div class="rule-title">定着</div>
+        <div class="rule-desc">回数をこなす（最低10回以上）</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">5</div>
+        <div class="rule-title">再発防止</div>
+        <div class="rule-desc">癖を止める</div>
+      </div>
+    </div>
+
+    <div class="info-card green-light">
+      <div style="font-size:0.8rem; color:#333; line-height:1.8;">「この5つができると、今の悩みが改善するのは大前提で、お悩みを繰り返さないようにしたり、新しい悩みを生み出さないようにできると思っておいてください。」</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- STEP 5 -->
+<!-- ============================================================ -->
+<div class="step-banner">
+  <div class="step-num-badge">STEP 5 / 5</div>
+  <div class="step-banner-title">今後の流れと料金説明 → 次回予約</div>
+  <div class="step-banner-sub">項目 22〜24 ｜ ロードマップ提示・料金説明・クロージング</div>
+</div>
+
+<!-- 項目22 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">22</div>
+    <div class="item-purpose">3ステップロードマップ／次回予約の確定（スライド13）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「治療は3ステップで考えています。」</div>
+    </div>
+
+    <div class="timeline-container">
+      <div class="timeline-item">
+        <div class="timeline-icon green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">STEP (1) 改善期間（土台作り）</div>
+          <div class="timeline-desc">通院回数の目安は早い人で8回、時間がかかる人で12回（平均10回程度）。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">STEP (2) 定着期間</div>
+          <div class="timeline-desc">通院回数の目安はおよそ10回。セルフケアをしっかりお伝えし「自走」できる状態を作る。</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-icon green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-title">STEP (3) メンテナンス期間</div>
+          <div class="timeline-desc">ほとんどの方が月1回程度。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="talk-bubble" style="margin-top:16px;">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT ― 次回予約の確定
+      </div>
+      <div class="talk-text">
+        「〇〇さんの場合はどこまで目指していきたいですか？」<br>
+        「そのためには、最初はやはり土台作りが大事になってきます。理想は3日から7日に1回程度なのですが、〇〇さんの場合はどれぐらいであれば頑張れそうですか？」<br>
+        「今日は◯日なので、1週間後の◯日ぐらいまでに来られるのがベストなのですが、ご都合はいかがですか？」<br>
+        「では次回の施術日は◯日にしましょう。詳しい時間は、最後に受付で決めていきますね。」
+      </div>
+    </div>
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">ステップ1〜3のどこを選んでも一旦「いいですね」と肯定する。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目23 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">23</div>
+    <div class="item-purpose">料金説明／モニターコース（スライド14〜18）</div>
+  </div>
+  <div class="item-card-body">
+    <div class="section-title-bar" style="margin-bottom:16px;">
+      <div class="sec-icon orange">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      料金体系
+    </div>
+
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT
+      </div>
+      <div class="talk-text">「必ずかかる料金が2つあります。」</div>
+    </div>
+
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>内容</th>
+          <th>料金</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>管理費（材料費）</strong></td>
+          <td>今日は体験なので不要</td>
+          <td>初回 1,500円 / 以降毎回 800円（現金のみ）</td>
+        </tr>
+        <tr>
+          <td><strong>治療費（通常）</strong></td>
+          <td>1回あたり</td>
+          <td class="price-highlight">8,250円</td>
+        </tr>
+        <tr>
+          <td><strong>回数券 10回</strong></td>
+          <td>1回あたり 8,000円</td>
+          <td class="price-highlight">80,000円</td>
+        </tr>
+        <tr>
+          <td><strong>回数券 20回</strong></td>
+          <td>1回あたり 7,500円</td>
+          <td class="price-highlight">150,000円</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-card orange-light" style="margin-top:20px;">
+      <div class="card-label orange">MONITOR COURSE（初回限定）</div>
+      <div style="font-size:0.78rem; color:#555; line-height:1.8; margin-bottom:12px;">
+        <strong>条件：</strong>①ビフォーアフター写真撮影・使用への協力（顔隠し等は柔軟対応） ②口コミ等の感想提出
+      </div>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>モニター回数券</th>
+            <th>1回あたり</th>
+            <th>料金</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>10回券</strong></td>
+            <td>6,600円</td>
+            <td class="price-highlight">66,000円</td>
+          </tr>
+          <tr>
+            <td><strong>20回券</strong></td>
+            <td>5,500円</td>
+            <td class="price-highlight">110,000円</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="talk-bubble" style="margin-top:16px;">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        TALK SCRIPT ― クロージング
+      </div>
+      <div class="talk-text">
+        「どれが一番始めやすいですか？」→ 沈黙OK。<br>
+        （悩みの場合）「1ヶ月あたりの予算はどれぐらいが理想ですか？」<br>
+        最大24分割で月々4,600円〜。
+      </div>
+    </div>
+
+    <div class="point-box" style="margin-top:12px;">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">提案後の沈黙を埋めない。焦って「どうですか？」を繰り返さない。</div>
+    </div>
+  </div>
+</div>
+
+<!-- 項目24 -->
+<div class="item-card">
+  <div class="item-card-header">
+    <div class="item-num">24</div>
+    <div class="item-purpose">キャンセルポリシー／来院経路確認／お見送り（スライド19・21〜26）</div>
+  </div>
+  <div class="item-card-body">
+
+    <div class="info-card white-bordered" style="margin-bottom:16px;">
+      <div class="card-label orange">CANCEL POLICY</div>
+      <ul style="list-style:none; font-size:0.78rem; color:#444; line-height:2;">
+        <li style="display:flex; align-items:flex-start; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:4px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          変更・キャンセルは<strong>前日20時まで</strong>にLINEで連絡
+        </li>
+        <li style="display:flex; align-items:flex-start; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:4px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          前日20時以降・当日キャンセルが同月<strong>2回以上</strong> → 回数券1回分をキャンセル料（不調・仕事都合でも発生）
+        </li>
+        <li style="display:flex; align-items:flex-start; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc503c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:4px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          無断キャンセル繰返し → 次回以降の事前予約お断りの場合あり
+        </li>
+        <li style="display:flex; align-items:flex-start; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          遅刻 → ご予約時間内での施術のため施術時間が短縮
+        </li>
+        <li style="display:flex; align-items:flex-start; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:4px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          例外：甚大被害を伴う地震・警報級災害、公共交通機関の全面停止時は不要
+        </li>
+        <li style="display:flex; align-items:flex-start; gap:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:4px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          再診料：最終来院日から<strong>1ヶ月以上</strong>空く → 再診料1,500円
+        </li>
+      </ul>
+    </div>
+
+    <div class="talk-bubble">
+      <div class="talk-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        来院経路の確認
+      </div>
+      <div class="talk-text">「ちなみに、どこで当院を知っていただきましたか？」（インスタ／Google／ホットペッパー／検索キーワード）</div>
+    </div>
+
+    <div class="quote-green" style="margin-top:16px;">
+      <div class="quote-green-text">
+        「以上です！今日は来てくださってありがとうございました！またお会いしましょう！」
+      </div>
+    </div>
+
+    <div class="point-box">
+      <div class="point-label">KEY POINT</div>
+      <div class="point-text">来院経路はマーケティング記録として残す。お見送りはスライドなし、笑顔で。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- まとめチェックリスト -->
+<!-- ============================================================ -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">CHECKLIST</span>
+    <span>初診カウンセリング 完了チェックリスト</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3d7a3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      対応完了の確認（全24項目）
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+      <div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.85rem; font-weight:700; color:#3d7a3d; margin-bottom:12px; padding-bottom:6px; border-bottom:1.5px solid rgba(61,122,61,0.2);">STEP 1：出迎え・検査・コンセプト</div>
+        <ul class="checklist">
+          <li><div class="check-icon"></div>担当名乗り完了</li>
+          <li><div class="check-icon"></div>2つの検査案内（インボディ＋姿勢写真）</li>
+          <li><div class="check-icon"></div>インボディ測定完了</li>
+          <li><div class="check-icon"></div>ベッド案内・荷物預かり</li>
+          <li><div class="check-icon"></div>姿勢写真撮影完了</li>
+          <li><div class="check-icon"></div>コンセプト説明（スライド1）</li>
+          <li><div class="check-icon"></div>本日の流れ説明（スライド2）</li>
+          <li><div class="check-icon"></div>確認事項（スライド3）</li>
+          <li><div class="check-icon"></div>問診前の前置き（スライド4）</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.85rem; font-weight:700; color:#3d7a3d; margin-bottom:12px; padding-bottom:6px; border-bottom:1.5px solid rgba(61,122,61,0.2);">STEP 2：問診・検査結果説明</div>
+        <ul class="checklist">
+          <li><div class="check-icon"></div>主訴の確認・感情の深掘り</li>
+          <li><div class="check-icon"></div>姿勢カルテ分析・原因説明</li>
+          <li><div class="check-icon"></div>インボディ結果の解説</li>
+        </ul>
+
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.85rem; font-weight:700; color:#3d7a3d; margin-bottom:12px; margin-top:20px; padding-bottom:6px; border-bottom:1.5px solid rgba(61,122,61,0.2);">STEP 3：体感検査</div>
+        <ul class="checklist">
+          <li><div class="check-icon"></div>ビフォー確認</li>
+          <li><div class="check-icon"></div>骨盤ベルト装着アフター</li>
+          <li><div class="check-icon"></div>ベルト外し再ビフォー確認</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; margin-top:16px;">
+      <div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.85rem; font-weight:700; color:#c9a227; margin-bottom:12px; padding-bottom:6px; border-bottom:1.5px solid rgba(201,162,39,0.3);">STEP 4：施術・治療方針</div>
+        <ul class="checklist">
+          <li><div class="check-icon"></div>施術体験＋治療中の会話</li>
+          <li><div class="check-icon"></div>矯正前ビフォー4項目</li>
+          <li><div class="check-icon"></div>矯正後アフター＋写真比較</li>
+          <li><div class="check-icon"></div>原因説明（スライド6〜8）</li>
+          <li><div class="check-icon"></div>再発リスク・通院ペース（スライド9・10）</li>
+          <li><div class="check-icon"></div>セルフケア・5ルール（スライド11・12）</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-family:'Noto Serif JP',serif; font-size:0.85rem; font-weight:700; color:#c9a227; margin-bottom:12px; padding-bottom:6px; border-bottom:1.5px solid rgba(201,162,39,0.3);">STEP 5：料金・予約・クロージング</div>
+        <ul class="checklist">
+          <li><div class="check-icon"></div>3ステップロードマップ提示</li>
+          <li><div class="check-icon"></div>次回予約の確定</li>
+          <li><div class="check-icon"></div>料金説明・モニターコース案内</li>
+          <li><div class="check-icon"></div>キャンセルポリシー伝達</li>
+          <li><div class="check-icon"></div>来院経路の確認（マーケ記録）</li>
+          <li><div class="check-icon"></div>お見送り</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-card dark-green" style="margin-top:24px; text-align:center;">
+      <div class="card-label white">REMEMBER</div>
+      <div style="font-family:'Noto Serif JP',serif; font-size:1.05rem; font-weight:700; line-height:1.8; letter-spacing:0.08em;">
+        一期一会を大切に、全力で診させていただきます！<br>
+        <span style="font-size:0.8rem; color:rgba(255,255,255,0.7);">― 整体 AILE SHIGA ―</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.page -->
+</body>
+</html>

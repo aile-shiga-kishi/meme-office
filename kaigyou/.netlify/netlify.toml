@@ -1,0 +1,26 @@
+plugins = []
+headers = []
+redirects = []
+
+[functions]
+
+[functions."*"]
+
+[build]
+publish = "/Users/kishiyuuki/Documents/Claudeプロジェクトファイル/ai-ceo-center/kaigyou"
+publishOrigin = "default"
+base = "/Users/kishiyuuki/Documents/Claudeプロジェクトファイル/ai-ceo-center/kaigyou"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]

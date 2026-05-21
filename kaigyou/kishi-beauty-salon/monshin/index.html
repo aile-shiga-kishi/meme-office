@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>問診ツール | KISHI BEAUTY SALON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.8; }
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 700; color: #2a2a2a; }
+    .header p { font-size: 0.72rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .back-btn:hover { background: #b8965a; color: #fff; border-color: #b8965a; }
+    .container { max-width: 800px; margin: 0 auto; padding: 32px 20px 60px; }
+    .badge { display: inline-block; font-size: 0.68rem; font-weight: 700; color: #b8965a; background: rgba(184,150,90,0.1); border: 1px solid rgba(184,150,90,0.3); padding: 4px 14px; border-radius: 99px; margin-bottom: 24px; }
+    .desc { font-size: 0.82rem; color: #666; margin-bottom: 28px; line-height: 1.7; }
+    .menu-link { display: block; background: #fff; border: 1.5px solid #e8e2d8; border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; text-decoration: none; color: inherit; transition: all 0.2s; }
+    .menu-link:hover { border-color: #b8965a; box-shadow: 0 4px 16px rgba(184,150,90,0.1); transform: translateY(-1px); }
+    .menu-link-title { font-size: 0.95rem; font-weight: 700; color: #2a2a2a; margin-bottom: 4px; }
+    .menu-link-en { font-size: 0.68rem; color: #b8965a; letter-spacing: 2px; margin-bottom: 6px; }
+    .menu-link-desc { font-size: 0.75rem; color: #888; line-height: 1.6; }
+    .menu-link-arrow { float: right; color: #ccc; font-size: 1.2rem; margin-top: -40px; }
+    .section-title { font-size: 0.85rem; font-weight: 700; color: #555; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #e0dcd4; }
+    @media print { .header, .back-btn { display: none; } .container { padding: 0; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>問診ツール一覧</h1>
+    <p>KISHI BEAUTY SALON ── 内部資料（非公開）</p>
+  </div>
+  <a href="../../kaigyou-plan.html" class="back-btn">&#8592; 開業プランへ戻る</a>
+</div>
+
+<div class="container">
+  <span class="badge">STAFF ONLY</span>
+  <p class="desc">各コースの初回カウンセリング時に使用する問診シートです。<br>タブレットで表示し、お客様に直接ご記入いただくか、スタッフがヒアリングしながら記入してください。</p>
+
+  <div class="section-title">共通問診</div>
+  <a href="common.html" class="menu-link">
+    <div class="menu-link-en">COMMON INTAKE FORM</div>
+    <div class="menu-link-title">共通問診票（初回用）</div>
+    <div class="menu-link-desc">基本情報・既往歴・アレルギー・生活習慣 ── 全コース共通で初回に記入いただく基本問診</div>
+    <div class="menu-link-arrow">&#8250;</div>
+  </a>
+
+  <div class="section-title">コース別問診</div>
+  <a href="kogao.html" class="menu-link">
+    <div class="menu-link-en">FACIAL BEAUTY</div>
+    <div class="menu-link-title">小顔美容整体コース 専用問診</div>
+    <div class="menu-link-desc">顎関節の状態・食いしばり・フェイスラインの気になる箇所・過去の美容施術歴</div>
+    <div class="menu-link-arrow">&#8250;</div>
+  </a>
+
+  <a href="okyaku.html" class="menu-link">
+    <div class="menu-link-en">O-LEG CORRECTION</div>
+    <div class="menu-link-title">O脚矯正コース 専用問診</div>
+    <div class="menu-link-desc">脚の気になる箇所・普段の靴・運動習慣・膝の痛み歴</div>
+    <div class="menu-link-arrow">&#8250;</div>
+  </a>
+
+  <a href="shisei.html" class="menu-link">
+    <div class="menu-link-en">POSTURE CORRECTION</div>
+    <div class="menu-link-title">猫背矯正コース 専用問診</div>
+    <div class="menu-link-desc">デスクワーク時間・スマホ使用時間・肩こり・頭痛・呼吸の浅さ</div>
+    <div class="menu-link-arrow">&#8250;</div>
+  </a>
+
+  <a href="kenkoukotsu.html" class="menu-link">
+    <div class="menu-link-en">SHOULDER BLADE RELEASE</div>
+    <div class="menu-link-title">肩甲骨はがしコース 専用問診</div>
+    <div class="menu-link-desc">肩の可動域自己チェック・肩こりの程度・五十肩の既往・運動歴</div>
+    <div class="menu-link-arrow">&#8250;</div>
+  </a>
+
+  <a href="kotsuban.html" class="menu-link">
+    <div class="menu-link-en">POSTPARTUM PELVIS</div>
+    <div class="menu-link-title">産後骨盤矯正コース 専用問診</div>
+    <div class="menu-link-desc">出産日・出産方法・産後の体調・尿もれ・授乳状況・1ヶ月検診結果</div>
+    <div class="menu-link-arrow">&#8250;</div>
+  </a>
+
+  <a href="diet.html" class="menu-link">
+    <div class="menu-link-en">DIET BODY</div>
+    <div class="menu-link-title">ダイエット整体コース 専用問診</div>
+    <div class="menu-link-desc">体型の悩み・食事パターン・運動習慣・過去のダイエット歴・目標</div>
+    <div class="menu-link-arrow">&#8250;</div>
+  </a>
+</div>
+
+</body>
+</html>

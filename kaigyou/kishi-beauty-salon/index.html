@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KISHI BEAUTY SALON | 美容整体サロン</title>
+  <meta name="description" content="KISHI BEAUTY SALON - SNS総フォロワー10万人超の美容整体師・きし先生によるプライベートサロン。小顔矯正・姿勢改善・骨盤矯正で、あなた本来の美しさを引き出します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b8965a;
+      --gold-light: #d4b87c;
+      --gold-pale: #f5eed9;
+      --text: #2a2a2a;
+      --text-light: #6a6a6a;
+      --text-muted: #999;
+      --bg: #ffffff;
+      --bg-cream: #fdfbf7;
+      --bg-warm: #f9f6f1;
+      --border: #e8e2d8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,226,216,0.5);
+      transition: all 0.3s;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 0.72rem; font-weight: 500;
+      color: var(--text-light);
+      text-decoration: none;
+      letter-spacing: 2px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-hamburger {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: 8px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--text); margin: 5px 0;
+      transition: all 0.3s;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: url('images/salon-interior.png') center center / cover no-repeat;
+      opacity: 0.18;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(253,251,247,0.3) 0%,
+        rgba(253,251,247,0.1) 40%,
+        rgba(253,251,247,0.4) 100%
+      );
+    }
+    .hero-content {
+      text-align: center;
+      padding: 120px 32px 80px;
+      position: relative; z-index: 1;
+    }
+    .hero-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 6px;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 8px;
+      line-height: 1.3;
+      margin-bottom: 28px;
+    }
+    .hero-sub {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: var(--text-light);
+      font-weight: 400;
+      letter-spacing: 3px;
+      line-height: 2;
+      margin-bottom: 40px;
+    }
+    .hero-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+      margin: 0 auto 40px;
+    }
+    .hero-cta {
+      display: inline-block;
+      padding: 16px 48px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .hero-cta:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    /* ===== Section Common ===== */
+    .section {
+      padding: 100px 32px;
+    }
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .section-line {
+      width: 30px; height: 1px;
+      background: var(--gold);
+      margin: 0 auto 48px;
+    }
+
+    /* ===== Gallery ===== */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .gallery-strip-item {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .gallery-strip-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .gallery-strip-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* ===== Concept ===== */
+    .concept { background: var(--bg); }
+    .concept-text {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 2.4;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .concept-text em {
+      font-style: normal;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ===== About ===== */
+    .about { background: var(--bg-cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .about-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .about-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+    .about-text .about-name-jp {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+    .about-text p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 2.2;
+      margin-bottom: 16px;
+    }
+    .about-career {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .about-career li {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 2;
+      list-style: none;
+      padding-left: 16px;
+      position: relative;
+    }
+    .about-career li::before {
+      content: '';
+      position: absolute; left: 0; top: 11px;
+      width: 6px; height: 1px;
+      background: var(--gold);
+    }
+
+    /* ===== Menu ===== */
+    .menu { background: var(--bg); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+      cursor: pointer;
+    }
+    .menu-item:hover { opacity: 0.7; }
+    .menu-item:first-child { padding-top: 0; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-detail-link {
+      font-size: 0.7rem;
+      color: var(--gold);
+      margin-top: 10px;
+      letter-spacing: 1px;
+      font-weight: 500;
+    }
+    .menu-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .menu-name-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .menu-desc {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+    .menu-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .menu-price .price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 1px;
+    }
+    .menu-price .price-unit {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+    .menu-price .price-time {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .menu-includes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .menu-tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--gold);
+      background: var(--gold-pale);
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+    .menu-highlight {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 500;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+    .menu-first-price {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #b07040;
+    }
+    .menu-note {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ===== Voice (口コミ) ===== */
+    .voice { background: var(--bg-cream); }
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .voice-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 32px 28px;
+      position: relative;
+    }
+    .voice-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold-light);
+      position: absolute;
+      top: 12px;
+      left: 20px;
+      line-height: 1;
+      opacity: 0.5;
+    }
+    .voice-menu {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: var(--gold);
+      background: var(--gold-pale);
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .voice-stars {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .voice-text {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 2;
+      margin-bottom: 16px;
+    }
+    .voice-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+    .voice-note {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ===== Flow ===== */
+    .flow { background: var(--bg-cream); }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .flow-step {
+      text-align: center;
+      position: relative;
+    }
+    .flow-step::after {
+      content: '';
+      position: absolute;
+      top: 28px; right: -12px;
+      width: 24px; height: 1px;
+      background: var(--border);
+    }
+    .flow-step:last-child::after { display: none; }
+    .flow-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .flow-step-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .flow-step-desc {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    /* ===== Salon Info ===== */
+    .salon-info { background: var(--bg); }
+    .info-table {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      border-collapse: collapse;
+    }
+    .info-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .info-table th {
+      text-align: left;
+      padding: 18px 20px 18px 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      width: 120px;
+      vertical-align: top;
+    }
+    .info-table td {
+      padding: 18px 0;
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ===== CTA ===== */
+    .cta-section {
+      background: var(--bg-warm);
+      padding: 80px 32px;
+      text-align: center;
+    }
+    .cta-section .section-label { margin-bottom: 16px; }
+    .cta-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    .cta-sub {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 36px;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 16px 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .cta-btn-primary {
+      background: var(--gold);
+      color: white;
+      border: 1px solid var(--gold);
+    }
+    .cta-btn-primary:hover {
+      background: #a68549;
+    }
+    .cta-btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .cta-btn-secondary:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.5);
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .footer-links a {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-copy {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+    }
+
+    /* ===== Scroll Animation ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 70px; left: 0; right: 0;
+        background: rgba(255,255,255,0.98);
+        padding: 24px 32px;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section { padding: 72px 24px; }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .about-image {
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .voice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .flow-step::after { display: none; }
+
+      .menu-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .menu-price { text-align: left; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content { padding: 100px 24px 60px; }
+      .flow-steps { grid-template-columns: 1fr; }
+      .nav-inner { padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">KISHI BEAUTY SALON</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#concept">CONCEPT</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#voice">VOICE</a></li>
+      <li><a href="#flow">FLOW</a></li>
+      <li><a href="#info">SALON INFO</a></li>
+      <li><a href="reserve.html">RESERVE</a></li>
+    </ul>
+    <button class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">PRIVATE BEAUTY SALON</div>
+    <h1 class="hero-title">KISHI<br>BEAUTY SALON</h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">
+      あなた本来の美しさを、引き出す。<br>
+      完全予約制のプライベート美容整体サロン
+    </p>
+    <a href="reserve.html" class="hero-cta">RESERVATION</a>
+  </div>
+</section>
+
+<!-- Gallery Strip -->
+<div class="gallery-strip">
+  <div class="gallery-strip-item">
+    <img src="images/treatment-01.JPG" alt="施術シーン - 腕の矯正">
+  </div>
+  <div class="gallery-strip-item">
+    <img src="images/treatment-02.JPG" alt="施術シーン - 背中の施術">
+  </div>
+  <div class="gallery-strip-item">
+    <img src="images/treatment-03.JPG" alt="施術シーン - 首・肩の矯正">
+  </div>
+</div>
+
+<!-- Concept -->
+<section class="section concept" id="concept">
+  <div class="section-inner fade-in">
+    <div class="section-label">CONCEPT</div>
+    <h2 class="section-title">美しさは、整えることで生まれる。</h2>
+    <div class="section-line"></div>
+    <div class="concept-text">
+      年齢を重ねるごとに気になる、フェイスラインの変化。<br>
+      鏡を見るたびに感じる、姿勢の崩れ。<br><br>
+      それは"老い"ではなく、<em>体のバランスが崩れているサイン</em>です。<br><br>
+      KISHI BEAUTY SALONは、<br>
+      小顔矯正・姿勢改善・骨盤矯正を軸に、<br>
+      あなたの体が本来持っている美しさを引き出す<br>
+      <em>完全予約制のプライベートサロン</em>です。<br><br>
+      SNS総フォロワー10万人超の美容整体師・きし先生が、<br>
+      一人ひとりの体と丁寧に向き合い、<br>
+      "見た目年齢マイナス5歳"の体験をお届けします。
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="section about" id="about">
+  <div class="section-inner fade-in">
+    <div class="section-label">ABOUT</div>
+    <h2 class="section-title">施術者について</h2>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-image"><img src="images/profile.JPG" alt="美容整体師 きし ゆうき"></div>
+      <div class="about-text">
+        <h3>Yuki Kishi</h3>
+        <div class="about-name-jp">美容整体師 きし ゆうき</div>
+        <p>
+          滋賀県で美容整体専門院「AILE SHIGA」を経営。
+          小顔矯正・姿勢改善・骨盤矯正を専門とし、
+          のべ数万人の施術実績を持つ。
+        </p>
+        <p>
+          InstagramをはじめとするSNS総フォロワーは10万人を超え、
+          セルフケア動画は多くの女性から支持を集めている。
+        </p>
+        <p>
+          「パリコレモデルの専属整体師になる」という夢に向かい、
+          自らもベストボディ・ジャパンに挑戦中。
+          自分の体で、自分の言葉を証明し続けている。
+        </p>
+        <ul class="about-career">
+          <li>美容整体専門院 AILE SHIGA 代表</li>
+          <li>SNS総フォロワー 10万人超</li>
+          <li>元・整体グループ副代表（12店舗/150名規模）</li>
+          <li>ベストボディ・ジャパン出場</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section class="section menu" id="menu">
+  <div class="section-inner fade-in">
+    <div class="section-label">MENU</div>
+    <h2 class="section-title">施術メニュー</h2>
+    <div class="section-line"></div>
+    <div class="menu-grid">
+
+      <!-- 30分コース -->
+      <div class="menu-item" style="cursor:default;">
+        <div>
+          <div class="menu-name">美容整体コース</div>
+          <div class="menu-name-en">BEAUTY BODY COURSE ── 30min</div>
+          <div class="menu-desc">
+            お悩みに合わせて1部位を集中ケア。小顔矯正・O脚矯正・猫背矯正・肩甲骨はがし・産後骨盤矯正・ダイエット整体の中から、あなたに最適な施術をご提案します。
+            短時間でも骨格レベルからアプローチし、Before/After撮影とセルフケア指導まで含んだ充実のコースです。
+          </div>
+          <div class="menu-includes">
+            <span class="menu-tag">小顔矯正</span>
+            <span class="menu-tag">O脚矯正</span>
+            <span class="menu-tag">猫背矯正</span>
+            <span class="menu-tag">肩甲骨はがし</span>
+            <span class="menu-tag">産後骨盤矯正</span>
+            <span class="menu-tag">ダイエット整体</span>
+          </div>
+          <div class="menu-highlight">お悩みに合わせて最適な施術を1つお選びいただけます</div>
+        </div>
+        <div class="menu-price">
+          <div class="price">&yen;8,800<span class="price-unit">（税込）</span></div>
+          <div class="price-time">約30分</div>
+          <div class="menu-first-price">初回 &yen;5,980</div>
+        </div>
+      </div>
+
+      <!-- 45分コース -->
+      <div class="menu-item" style="cursor:default;">
+        <div>
+          <div class="menu-name">小顔＋整体コース</div>
+          <div class="menu-name-en">TOTAL BEAUTY COURSE ── 45min</div>
+          <div class="menu-desc">
+            小顔矯正と全身美容整体を組み合わせた贅沢コース。
+            頭蓋骨・咬筋・胸鎖乳突筋へのアプローチでフェイスラインを整えた後、骨盤・背骨・肩甲骨など全身の骨格バランスを調整。
+            顔と体をトータルで整え、見た目印象を大きく変える当サロン一番人気のコースです。
+          </div>
+          <div class="menu-includes">
+            <span class="menu-tag">小顔矯正</span>
+            <span class="menu-tag">全身骨格調整</span>
+            <span class="menu-tag">咬筋リリース</span>
+            <span class="menu-tag">デコルテリンパケア</span>
+            <span class="menu-tag">Before/After撮影</span>
+            <span class="menu-tag">セルフケア指導付き</span>
+          </div>
+          <div class="menu-highlight">一番人気：顔も体もトータルで整えたい方に</div>
+        </div>
+        <div class="menu-price">
+          <div class="price">&yen;12,000<span class="price-unit">（税込）</span></div>
+          <div class="price-time">約45分</div>
+          <div class="menu-first-price">初回 &yen;7,980</div>
+        </div>
+      </div>
+
+    </div>
+    <p class="menu-note">
+      初回はカウンセリング込みで +15分ほどお時間をいただきます<br>
+      ※ 全コース共通：Before/After記録・セルフケア指導・次回プランのご提案を含みます
+    </p>
+  </div>
+</section>
+
+<!-- Voice (口コミ) -->
+<section class="section voice" id="voice">
+  <div class="section-inner fade-in">
+    <div class="section-label">VOICE</div>
+    <h2 class="section-title">お客様の声</h2>
+    <div class="section-line"></div>
+    <div class="voice-grid">
+
+      <div class="voice-card">
+        <div class="voice-menu">小顔美容整体コース</div>
+        <div class="voice-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="voice-text">
+          1回目で顔の左右差が整って驚きました。エラの張りも施術後に触ると明らかに違って、Before/Afterの写真を見て感動。セルフケアも教えてもらえるので家でも続けられています。
+        </div>
+        <div class="voice-meta">30代女性 / 会社員</div>
+      </div>
+
+      <div class="voice-card">
+        <div class="voice-menu">猫背矯正コース</div>
+        <div class="voice-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="voice-text">
+          デスクワークで背中がバキバキだったのが、施術後は胸がスッと開いて呼吸が楽に。姿勢の写真を撮ってもらったら、背中のラインが全然違って嬉しかったです。座り方のアドバイスも助かります。
+        </div>
+        <div class="voice-meta">20代女性 / IT企業勤務</div>
+      </div>
+
+      <div class="voice-card">
+        <div class="voice-menu">産後骨盤矯正コース</div>
+        <div class="voice-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="voice-text">
+          産後ずっと腰が痛くて悩んでいましたが、骨盤の状態を丁寧に説明してもらえて安心して受けられました。施術は全く痛くなくて、通うたびに体がラクになっています。抱っこの姿勢も見直せました。
+        </div>
+        <div class="voice-meta">30代女性 / 産後6ヶ月</div>
+      </div>
+
+      <div class="voice-card">
+        <div class="voice-menu">肩甲骨はがしコース</div>
+        <div class="voice-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="voice-text">
+          腕が後ろに回らないくらいガチガチだったのに、施術後にスッと回って驚きました。可動域を数値で見せてもらえるのがわかりやすい。肩こりがウソのように軽くなり、定期的に通いたいです。
+        </div>
+        <div class="voice-meta">40代女性 / 事務職</div>
+      </div>
+
+      <div class="voice-card">
+        <div class="voice-menu">ダイエット整体コース</div>
+        <div class="voice-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="voice-text">
+          食事制限しても変わらなかったウエストが、骨格から整えてもらったらくびれが出てきました。自分の体型タイプを知れたのが大きくて、アドバイス通りの食事とエクササイズを続けています。
+        </div>
+        <div class="voice-meta">30代女性 / 主婦</div>
+      </div>
+
+      <div class="voice-card">
+        <div class="voice-menu">O脚矯正コース</div>
+        <div class="voice-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="voice-text">
+          ずっとコンプレックスだったO脚。タイプを診断してもらって、自分に合った施術をしてもらえるのが嬉しい。3回目くらいから膝の隙間が狭くなってきて、スカートを履くのが楽しくなりました。
+        </div>
+        <div class="voice-meta">20代女性 / 学生</div>
+      </div>
+
+    </div>
+    <div class="voice-note">※ 個人の感想であり、効果を保証するものではありません。AILE SHIGA での施術実績に基づくお客様の声です。</div>
+  </div>
+</section>
+
+<!-- Flow -->
+<section class="section flow" id="flow">
+  <div class="section-inner fade-in">
+    <div class="section-label">FLOW</div>
+    <h2 class="section-title">ご来院の流れ</h2>
+    <div class="section-line"></div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <div class="flow-step-title">ご予約</div>
+        <div class="flow-step-desc">LINE・お電話にて<br>ご予約ください</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <div class="flow-step-title">カウンセリング</div>
+        <div class="flow-step-desc">お悩み・ご要望を<br>丁寧にヒアリング</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <div class="flow-step-title">施術</div>
+        <div class="flow-step-desc">お体の状態に合わせた<br>オーダーメイド施術</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <div class="flow-step-title">アフターケア</div>
+        <div class="flow-step-desc">自宅でできるセルフケアと<br>次回プランのご提案</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Salon Info -->
+<section class="section salon-info" id="info">
+  <div class="section-inner fade-in">
+    <div class="section-label">SALON INFO</div>
+    <h2 class="section-title">サロン情報</h2>
+    <div class="section-line"></div>
+    <table class="info-table">
+      <tr>
+        <th>サロン名</th>
+        <td>KISHI BEAUTY SALON</td>
+      </tr>
+      <tr>
+        <th>施術者</th>
+        <td>きし ゆうき</td>
+      </tr>
+      <tr>
+        <th>所在地</th>
+        <td>Coming Soon<br><span style="font-size:0.75rem; color:var(--text-muted);">※ 詳細はご予約時にお伝えします</span></td>
+      </tr>
+      <tr>
+        <th>営業時間</th>
+        <td>10:00 - 19:00（最終受付 18:00）</td>
+      </tr>
+      <tr>
+        <th>定休日</th>
+        <td>不定休</td>
+      </tr>
+      <tr>
+        <th>ご予約</th>
+        <td>完全予約制（LINE・お電話）</td>
+      </tr>
+      <tr>
+        <th>SNS</th>
+        <td>
+          Instagram: <a href="https://www.instagram.com/seitai_shiga/" style="color:var(--gold); text-decoration:none;">@seitai_shiga</a>
+        </td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="reserve">
+  <div class="fade-in">
+    <div class="section-label">RESERVATION</div>
+    <div class="cta-title">ご予約・お問い合わせ</div>
+    <div class="cta-sub">完全予約制のプライベートサロンです。まずはお気軽にご相談ください。</div>
+    <div class="cta-buttons">
+      <a href="reserve.html" class="cta-btn cta-btn-primary">Web で予約する</a>
+      <a href="https://lin.ee/z9HlNR8" class="cta-btn cta-btn-secondary">LINE で予約する</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">KISHI BEAUTY SALON</div>
+  <div class="footer-links">
+    <a href="#concept">CONCEPT</a>
+    <a href="#menu">MENU</a>
+    <a href="#info">INFO</a>
+    <a href="https://www.instagram.com/seitai_shiga/">Instagram</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 KISHI BEAUTY SALON. All rights reserved.</div>
+</footer>
+
+<!-- Scripts -->
+<script>
+// Scroll fade-in animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>

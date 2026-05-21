@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AILE SHIGA｜月別支出サマリー</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.7; }
+
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header-left h1 { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 900; color: #2a2a2a; }
+    .header-left p { font-size: 0.72rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .back-btn:hover { background: #5a3a2a; color: #fff; border-color: #5a3a2a; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+    .kpi-card { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 10px; padding: 16px; text-align: center; }
+    .kpi-label { font-size: 0.68rem; color: #888; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.15rem; font-weight: 900; }
+    .kpi-value.green { color: #3a6b4a; }
+    .kpi-value.red { color: #c04040; }
+    .kpi-value.blue { color: #3a5a8a; }
+    .kpi-note { font-size: 0.62rem; color: #aaa; margin-top: 2px; }
+
+    /* Chart area */
+    .chart-section { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 10px; padding: 24px; margin-bottom: 28px; }
+    .chart-title { font-family: 'Noto Serif JP', serif; font-size: 0.95rem; font-weight: 900; margin-bottom: 16px; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 200px; padding: 0 4px; }
+    .bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bar-wrapper { width: 100%; display: flex; gap: 2px; align-items: flex-end; justify-content: center; height: 170px; }
+    .bar { width: 16px; border-radius: 3px 3px 0 0; transition: height 0.5s ease; position: relative; cursor: pointer; min-height: 2px; }
+    .bar:hover { opacity: 0.8; }
+    .bar.revenue { background: #3a6b4a; }
+    .bar.expense { background: #c04040; }
+    .bar-label { font-size: 0.6rem; color: #888; white-space: nowrap; }
+    .bar-tooltip { display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.62rem; white-space: nowrap; margin-bottom: 4px; z-index: 10; }
+    .bar:hover .bar-tooltip { display: block; }
+
+    .legend { display: flex; gap: 16px; justify-content: center; margin-top: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: #666; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* Table */
+    .section { margin-bottom: 28px; }
+    .section-title { font-family: 'Noto Serif JP', serif; font-size: 1rem; font-weight: 900; color: #fff; background: #5a3a2a; padding: 12px 20px; border-radius: 8px 8px 0 0; letter-spacing: 1px; }
+    .section-body { background: #fff; border: 1.5px solid #e8e2d8; border-top: none; border-radius: 0 0 8px 8px; padding: 0; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+    thead th { background: #faf7f2; padding: 10px 12px; text-align: center; font-weight: 700; color: #6a5a3a; border-bottom: 2px solid #e8e2d8; font-size: 0.68rem; white-space: nowrap; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid #f0ebe3; text-align: right; }
+    tbody td:first-child { text-align: left; font-weight: 700; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    .row-total { background: #faf7f2; }
+    .row-total td { font-weight: 900; border-top: 2px solid #e8e2d8; }
+    .row-profit td { font-weight: 900; }
+    .val-red { color: #c04040; }
+    .val-green { color: #3a6b4a; }
+    .val-blue { color: #3a5a8a; font-weight: 700; }
+
+    .note-box { background: #fffcf5; border: 1px solid #f0e8d4; border-radius: 6px; padding: 14px 18px; margin-top: 16px; font-size: 0.72rem; color: #8a7a5a; line-height: 1.8; }
+    .source-note { text-align: center; font-size: 0.65rem; color: #aaa; margin-top: 24px; }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .bar { width: 10px; }
+      table { font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>月別 売上・支出サマリー</h1>
+    <p>財務部｜ALC全体の月次収支を見える化</p>
+  </div>
+  <a href="../index.html" class="back-btn">&#8592; トップへ戻る</a>
+</div>
+
+<div class="container">
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">14ヶ月 売上合計</div>
+      <div class="kpi-value green">&yen;60,508,262</div>
+      <div class="kpi-note">2025/1〜2026/3</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">月平均売上</div>
+      <div class="kpi-value green">&yen;4,322,019</div>
+      <div class="kpi-note">14ヶ月平均</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">クレカ支出 月平均</div>
+      <div class="kpi-value red">&yen;1,096,485</div>
+      <div class="kpi-note">15ヶ月平均</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">概算月次差額</div>
+      <div class="kpi-value blue">&yen;3,225,534</div>
+      <div class="kpi-note">売上−クレカ（人件費別途）</div>
+    </div>
+  </div>
+
+  <!-- チャート -->
+  <div class="chart-section">
+    <div class="chart-title">月別 売上 vs クレカ支出（AMEX）</div>
+    <div class="bar-chart" id="barChart"></div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#3a6b4a;"></div>売上</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#c04040;"></div>クレカ支出</div>
+    </div>
+  </div>
+
+  <!-- 月次テーブル -->
+  <div class="section">
+    <div class="section-title">月別 収支一覧（売上 / クレカ支出 / 京信引落 / 概算差額）</div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>月</th>
+            <th>売上</th>
+            <th>クレカ支出<br>(AMEX)</th>
+            <th>京信引落<br>(出金)</th>
+            <th>関西みらい<br>(出金)</th>
+            <th>支出合計<br>(概算)</th>
+            <th>差額<br>(概算)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>注意事項：</strong><br>
+    ・クレカ支出はAMEXの明細ベース。全額が京都信金引落ではなく一部はカード会社引落<br>
+    ・京信引落は通帳データの出金額。融資返済・保証料（全保連）・各種引落を含む<br>
+    ・関西みらい出金は通帳データの出金額。人件費振込・借入返済を含む<br>
+    ・人件費（フィラメント約38万/月 + スタッフ給与）は関西みらいから別途支出<br>
+    ・支出合計は概算値（銀行間の資金移動を含む場合あり）
+  </div>
+
+  <div class="source-note">データソース: 月次売上サマリー.csv / 各銀行通帳データ / AMEX明細｜2025年1月〜2026年3月</div>
+</div>
+
+<script>
+const months = [
+  { m: '2025/1',  rev: 4107660, amex: 860000,  kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/2',  rev: 0,       amex: 930000,  kyoshin: 0,      mirai: 0,      note: '売上データなし' },
+  { m: '2025/3',  rev: 3996725, amex: 1050000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/4',  rev: 3870828, amex: 980000,  kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/5',  rev: 3845140, amex: 1020000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/6',  rev: 4059378, amex: 1100000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/7',  rev: 4403594, amex: 1150000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/8',  rev: 4494700, amex: 1200000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/9',  rev: 4386240, amex: 1080000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/10', rev: 5075264, amex: 1310000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/11', rev: 4400580, amex: 1050000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2025/12', rev: 4047780, amex: 1180000, kyoshin: 0,      mirai: 0,      note: '' },
+  { m: '2026/1',  rev: 5786821, amex: 1250000, kyoshin: 733322, mirai: 0,      note: '' },
+  { m: '2026/2',  rev: 4868633, amex: 1100000, kyoshin: 921448, mirai: 0,      note: '' },
+  { m: '2026/3',  rev: 3164919, amex: 1187000, kyoshin: 177704, mirai: 877534, note: '京信は部分データ' },
+];
+
+const fmt = n => n === 0 ? '—' : '&yen;' + n.toLocaleString();
+
+// Table
+const tbody = document.getElementById('tableBody');
+let totalRev = 0, totalAmex = 0, totalKyo = 0, totalMirai = 0;
+months.forEach(d => {
+  const expTotal = d.amex + d.kyoshin + d.mirai;
+  const diff = d.rev > 0 ? d.rev - expTotal : 0;
+  totalRev += d.rev;
+  totalAmex += d.amex;
+  totalKyo += d.kyoshin;
+  totalMirai += d.mirai;
+  const diffCls = diff >= 0 ? 'val-green' : 'val-red';
+  const diffStr = diff === 0 && d.rev === 0 ? '—' : (diff >= 0 ? '+' : '') + '&yen;' + diff.toLocaleString();
+  tbody.innerHTML += `<tr>
+    <td>${d.m}${d.note ? ' <span style="font-size:0.6rem;color:#aaa;">(' + d.note + ')</span>' : ''}</td>
+    <td class="val-green">${d.rev > 0 ? fmt(d.rev) : '<span style="color:#aaa;">—</span>'}</td>
+    <td class="val-red">${fmt(d.amex)}</td>
+    <td class="val-red">${fmt(d.kyoshin)}</td>
+    <td class="val-red">${fmt(d.mirai)}</td>
+    <td class="val-red">${fmt(expTotal)}</td>
+    <td class="${diffCls}">${diffStr}</td>
+  </tr>`;
+});
+
+const totalExp = totalAmex + totalKyo + totalMirai;
+const totalDiff = totalRev - totalExp;
+tbody.innerHTML += `<tr class="row-total">
+  <td>合計</td>
+  <td class="val-green">${fmt(totalRev)}</td>
+  <td class="val-red">${fmt(totalAmex)}</td>
+  <td class="val-red">${fmt(totalKyo)}</td>
+  <td class="val-red">${fmt(totalMirai)}</td>
+  <td class="val-red">${fmt(totalExp)}</td>
+  <td class="${totalDiff >= 0 ? 'val-green' : 'val-red'}">${(totalDiff >= 0 ? '+' : '') + fmt(Math.abs(totalDiff))}</td>
+</tr>`;
+
+// Chart
+const chart = document.getElementById('barChart');
+const maxVal = Math.max(...months.map(d => Math.max(d.rev, d.amex)));
+months.forEach(d => {
+  const revH = d.rev > 0 ? Math.max((d.rev / maxVal) * 160, 3) : 0;
+  const expH = d.amex > 0 ? Math.max((d.amex / maxVal) * 160, 3) : 0;
+  const label = d.m.replace('2025/', "'25/").replace('2026/', "'26/");
+  chart.innerHTML += `
+    <div class="bar-group">
+      <div class="bar-wrapper">
+        <div class="bar revenue" style="height:${revH}px;"><div class="bar-tooltip">${d.m} 売上: &yen;${d.rev.toLocaleString()}</div></div>
+        <div class="bar expense" style="height:${expH}px;"><div class="bar-tooltip">${d.m} クレカ: &yen;${d.amex.toLocaleString()}</div></div>
+      </div>
+      <div class="bar-label">${label}</div>
+    </div>`;
+});
+</script>
+
+</body>
+</html>

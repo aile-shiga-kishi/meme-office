@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" width="500" height="600">
+  <!-- Logo 3: Stacked Luxury - 縦型ラグジュアリー -->
+
+  <!-- Gold accent line top -->
+  <line x1="200" y1="40" x2="300" y2="40" stroke="#b8965a" stroke-width="1"/>
+
+  <!-- Wings centered -->
+  <g transform="translate(250, 180) scale(0.9)">
+    <!-- Blue wing -->
+    <path d="M -10,-20 C -25,-80 -15,-130 5,-160 C 10,-140 8,-100 0,-70 C -2,-55 -5,-40 -10,-20 Z" fill="#92B4D4" stroke="#2a2a2a" stroke-width="2"/>
+    <path d="M -10,-20 C -30,-60 -35,-110 -20,-150 C -15,-130 -12,-100 -10,-70 Z" fill="#92B4D4" stroke="#2a2a2a" stroke-width="1.5" opacity="0.8"/>
+    <path d="M -10,-20 C -40,-50 -50,-95 -40,-135 C -30,-110 -25,-80 -10,-50 Z" fill="#92B4D4" stroke="#2a2a2a" stroke-width="1.5" opacity="0.6"/>
+    <!-- Salmon wing -->
+    <path d="M -5,-10 C 30,-25 70,-35 120,-25 C 100,-15 70,-5 40,5 C 25,10 10,12 -5,-10 Z" fill="#D4937A" stroke="#2a2a2a" stroke-width="2"/>
+    <path d="M -5,-10 C 25,-35 65,-50 110,-45 C 85,-30 55,-20 30,-5 Z" fill="#D4937A" stroke="#2a2a2a" stroke-width="1.5" opacity="0.8"/>
+    <path d="M -5,-10 C 20,-15 55,-18 95,-8 C 70,0 40,8 15,10 Z" fill="#D4937A" stroke="#2a2a2a" stroke-width="1.5" opacity="0.6"/>
+    <!-- Wing joint -->
+    <ellipse cx="-5" cy="-15" rx="10" ry="8" fill="#8BA3C0" stroke="#2a2a2a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Main title -->
+  <text x="250" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="#2a2a2a" text-anchor="middle" letter-spacing="12" font-weight="400">KISHI</text>
+
+  <!-- Decorative elements -->
+  <line x1="120" y1="320" x2="210" y2="320" stroke="#b8965a" stroke-width="0.8"/>
+  <text x="250" y="327" font-family="Georgia, serif" font-size="12" fill="#b8965a" text-anchor="middle">&#9670;</text>
+  <line x1="290" y1="320" x2="380" y2="320" stroke="#b8965a" stroke-width="0.8"/>
+
+  <!-- Sub title -->
+  <text x="250" y="370" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#b8965a" text-anchor="middle" letter-spacing="14">BEAUTY</text>
+  <text x="250" y="405" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#b8965a" text-anchor="middle" letter-spacing="14">SALON</text>
+
+  <!-- Bottom decorative -->
+  <line x1="200" y1="440" x2="300" y2="440" stroke="#b8965a" stroke-width="0.8"/>
+  <text x="250" y="475" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#999" text-anchor="middle" letter-spacing="5">PRIVATE BEAUTY SALON</text>
+  <text x="250" y="500" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#999" text-anchor="middle" letter-spacing="5">SINCE 2026</text>
+</svg>

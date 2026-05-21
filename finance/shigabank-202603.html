@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>滋賀銀行 通帳データ｜2026年3月〜5月</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.7; }
+
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header-left h1 { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 900; color: #2a2a2a; }
+    .header-left p { font-size: 0.72rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .back-btn:hover { background: #2a5a8a; color: #fff; border-color: #2a5a8a; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    .account-info { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; display: flex; gap: 32px; flex-wrap: wrap; font-size: 0.78rem; }
+    .account-info dt { color: #888; font-size: 0.68rem; }
+    .account-info dd { font-weight: 700; margin-bottom: 8px; }
+
+    /* 月別一覧（トップ） */
+    .month-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .month-card { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 12px; padding: 20px; transition: all 0.2s; cursor: pointer; }
+    .month-card:hover { border-color: #2a5a8a; box-shadow: 0 4px 16px rgba(42,90,138,0.1); transform: translateY(-2px); }
+    .month-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .month-card-title { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; font-weight: 900; }
+    .month-card-badge { font-size: 0.65rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+    .badge-deficit { color: #c04040; background: rgba(192,64,64,0.1); border: 1px solid rgba(192,64,64,0.25); }
+    .badge-surplus { color: #3a6b4a; background: rgba(58,107,74,0.1); border: 1px solid rgba(58,107,74,0.25); }
+    .badge-partial { color: #888; background: #f5f3f0; border: 1px solid #e0dcd4; }
+    .month-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .month-card-item { }
+    .month-card-label { font-size: 0.65rem; color: #888; }
+    .month-card-value { font-size: 0.9rem; font-weight: 900; }
+    .month-card-value.red { color: #c04040; }
+    .month-card-value.green { color: #3a6b4a; }
+    .month-card-value.blue { color: #3a5a8a; }
+    .month-card-arrow { text-align: center; margin-top: 12px; font-size: 0.72rem; color: #2a5a8a; font-weight: 700; }
+
+    /* アコーディオン */
+    .month-accordion { margin-bottom: 20px; }
+    .month-banner { background: linear-gradient(135deg, #3a3f4a, #4a5568); color: #fff; padding: 16px 24px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s; user-select: none; }
+    .month-banner:hover { background: linear-gradient(135deg, #2a5a8a, #3a6b9a); }
+    .month-banner-left { display: flex; align-items: center; gap: 16px; }
+    .month-banner-title { font-family: 'Noto Serif JP', serif; font-size: 1.05rem; font-weight: 900; }
+    .month-banner-stats { display: flex; gap: 16px; font-size: 0.72rem; opacity: 0.85; }
+    .month-banner-stat { }
+    .month-banner-arrow { font-size: 1.3rem; transition: transform 0.3s; }
+    .month-banner.open .month-banner-arrow { transform: rotate(180deg); }
+    .month-detail { display: none; background: #fff; border: 1.5px solid #e8e2d8; border-top: none; border-radius: 0 0 10px 10px; overflow: hidden; animation: slideDown 0.3s ease; }
+    .month-detail.show { display: block; }
+    @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 3000px; } }
+
+    /* KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 20px; }
+    .kpi-card { background: #faf7f2; border: 1px solid #e8e2d8; border-radius: 8px; padding: 14px; text-align: center; }
+    .kpi-label { font-size: 0.65rem; color: #888; margin-bottom: 2px; }
+    .kpi-value { font-size: 1rem; font-weight: 900; }
+    .kpi-value.green { color: #3a6b4a; }
+    .kpi-value.red { color: #c04040; }
+    .kpi-value.blue { color: #3a5a8a; }
+    .kpi-note { font-size: 0.6rem; color: #aaa; margin-top: 2px; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    thead th { background: #faf7f2; padding: 10px 12px; text-align: center; font-weight: 700; color: #6a5a3a; border-bottom: 2px solid #e8e2d8; font-size: 0.7rem; white-space: nowrap; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid #f0ebe3; }
+    tbody tr:last-child td { border-bottom: none; }
+    .td-date { white-space: nowrap; color: #555; font-weight: 500; }
+    .td-type { white-space: nowrap; }
+    .td-detail { font-size: 0.72rem; color: #666; }
+    .td-out { text-align: right; color: #c04040; font-weight: 700; }
+    .td-in { text-align: right; color: #3a6b4a; font-weight: 700; }
+    .td-balance { text-align: right; font-weight: 700; color: #2a2a2a; white-space: nowrap; }
+    .row-in { background: #f8fcf9; }
+    .row-subtotal { background: #faf7f2; }
+    .row-subtotal td { font-weight: 900; border-top: 2px solid #e8e2d8; }
+    .row-bf td { font-style: italic; color: #aaa; border-bottom: 2px solid #e8e2d8; }
+
+    /* Category */
+    .cat-section-title { font-size: 0.82rem; font-weight: 700; color: #2a2a2a; padding: 16px 20px 8px; border-top: 1px solid #f0ebe3; }
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 8px 20px 20px; }
+    .cat-card { background: #faf7f2; border-radius: 8px; padding: 14px; }
+    .cat-name { font-size: 0.78rem; font-weight: 700; color: #2a2a2a; margin-bottom: 4px; }
+    .cat-amount { font-size: 1rem; font-weight: 900; color: #c04040; }
+    .cat-amount.income { color: #3a6b4a; }
+    .cat-detail { font-size: 0.65rem; color: #999; margin-top: 4px; line-height: 1.5; }
+
+    .note-box { background: #fffcf5; border: 1px solid #f0e8d4; border-radius: 6px; padding: 14px 18px; margin-top: 24px; font-size: 0.72rem; color: #8a7a5a; line-height: 1.8; }
+    .note-title { font-weight: 700; margin-bottom: 4px; }
+    .source-note { text-align: center; font-size: 0.65rem; color: #aaa; margin-top: 24px; }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid { grid-template-columns: 1fr; }
+      .month-banner-stats { display: none; }
+      .month-overview { grid-template-columns: 1fr; }
+      table { font-size: 0.7rem; }
+      .account-info { gap: 16px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .header { border-bottom: 1px solid #ccc; }
+      .back-btn { display: none; }
+      .month-detail { display: block !important; }
+      .month-banner-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>滋賀銀行 通帳データ</h1>
+    <p>財務部｜ALC普通預金 取引明細</p>
+  </div>
+  <a href="../index.html" class="back-btn">&#8592; トップへ戻る</a>
+</div>
+
+<div class="container">
+
+  <!-- 口座情報 -->
+  <dl class="account-info">
+    <div><dt>銀行名</dt><dd>滋賀銀行</dd></div>
+    <div><dt>種別</dt><dd>普通預金</dd></div>
+    <div><dt>口座番号</dt><dd>164580</dd></div>
+    <div><dt>お客様番号</dt><dd>107416</dd></div>
+  </dl>
+
+  <!-- ===== 月別一覧（トップビュー） ===== -->
+  <div class="month-overview">
+    <div class="month-card" onclick="openMonth('mar')">
+      <div class="month-card-header">
+        <div class="month-card-title">3月</div>
+        <span class="month-card-badge badge-deficit">赤字</span>
+      </div>
+      <div class="month-card-grid">
+        <div class="month-card-item">
+          <div class="month-card-label">出金</div>
+          <div class="month-card-value red">&yen;1,231,893</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">入金</div>
+          <div class="month-card-value green">&yen;1,200,000</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">収支</div>
+          <div class="month-card-value red">-&yen;31,893</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">月末残高</div>
+          <div class="month-card-value blue">&yen;27,069</div>
+        </div>
+      </div>
+      <div class="month-card-arrow">&#9660; 詳細を見る</div>
+    </div>
+
+    <div class="month-card" onclick="openMonth('apr')">
+      <div class="month-card-header">
+        <div class="month-card-title">4月</div>
+        <span class="month-card-badge badge-deficit">赤字</span>
+      </div>
+      <div class="month-card-grid">
+        <div class="month-card-item">
+          <div class="month-card-label">出金</div>
+          <div class="month-card-value red">&yen;1,252,341</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">入金</div>
+          <div class="month-card-value green">&yen;1,250,000</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">収支</div>
+          <div class="month-card-value red">-&yen;2,341</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">月末残高</div>
+          <div class="month-card-value blue">&yen;24,728</div>
+        </div>
+      </div>
+      <div class="month-card-arrow">&#9660; 詳細を見る</div>
+    </div>
+
+    <div class="month-card" onclick="openMonth('may')">
+      <div class="month-card-header">
+        <div class="month-card-title">5月</div>
+        <span class="month-card-badge badge-partial">途中</span>
+      </div>
+      <div class="month-card-grid">
+        <div class="month-card-item">
+          <div class="month-card-label">出金</div>
+          <div class="month-card-value red">-</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">入金</div>
+          <div class="month-card-value green">&yen;930,000</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">収支</div>
+          <div class="month-card-value" style="color:#888;">集計中</div>
+        </div>
+        <div class="month-card-item">
+          <div class="month-card-label">最新残高</div>
+          <div class="month-card-value blue">&yen;954,728</div>
+        </div>
+      </div>
+      <div class="month-card-arrow">&#9660; 詳細を見る</div>
+    </div>
+  </div>
+
+  <!-- ===== 3月 アコーディオン ===== -->
+  <div class="month-accordion" id="mar">
+    <div class="month-banner" onclick="toggleMonth('mar')">
+      <div class="month-banner-left">
+        <div class="month-banner-title">3月</div>
+        <div class="month-banner-stats">
+          <span>出金 &yen;1,231,893</span>
+          <span>入金 &yen;1,200,000</span>
+          <span>残高 &yen;27,069</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail" id="mar-detail">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">総出金</div>
+          <div class="kpi-value red">&yen;1,231,893</div>
+          <div class="kpi-note">13件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総入金</div>
+          <div class="kpi-value green">&yen;1,200,000</div>
+          <div class="kpi-note">現金入金 2件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">収支</div>
+          <div class="kpi-value red">-&yen;31,893</div>
+          <div class="kpi-note">出超</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">月末残高</div>
+          <div class="kpi-value blue">&yen;27,069</div>
+          <div class="kpi-note">3/31時点</div>
+        </div>
+      </div>
+
+      <!-- 取引明細 -->
+      <table>
+        <thead>
+          <tr><th>日付</th><th>記号</th><th>摘要・取引先</th><th>出金</th><th>入金</th><th>残高</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-bf"><td></td><td></td><td>前残高</td><td></td><td></td><td class="td-balance">&yen;58,962</td></tr>
+          <tr class="row-in"><td class="td-date">03/06</td><td class="td-type">A</td><td class="td-detail">現金入金</td><td></td><td class="td-in">&yen;1,000,000</td><td class="td-balance">&yen;1,058,962</td></tr>
+          <tr><td class="td-date">03/10</td><td class="td-type">E</td><td class="td-detail">クレジット シガエステライフ</td><td class="td-out">&yen;36,546</td><td></td><td class="td-balance">&yen;1,022,416</td></tr>
+          <tr><td class="td-date">03/10</td><td class="td-type">E</td><td class="td-detail">クレジット アメリカンエキスプレス</td><td class="td-out">&yen;988,950</td><td></td><td class="td-balance">&yen;33,466</td></tr>
+          <tr><td class="td-date">03/12</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;23,466</td></tr>
+          <tr><td class="td-date">03/16</td><td class="td-type">E</td><td class="td-detail">保険料 ケンミンキョウサイ</td><td class="td-out">&yen;2,000</td><td></td><td class="td-balance">&yen;21,466</td></tr>
+          <tr><td class="td-date">03/17</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;11,466</td></tr>
+          <tr><td class="td-date">03/20</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY <span style="color:#c9a030;font-size:0.65rem;">*日付要確認</span></td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;1,466</td></tr>
+          <tr class="row-in"><td class="td-date">03/25</td><td class="td-type">A</td><td class="td-detail">現金入金</td><td></td><td class="td-in">&yen;200,000</td><td class="td-balance">&yen;201,466</td></tr>
+          <tr><td class="td-date">03/25</td><td class="td-type">E</td><td class="td-detail">電話料 KDDIリヨウキン</td><td class="td-out">&yen;12,594</td><td></td><td class="td-balance">&yen;188,872</td></tr>
+          <tr><td class="td-date">03/27</td><td class="td-type">E</td><td class="td-detail">AP（ラクテンショウケン）</td><td class="td-out">&yen;24,000</td><td></td><td class="td-balance">&yen;164,872</td></tr>
+          <tr><td class="td-date">03/27</td><td class="td-type">E</td><td class="td-detail">クレジット ラクテンカードサービス</td><td class="td-out">&yen;117,803</td><td></td><td class="td-balance">&yen;47,069</td></tr>
+          <tr><td class="td-date">03/27</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;37,069</td></tr>
+          <tr><td class="td-date">03/31</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;27,069</td></tr>
+          <tr class="row-subtotal"><td></td><td></td><td>3月 合計</td><td class="td-out">&yen;1,231,893</td><td class="td-in">&yen;1,200,000</td><td class="td-balance">&yen;27,069</td></tr>
+        </tbody>
+      </table>
+
+      <!-- カテゴリ分析 -->
+      <div class="cat-section-title">支出カテゴリ分析</div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-name">アメリカンエキスプレス</div>
+          <div class="cat-amount">&yen;988,950</div>
+          <div class="cat-detail">03/10 クレジット引落し<br>支出の80.3%</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">楽天関連</div>
+          <div class="cat-amount">&yen;141,803</div>
+          <div class="cat-detail">ラクテンカード &yen;117,803<br>ラクテンショウケン &yen;24,000</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">PAYPAY（振替）</div>
+          <div class="cat-amount">&yen;50,000</div>
+          <div class="cat-detail">&yen;10,000 &times; 5回</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">シガエステライフ</div>
+          <div class="cat-amount">&yen;36,546</div>
+          <div class="cat-detail">03/10 クレジット引落し</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">電話料（KDDI）</div>
+          <div class="cat-amount">&yen;12,594</div>
+          <div class="cat-detail">03/25 引落し</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">保険料（県民共済）</div>
+          <div class="cat-amount">&yen;2,000</div>
+          <div class="cat-detail">03/16 引落し</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">現金入金</div>
+          <div class="cat-amount income">&yen;1,200,000</div>
+          <div class="cat-detail">03/06 &yen;1,000,000<br>03/25 &yen;200,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4月 アコーディオン ===== -->
+  <div class="month-accordion" id="apr">
+    <div class="month-banner" onclick="toggleMonth('apr')">
+      <div class="month-banner-left">
+        <div class="month-banner-title">4月</div>
+        <div class="month-banner-stats">
+          <span>出金 &yen;1,252,341</span>
+          <span>入金 &yen;1,250,000</span>
+          <span>残高 &yen;24,728</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail" id="apr-detail">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">総出金</div>
+          <div class="kpi-value red">&yen;1,252,341</div>
+          <div class="kpi-note">14件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">総入金</div>
+          <div class="kpi-value green">&yen;1,250,000</div>
+          <div class="kpi-note">現金+振込 2件</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">収支</div>
+          <div class="kpi-value red">-&yen;2,341</div>
+          <div class="kpi-note">出超（前月比改善）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">月末残高</div>
+          <div class="kpi-value blue">&yen;24,728</div>
+          <div class="kpi-note">4/29時点</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>日付</th><th>記号</th><th>摘要・取引先</th><th>出金</th><th>入金</th><th>残高</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-bf"><td></td><td></td><td>3月末残高</td><td></td><td></td><td class="td-balance">&yen;27,069</td></tr>
+          <tr><td class="td-date">04/01</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;17,069</td></tr>
+          <tr class="row-in"><td class="td-date">04/02</td><td class="td-type">A</td><td class="td-detail">現金入金</td><td></td><td class="td-in">&yen;750,000</td><td class="td-balance">&yen;767,069</td></tr>
+          <tr><td class="td-date">04/06</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;757,069</td></tr>
+          <tr><td class="td-date">04/10</td><td class="td-type">E</td><td class="td-detail">クレジット シガエステライフ</td><td class="td-out">&yen;34,586</td><td></td><td class="td-balance">&yen;722,483</td></tr>
+          <tr class="row-in"><td class="td-date">04/10</td><td class="td-type">B</td><td class="td-detail">お振込 キシ ユウキ</td><td></td><td class="td-in">&yen;500,000</td><td class="td-balance">&yen;1,222,483</td></tr>
+          <tr><td class="td-date">04/10</td><td class="td-type">E</td><td class="td-detail">クレジット アメリカンエキスプレス</td><td class="td-out">&yen;1,117,266</td><td></td><td class="td-balance">&yen;105,217</td></tr>
+          <tr><td class="td-date">04/15</td><td class="td-type">E</td><td class="td-detail">保険料 ケンミンキョウサイ</td><td class="td-out">&yen;2,000</td><td></td><td class="td-balance">&yen;103,217</td></tr>
+          <tr><td class="td-date">04/15</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;93,217</td></tr>
+          <tr><td class="td-date">04/20</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;83,217</td></tr>
+          <tr><td class="td-date">04/25</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;3,000</td><td></td><td class="td-balance">&yen;80,217</td></tr>
+          <tr><td class="td-date">04/25</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;70,217</td></tr>
+          <tr><td class="td-date">04/27</td><td class="td-type">E</td><td class="td-detail">電話料 KDDIリヨウキン</td><td class="td-out">&yen;11,489</td><td></td><td class="td-balance">&yen;58,728</td></tr>
+          <tr><td class="td-date">04/27</td><td class="td-type">E</td><td class="td-detail">クレジット AP（ラクテンショウケン）</td><td class="td-out">&yen;24,000</td><td></td><td class="td-balance">&yen;34,728</td></tr>
+          <tr><td class="td-date">04/29</td><td class="td-type">E</td><td class="td-detail">振替 PAYPAY</td><td class="td-out">&yen;10,000</td><td></td><td class="td-balance">&yen;24,728</td></tr>
+          <tr class="row-subtotal"><td></td><td></td><td>4月 合計</td><td class="td-out">&yen;1,252,341</td><td class="td-in">&yen;1,250,000</td><td class="td-balance">&yen;24,728</td></tr>
+        </tbody>
+      </table>
+
+      <div class="cat-section-title">支出カテゴリ分析</div>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-name">アメリカンエキスプレス</div>
+          <div class="cat-amount">&yen;1,117,266</div>
+          <div class="cat-detail">04/10 クレジット引落し<br>支出の89.2%（前月比 +&yen;128,316）</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">PAYPAY（振替）</div>
+          <div class="cat-amount">&yen;63,000</div>
+          <div class="cat-detail">&yen;10,000&times;6 + &yen;3,000&times;1<br>前月比 +&yen;13,000</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">シガエステライフ</div>
+          <div class="cat-amount">&yen;34,586</div>
+          <div class="cat-detail">04/10 クレジット引落し<br>前月比 -&yen;1,960</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">楽天ショウケン</div>
+          <div class="cat-amount">&yen;24,000</div>
+          <div class="cat-detail">04/27 引落し｜毎月固定</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">電話料（KDDI）</div>
+          <div class="cat-amount">&yen;11,489</div>
+          <div class="cat-detail">04/27 引落し<br>前月比 -&yen;1,105</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">保険料（県民共済）</div>
+          <div class="cat-amount">&yen;2,000</div>
+          <div class="cat-detail">04/15 引落し｜毎月固定</div>
+        </div>
+        <div class="cat-card">
+          <div class="cat-name">入金合計</div>
+          <div class="cat-amount income">&yen;1,250,000</div>
+          <div class="cat-detail">現金 &yen;750,000<br>振込（キシ ユウキ）&yen;500,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5月 アコーディオン ===== -->
+  <div class="month-accordion" id="may">
+    <div class="month-banner" onclick="toggleMonth('may')">
+      <div class="month-banner-left">
+        <div class="month-banner-title">5月（途中）</div>
+        <div class="month-banner-stats">
+          <span>入金 &yen;930,000</span>
+          <span>最新残高 &yen;954,728</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail" id="may-detail">
+      <table>
+        <thead>
+          <tr><th>日付</th><th>記号</th><th>摘要・取引先</th><th>出金</th><th>入金</th><th>残高</th></tr>
+        </thead>
+        <tbody>
+          <tr class="row-bf"><td></td><td></td><td>4月末残高</td><td></td><td></td><td class="td-balance">&yen;24,728</td></tr>
+          <tr class="row-in"><td class="td-date">05/05</td><td class="td-type">A</td><td class="td-detail">現金入金</td><td></td><td class="td-in">&yen;930,000</td><td class="td-balance">&yen;954,728</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 勘定科目分類 ===== -->
+  <div class="month-accordion" id="accounting">
+    <div class="month-banner" onclick="toggleMonth('accounting')" style="background:linear-gradient(135deg, #2a5a3a, #3a7b4a);">
+      <div class="month-banner-left">
+        <div class="month-banner-title">勘定科目分類（決算書準拠）</div>
+        <div class="month-banner-stats">
+          <span>滋賀銀行 各項目の会計処理</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail show" id="accounting-detail">
+
+      <!-- 分類テーブル -->
+      <table>
+        <thead>
+          <tr>
+            <th>通帳記載名</th>
+            <th>勘定科目</th>
+            <th>区分</th>
+            <th>決算書上の扱い</th>
+            <th>備考</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>県民共済</strong></td>
+            <td class="td-type">保険料</td>
+            <td class="td-detail">販管費（固定費）</td>
+            <td class="td-detail">P/L 販売費及び一般管理費</td>
+            <td class="td-detail">毎月 &yen;2,000 固定</td>
+          </tr>
+          <tr>
+            <td><strong>KDDI</strong></td>
+            <td class="td-type">通信費</td>
+            <td class="td-detail">販管費（固定費）</td>
+            <td class="td-detail">P/L 販売費及び一般管理費</td>
+            <td class="td-detail">会社携帯・通信回線</td>
+          </tr>
+          <tr>
+            <td><strong>楽天証券</strong></td>
+            <td class="td-type">投資有価証券</td>
+            <td class="td-detail">資産計上（B/S）</td>
+            <td class="td-detail">B/S 投資その他の資産</td>
+            <td class="td-detail">株式運用のため<strong>経費ではない</strong>。<br>取得時はB/S資産計上。<br>売却時に売却損益をP/L「営業外損益」に計上。<br>期末に時価評価し評価損益を反映。</td>
+          </tr>
+          <tr>
+            <td><strong>楽天カード</strong></td>
+            <td class="td-type">諸経費（要明細）</td>
+            <td class="td-detail">販管費</td>
+            <td class="td-detail">P/L 販売費及び一般管理費</td>
+            <td class="td-detail">カード明細を確認し、内訳ごとに<br>消耗品費・交際費・旅費交通費等に<br>按分して計上するのが正式。</td>
+          </tr>
+          <tr>
+            <td><strong>PAYPAY</strong></td>
+            <td class="td-type">仮払金 → 各費目</td>
+            <td class="td-detail">販管費</td>
+            <td class="td-detail">P/L 販売費及び一般管理費</td>
+            <td class="td-detail">チャージ時点では「仮払金」（B/S）。<br>使用時に実際の用途で費目確定。<br>実務上は<strong>雑費</strong>または<strong>消耗品費</strong>で<br>一括処理することも多い。</td>
+          </tr>
+          <tr>
+            <td><strong>アメリカンエキスプレス</strong></td>
+            <td class="td-type">諸経費（要明細）</td>
+            <td class="td-detail">販管費</td>
+            <td class="td-detail">P/L 販売費及び一般管理費</td>
+            <td class="td-detail">月間支出の80〜89%を占める。<br>AMEX利用明細の内訳確認が<br><strong>経費管理の最重要ポイント</strong>。</td>
+          </tr>
+          <tr style="background:#fff8f0; border-left:3px solid #e8a020;">
+            <td><strong>シガエステライフ</strong></td>
+            <td class="td-type" style="color:#c9a030;">要確認</td>
+            <td class="td-detail" style="color:#c9a030;">未分類</td>
+            <td class="td-detail">確認後に分類</td>
+            <td class="td-detail" style="color:#c04040;"><strong>何の支払いか不明です。</strong><br>サービス内容を確認の上、<br>適切な勘定科目に分類してください。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== 月次費用算出（決算書ベース） ===== -->
+  <div class="month-accordion" id="monthly-cost">
+    <div class="month-banner" onclick="toggleMonth('monthly-cost')" style="background:linear-gradient(135deg, #5a3a2a, #8a5a3a);">
+      <div class="month-banner-left">
+        <div class="month-banner-title">月次費用算出（決算書ベース）</div>
+        <div class="month-banner-stats">
+          <span>P/L計上額とB/S計上額を区分</span>
+        </div>
+      </div>
+      <div class="month-banner-arrow">&#9660;</div>
+    </div>
+    <div class="month-detail show" id="monthly-cost-detail">
+
+      <!-- 3月・4月 並列比較 -->
+      <div style="padding:20px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+
+          <!-- 3月 -->
+          <div style="background:#f8f9fc; border-radius:10px; padding:18px; border:1px solid #e0e4ea;">
+            <div style="font-family:'Noto Serif JP',serif; font-weight:900; font-size:1rem; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid #2a5a8a; color:#2a5a8a;">3月 費用内訳</div>
+
+            <div style="font-size:0.7rem; font-weight:700; color:#888; margin-bottom:6px; letter-spacing:1px;">P/L 販売費及び一般管理費</div>
+            <table style="font-size:0.75rem; margin-bottom:16px;">
+              <tr><td style="padding:5px 8px;">通信費（KDDI）</td><td class="td-out" style="padding:5px 8px;">&yen;12,594</td></tr>
+              <tr><td style="padding:5px 8px;">保険料（県民共済）</td><td class="td-out" style="padding:5px 8px;">&yen;2,000</td></tr>
+              <tr><td style="padding:5px 8px;">雑費（PAYPAY）</td><td class="td-out" style="padding:5px 8px;">&yen;50,000</td></tr>
+              <tr><td style="padding:5px 8px;">諸経費（楽天カード）</td><td class="td-out" style="padding:5px 8px;">&yen;117,803</td></tr>
+              <tr><td style="padding:5px 8px;">諸経費（AMEX）</td><td class="td-out" style="padding:5px 8px;">&yen;988,950</td></tr>
+              <tr style="background:#fff8f0;"><td style="padding:5px 8px; color:#c9a030;">要確認（シガエステライフ）</td><td class="td-out" style="padding:5px 8px; color:#c9a030;">&yen;36,546</td></tr>
+              <tr style="border-top:2px solid #ccc; font-weight:900;">
+                <td style="padding:8px;">販管費 小計</td>
+                <td class="td-out" style="padding:8px; font-size:0.9rem;">&yen;1,207,893</td>
+              </tr>
+            </table>
+
+            <div style="font-size:0.7rem; font-weight:700; color:#888; margin-bottom:6px; letter-spacing:1px;">B/S 投資その他の資産</div>
+            <table style="font-size:0.75rem; margin-bottom:16px;">
+              <tr><td style="padding:5px 8px;">投資有価証券（楽天証券）</td><td style="padding:5px 8px; text-align:right; color:#3a5a8a; font-weight:700;">&yen;24,000</td></tr>
+              <tr style="border-top:2px solid #ccc; font-weight:900;">
+                <td style="padding:8px;">資産計上 小計</td>
+                <td style="padding:8px; text-align:right; color:#3a5a8a; font-size:0.9rem;">&yen;24,000</td>
+              </tr>
+            </table>
+
+            <div style="background:#2a5a8a; color:#fff; border-radius:6px; padding:12px; text-align:center;">
+              <div style="font-size:0.65rem; opacity:0.8;">3月 経費合計（P/L計上額）</div>
+              <div style="font-size:1.2rem; font-weight:900;">&yen;1,207,893</div>
+              <div style="font-size:0.6rem; opacity:0.7; margin-top:2px;">※シガエステライフ &yen;36,546 は確認後に科目確定</div>
+            </div>
+          </div>
+
+          <!-- 4月 -->
+          <div style="background:#fcf8f8; border-radius:10px; padding:18px; border:1px solid #eae0e0;">
+            <div style="font-family:'Noto Serif JP',serif; font-weight:900; font-size:1rem; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid #8a3a3a; color:#8a3a3a;">4月 費用内訳</div>
+
+            <div style="font-size:0.7rem; font-weight:700; color:#888; margin-bottom:6px; letter-spacing:1px;">P/L 販売費及び一般管理費</div>
+            <table style="font-size:0.75rem; margin-bottom:16px;">
+              <tr><td style="padding:5px 8px;">通信費（KDDI）</td><td class="td-out" style="padding:5px 8px;">&yen;11,489</td></tr>
+              <tr><td style="padding:5px 8px;">保険料（県民共済）</td><td class="td-out" style="padding:5px 8px;">&yen;2,000</td></tr>
+              <tr><td style="padding:5px 8px;">雑費（PAYPAY）</td><td class="td-out" style="padding:5px 8px;">&yen;63,000</td></tr>
+              <tr><td style="padding:5px 8px;">諸経費（AMEX）</td><td class="td-out" style="padding:5px 8px;">&yen;1,117,266</td></tr>
+              <tr><td style="padding:5px 8px;">諸経費（楽天ショウケン AP）</td><td class="td-out" style="padding:5px 8px;">&yen;24,000</td></tr>
+              <tr style="background:#fff8f0;"><td style="padding:5px 8px; color:#c9a030;">要確認（シガエステライフ）</td><td class="td-out" style="padding:5px 8px; color:#c9a030;">&yen;34,586</td></tr>
+              <tr style="border-top:2px solid #ccc; font-weight:900;">
+                <td style="padding:8px;">販管費 小計</td>
+                <td class="td-out" style="padding:8px; font-size:0.9rem;">&yen;1,252,341</td>
+              </tr>
+            </table>
+
+            <div style="font-size:0.7rem; font-weight:700; color:#888; margin-bottom:6px; letter-spacing:1px;">B/S 投資その他の資産</div>
+            <table style="font-size:0.75rem; margin-bottom:16px;">
+              <tr><td style="padding:5px 8px; color:#888;">投資有価証券（楽天証券）</td><td style="padding:5px 8px; text-align:right; color:#888;">-</td></tr>
+              <tr style="font-size:0.68rem;"><td colspan="2" style="padding:5px 8px; color:#999;">※4月は楽天ショウケンの&yen;24,000がAP（ラクテンショウケン）として<br>クレジット引落し。証券口座への入金か手数料か要確認。<br>上記ではP/L諸経費に仮計上。</td></tr>
+            </table>
+
+            <div style="background:#8a3a3a; color:#fff; border-radius:6px; padding:12px; text-align:center;">
+              <div style="font-size:0.65rem; opacity:0.8;">4月 経費合計（P/L計上額）</div>
+              <div style="font-size:1.2rem; font-weight:900;">&yen;1,252,341</div>
+              <div style="font-size:0.6rem; opacity:0.7; margin-top:2px;">※シガエステライフ &yen;34,586 は確認後に科目確定</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 費目別月次比較テーブル -->
+      <div class="cat-section-title" style="border-top:2px solid #e8e2d8;">勘定科目別 月次比較</div>
+      <table>
+        <thead>
+          <tr>
+            <th>勘定科目</th>
+            <th>区分</th>
+            <th>3月</th>
+            <th>4月</th>
+            <th>増減</th>
+            <th>性質</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>通信費</strong></td>
+            <td class="td-detail">販管費</td>
+            <td class="td-out">&yen;12,594</td>
+            <td class="td-out">&yen;11,489</td>
+            <td class="td-in">-&yen;1,105</td>
+            <td class="td-detail">固定費</td>
+          </tr>
+          <tr>
+            <td><strong>保険料</strong></td>
+            <td class="td-detail">販管費</td>
+            <td class="td-out">&yen;2,000</td>
+            <td class="td-out">&yen;2,000</td>
+            <td style="text-align:center; color:#888;">-</td>
+            <td class="td-detail">固定費</td>
+          </tr>
+          <tr>
+            <td><strong>雑費（PAYPAY）</strong></td>
+            <td class="td-detail">販管費</td>
+            <td class="td-out">&yen;50,000</td>
+            <td class="td-out">&yen;63,000</td>
+            <td class="td-out">+&yen;13,000</td>
+            <td class="td-detail">変動費</td>
+          </tr>
+          <tr>
+            <td><strong>諸経費（楽天カード）</strong></td>
+            <td class="td-detail">販管費</td>
+            <td class="td-out">&yen;117,803</td>
+            <td class="td-out">-</td>
+            <td class="td-detail">-</td>
+            <td class="td-detail">変動費</td>
+          </tr>
+          <tr>
+            <td><strong>諸経費（AMEX）</strong></td>
+            <td class="td-detail">販管費</td>
+            <td class="td-out">&yen;988,950</td>
+            <td class="td-out">&yen;1,117,266</td>
+            <td class="td-out">+&yen;128,316</td>
+            <td class="td-detail">変動費</td>
+          </tr>
+          <tr>
+            <td><strong>諸経費（楽天ショウケン AP）</strong></td>
+            <td class="td-detail">販管費</td>
+            <td class="td-out">-</td>
+            <td class="td-out">&yen;24,000</td>
+            <td class="td-detail">-</td>
+            <td class="td-detail">要確認</td>
+          </tr>
+          <tr style="background:#fff8f0;">
+            <td><strong>要確認（シガエステライフ）</strong></td>
+            <td class="td-detail" style="color:#c9a030;">未分類</td>
+            <td class="td-out" style="color:#c9a030;">&yen;36,546</td>
+            <td class="td-out" style="color:#c9a030;">&yen;34,586</td>
+            <td class="td-in">-&yen;1,960</td>
+            <td class="td-detail" style="color:#c9a030;">要確認</td>
+          </tr>
+          <tr style="background:#eef6ee;">
+            <td><strong>投資有価証券（楽天証券）</strong></td>
+            <td class="td-detail" style="color:#3a5a8a;">B/S資産</td>
+            <td style="text-align:right; color:#3a5a8a; font-weight:700;">&yen;24,000</td>
+            <td style="text-align:right; color:#888;">-</td>
+            <td class="td-detail">-</td>
+            <td class="td-detail">経費ではない</td>
+          </tr>
+          <tr class="row-subtotal">
+            <td><strong>P/L計上 経費合計</strong></td>
+            <td></td>
+            <td class="td-out">&yen;1,207,893</td>
+            <td class="td-out">&yen;1,252,341</td>
+            <td class="td-out">+&yen;44,448</td>
+            <td></td>
+          </tr>
+          <tr style="background:#eef6ee;">
+            <td><strong>B/S計上 資産合計</strong></td>
+            <td></td>
+            <td style="text-align:right; color:#3a5a8a; font-weight:900;">&yen;24,000</td>
+            <td style="text-align:right; color:#888; font-weight:900;">-</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 楽天証券の補足説明 -->
+      <div style="background:#f0f5fa; border-left:3px solid #2a5a8a; margin:16px 20px; padding:12px 16px; border-radius:0 6px 6px 0; font-size:0.72rem; color:#3a5a6a; line-height:1.8;">
+        <strong>楽天証券（投資有価証券）の会計処理について</strong><br>
+        - 株式の購入資金は<strong>経費（P/L）ではなく資産（B/S）</strong>に計上します<br>
+        - 勘定科目：<strong>投資有価証券</strong>（B/S 投資その他の資産）<br>
+        - 売却時：売却価格 − 取得価格 = <strong>有価証券売却益（or 損）</strong>→ P/L「営業外収益（or 費用）」<br>
+        - 決算時：保有株式を時価評価し、<strong>有価証券評価損益</strong>を計上（上場株の場合）<br>
+        - 証券会社への売買手数料が発生する場合は、<strong>支払手数料</strong>（販管費）として別途P/L計上
+      </div>
+
+      <!-- PAYPAYの補足説明 -->
+      <div style="background:#faf5f0; border-left:3px solid #c9a030; margin:0 20px 16px; padding:12px 16px; border-radius:0 6px 6px 0; font-size:0.72rem; color:#6a5a3a; line-height:1.8;">
+        <strong>PAYPAY（振替）の会計処理について</strong><br>
+        - チャージ時点では「<strong>仮払金</strong>」としてB/S計上が原則ですが、<br>
+        &nbsp;&nbsp;少額かつ事業用途が明確な場合は、チャージ時に<strong>雑費</strong>（販管費）として一括計上も実務上認められます<br>
+        - より正確な処理を行う場合は、PayPay利用明細から用途別に按分してください<br>
+        &nbsp;&nbsp;（例：消耗品費、会議費、交通費 など）
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 注意事項 ===== -->
+  <div class="note-box">
+    <div class="note-title">確認事項</div>
+    - 通帳の写真から読み取ったデータです。<strong>金額・取引先名は原本と照合してください。</strong><br>
+    - 3月No.7（3/20頃）の日付は印字が不鮮明のため推定。<br>
+    - 全ての残高は前後の数値で連鎖検証済み。<br>
+    - <strong style="color:#c04040;">「シガエステライフ」の支払い内容が不明です。確認の上、適切な勘定科目を確定してください。</strong><br>
+    - AMEX・楽天カードは利用明細の内訳を確認し、科目ごとに按分することで正確な決算書が作成できます。<br>
+    - 4月の「AP（ラクテンショウケン）&yen;24,000」は3月の楽天証券と同一か、別の引落しか要確認。
+  </div>
+
+  <div class="source-note">
+    出典：滋賀銀行 普通預金通帳 口座164580 ページ1〜2（IMG_1021.HEIC / IMG_1022.heic）<br>
+    転記日：2026年5月5日｜財務部
+  </div>
+
+</div>
+
+<script>
+function toggleMonth(id) {
+  const detail = document.getElementById(id + '-detail');
+  const banner = detail.previousElementSibling;
+  detail.classList.toggle('show');
+  banner.classList.toggle('open');
+}
+
+function openMonth(id) {
+  const detail = document.getElementById(id + '-detail');
+  const banner = detail.previousElementSibling;
+  if (!detail.classList.contains('show')) {
+    detail.classList.add('show');
+    banner.classList.add('open');
+  }
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>

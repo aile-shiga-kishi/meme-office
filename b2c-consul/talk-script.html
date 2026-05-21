@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>トークスクリプト｜無料相談Zoom完全版</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f8f4ff; color: #1a1030; line-height: 1.75; }
+
+    header {
+      background: linear-gradient(135deg, #5a3090 0%, #2a1060 100%);
+      color: #fff; padding: 28px 28px; text-align: center;
+    }
+    header .label { font-size: 0.7rem; letter-spacing: 3px; opacity: 0.8; margin-bottom: 6px; }
+    header h1 { font-size: 1.5rem; font-weight: 900; }
+    header .sub { font-size: 0.78rem; opacity: 0.8; margin-top: 6px; }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+
+    /* 全体フロー */
+    .flow-bar {
+      display: flex; gap: 0; overflow-x: auto;
+      background: #fff; border-radius: 12px; border: 1.5px solid #d0b8e8;
+      padding: 16px 18px; margin-bottom: 36px; flex-wrap: wrap; gap: 6px;
+    }
+    .flow-item {
+      flex: 1; min-width: 90px; text-align: center;
+      background: #f0e8f8; border-radius: 8px; padding: 8px 10px;
+    }
+    .flow-item .fi-time { font-size: 0.6rem; color: #7a50b0; margin-bottom: 2px; }
+    .flow-item .fi-name { font-size: 0.7rem; font-weight: 700; color: #2a1060; }
+    .flow-arrow { align-self: center; color: #b090d8; font-size: 1rem; flex-shrink: 0; }
+
+    /* フェーズカード */
+    .phase {
+      border-radius: 14px; margin-bottom: 24px; overflow: hidden;
+    }
+    .phase-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 20px;
+    }
+    .phase-badge {
+      padding: 4px 14px; border-radius: 99px; color: #fff;
+      font-size: 0.72rem; font-weight: 900; flex-shrink: 0;
+    }
+    .phase-title { font-size: 0.95rem; font-weight: 900; color: #fff; }
+    .phase-time  { font-size: 0.65rem; color: rgba(255,255,255,0.75); margin-left: auto; }
+
+    .phase-body { padding: 20px 22px; }
+
+    /* 目的バー */
+    .goal-bar {
+      background: rgba(0,0,0,0.05); border-radius: 6px;
+      padding: 8px 14px; font-size: 0.73rem; color: #3a2060;
+      margin-bottom: 16px;
+    }
+    .goal-bar strong { color: #5a30a0; }
+
+    /* トークブロック */
+    .talk-block { margin-bottom: 16px; }
+    .talk-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 1px;
+      margin-bottom: 4px; padding: 2px 8px; border-radius: 4px;
+      display: inline-block;
+    }
+    .talk-label.you  { background: #5a3090; color: #fff; }
+    .talk-label.cust { background: #e0c8f8; color: #3a1070; }
+    .talk-label.tip  { background: #f8d040; color: #4a3000; }
+
+    .talk-text {
+      background: #fff; border-radius: 0 10px 10px 10px;
+      padding: 14px 16px; font-size: 0.8rem; line-height: 1.85;
+      border: 1px solid rgba(0,0,0,0.07);
+    }
+    .talk-text.cust-text { border-radius: 10px 0 10px 10px; background: #f5f0ff; }
+    .talk-text.tip-text  { background: #fffde8; border-radius: 10px; border-color: #f8e060; font-size: 0.74rem; color: #4a3800; }
+
+    .talk-text mark { background: #f9d8f0; border-radius: 3px; padding: 0 2px; }
+
+    /* 質問リスト */
+    .q-list { display: flex; flex-direction: column; gap: 10px; }
+    .q-item {
+      background: #fff; border-radius: 10px; padding: 12px 16px;
+      border-left: 4px solid #8b68c4;
+      font-size: 0.8rem; color: #2a1050;
+    }
+    .q-item .q-num { font-size: 0.65rem; color: #8b68c4; font-weight: 700; margin-bottom: 3px; }
+
+    /* チェックリスト */
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .check-item {
+      display: flex; gap: 8px; align-items: flex-start;
+      font-size: 0.75rem; color: #2a1050; padding: 6px 0;
+    }
+    .chk { width: 18px; height: 18px; border: 2px solid #8b68c4; border-radius: 4px; flex-shrink: 0; }
+
+    /* クロージング */
+    .close-flow {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .close-step {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid #e8d8f0;
+    }
+    .close-step:last-child { border-bottom: none; }
+    .cs-num {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #8b68c4; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 900; flex-shrink: 0;
+    }
+    .cs-body {}
+    .cs-title  { font-size: 0.82rem; font-weight: 700; color: #2a1050; margin-bottom: 3px; }
+    .cs-detail { font-size: 0.72rem; color: #5a3880; }
+
+    /* NG集 */
+    .ng-box {
+      background: #fff8f0; border: 2px solid #e09040; border-radius: 12px;
+      padding: 18px 20px; margin-top: 20px;
+    }
+    .ng-box h3 { font-size: 0.82rem; font-weight: 900; color: #8a4010; margin-bottom: 12px; }
+    .ng-item {
+      display: flex; gap: 8px; font-size: 0.75rem; color: #4a2808;
+      padding: 5px 0; border-bottom: 1px solid #f0e0c8;
+    }
+    .ng-item:last-child { border-bottom: none; }
+
+    footer { text-align: center; padding: 30px; font-size: 0.7rem; color: #8070a0; }
+
+    /* フェーズカラー */
+    .ph1 .phase-head { background: #2a1060; }
+    .ph1 .phase-badge { background: #7a50c8; }
+    .ph1 .phase-body { background: #f5f0ff; }
+
+    .ph2 .phase-head { background: #1a4a30; }
+    .ph2 .phase-badge { background: #3dab72; }
+    .ph2 .phase-body { background: #f3fbf6; }
+
+    .ph3 .phase-head { background: #3d1428; }
+    .ph3 .phase-badge { background: #c45585; }
+    .ph3 .phase-body { background: #fff5f8; }
+
+    .ph4 .phase-head { background: #8a3a10; }
+    .ph4 .phase-badge { background: #e08030; }
+    .ph4 .phase-body { background: #fff8f0; }
+
+    .ph5 .phase-head { background: #1a3080; }
+    .ph5 .phase-badge { background: #4a68c4; }
+    .ph5 .phase-body { background: #f0f4ff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">社内用 ｜ 無料相談Zoom トークスクリプト</div>
+  <h1>無料相談（Zoom）完全トークスクリプト</h1>
+  <div class="sub">30〜45分 ／ 成約率を上げるための流れと言葉</div>
+</header>
+
+<div class="container">
+
+  <!-- 全体フロー -->
+  <div class="flow-bar">
+    <div class="flow-item"><div class="fi-time">0〜5分</div><div class="fi-name">①アイスブレイク</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="fi-time">5〜15分</div><div class="fi-name">②現状ヒアリング</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="fi-time">15〜20分</div><div class="fi-name">③課題の明確化</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="fi-time">20〜30分</div><div class="fi-name">④サービス紹介</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="fi-time">30〜40分</div><div class="fi-name">⑤クロージング</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item"><div class="fi-time">40〜45分</div><div class="fi-name">⑥フォロー</div></div>
+  </div>
+
+  <!-- Phase 1: アイスブレイク -->
+  <div class="phase ph1">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 1</span>
+      <div class="phase-title">アイスブレイク ／ 場の空気を作る</div>
+      <div class="phase-time">0〜5分</div>
+    </div>
+    <div class="phase-body">
+      <div class="goal-bar"><strong>目的:</strong> 相手の緊張をほぐし「話しやすい人だ」と感じてもらう。最初の5分で印象が決まる。</div>
+
+      <div class="talk-block">
+        <div class="talk-label you">あなた</div>
+        <div class="talk-text">
+          「〇〇さん、本日はお時間を取っていただきありがとうございます！<br>
+          Zoomの画面、映ってますか？音声は大丈夫ですか？（笑）<br><br>
+          今日は売り込みとか一切ないので、<mark>ただの雑談のつもりでリラックスして話してもらえたら</mark>嬉しいです。<br>
+          30〜40分ほどでさくっと終わりますので、よろしくお願いします！」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label you">あなた</div>
+        <div class="talk-text">
+          「LINE登録していただいたきっかけって、どんな感じでしたっけ？<br>
+          リールを見てくださったんですかね？」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label tip">💡 POINT</div>
+        <div class="talk-text tip-text">
+          相手に最初に喋ってもらうことが大事。「はい」「いいえ」で終わらない開かれた質問から始める。
+          相手が話し始めたらしっかり相槌を打ち、「聞いてもらえている」と感じさせる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 2: 現状ヒアリング -->
+  <div class="phase ph2">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 2</span>
+      <div class="phase-title">現状ヒアリング ／ 悩みの深さを引き出す</div>
+      <div class="phase-time">5〜15分</div>
+    </div>
+    <div class="phase-body">
+      <div class="goal-bar"><strong>目的:</strong> 相手自身に「自分の悩みの深さ」を言語化させる。聞くだけでなく「共感と深掘り」のセットで進める。</div>
+
+      <div class="q-list">
+        <div class="q-item">
+          <div class="q-num">Q1 / 現状</div>
+          「今、体型や体重のことでどんなことが一番気になっていますか？」
+        </div>
+        <div class="q-item">
+          <div class="q-num">Q2 / 期間</div>
+          「それっていつ頃から悩んでいますか？」
+        </div>
+        <div class="q-item">
+          <div class="q-num">Q3 / 試してきたこと</div>
+          「これまで何か試してみたことはありますか？ダイエットとか、運動とか。」
+        </div>
+        <div class="q-item">
+          <div class="q-num">Q4 / なぜうまくいかなかったか</div>
+          「なんでうまくいかなかったと思いますか？」
+        </div>
+        <div class="q-item">
+          <div class="q-num">Q5 / 感情</div>
+          「うまくいかないとき、どんな気持ちになりましたか？」
+        </div>
+        <div class="q-item">
+          <div class="q-num">Q6 / 影響</div>
+          「体型のことが気になることで、日常生活や気持ちに影響はありますか？」
+        </div>
+      </div>
+
+      <div class="talk-block" style="margin-top:16px;">
+        <div class="talk-label tip">💡 POINT</div>
+        <div class="talk-text tip-text">
+          相手が答えるたびに「それは辛かったですね」「〇年間もずっと悩んでいたんですね」と感情に共感する。
+          数字（何kg・何年間など）は必ずメモして、後で使う。「なぜ」を2〜3回掘り下げると本音が出てくる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 3: 課題の明確化 -->
+  <div class="phase ph3">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 3</span>
+      <div class="phase-title">課題の明確化 ／ 理想と現実のギャップを見せる</div>
+      <div class="phase-time">15〜20分</div>
+    </div>
+    <div class="phase-body">
+      <div class="goal-bar"><strong>目的:</strong> 「なぜうまくいかなかったか」の本質的な原因を提示し、「この人に頼めば解決できる」という確信を持たせる。</div>
+
+      <div class="talk-block">
+        <div class="talk-label you">あなた</div>
+        <div class="talk-text">
+          「ありがとうございます。話を聞いていて思ったんですが、<br>
+          〇〇さんが今まで結果が出なかったのは、<mark>〇〇さんの意志が弱いとか、怠け者だからじゃないんですよ。</mark><br><br>
+          私が12店舗・数千人を見てきてわかったのは、結果が出ない人には共通パターンがあるんです。<br>
+          それは「習慣の土台」が整っていないことなんですね。<br><br>
+          食事制限や運動量の前に整えるべきものがある。そこを無視してダイエットしても、
+          一時的に痩せてもリバウンドする。これが繰り返しになる原因です。」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label you">あなた</div>
+        <div class="talk-text">
+          「ちなみに〇〇さん、理想としてはどんな体型・体の状態になりたいですか？<br>
+          具体的に教えてもらえますか？」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label you">あなた</div>
+        <div class="talk-text">
+          「もし今から6ヶ月後に、その理想の状態になれたとしたら、<br>
+          <mark>日常生活でどんな変化が起きると思いますか？</mark><br>
+          どんな気持ちになりますか？」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label tip">💡 POINT</div>
+        <div class="talk-text tip-text">
+          「理想になった後の感情」を言語化させることが重要。人は痩せたいのではなく「痩せた後の自分の感情」が欲しい。
+          「鏡を見るのが楽しくなる」「服が選べるようになる」「自信が持てる」など具体的に引き出す。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 4: サービス紹介 -->
+  <div class="phase ph4">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 4</span>
+      <div class="phase-title">サービス紹介 ／ 解決策を提示する</div>
+      <div class="phase-time">20〜30分</div>
+    </div>
+    <div class="phase-body">
+      <div class="goal-bar"><strong>目的:</strong> サービスを「売る」のではなく「この方法なら解決できる」と腑に落とさせる。</div>
+
+      <div class="talk-block">
+        <div class="talk-label you">あなた</div>
+        <div class="talk-text">
+          「私のプログラムでは、まさにその「土台」から整えていきます。<br>
+          具体的には3つの柱でアプローチします。<br><br>
+          <strong>① 日常の習慣改善</strong>：毎日の小さな習慣を変えていく。特別な運動は不要です。<br>
+          <strong>② 食事の考え方</strong>：カロリー制限ではなく、何をどう食べるかの「質」を変える。<br>
+          <strong>③ セルフケア</strong>：整骨院12店舗の経験から、体の内側から変わるケア方法をお伝えします。<br><br>
+          この3つを6ヶ月間、私が個別にサポートしながら一緒に取り組みます。」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label you">あなた</div>
+        <div class="talk-text">
+          「サポート内容としては、月2回Zoomでフィードバックをして、<br>
+          あとはLINEで24時間いつでも相談できます。<br>
+          食事の写真を送ってもらえれば個別でアドバイスもしますし、<br>
+          <mark>一人で悩む時間をゼロにする環境を作っています。</mark><br><br>
+          これまで自己流でやってきた方に共通しているのは「正しいか不安」という孤独感なんですよね。<br>
+          その孤独を解消することが、継続につながります。」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label tip">💡 POINT</div>
+        <div class="talk-text tip-text">
+          机上のスペックを並べるのではなく、相手が「ヒアリングで言っていた悩み」に対応した形で話す。
+          「さっきおっしゃっていた〇〇の問題は、このサポートで解決できます」と紐付けると刺さる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 5: クロージング -->
+  <div class="phase ph5">
+    <div class="phase-head">
+      <span class="phase-badge">Phase 5</span>
+      <div class="phase-title">クロージング ／ 申し込みへ自然に導く</div>
+      <div class="phase-time">30〜40分</div>
+    </div>
+    <div class="phase-body">
+      <div class="goal-bar"><strong>目的:</strong> 強引に押さない。相手が「自分で決めた」と感じる形で申し込みに繋げる。</div>
+
+      <div class="close-flow">
+        <div class="close-step">
+          <div class="cs-num">1</div>
+          <div class="cs-body">
+            <div class="cs-title">価格を伝える前に「確認」する</div>
+            <div class="cs-detail">「今日の話を聞いて、このプログラムで変われそうだなという感覚はありますか？」→ YESを確認してから価格へ</div>
+          </div>
+        </div>
+        <div class="close-step">
+          <div class="cs-num">2</div>
+          <div class="cs-body">
+            <div class="cs-title">価格を伝える</div>
+            <div class="cs-detail">「6ヶ月間、私が全力でサポートする価格として498,000円（税込）で設定しています。分割も対応可能です」</div>
+          </div>
+        </div>
+        <div class="close-step">
+          <div class="cs-num">3</div>
+          <div class="cs-body">
+            <div class="cs-title">沈黙を怖れない</div>
+            <div class="cs-detail">価格を言ったら黙る。「高いですよね」と先に言わない。相手が考える時間を大切にする。</div>
+          </div>
+        </div>
+        <div class="close-step">
+          <div class="cs-num">4</div>
+          <div class="cs-body">
+            <div class="cs-title">「迷っている」場合の対応</div>
+            <div class="cs-detail">「何が一番気になりますか？」と理由を聞く。金額・効果・タイミングの3つが多い。それぞれに応答する。</div>
+          </div>
+        </div>
+        <div class="close-step">
+          <div class="cs-num">5</div>
+          <div class="cs-body">
+            <div class="cs-title">決断を促す言葉</div>
+            <div class="cs-detail">「今日の相談に来てくれた理由って、何かを変えたいと思ったからですよね。その気持ちを大事にしてほしいです」</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="talk-block" style="margin-top:16px;">
+        <div class="talk-label you">あなた（成約時）</div>
+        <div class="talk-text">
+          「ありがとうございます！一緒に頑張りましょう！<br>
+          まず今日から〇〇だけ始めてみてください。<br>
+          LINEで何かあればいつでも連絡してください。必ず返信します。」
+        </div>
+      </div>
+
+      <div class="ng-box">
+        <h3>❌ やってはいけないNG行動</h3>
+        <div class="ng-item"><span>NG</span>価格を言う前に「高いかもしれませんが…」と先に謝る</div>
+        <div class="ng-item"><span>NG</span>相手が考えている沈黙を怖れて、自分からしゃべりすぎる</div>
+        <div class="ng-item"><span>NG</span>「今月中に決めてください」という根拠のない締め切りを作る</div>
+        <div class="ng-item"><span>NG</span>断られたときに「では安くします」と言う（価値が下がる）</div>
+        <div class="ng-item"><span>NG</span>相手の悩みを十分に聞かないままサービス説明に入る</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phase 6: フォローアップ -->
+  <div class="phase" style="background:#fff; border:1.5px solid #d0b8e8; border-radius:14px; overflow:hidden; margin-bottom:24px;">
+    <div class="phase-head" style="background:#3a2060;">
+      <span class="phase-badge" style="background:#8b68c4;">Phase 6</span>
+      <div class="phase-title">フォローアップ ／ 当日中にLINE送付</div>
+      <div class="phase-time">相談後 当日中</div>
+    </div>
+    <div class="phase-body" style="padding:20px 22px;">
+      <div class="goal-bar"><strong>目的:</strong> 成約しなかった場合でも、関係性を維持して後日成約につなげる。</div>
+
+      <div class="talk-block">
+        <div class="talk-label you">LINEメッセージ（当日中に送る）</div>
+        <div class="talk-text">
+          「〇〇さん、今日はお時間をいただきありがとうございました！<br><br>
+          お話を聞いていて、〇〇さんが本当に変わりたいという気持ちが伝わってきました。<br><br>
+          何か気になることがあれば、いつでもここに連絡してください。<br>
+          引き続きInstagramでも発信していますので、また覗いてみてください😊<br><br>
+          一緒に頑張りましょう！」
+        </div>
+      </div>
+
+      <div class="talk-block">
+        <div class="talk-label tip">💡 POINT</div>
+        <div class="talk-text tip-text">
+          成約しなかった場合は「今日話してよかった」と感じてもらうことが最優先。
+          3日後・7日後に自然なフォローLINEを送ると成約につながることが多い。焦らず関係性を育てる。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 事前準備チェック -->
+  <div style="background:#fff; border-radius:12px; border:1.5px solid #d0b8e8; padding:22px 24px;">
+    <h3 style="font-size:0.9rem; font-weight:900; color:#3a2060; margin-bottom:16px;">📋 相談前の準備チェックリスト</h3>
+    <div class="check-grid">
+      <div class="check-item"><div class="chk"></div>Zoomリンクを事前に共有した</div>
+      <div class="check-item"><div class="chk"></div>相手のLINE登録情報を確認した</div>
+      <div class="check-item"><div class="chk"></div>営業資料（sales-document.html）を開いて準備した</div>
+      <div class="check-item"><div class="chk"></div>カメラ・照明・背景がきれいに整っている</div>
+      <div class="check-item"><div class="chk"></div>静かな環境でZoomに入れる</div>
+      <div class="check-item"><div class="chk"></div>メモ帳を用意している（相手の情報を記録）</div>
+      <div class="check-item"><div class="chk"></div>「売り込まない」マインドセットで臨んでいる</div>
+      <div class="check-item"><div class="chk"></div>価格・分割・支払い方法を即答できる</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>トークスクリプト ｜ AILE SHIGA B2Cダイエットコンサル事業 ｜ 社内用資料</footer>
+</body>
+</html>

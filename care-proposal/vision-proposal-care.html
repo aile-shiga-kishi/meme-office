@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ビジョン提案資料 | 介護×鍼灸事業部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --accent-blue: #4f6af5;
+      --accent-purple: #7c5cff;
+      --bg-light: #f8faff;
+      --bg-card: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --star-gold: #fbbf24;
+      --success: #10b981;
+      --shadow-soft: 0 4px 24px rgba(102, 126, 234, 0.12);
+      --shadow-hover: 0 8px 40px rgba(102, 126, 234, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: var(--primary-gradient);
+      padding: 48px 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: 20%;
+      width: 300px;
+      height: 300px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* Main */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: var(--primary-gradient);
+      border-radius: 2px;
+    }
+
+    /* Current Vision Card */
+    .current-vision {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      border-left: 4px solid #cbd5e1;
+      position: relative;
+    }
+
+    .current-vision::after {
+      content: '現状';
+      position: absolute;
+      top: -10px;
+      right: 24px;
+      background: #cbd5e1;
+      color: #64748b;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .current-vision-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .current-vision-issues {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .issue-tag {
+      background: #fef2f2;
+      color: #dc2626;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Proposal Cards */
+    .proposals-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .proposal-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proposal-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .proposal-card.recommended {
+      border: 2px solid var(--accent-blue);
+    }
+
+    .proposal-card.recommended::before {
+      content: '★ おすすめ';
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--primary-gradient);
+      color: white;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom-left-radius: 12px;
+    }
+
+    .proposal-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .proposal-number {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .proposal-title-area {
+      flex: 1;
+    }
+
+    .proposal-vision {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text-dark);
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+
+    .proposal-concept {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .rating {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .star {
+      width: 20px;
+      height: 20px;
+      color: var(--star-gold);
+    }
+
+    .star.empty {
+      color: #e2e8f0;
+    }
+
+    /* Stakeholder Grid */
+    .stakeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stakeholder-item {
+      text-align: center;
+      padding: 16px 8px;
+      background: var(--bg-light);
+      border-radius: 12px;
+    }
+
+    .stakeholder-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .stakeholder-rating {
+      font-size: 18px;
+    }
+
+    .stakeholder-rating.excellent::after {
+      content: '◎';
+      color: var(--success);
+    }
+
+    .stakeholder-rating.good::after {
+      content: '○';
+      color: var(--accent-blue);
+    }
+
+    .stakeholder-rating.fair::after {
+      content: '△';
+      color: #f59e0b;
+    }
+
+    /* Reason */
+    .proposal-reason {
+      background: linear-gradient(135deg, #f8faff 0%, #f1f5f9 100%);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .reason-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .reason-text {
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    /* Summary Section */
+    .summary-box {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .summary-item {
+      text-align: center;
+      padding: 24px;
+      background: var(--bg-light);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .summary-item:hover {
+      background: var(--primary-gradient);
+      color: white;
+    }
+
+    .summary-item:hover .summary-label,
+    .summary-item:hover .summary-vision {
+      color: white;
+    }
+
+    .summary-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .summary-vision {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .summary-number {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      background: var(--primary-gradient);
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 28px;
+      margin-bottom: 12px;
+    }
+
+    .summary-item:hover .summary-number {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .legend-symbol {
+      font-size: 16px;
+    }
+
+    .legend-symbol.excellent { color: var(--success); }
+    .legend-symbol.good { color: var(--accent-blue); }
+    .legend-symbol.fair { color: #f59e0b; }
+
+    /* Print Styles */
+    @media print {
+      .header {
+        padding: 32px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .proposal-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      main {
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 32px 24px;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      main {
+        padding: 24px;
+      }
+
+      .stakeholder-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proposal-header {
+        flex-wrap: wrap;
+      }
+
+      .rating {
+        margin-left: 0;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <span class="header-badge">介護×鍼灸事業部</span>
+      <h1>ビジョン改定提案書</h1>
+      <p>全ステークホルダーに響く、新しいビジョンのご提案</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 現状のビジョン -->
+    <section class="section">
+      <h2 class="section-title">現状のビジョン・ミッション・バリュー</h2>
+
+      <!-- VISION -->
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 24px;">
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.8; margin-bottom: 10px;">VISION</div>
+        <p style="font-size: 22px; font-weight: 700; line-height: 1.5;">「高齢者が最期まで自分らしく動ける社会をつくる」</p>
+      </div>
+
+      <!-- ミッション + バリュー -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+
+        <!-- ミッション -->
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 24px rgba(102,126,234,0.12); border: 1px solid #e2e8f0;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 18px;">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #667eea; display: inline-block;"></span>
+            <span style="font-size: 15px; font-weight: 700; color: #4f6af5;">ミッション</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0;">
+            <div style="display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px;">
+              <span style="color: #667eea; font-size: 12px; margin-top: 3px;">▸</span>
+              介護施設・個人宅に鍼灸の力を届ける
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 14px;">
+              <span style="color: #667eea; font-size: 12px; margin-top: 3px;">▸</span>
+              高齢者のQOL（生活の質）を向上させる
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; font-size: 14px;">
+              <span style="color: #667eea; font-size: 12px; margin-top: 3px;">▸</span>
+              鍼灸師の新しい働き方を創出する
+            </div>
+          </div>
+        </div>
+
+        <!-- バリュー -->
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px; box-shadow: 0 4px 24px rgba(102,126,234,0.12); border: 1px solid #e2e8f0;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 18px;">
+            <span style="width: 10px; height: 10px; border-radius: 50%; background: #667eea; display: inline-block;"></span>
+            <span style="font-size: 15px; font-weight: 700; color: #4f6af5;">バリュー（行動指針）</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div style="display: flex; align-items: flex-start; gap: 14px; background: #f8faff; border-radius: 12px; padding: 14px 16px;">
+              <span style="width: 28px; height: 28px; background: linear-gradient(135deg,#667eea,#764ba2); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">1</span>
+              <div>
+                <div style="font-size: 13px; font-weight: 700; color: #4f6af5; margin-bottom: 2px;">利用者ファースト</div>
+                <div style="font-size: 12px; color: #64748b;">高齢者の気持ちに寄り添う</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 14px; background: #f8faff; border-radius: 12px; padding: 14px 16px;">
+              <span style="width: 28px; height: 28px; background: linear-gradient(135deg,#667eea,#764ba2); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">2</span>
+              <div>
+                <div style="font-size: 13px; font-weight: 700; color: #4f6af5; margin-bottom: 2px;">施設・ご家族との信頼構築</div>
+                <div style="font-size: 12px; color: #64748b;">報告・連絡・相談を徹底</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: flex-start; gap: 14px; background: #f8faff; border-radius: 12px; padding: 14px 16px;">
+              <span style="width: 28px; height: 28px; background: linear-gradient(135deg,#667eea,#764ba2); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">3</span>
+              <div>
+                <div style="font-size: 13px; font-weight: 700; color: #4f6af5; margin-bottom: 2px;">技術の向上</div>
+                <div style="font-size: 12px; color: #64748b;">常に学び続ける</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 課題タグ -->
+      <div style="background: #fff; border-radius: 12px; padding: 18px 24px; border-left: 4px solid #f59e0b; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <div style="font-size: 12px; font-weight: 700; color: #f59e0b; margin-bottom: 8px;">▼ 現状ビジョンの課題（改定を検討）</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <span class="issue-tag">汎用的で差別化が弱い</span>
+          <span class="issue-tag">鍼灸の特徴が見えない</span>
+          <span class="issue-tag">ありきたりな印象</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 評価凡例 -->
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-symbol excellent">◎</span>
+        <span>非常に響く</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-symbol good">○</span>
+        <span>響く</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-symbol fair">△</span>
+        <span>やや弱い</span>
+      </div>
+    </div>
+
+    <!-- 新ビジョン案 -->
+    <section class="section">
+      <h2 class="section-title">新ビジョン案</h2>
+      <div class="proposals-grid">
+
+        <!-- 案1 -->
+        <div class="proposal-card recommended">
+          <div class="proposal-header">
+            <div class="proposal-number">1</div>
+            <div class="proposal-title-area">
+              <p class="proposal-vision">「どこで暮らしても、手当てが届く日本へ」</p>
+              <p class="proposal-concept">鍼灸の本質×地域格差解消×全国展開</p>
+            </div>
+            <div class="rating">
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <div class="stakeholder-grid">
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">鍼灸師</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">利用者</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">施設</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">行政</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">国民</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+          </div>
+          <div class="proposal-reason">
+            <p class="reason-title">選定理由</p>
+            <p class="reason-text">「手当て」という言葉が鍼灸の本質（手で当てる）を表しつつ、一般にも通じる。「日本へ」が全国展開・社会変革のスケール感を出し、医療アクセスの地域格差解消という政策課題にも合致。採用ブランディングに最適。</p>
+          </div>
+        </div>
+
+        <!-- 案2 -->
+        <div class="proposal-card recommended">
+          <div class="proposal-header">
+            <div class="proposal-number">2</div>
+            <div class="proposal-title-area">
+              <p class="proposal-vision">「老いを、痛みで終わらせない」</p>
+              <p class="proposal-concept">短く強い×感情に刺さる×終末期ケア</p>
+            </div>
+            <div class="rating">
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <div class="stakeholder-grid">
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">鍼灸師</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">利用者</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">施設</p>
+              <p class="stakeholder-rating good"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">行政</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">国民</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+          </div>
+          <div class="proposal-reason">
+            <p class="reason-title">選定理由</p>
+            <p class="reason-text">短く力強い。鍼灸の効果（除痛）を明確にしつつ、社会的メッセージとして成立。「親を痛みで苦しませたくない」という家族の感情に直結し、終末期ケア・QOL向上という国策とも合致。</p>
+          </div>
+        </div>
+
+        <!-- 案3 -->
+        <div class="proposal-card recommended">
+          <div class="proposal-header">
+            <div class="proposal-number">3</div>
+            <div class="proposal-title-area">
+              <p class="proposal-vision">「最期まで、身体の声を聴く人がいる社会」</p>
+              <p class="proposal-concept">詩的×東洋医学の本質×社会的スケール</p>
+            </div>
+            <div class="rating">
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <div class="stakeholder-grid">
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">鍼灸師</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">利用者</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">施設</p>
+              <p class="stakeholder-rating good"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">行政</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">国民</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+          </div>
+          <div class="proposal-reason">
+            <p class="reason-title">選定理由</p>
+            <p class="reason-text">「身体の声を聴く」は東洋医学・鍼灸の本質（脈診・触診・傾聴）を詩的に表現。「社会」という言葉が行政・国民にスケール感を与え、「誰かが見守ってくれる社会」への共感を生む。</p>
+          </div>
+        </div>
+
+        <!-- 案4 -->
+        <div class="proposal-card">
+          <div class="proposal-header">
+            <div class="proposal-number">4</div>
+            <div class="proposal-title-area">
+              <p class="proposal-vision">「人の手がある限り、人は楽になれる」</p>
+              <p class="proposal-concept">温かみ×鍼灸の本質×やや抽象的</p>
+            </div>
+            <div class="rating">
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star empty" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <div class="stakeholder-grid">
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">鍼灸師</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">利用者</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">施設</p>
+              <p class="stakeholder-rating good"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">行政</p>
+              <p class="stakeholder-rating good"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">国民</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+          </div>
+          <div class="proposal-reason">
+            <p class="reason-title">選定理由</p>
+            <p class="reason-text">「人の手」が鍼灸師の技術そのものを表現し、機械化・効率化への対抗として共感を得やすい。美しい表現だが、やや抽象的で行政・施設への具体的訴求がもう一歩。</p>
+          </div>
+        </div>
+
+        <!-- 案5 -->
+        <div class="proposal-card recommended">
+          <div class="proposal-header">
+            <div class="proposal-number">5</div>
+            <div class="proposal-title-area">
+              <p class="proposal-vision">「年を重ねても、身体を諦めない社会をつくる」</p>
+              <p class="proposal-concept">行政施策と合致×普遍性×挑戦的</p>
+            </div>
+            <div class="rating">
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+          </div>
+          <div class="stakeholder-grid">
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">鍼灸師</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">利用者</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">施設</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">行政</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+            <div class="stakeholder-item">
+              <p class="stakeholder-label">国民</p>
+              <p class="stakeholder-rating excellent"></p>
+            </div>
+          </div>
+          <div class="proposal-reason">
+            <p class="reason-title">選定理由</p>
+            <p class="reason-text">「社会をつくる」が全国展開のスケール感と合致。「介護予防」「健康寿命延伸」という国策ど真ん中で、行政・補助金との親和性が最も高い。「親にも自分にも」当てはまる普遍性あり。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- まとめ -->
+    <section class="section">
+      <h2 class="section-title">重点シーン別おすすめ</h2>
+      <div class="summary-box">
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="summary-number">1</span>
+            <p class="summary-label">採用・ブランディング重視</p>
+            <p class="summary-vision">「どこで暮らしても、<br>手当てが届く日本へ」</p>
+          </div>
+          <div class="summary-item">
+            <span class="summary-number">2</span>
+            <p class="summary-label">感情に刺さる短さ重視</p>
+            <p class="summary-vision">「老いを、<br>痛みで終わらせない」</p>
+          </div>
+          <div class="summary-item">
+            <span class="summary-number">5</span>
+            <p class="summary-label">行政・補助金との親和性重視</p>
+            <p class="summary-vision">「年を重ねても、身体を<br>諦めない社会をつくる」</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>介護×鍼灸事業部 ビジョン改定提案書 | 2026年4月</p>
+  </footer>
+</body>
+</html>

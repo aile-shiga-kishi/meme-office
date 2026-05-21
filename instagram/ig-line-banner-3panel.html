@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram 3パネル｜LINE登録誘導バナー</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #1a1a2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 1.1rem;
+      color: #aaa;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+    .note {
+      font-size: 0.75rem;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    /* === 3枚並びプレビュー === */
+    .preview-row {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 50px;
+    }
+    .preview-row .panel {
+      width: 260px;
+      height: 260px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .preview-row .panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* === 各パネル（実寸 1080x1080） === */
+    .panel-full {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 40px;
+      flex-shrink: 0;
+    }
+
+    .panel-label {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* 共通背景 */
+    .bg-dark {
+      background: linear-gradient(160deg, #0a0a1a 0%, #141430 40%, #1a1040 100%);
+      position: relative;
+    }
+    .bg-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(60,80,180,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(100,40,160,0.1) 0%, transparent 50%);
+    }
+    .bg-dark::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='0.8' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+
+    .panel-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px;
+    }
+
+    /* ---- パネル1: CTA（左） ---- */
+    .p1-line-icon {
+      width: 120px;
+      height: 120px;
+      background: #06c755;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 40px rgba(6,199,85,0.35);
+    }
+    .p1-line-icon svg {
+      width: 72px;
+      height: 72px;
+      fill: #fff;
+    }
+    .p1-main {
+      font-size: 52px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 36px;
+    }
+    .p1-main .green { color: #06c755; }
+    .p1-arrow {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .p1-arrow-line {
+      width: 160px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #06c755);
+    }
+    .p1-arrow-head {
+      width: 0; height: 0;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-left: 24px solid #06c755;
+    }
+    .p1-sub {
+      font-size: 30px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 6px;
+      margin-top: 40px;
+    }
+
+    /* ---- パネル2: メイン訴求（中央） ---- */
+    .p2-top-label {
+      font-size: 28px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 8px;
+      margin-bottom: 24px;
+    }
+    .p2-hook {
+      font-size: 38px;
+      font-weight: 700;
+      color: #a8d4ff;
+      text-align: center;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      letter-spacing: 2px;
+    }
+    .p2-main-box {
+      background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,180,0,0.08));
+      border: 2px solid rgba(255,215,0,0.4);
+      border-radius: 20px;
+      padding: 40px 50px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .p2-main-title {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .p2-main-title .gold {
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .p2-main-title .white {
+      color: #fff;
+    }
+    .p2-badge {
+      display: inline-block;
+      background: #e53e3e;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+      padding: 8px 32px;
+      border-radius: 99px;
+      margin-top: 16px;
+      letter-spacing: 4px;
+    }
+    .p2-bottom-text {
+      font-size: 28px;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      letter-spacing: 3px;
+    }
+
+    /* ---- パネル3: 特典詳細（右） ---- */
+    .p3-title {
+      font-size: 38px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 50px;
+      letter-spacing: 3px;
+    }
+    .p3-title .num {
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .p3-gift {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 30px 36px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .p3-gift-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .p3-gift-num.g1 { background: linear-gradient(135deg, #4a90d9, #2563eb); }
+    .p3-gift-num.g2 { background: linear-gradient(135deg, #10b981, #059669); }
+    .p3-gift-num.g3 { background: linear-gradient(135deg, #c45585, #be185d); }
+    .p3-gift-name {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+    .p3-gift-desc {
+      font-size: 24px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 6px;
+    }
+    .p3-bottom {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .p3-bottom-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffd700, #ffaa00);
+      color: #1a0a00;
+      font-size: 32px;
+      font-weight: 900;
+      padding: 14px 48px;
+      border-radius: 99px;
+      letter-spacing: 3px;
+    }
+
+    /* === ダウンロード案内 === */
+    .download-guide {
+      margin-top: 20px;
+      padding: 20px 30px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: #888;
+      line-height: 1.8;
+      max-width: 800px;
+    }
+
+    /* 右クリック保存用に各パネルのスクロールコンテナ */
+    .panels-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>INSTAGRAM 3パネル バナー</h1>
+  <p class="note">プロフィールグリッドで横一列に並ぶ3枚投稿用（投稿順：③→②→①）</p>
+
+  <!-- パネル1（左 = 最後に投稿） -->
+  <div class="panel-label">PANEL 1（左）— 最後に投稿 —「LINE登録CTA」</div>
+  <div class="panel-full bg-dark" id="panel1">
+    <div class="panel-inner">
+      <div class="p1-line-icon">
+        <svg viewBox="0 0 120 120"><path d="M60 12C33.5 12 12 29.8 12 51.5c0 19.6 17.4 36 40.8 39.1 1.6.3 3.7 1 4.3 2.4.5 1.2.3 3.1.2 4.3l-.7 4.2c-.2 1.2-1 4.8 4.2 2.6s27.8-16.4 37.9-28.1C107.5 66.5 108 59.2 108 51.5 108 29.8 86.5 12 60 12zm-22 53.5h-9.2c-1.5 0-2.7-1.2-2.7-2.7V43.2c0-1.5 1.2-2.7 2.7-2.7 1.5 0 2.7 1.2 2.7 2.7v17h6.5c1.5 0 2.7 1.2 2.7 2.7 0 1.4-1.2 2.6-2.7 2.6zm9.2-2.7c0 1.5-1.2 2.7-2.7 2.7-1.5 0-2.7-1.2-2.7-2.7V43.2c0-1.5 1.2-2.7 2.7-2.7 1.5 0 2.7 1.2 2.7 2.7v19.6zm25.5 0c0 1.1-.6 2-1.5 2.4-.4.2-.8.3-1.2.3-.8 0-1.6-.4-2.1-1.1L58.6 51.8v11c0 1.5-1.2 2.7-2.7 2.7-1.5 0-2.7-1.2-2.7-2.7V43.2c0-1.1.6-2 1.5-2.4.4-.2.8-.3 1.2-.3.8 0 1.6.4 2.1 1.1l9.3 12.6v-11c0-1.5 1.2-2.7 2.7-2.7 1.5 0 2.7 1.2 2.7 2.7v19.6zm17.3-12c1.5 0 2.7 1.2 2.7 2.7 0 1.5-1.2 2.7-2.7 2.7h-6.5v4.6h6.5c1.5 0 2.7 1.2 2.7 2.7 0 1.5-1.2 2.7-2.7 2.7h-9.2c-1.5 0-2.7-1.2-2.7-2.7V43.2c0-1.5 1.2-2.7 2.7-2.7h9.2c1.5 0 2.7 1.2 2.7 2.7 0 1.5-1.2 2.7-2.7 2.7h-6.5v4.6h6.5z"/></svg>
+      </div>
+      <div class="p1-main">
+        <span class="green">プロフ</span>から<br>
+        <span class="green">LINE登録</span>して<br>
+        特典を受け取る
+      </div>
+      <div class="p1-arrow">
+        <div class="p1-arrow-line"></div>
+        <div class="p1-arrow-head"></div>
+      </div>
+      <div class="p1-sub">swipe →</div>
+    </div>
+  </div>
+
+  <!-- パネル2（中央 = 2番目に投稿） -->
+  <div class="panel-label">PANEL 2（中央）— 2番目に投稿 —「メイン訴求」</div>
+  <div class="panel-full bg-dark" id="panel2">
+    <div class="panel-inner">
+      <div class="p2-top-label">10歳若返る美容整体</div>
+      <div class="p2-hook">
+        10秒で終わる質問に<br>
+        答えるだけで…
+      </div>
+      <div class="p2-main-box">
+        <div class="p2-main-title">
+          <span class="gold">有料級</span><br>
+          <span class="white">3大特典</span><br>
+          <span class="gold">無料</span><span class="white">プレゼント</span>
+        </div>
+        <div class="p2-badge">全員もらえる</div>
+      </div>
+      <div class="p2-bottom-text">きし先生 公式LINE</div>
+    </div>
+  </div>
+
+  <!-- パネル3（右 = 最初に投稿） -->
+  <div class="panel-label">PANEL 3（右）— 最初に投稿 —「特典詳細」</div>
+  <div class="panel-full bg-dark" id="panel3">
+    <div class="panel-inner" style="justify-content: center; padding: 50px 55px;">
+      <div class="p3-title">
+        🎁 <span class="num">3</span>大特典の内容
+      </div>
+
+      <div class="p3-gift">
+        <div class="p3-gift-num g1">01</div>
+        <div>
+          <div class="p3-gift-name">たるむ原因<br>タイプ診断</div>
+          <div class="p3-gift-desc">6問でタイプがわかる</div>
+        </div>
+      </div>
+
+      <div class="p3-gift">
+        <div class="p3-gift-num g2">02</div>
+        <div>
+          <div class="p3-gift-name">タイプ別<br>3つの習慣</div>
+          <div class="p3-gift-desc">朝・昼・夜の30秒〜1分</div>
+        </div>
+      </div>
+
+      <div class="p3-gift">
+        <div class="p3-gift-num g3">03</div>
+        <div>
+          <div class="p3-gift-name">ヒップ・お腹が変わる<br>7日間プログラム</div>
+          <div class="p3-gift-desc">1日1分チェック式</div>
+        </div>
+      </div>
+
+      <div class="p3-bottom">
+        <div class="p3-bottom-badge">LINE登録で全員GET</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="download-guide">
+    <strong>保存方法：</strong>各パネルを右クリック →「スクリーンショットを撮る」または<br>
+    ブラウザの開発者ツール（F12）→ パネル要素を選択 → 「Screenshot node」で1080×1080pxで保存<br><br>
+    <strong>投稿順序（重要）：</strong><br>
+    ① PANEL 3（右）を最初に投稿<br>
+    ② PANEL 2（中央）を2番目に投稿<br>
+    ③ PANEL 1（左）を最後に投稿<br>
+    → プロフィールグリッドで左から 1→2→3 の順に並びます
+  </div>
+
+</body>
+</html>

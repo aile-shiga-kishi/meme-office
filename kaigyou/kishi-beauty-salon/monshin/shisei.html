@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>猫背矯正コース 専用問診 | KISHI BEAUTY SALON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.8; }
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; }
+    .header p { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .container { max-width: 700px; margin: 0 auto; padding: 32px 20px 60px; }
+    .form-title { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; text-align: center; margin-bottom: 8px; }
+    .form-sub { text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 32px; }
+    .section { margin-bottom: 32px; }
+    .section-label { font-size: 0.78rem; font-weight: 700; color: #b8965a; letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e8e2d8; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; }
+    .field input[type="text"], .field textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.85rem; font-family: inherit; background: #fff;
+    }
+    .field textarea { height: 80px; resize: vertical; }
+    .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .radio-group label, .check-group label { font-size: 0.82rem; font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .radio-group input, .check-group input { width: 18px; height: 18px; accent-color: #b8965a; }
+    .submit-area { text-align: center; margin-top: 40px; }
+    .submit-btn { background: #b8965a; color: #fff; border: none; padding: 14px 48px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    @media print { .header, .back-btn, .submit-area { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>猫背矯正コース 専用問診</h1>
+    <p>KISHI BEAUTY SALON</p>
+  </div>
+  <a href="index.html" class="back-btn">&#8592; 問診一覧</a>
+</div>
+
+<div class="container">
+  <div class="form-title">猫背矯正コース カウンセリングシート</div>
+  <div class="form-sub">POSTURE CORRECTION COURSE</div>
+
+  <div class="section">
+    <div class="section-label">姿勢のお悩み</div>
+    <div class="field">
+      <label>気になる点を選んでください（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 背中が丸い</label>
+        <label><input type="checkbox"> 肩が前に出ている（巻き肩）</label>
+        <label><input type="checkbox"> 首が前に出ている（ストレートネック）</label>
+        <label><input type="checkbox"> 写真に映る姿勢が悪い</label>
+        <label><input type="checkbox"> 呼吸が浅い</label>
+        <label><input type="checkbox"> 背中・肩甲骨の間がつらい</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>姿勢を指摘されたことはありますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="pointed" value="family"> 家族に言われた</label>
+        <label><input type="radio" name="pointed" value="photo"> 写真で気づいた</label>
+        <label><input type="radio" name="pointed" value="self"> 自分で気になっていた</label>
+        <label><input type="radio" name="pointed" value="pro"> 医療者に指摘された</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">仕事・生活環境</div>
+    <div class="field">
+      <label>1日のデスクワーク時間は？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="desk" value="2h"> 2時間未満</label>
+        <label><input type="radio" name="desk" value="4h"> 2〜4時間</label>
+        <label><input type="radio" name="desk" value="6h"> 4〜6時間</label>
+        <label><input type="radio" name="desk" value="8h"> 6〜8時間</label>
+        <label><input type="radio" name="desk" value="over8h"> 8時間以上</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>スマホの使用時間（1日あたり）</label>
+      <div class="radio-group">
+        <label><input type="radio" name="phone" value="1h"> 1時間未満</label>
+        <label><input type="radio" name="phone" value="2h"> 1〜2時間</label>
+        <label><input type="radio" name="phone" value="4h"> 2〜4時間</label>
+        <label><input type="radio" name="phone" value="over4h"> 4時間以上</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>作業環境について教えてください（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> ノートPC使用</label>
+        <label><input type="checkbox"> 外部モニターあり</label>
+        <label><input type="checkbox"> 椅子の高さが合っていない</label>
+        <label><input type="checkbox"> ソファで仕事することが多い</label>
+        <label><input type="checkbox"> 立ち仕事</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">関連する症状</div>
+    <div class="field">
+      <label>以下の症状はありますか？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 肩こり</label>
+        <label><input type="checkbox"> 首こり</label>
+        <label><input type="checkbox"> 頭痛</label>
+        <label><input type="checkbox"> 背中の痛み・張り</label>
+        <label><input type="checkbox"> 腕のしびれ</label>
+        <label><input type="checkbox"> 深呼吸がしにくい</label>
+        <label><input type="checkbox"> 疲れやすい</label>
+        <label><input type="checkbox"> 集中力が続かない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>背骨・首の疾患の診断を受けたことはありますか？</label>
+      <div class="check-group">
+        <label><input type="checkbox"> ストレートネック</label>
+        <label><input type="checkbox"> 頸椎ヘルニア</label>
+        <label><input type="checkbox"> 側弯症</label>
+        <label><input type="checkbox"> 骨粗鬆症</label>
+        <label><input type="checkbox"> 診断を受けたことはない</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">目標</div>
+    <div class="field">
+      <label>姿勢を改善したい理由・目標は？</label>
+      <textarea placeholder="例：写真映りを良くしたい / 肩こりを改善したい / 見た目の印象を変えたい"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="window.print()">この内容で印刷する</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料6｜ストーリー戦略 ファン化 × LINE誘導</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #fefefe; color: #2a2a2a; line-height: 1.7; }
+
+    header {
+      background: linear-gradient(135deg, #c45585 0%, #8b3878 100%);
+      color: #fff; padding: 28px 24px; text-align: center;
+      box-shadow: 0 4px 20px rgba(139,56,120,0.25);
+    }
+    header .label { font-size: 0.68rem; letter-spacing: 3px; opacity: 0.8; margin-bottom: 4px; }
+    header h1 { font-size: 1.35rem; font-weight: 900; line-height: 1.4; }
+    header .sub { font-size: 0.78rem; opacity: 0.85; margin-top: 6px; }
+    .back-link {
+      display: inline-block; margin-top: 12px;
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: white; padding: 6px 16px; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 700; text-decoration: none;
+    }
+    .back-link:hover { background: rgba(255,255,255,0.35); }
+
+    .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    /* セクションタイトル */
+    .sec-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem; font-weight: 900; color: #5a1e40;
+      letter-spacing: 3px; margin: 40px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(196,85,133,0.2);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sec-num {
+      background: linear-gradient(135deg, #c45585, #8b3878);
+      color: white; width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 900; flex-shrink: 0;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* 核心カード */
+    .core-card {
+      background: linear-gradient(145deg, #3d1428, #5a1e40);
+      border-radius: 14px; padding: 28px; margin-bottom: 28px;
+      box-shadow: 0 6px 24px rgba(100,20,60,0.2);
+      text-align: center;
+    }
+    .core-card h2 {
+      font-size: 1.1rem; font-weight: 900; color: #f8e0ea;
+      letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .core-card p {
+      font-size: 0.82rem; color: #d4a0b8; line-height: 1.8;
+    }
+    .core-card .highlight {
+      color: #ffd700; font-weight: 700;
+    }
+
+    /* 3柱 */
+    .pillar-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;
+      margin: 20px 0;
+    }
+    .pillar {
+      border-radius: 12px; padding: 20px 16px; text-align: center;
+      border: 2px solid;
+    }
+    .pillar-1 { background: #fef5f8; border-color: #e8a0c0; }
+    .pillar-2 { background: #f5f0ff; border-color: #c0a8f0; }
+    .pillar-3 { background: #f0faf5; border-color: #90deb4; }
+    .pillar-pct {
+      font-size: 1.6rem; font-weight: 900; margin-bottom: 4px;
+    }
+    .pillar-1 .pillar-pct { color: #c45585; }
+    .pillar-2 .pillar-pct { color: #8b68c4; }
+    .pillar-3 .pillar-pct { color: #3dab72; }
+    .pillar-name {
+      font-size: 0.82rem; font-weight: 900; margin-bottom: 6px;
+    }
+    .pillar-1 .pillar-name { color: #5a1838; }
+    .pillar-2 .pillar-name { color: #2a1060; }
+    .pillar-3 .pillar-name { color: #1a4830; }
+    .pillar-desc {
+      font-size: 0.68rem; line-height: 1.6; opacity: 0.8;
+    }
+
+    /* 比率バー */
+    .ratio-bar {
+      display: flex; height: 36px; border-radius: 10px; overflow: hidden;
+      margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .ratio-seg {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 700; color: white;
+      letter-spacing: 0.5px;
+    }
+    .ratio-seg.human { background: #c45585; flex: 40; }
+    .ratio-seg.value { background: #8b68c4; flex: 25; }
+    .ratio-seg.expert { background: #4a78c4; flex: 20; }
+    .ratio-seg.cta { background: #3dab72; flex: 15; }
+
+    /* カレンダー */
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      margin: 20px 0;
+    }
+    .cal-head {
+      text-align: center; font-size: 0.65rem; font-weight: 900;
+      padding: 6px 0; border-radius: 6px;
+      background: linear-gradient(135deg, #c45585, #8b3878);
+      color: white; letter-spacing: 1px;
+    }
+    .cal-cell {
+      background: #fff; border: 1.5px solid #f0e8ec;
+      border-radius: 10px; padding: 10px 8px;
+      min-height: 140px;
+      transition: all 0.15s;
+    }
+    .cal-cell:hover {
+      border-color: #c45585;
+      box-shadow: 0 4px 12px rgba(196,85,133,0.1);
+    }
+    .cal-day {
+      font-size: 0.6rem; font-weight: 900; letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .cal-day.human { color: #c45585; }
+    .cal-day.value { color: #8b68c4; }
+    .cal-day.expert { color: #4a78c4; }
+    .cal-day.cta { color: #3dab72; }
+    .cal-day.off { color: #bbb; }
+    .cal-type {
+      font-size: 0.55rem; font-weight: 700; padding: 2px 8px;
+      border-radius: 99px; display: inline-block; margin-bottom: 6px;
+    }
+    .cal-type.human { background: rgba(196,85,133,0.12); color: #c45585; }
+    .cal-type.value { background: rgba(139,104,196,0.12); color: #8b68c4; }
+    .cal-type.expert { background: rgba(74,120,196,0.12); color: #4a78c4; }
+    .cal-type.cta { background: rgba(61,171,114,0.12); color: #3dab72; }
+    .cal-type.off { background: rgba(0,0,0,0.05); color: #bbb; }
+    .cal-content {
+      font-size: 0.65rem; line-height: 1.6; color: #4a4a4a;
+    }
+    .cal-time {
+      font-size: 0.55rem; color: #aaa; margin-top: 4px;
+    }
+
+    /* テンプレカード */
+    .tmpl-card {
+      background: #fff; border: 1.5px solid #f0e8ec;
+      border-radius: 12px; padding: 20px; margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .tmpl-card:hover {
+      border-color: #c45585;
+    }
+    .tmpl-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .tmpl-badge {
+      font-size: 0.6rem; font-weight: 900; padding: 3px 10px;
+      border-radius: 99px; color: #fff; flex-shrink: 0;
+    }
+    .tmpl-badge.human { background: #c45585; }
+    .tmpl-badge.value { background: #8b68c4; }
+    .tmpl-badge.expert { background: #4a78c4; }
+    .tmpl-badge.cta { background: #3dab72; }
+    .tmpl-title {
+      font-size: 0.85rem; font-weight: 900; color: #2a2a2a;
+    }
+    .tmpl-tag {
+      font-size: 0.55rem; color: #aaa; font-weight: 600;
+    }
+
+    /* ストーリー枠 */
+    .story-frame {
+      background: linear-gradient(145deg, #f8f4f6, #fff);
+      border: 1px solid #e8e0e4;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 10px 0;
+      position: relative;
+    }
+    .story-frame::before {
+      content: 'STORY';
+      position: absolute; top: -8px; left: 16px;
+      font-size: 0.5rem; font-weight: 900; letter-spacing: 2px;
+      background: #fff; padding: 0 8px;
+      color: #c45585;
+    }
+    .story-visual {
+      font-size: 0.65rem; color: #999; font-style: italic;
+      margin-bottom: 8px;
+    }
+    .story-text {
+      font-size: 0.8rem; line-height: 1.9; color: #2a2a2a;
+      white-space: pre-line;
+    }
+    .story-note {
+      font-size: 0.6rem; color: #aaa; margin-top: 8px;
+      padding-top: 8px; border-top: 1px solid #f0e8ec;
+    }
+
+    /* フロー */
+    .flow-h {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; flex-wrap: wrap; margin: 20px 0;
+    }
+    .flow-box {
+      padding: 10px 18px; border-radius: 10px;
+      font-size: 0.75rem; font-weight: 700; text-align: center;
+      color: white; min-width: 120px;
+    }
+    .flow-box.b1 { background: linear-gradient(135deg, #c45585, #a03868); }
+    .flow-box.b2 { background: linear-gradient(135deg, #8b68c4, #6a48a4); }
+    .flow-box.b3 { background: linear-gradient(135deg, #3dab72, #2a8a5a); }
+    .flow-arrow { font-size: 1.2rem; color: #ccc; font-weight: 900; }
+
+    /* NG/OK */
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      margin: 16px 0;
+    }
+    .compare-box {
+      border-radius: 12px; padding: 18px; border: 1.5px solid;
+    }
+    .compare-box.ng { background: #fef5f5; border-color: #f0b0b0; }
+    .compare-box.ok { background: #f0faf5; border-color: #90deb4; }
+    .compare-label {
+      font-size: 0.65rem; font-weight: 900; letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .compare-box.ng .compare-label { color: #cc4444; }
+    .compare-box.ok .compare-label { color: #3dab72; }
+    .compare-list {
+      list-style: none; font-size: 0.75rem; line-height: 1.8;
+    }
+
+    /* チェックリスト */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid #f0e8ec;
+      font-size: 0.8rem; line-height: 1.6;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .check-num {
+      background: #c45585; color: white;
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 900; flex-shrink: 0;
+    }
+
+    /* KPIテーブル */
+    .kpi-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.75rem; margin: 16px 0;
+    }
+    .kpi-table th {
+      background: linear-gradient(135deg, #c45585, #8b3878);
+      color: white; padding: 10px 14px;
+      font-weight: 700; text-align: left;
+      font-size: 0.68rem; letter-spacing: 1px;
+    }
+    .kpi-table th:first-child { border-radius: 8px 0 0 0; }
+    .kpi-table th:last-child  { border-radius: 0 8px 0 0; }
+    .kpi-table td {
+      padding: 10px 14px; border-bottom: 1px solid #f0e8ec;
+      vertical-align: top; line-height: 1.6;
+    }
+    .kpi-table tr:last-child td { border-bottom: none; }
+    .kpi-table tr:hover td { background: #fef8fa; }
+    .kpi-good { color: #3dab72; font-weight: 700; }
+    .kpi-warn { color: #d09030; font-weight: 700; }
+    .kpi-bad  { color: #cc4444; font-weight: 700; }
+
+    /* ハイライトカード */
+    .hl-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px; margin: 16px 0;
+    }
+    .hl-card {
+      background: #fff; border: 1.5px solid #f0e8ec;
+      border-radius: 12px; padding: 14px; text-align: center;
+      transition: all 0.15s;
+    }
+    .hl-card:hover { border-color: #c45585; box-shadow: 0 4px 12px rgba(196,85,133,0.1); }
+    .hl-icon { font-size: 1.4rem; margin-bottom: 6px; }
+    .hl-name { font-size: 0.75rem; font-weight: 900; color: #5a1838; margin-bottom: 4px; }
+    .hl-desc { font-size: 0.6rem; color: #888; line-height: 1.5; }
+
+    /* DM返信テンプレ */
+    .dm-card {
+      background: #fff; border: 1.5px solid #f0e8ec;
+      border-radius: 12px; padding: 16px; margin-bottom: 12px;
+    }
+    .dm-card:hover { border-color: #c45585; }
+    .dm-trigger {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .dm-trigger-label {
+      font-size: 0.6rem; font-weight: 900; padding: 2px 8px;
+      border-radius: 99px; background: rgba(196,85,133,0.12); color: #c45585;
+    }
+    .dm-trigger-text {
+      font-size: 0.75rem; font-weight: 700; color: #5a1838;
+    }
+    .dm-reply {
+      background: #fef8fa; border-radius: 10px; padding: 12px 14px;
+      font-size: 0.75rem; line-height: 1.8; color: #4a4a4a;
+      border-left: 3px solid #c45585;
+    }
+    .dm-note {
+      font-size: 0.58rem; color: #aaa; margin-top: 6px;
+    }
+
+    /* 導線フロー */
+    .funnel-flow {
+      display: flex; align-items: stretch; gap: 0;
+      margin: 20px 0; flex-wrap: wrap;
+    }
+    .funnel-step {
+      flex: 1; min-width: 140px; padding: 16px 14px;
+      text-align: center; position: relative;
+      border: 1.5px solid;
+      border-radius: 12px;
+    }
+    .funnel-step:not(:last-child)::after {
+      content: '→'; position: absolute; right: -14px; top: 50%;
+      transform: translateY(-50%); font-size: 1.1rem; color: #ccc;
+      font-weight: 900; z-index: 1;
+    }
+    .funnel-step.fs1 { background: #fef5f8; border-color: #e8a0c0; }
+    .funnel-step.fs2 { background: #f5f0ff; border-color: #c0a8f0; }
+    .funnel-step.fs3 { background: #fef5f8; border-color: #e8a0c0; }
+    .funnel-step.fs4 { background: #f0faf5; border-color: #90deb4; }
+    .fs-num {
+      font-size: 0.55rem; font-weight: 900; letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .fs1 .fs-num { color: #c45585; }
+    .fs2 .fs-num { color: #8b68c4; }
+    .fs3 .fs-num { color: #c45585; }
+    .fs4 .fs-num { color: #3dab72; }
+    .fs-name { font-size: 0.78rem; font-weight: 900; margin-bottom: 4px; }
+    .fs1 .fs-name { color: #5a1838; }
+    .fs2 .fs-name { color: #2a1060; }
+    .fs3 .fs-name { color: #5a1838; }
+    .fs4 .fs-name { color: #1a4830; }
+    .fs-detail { font-size: 0.6rem; line-height: 1.5; opacity: 0.75; }
+    .fs-rate {
+      margin-top: 6px; font-size: 0.6rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px; display: inline-block;
+    }
+    .fs1 .fs-rate { background: rgba(196,85,133,0.12); color: #c45585; }
+    .fs2 .fs-rate { background: rgba(139,104,196,0.12); color: #8b68c4; }
+    .fs3 .fs-rate { background: rgba(196,85,133,0.12); color: #c45585; }
+    .fs4 .fs-rate { background: rgba(61,171,114,0.12); color: #3dab72; }
+
+    /* ビジュアルガイド */
+    .visual-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      margin: 16px 0;
+    }
+    .visual-card {
+      background: #fff; border: 1.5px solid #f0e8ec;
+      border-radius: 12px; padding: 16px;
+    }
+    .visual-card:hover { border-color: #c45585; }
+    .visual-label {
+      font-size: 0.65rem; font-weight: 900; color: #c45585;
+      letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .visual-do {
+      font-size: 0.72rem; font-weight: 700; color: #2a2a2a;
+      margin-bottom: 4px;
+    }
+    .visual-detail {
+      font-size: 0.65rem; color: #888; line-height: 1.6;
+    }
+
+    footer {
+      text-align: center; font-size: 0.6rem; color: #bbb;
+      padding: 40px 20px; letter-spacing: 2px;
+    }
+
+    @media (max-width: 700px) {
+      .pillar-grid { grid-template-columns: 1fr; }
+      .cal-grid { grid-template-columns: 1fr 1fr; }
+      .cal-head:nth-child(n+3) { display: none; }
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">STRATEGY 06</div>
+  <h1>ストーリー戦略｜ファン化 × LINE誘導</h1>
+  <div class="sub">「情報で集めて、人間味でファンにして、物語で離さない」</div>
+  <a href="../b2c-consul/chat-b2c-consul-v2.html" class="back-link">B2Cコンサル事業部に戻る</a>
+</header>
+
+<div class="container">
+
+  <!-- ===== 核心 ===== -->
+  <div class="core-card">
+    <h2>ストーリーの本質</h2>
+    <p>フォロワーは<span class="highlight">「情報」</span>ではなく<span class="highlight">「人の物語」</span>に引き込まれる。<br>
+    役立つ情報だけ出している人のストーリーは「必要なとき」しか見られない。<br>
+    でも<span class="highlight">「人」は毎日見たくなる。</span></p>
+  </div>
+
+  <!-- ===== 1. ファン化の3本柱 ===== -->
+  <div class="sec-title">
+    <span class="sec-num">1</span>
+    ファン化の3本柱
+  </div>
+
+  <div class="pillar-grid">
+    <div class="pillar pillar-1">
+      <div class="pillar-pct">40%</div>
+      <div class="pillar-name">人間味（素の自分）</div>
+      <div class="pillar-desc">朝のルーティン、食事、失敗談、スタッフとの会話、オフの風景</div>
+    </div>
+    <div class="pillar pillar-2">
+      <div class="pillar-pct">25%</div>
+      <div class="pillar-name">価値観・想い</div>
+      <div class="pillar-desc">パリコレへの夢、独立の理由、AILE=翼の意味、お客様への感謝</div>
+    </div>
+    <div class="pillar pillar-3">
+      <div class="pillar-pct">20%</div>
+      <div class="pillar-name">専門知識</div>
+      <div class="pillar-desc">セルフケアTips、施術ビフォーアフター、体の豆知識</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; margin-bottom:8px;">
+    <span style="display:inline-block; background:rgba(61,171,114,0.12); color:#3dab72; font-size:0.7rem; font-weight:700; padding:4px 14px; border-radius:99px;">+ LINE誘導 15%（2〜3日に1回）</span>
+  </div>
+
+  <div class="ratio-bar">
+    <div class="ratio-seg human">人間味 40%</div>
+    <div class="ratio-seg value">価値観 25%</div>
+    <div class="ratio-seg expert">専門 20%</div>
+    <div class="ratio-seg cta">LINE 15%</div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-box ng">
+      <div class="compare-label">NG（よくある失敗）</div>
+      <ul class="compare-list">
+        <li>専門知識 80% + LINE誘導 20%</li>
+        <li>= 「便利な情報アカウント」止まり</li>
+        <li>= 必要なときしか見に来ない</li>
+        <li>= ファンにならない</li>
+      </ul>
+    </div>
+    <div class="compare-box ok">
+      <div class="compare-label">OK（ファンが生まれる配分）</div>
+      <ul class="compare-list">
+        <li>人間味 40% + 価値観 25% + 専門 20% + LINE 15%</li>
+        <li>= 「この人を追いかけたい」</li>
+        <li>= 毎日ストーリーを見る習慣ができる</li>
+        <li>= LINEも自然に登録する</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 2. きし先生の最強カード ===== -->
+  <div class="sec-title">
+    <span class="sec-num">2</span>
+    きし先生の最強カード
+  </div>
+
+  <p style="font-size:0.8rem; color:#666; margin-bottom:16px;">ファン化に使える「物語の素材」。これを小出しにストーリーで見せていく。</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+    <div class="tmpl-card" style="margin-bottom:0;">
+      <div class="tmpl-head">
+        <span class="tmpl-badge human">物語</span>
+        <span class="tmpl-title">パリコレへの挑戦</span>
+      </div>
+      <div style="font-size:0.75rem; line-height:1.8; color:#555;">
+        整体師がパリコレを目指す。<br>
+        「え？」と思わせる意外性。<br>
+        <strong>途中の人を、人は応援したくなる。</strong><br>
+        進捗を定期的に見せることでフォロワーが「追いかける理由」ができる。
+      </div>
+    </div>
+    <div class="tmpl-card" style="margin-bottom:0;">
+      <div class="tmpl-head">
+        <span class="tmpl-badge human">物語</span>
+        <span class="tmpl-title">12店舗 → 独立</span>
+      </div>
+      <div style="font-size:0.75rem; line-height:1.8; color:#555;">
+        150人を束ねた副代表が、なぜ1店舗に戻ったのか。<br>
+        大きい組織を経験した上での選択。<br>
+        <strong>「あえて小さくした理由」は深いストーリーになる。</strong>
+      </div>
+    </div>
+    <div class="tmpl-card" style="margin-bottom:0;">
+      <div class="tmpl-head">
+        <span class="tmpl-badge value">価値観</span>
+        <span class="tmpl-title">AILE = 翼</span>
+      </div>
+      <div style="font-size:0.75rem; line-height:1.8; color:#555;">
+        お客様に翼を渡したい。<br>
+        体が変わる → 自信が変わる → 人生が変わる。<br>
+        <strong>店名の由来は最高のブランドストーリー。</strong>
+      </div>
+    </div>
+    <div class="tmpl-card" style="margin-bottom:0;">
+      <div class="tmpl-head">
+        <span class="tmpl-badge value">価値観</span>
+        <span class="tmpl-title">「揉むな、動かせ」</span>
+      </div>
+      <div style="font-size:0.75rem; line-height:1.8; color:#555;">
+        業界の常識に逆らうスタンス。<br>
+        「この人は信念がある」と感じさせる。<br>
+        <strong>スタンスを取る人にファンがつく。</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3. 1週間カレンダー ===== -->
+  <div class="sec-title">
+    <span class="sec-num">3</span>
+    1週間ストーリーカレンダー
+  </div>
+
+  <p style="font-size:0.75rem; color:#888; margin-bottom:16px;">毎日2〜3枚投稿。「人間味→価値観→専門→LINE誘導」のバランスを意識。</p>
+
+  <div class="cal-grid">
+    <div class="cal-head">月</div>
+    <div class="cal-head">火</div>
+    <div class="cal-head">水</div>
+    <div class="cal-head">木</div>
+    <div class="cal-head">金</div>
+    <div class="cal-head">土</div>
+    <div class="cal-head">日</div>
+
+    <!-- 月 -->
+    <div class="cal-cell">
+      <div class="cal-day human">MON</div>
+      <span class="cal-type human">人間味</span>
+      <div class="cal-content">
+        <strong>朝ルーティン</strong><br>
+        ストレッチ風景 +「おはよう、今週もよろしく」<br>
+        施術の合間のひとコマ
+      </div>
+      <div class="cal-time">朝7:00 / 昼12:30</div>
+    </div>
+
+    <!-- 火 -->
+    <div class="cal-cell">
+      <div class="cal-day expert">TUE</div>
+      <span class="cal-type expert">専門知識</span>
+      <div class="cal-content">
+        <strong>セルフケアTips</strong><br>
+        「これ知ってた？」系の豆知識<br>
+        施術ビフォーアフター
+      </div>
+      <div class="cal-time">朝7:00 / 夜21:00</div>
+    </div>
+
+    <!-- 水 -->
+    <div class="cal-cell">
+      <div class="cal-day cta">WED</div>
+      <span class="cal-type cta">LINE誘導</span>
+      <div class="cal-content">
+        <strong>質問BOX → 特典</strong><br>
+        アンケート機能で巻き込み → LINEタイプ診断へ誘導
+      </div>
+      <div class="cal-time">夜21:00</div>
+    </div>
+
+    <!-- 木 -->
+    <div class="cal-cell">
+      <div class="cal-day value">THU</div>
+      <span class="cal-type value">価値観</span>
+      <div class="cal-content">
+        <strong>想い・信念</strong><br>
+        パリコレ進捗 / 独立ストーリー / 「なぜこの仕事をしているか」
+      </div>
+      <div class="cal-time">夜21:00</div>
+    </div>
+
+    <!-- 金 -->
+    <div class="cal-cell">
+      <div class="cal-day human">FRI</div>
+      <span class="cal-type human">人間味</span>
+      <div class="cal-content">
+        <strong>日常・素の自分</strong><br>
+        ランチ / スタッフとの会話 / 週末の予定<br>
+        「お疲れ様、今週も頑張った」
+      </div>
+      <div class="cal-time">昼12:30 / 夜21:00</div>
+    </div>
+
+    <!-- 土 -->
+    <div class="cal-cell">
+      <div class="cal-day cta">SAT</div>
+      <span class="cal-type cta">LINE誘導</span>
+      <div class="cal-content">
+        <strong>お客様の声 → 特典</strong><br>
+        ビフォーアフター / 感想紹介 → 「あなたも知りたいなら」→ LINE
+      </div>
+      <div class="cal-time">朝7:00</div>
+    </div>
+
+    <!-- 日 -->
+    <div class="cal-cell">
+      <div class="cal-day off">SUN</div>
+      <span class="cal-type off">OFF or 軽め</span>
+      <div class="cal-content">
+        <strong>休み or ゆる投稿</strong><br>
+        オフの過ごし方 / 散歩 / 読書<br>
+        出さなくてもOK
+      </div>
+      <div class="cal-time">—</div>
+    </div>
+  </div>
+
+  <!-- ===== 4. ストーリーテンプレート集 ===== -->
+  <div class="sec-title">
+    <span class="sec-num">4</span>
+    ストーリーテンプレート（実例）
+  </div>
+
+  <!-- 人間味テンプレ -->
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge human">人間味</span>
+      <span class="tmpl-title">朝ルーティン</span>
+      <span class="tmpl-tag">月・金 朝 / 毎日使える</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 朝のストレッチ or 院の入口の写真 ]</div>
+      <div class="story-text">おはようございます
+
+今日も朝イチで
+肩甲骨回しから始めました
+
+お客様に「毎日やって」って
+言ってる手前
+自分がサボるわけにはいかない
+
+滋賀の朝、空気がうまい</div>
+      <div class="story-note">ポイント: 飾らない日常。「サボるわけにはいかない」で人間味と誠実さ</div>
+    </div>
+  </div>
+
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge human">人間味</span>
+      <span class="tmpl-title">施術の合間</span>
+      <span class="tmpl-tag">昼 / 週2〜3回</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 院内 or コーヒーの写真 ]</div>
+      <div class="story-text">午前の施術終わり
+
+今日来てくれたお客様が
+「最近、鏡見るの楽しくなってきた」
+って言ってくれた
+
+この一言のために
+仕事してるんだよなぁ</div>
+      <div class="story-note">ポイント: お客様のリアルな声 × きし先生の感情。「仕事してるんだよなぁ」の独り言感</div>
+    </div>
+  </div>
+
+  <!-- 価値観テンプレ -->
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge value">価値観</span>
+      <span class="tmpl-title">パリコレへの想い</span>
+      <span class="tmpl-tag">木曜 夜 / 月1〜2回</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 夜の自宅 or シンプルな黒背景 ]</div>
+      <div class="story-text">夜、パリコレの映像を見ながら
+勉強してた
+
+あの舞台に立つモデルの体を
+裏方として支える整体師になる
+
+そのために今日も
+目の前の一人を本気で変える
+
+まだまだ道の途中です</div>
+      <div class="story-note">ポイント: 夢を語りすぎない。「まだ途中」感が応援したくなるポイント</div>
+    </div>
+  </div>
+
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge value">価値観</span>
+      <span class="tmpl-title">AILE = 翼</span>
+      <span class="tmpl-tag">不定期 / ここぞというとき</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 院のロゴ or 空の写真 ]</div>
+      <div class="story-text">うちの院の名前「AILE」は
+フランス語で「翼」
+
+来てくれたお客様に
+翼を渡したい
+
+体が変わると自信が変わる
+自信が変わると人生が変わる
+
+そういう場所でありたいと
+思ってやってます</div>
+      <div class="story-note">ポイント: ブランドの根幹。たまに出すから刺さる。月1回くらいがベスト</div>
+    </div>
+  </div>
+
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge value">価値観</span>
+      <span class="tmpl-title">スタンスを取る</span>
+      <span class="tmpl-tag">不定期 / 月2回</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ テキストのみ / 白背景 ]</div>
+      <div class="story-text">正直に言います
+
+肩こりを「揉んで治す」のは
+もう古いです
+
+揉むと筋肉は防御反応で
+余計に硬くなる
+
+大事なのは
+「揉む」じゃなくて「動かす」
+
+これだけで変わる人
+めちゃくちゃ多いです</div>
+      <div class="story-note">ポイント: 「正直に言います」で引きつける。業界の常識に切り込む姿勢がファンを生む</div>
+    </div>
+  </div>
+
+  <!-- 専門テンプレ -->
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge expert">専門知識</span>
+      <span class="tmpl-title">体の豆知識</span>
+      <span class="tmpl-tag">火曜 / 週1〜2回</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 施術写真 or セルフケア動画 ]</div>
+      <div class="story-text">知ってた？
+
+35歳を過ぎると
+筋肉は年に1%ずつ減っていく
+
+10年で10%
+
+「同じ量食べてるのに太る」
+のは気のせいじゃない
+
+でも対策はちゃんとある
+明日の投稿で詳しく話します</div>
+      <div class="story-note">ポイント: 数字で衝撃を与える → 「対策はある」で安心させる → 次の投稿への導線</div>
+    </div>
+  </div>
+
+  <!-- LINE誘導テンプレ -->
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge cta">LINE誘導</span>
+      <span class="tmpl-title">質問BOX → タイプ診断</span>
+      <span class="tmpl-tag">水曜 / 2〜3日に1回</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 1枚目: アンケート機能 ]</div>
+      <div class="story-text">ぶっちゃけ聞きたいんですけど…
+
+お腹とヒップ、
+どっちが気になりますか？
+
+[ アンケート ]
+□ お腹まわり
+□ ヒップライン</div>
+    </div>
+    <div class="story-frame" style="margin-top:12px;">
+      <div class="story-visual">[ 2枚目: リンクスタンプ付き ]</div>
+      <div class="story-text">実はどっちも
+「原因タイプ」があるんです
+
+自分のタイプがわかると
+ケアの仕方が全然変わります
+
+LINEで無料の
+「原因タイプ診断」やってます
+
+▼ ここからどうぞ
+[ リンクスタンプ: LINE登録URL ]</div>
+      <div class="story-note">ポイント: 1枚目で参加させる → 2枚目で「自分ごと化」→ LINEへ自然な流れ</div>
+    </div>
+  </div>
+
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge cta">LINE誘導</span>
+      <span class="tmpl-title">お客様の声 → 特典</span>
+      <span class="tmpl-tag">土曜 / 2〜3日に1回</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 1枚目 ]</div>
+      <div class="story-text">40代のお客様から
+こんなメッセージが届きました
+
+「友達に痩せた？って
+ 聞かれるようになりました」
+
+体重は変わってないんです
+変わったのは"姿勢"と"循環"</div>
+    </div>
+    <div class="story-frame" style="margin-top:12px;">
+      <div class="story-visual">[ 2枚目: リンクスタンプ付き ]</div>
+      <div class="story-text">この方がやったのは
+たった2つのセルフケアだけ
+
+自分のタイプに合ったケアを
+知ってるかどうかで
+結果が全然違います
+
+LINEで無料タイプ診断やってます
+
+▼ まずは自分のタイプを知る
+[ リンクスタンプ: LINE登録URL ]</div>
+      <div class="story-note">ポイント: 実話の力。「体重変わってないのに痩せた？と言われた」は最高のフック</div>
+    </div>
+  </div>
+
+  <div class="tmpl-card">
+    <div class="tmpl-head">
+      <span class="tmpl-badge cta">LINE誘導</span>
+      <span class="tmpl-title">クイズ型</span>
+      <span class="tmpl-tag">不定期 / エンゲージメント強化</span>
+    </div>
+    <div class="story-frame">
+      <div class="story-visual">[ 1枚目: クイズ機能 ]</div>
+      <div class="story-text">【クイズ】
+
+朝、顔がむくむ
+一番の原因はどれ？
+
+A. 水の飲みすぎ
+B. 塩分の取りすぎ
+C. 首の筋肉が硬い  ← 正解
+D. 枕が合ってない</div>
+    </div>
+    <div class="story-frame" style="margin-top:12px;">
+      <div class="story-visual">[ 2枚目: リンクスタンプ付き ]</div>
+      <div class="story-text">正解は C でした！
+
+首まわりの筋肉が硬いと
+リンパの流れが悪くなって
+顔に水分が溜まるんです
+
+自分の体のクセを知りたい方は
+LINEで無料タイプ診断やってます
+
+▼ ここからどうぞ
+[ リンクスタンプ: LINE登録URL ]</div>
+      <div class="story-note">ポイント: クイズ機能はストーリーのリーチが伸びやすい。正解で「へぇ！」→ LINEへ</div>
+    </div>
+  </div>
+
+  <!-- ===== 5. ファン化のフロー ===== -->
+  <div class="sec-title">
+    <span class="sec-num">5</span>
+    ファン化のフロー
+  </div>
+
+  <div class="flow-h">
+    <div class="flow-box b1">毎日ストーリーで<br>接触する<br><span style="font-size:0.55rem;opacity:0.8;">ザイオンス効果</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-box b2">物語と価値観で<br>「この人」になる<br><span style="font-size:0.55rem;opacity:0.8;">情報源→人として認識</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-box b3">LINEは<br>自然に登録される<br><span style="font-size:0.55rem;opacity:0.8;">「この人が勧めるなら」</span></div>
+  </div>
+
+  <div style="background:#fef5f8; border:1.5px solid #f0b0c8; border-radius:12px; padding:20px; margin:20px 0; text-align:center;">
+    <div style="font-size:0.88rem; font-weight:900; color:#5a1838; margin-bottom:8px;">影響力の方程式</div>
+    <div style="font-size:0.8rem; color:#8a4060; line-height:1.8;">
+      <strong>接触回数</strong>（毎日出る）<br>
+      × <strong>人間味</strong>（飾らない素の自分）<br>
+      × <strong>物語</strong>（パリコレ・独立・翼）<br>
+      × <strong>スタンス</strong>（揉むな動かせ）<br>
+      = <strong style="color:#c45585; font-size:1rem;">ファン</strong>
+    </div>
+  </div>
+
+  <!-- ===== 7. KPI・効果測定 ===== -->
+  <div class="sec-title">
+    <span class="sec-num">7</span>
+    KPI・効果測定
+  </div>
+
+  <p style="font-size:0.8rem; color:#666; margin-bottom:16px;">「やってるけど効いてるのかわからない」を防ぐ。週1回、日曜にチェック。</p>
+
+  <table class="kpi-table">
+    <tr>
+      <th>指標</th>
+      <th>見る場所</th>
+      <th>目安（良い）</th>
+      <th>危険信号</th>
+    </tr>
+    <tr>
+      <td><strong>ストーリー閲覧率</strong></td>
+      <td>インサイト → ストーリーズ</td>
+      <td><span class="kpi-good">フォロワーの5〜10%</span><br>89,000人なら4,500〜9,000閲覧</td>
+      <td><span class="kpi-bad">3%以下</span><br>コンテンツがスキップされている</td>
+    </tr>
+    <tr>
+      <td><strong>完走率</strong></td>
+      <td>インサイト → 次へ/戻る/離脱</td>
+      <td><span class="kpi-good">「次へ」が70%以上</span><br>最後まで見られている</td>
+      <td><span class="kpi-bad">離脱が30%超え</span><br>1枚目で興味を引けていない</td>
+    </tr>
+    <tr>
+      <td><strong>リアクション・返信数</strong></td>
+      <td>ストーリー → 返信/リアクション</td>
+      <td><span class="kpi-good">1投稿あたり5件以上</span><br>双方向の関係ができている</td>
+      <td><span class="kpi-warn">0件が3日続く</span><br>一方通行になっている</td>
+    </tr>
+    <tr>
+      <td><strong>プロフィール訪問数</strong></td>
+      <td>インサイト → アクティビティ</td>
+      <td><span class="kpi-good">ストーリー閲覧の3〜5%</span><br>がプロフィールに来ている</td>
+      <td><span class="kpi-bad">1%以下</span><br>CTAが弱いor導線がない</td>
+    </tr>
+    <tr>
+      <td><strong>LINE登録数（週間）</strong></td>
+      <td>LINE公式 → 友だち追加数</td>
+      <td><span class="kpi-good">週5〜10人</span><br>ストーリー経由で安定流入</td>
+      <td><span class="kpi-bad">週0〜1人</span><br>誘導の頻度or文言を見直す</td>
+    </tr>
+  </table>
+
+  <div style="background:#fef8fa; border:1.5px solid #f0e0e8; border-radius:12px; padding:16px; margin:16px 0;">
+    <div style="font-size:0.75rem; font-weight:900; color:#5a1838; margin-bottom:8px;">数字が悪いときの処方箋</div>
+    <div style="font-size:0.72rem; line-height:1.8; color:#666;">
+      <strong>閲覧率が低い →</strong> 投稿時間を変える（朝7時 or 夜21時に固定）/ 1枚目のフックを強くする<br>
+      <strong>離脱が多い →</strong> 文字量を減らす / 1枚あたりの情報を絞る / 写真や動画を使う<br>
+      <strong>リアクションがない →</strong> 質問BOX・アンケート・クイズを増やす / 「どう思う？」で問いかける<br>
+      <strong>プロフィール訪問が少ない →</strong> 「詳しくはプロフィールのリンクから」を毎回入れる<br>
+      <strong>LINE登録がない →</strong> 誘導の頻度を上げる / 特典の魅力を伝え直す / リンクスタンプの位置を変える
+    </div>
+  </div>
+
+  <!-- ===== 8. ストーリーハイライト戦略 ===== -->
+  <div class="sec-title">
+    <span class="sec-num">8</span>
+    ストーリーハイライト戦略
+  </div>
+
+  <p style="font-size:0.8rem; color:#666; margin-bottom:16px;">ストーリーは24時間で消える。だからこそ、良いストーリーはハイライトに残して「資産」にする。<br>プロフィールを訪れた新規フォロワーが「この人どんな人？」を一目で理解できるように。</p>
+
+  <div class="hl-grid">
+    <div class="hl-card">
+      <div class="hl-icon">👋</div>
+      <div class="hl-name">はじめまして</div>
+      <div class="hl-desc">自己紹介 / 経歴 / パリコレの夢 / AILE=翼の意味<br><strong>新規が最初に見るハイライト</strong></div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon">✨</div>
+      <div class="hl-name">お客様の声</div>
+      <div class="hl-desc">ビフォーアフター / 感想メッセージ / 「痩せた？と言われた」系</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon">💆</div>
+      <div class="hl-name">セルフケア</div>
+      <div class="hl-desc">首さすり / 肩甲骨回し / 巻き肩リセット / 簡単ストレッチ</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon">🎁</div>
+      <div class="hl-name">LINE特典</div>
+      <div class="hl-desc">3大プレゼントの紹介 / 登録方法 / 受け取った人の声</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon">🏥</div>
+      <div class="hl-name">院の日常</div>
+      <div class="hl-desc">施術風景 / スタッフ紹介 / 院内ツアー / オフの過ごし方</div>
+    </div>
+    <div class="hl-card">
+      <div class="hl-icon">🎤</div>
+      <div class="hl-name">Voicy</div>
+      <div class="hl-desc">Voicy放送の告知 / 「今日は○○について話しました」まとめ</div>
+    </div>
+  </div>
+
+  <div style="background:#fef8fa; border:1.5px solid #f0e0e8; border-radius:12px; padding:16px; margin:16px 0;">
+    <div style="font-size:0.75rem; font-weight:900; color:#5a1838; margin-bottom:8px;">ハイライト運用ルール</div>
+    <div style="font-size:0.72rem; line-height:1.8; color:#666;">
+      ・<strong>「はじめまして」は最左に固定。</strong>新規フォロワーが最初にタップするのは一番左のハイライト<br>
+      ・<strong>「LINE特典」は2番目。</strong>自己紹介→特典の流れで自然にLINE登録へ<br>
+      ・各ハイライトは<strong>最新の10〜15枚に保つ</strong>。古すぎるものは削除して新鮮さを維持<br>
+      ・カバー画像は<strong>統一感のある色・フォント</strong>で揃える（ベージュ or 白系がベスト）<br>
+      ・<strong>反応が良かったストーリーは必ずハイライトに追加する</strong>（閲覧数・返信数で判断）
+    </div>
+  </div>
+
+  <!-- ===== 9. DM対応テンプレート ===== -->
+  <div class="sec-title">
+    <span class="sec-num">9</span>
+    DM対応テンプレート
+  </div>
+
+  <p style="font-size:0.8rem; color:#666; margin-bottom:16px;">ストーリーへのDM返信は「ファン化の最大チャンス」。返信があった時点で、その人はかなり興味を持っている。<br>ここでの対応でLINE登録率が2〜3倍変わる。</p>
+
+  <div class="dm-card">
+    <div class="dm-trigger">
+      <span class="dm-trigger-label">反応</span>
+      <span class="dm-trigger-text">ストーリーにリアクション（スタンプ等）がきた</span>
+    </div>
+    <div class="dm-reply">見てくれてありがとうございます！
+
+○○さんは普段、セルフケアとかされてますか？😊</div>
+    <div class="dm-note">ポイント: 名前で呼ぶ + 質問で会話を始める。いきなりLINE誘導しない</div>
+  </div>
+
+  <div class="dm-card">
+    <div class="dm-trigger">
+      <span class="dm-trigger-label">質問</span>
+      <span class="dm-trigger-text">「私もむくみがひどいんです」「肩こりがつらい」など悩み相談</span>
+    </div>
+    <div class="dm-reply">それつらいですよね…！
+
+ちなみに○○さんは朝と夜、どっちがむくみ気になりますか？
+
+実はタイプによって対策が違うんですよ。
+LINEで無料のタイプ診断やってるので、よかったらやってみてください！
+自分に合ったケアがわかりますよ😊
+
+▼ ここから登録できます
+https://lin.ee/z9HlNR8</div>
+    <div class="dm-note">ポイント: まず共感 → 質問で深掘り → タイプ診断を「解決策」として自然に提示</div>
+  </div>
+
+  <div class="dm-card">
+    <div class="dm-trigger">
+      <span class="dm-trigger-label">称賛</span>
+      <span class="dm-trigger-text">「いつも参考にしてます」「勉強になります」系</span>
+    </div>
+    <div class="dm-reply">ありがとうございます！そう言ってもらえるのが一番嬉しいです😊
+
+○○さんの体で気になってることとかありますか？
+投稿のネタにもしたいので、よかったら教えてください！</div>
+    <div class="dm-note">ポイント: 感謝 → 「投稿のネタにしたい」でフォロワーを巻き込む。次の接点を作る</div>
+  </div>
+
+  <div class="dm-card">
+    <div class="dm-trigger">
+      <span class="dm-trigger-label">興味</span>
+      <span class="dm-trigger-text">「LINE特典ってどんな内容ですか？」「タイプ診断気になる」</span>
+    </div>
+    <div class="dm-reply">気になってくれてありがとうございます！
+
+3つの特典があって、
+① お腹・ヒップがたるむ原因タイプ診断
+② タイプ別の3つの習慣
+③ 7日間セルフケアプログラム
+
+全部無料です！ここから登録するだけですぐ届きます😊
+https://lin.ee/z9HlNR8</div>
+    <div class="dm-note">ポイント: 聞かれたら即答。迷わせない。特典の内容を具体的に伝える</div>
+  </div>
+
+  <div style="background:#fef8fa; border:1.5px solid #f0e0e8; border-radius:12px; padding:16px; margin:16px 0;">
+    <div style="font-size:0.75rem; font-weight:900; color:#5a1838; margin-bottom:8px;">DM対応の鉄則</div>
+    <div style="font-size:0.72rem; line-height:1.8; color:#666;">
+      ・<strong>返信は3時間以内。</strong>早いほど成約率が上がる。遅くてもその日中に<br>
+      ・<strong>名前で呼ぶ。</strong>「○○さん」と呼ぶだけで特別感が出る<br>
+      ・<strong>1通目でLINE誘導しない。</strong>まず共感→会話→2〜3通目で自然に提示<br>
+      ・<strong>例外：特典について聞かれた場合は即LINE案内OK</strong><br>
+      ・<strong>長文を送らない。</strong>1通あたり3〜5行が読みやすい
+    </div>
+  </div>
+
+  <!-- ===== 10. ストーリー → LINE 導線設計 ===== -->
+  <div class="sec-title">
+    <span class="sec-num">10</span>
+    ストーリー → LINE 導線設計
+  </div>
+
+  <p style="font-size:0.8rem; color:#666; margin-bottom:16px;">ストーリー単体で完結させず、プロフィール訪問を経由してLINE登録に繋げるルートを設計する。</p>
+
+  <div class="funnel-flow">
+    <div class="funnel-step fs1">
+      <div class="fs-num">STEP 1</div>
+      <div class="fs-name">ストーリー</div>
+      <div class="fs-detail">人間味・価値観で<br>「この人気になる」</div>
+      <div class="fs-rate">閲覧 5〜10%</div>
+    </div>
+    <div class="funnel-step fs2">
+      <div class="fs-num">STEP 2</div>
+      <div class="fs-name">プロフィール訪問</div>
+      <div class="fs-detail">「もっと知りたい」で<br>プロフィールをタップ</div>
+      <div class="fs-rate">閲覧の3〜5%</div>
+    </div>
+    <div class="funnel-step fs3">
+      <div class="fs-num">STEP 3</div>
+      <div class="fs-name">リンクタップ</div>
+      <div class="fs-detail">プロフィールリンクから<br>LINE登録ページへ</div>
+      <div class="fs-rate">訪問の10〜20%</div>
+    </div>
+    <div class="funnel-step fs4">
+      <div class="fs-num">STEP 4</div>
+      <div class="fs-name">LINE登録</div>
+      <div class="fs-detail">3大特典を受け取り<br>ステップ配信開始</div>
+      <div class="fs-rate">週5〜10人</div>
+    </div>
+  </div>
+
+  <div style="font-size:0.75rem; font-weight:900; color:#5a1838; margin:20px 0 10px;">各ステップで離脱を防ぐコツ</div>
+
+  <table class="kpi-table">
+    <tr>
+      <th>ステップ</th>
+      <th>離脱ポイント</th>
+      <th>対策</th>
+    </tr>
+    <tr>
+      <td><strong>ストーリー → プロフ</strong></td>
+      <td>ストーリーを見るだけで終わる</td>
+      <td>「詳しくはプロフィールから」を末尾に毎回入れる<br>自分のアカウントをメンションする（@seitai_shiga）</td>
+    </tr>
+    <tr>
+      <td><strong>プロフ → リンク</strong></td>
+      <td>プロフィールに来たがリンクを押さない</td>
+      <td>プロフィール文に「LINE登録で3つの無料プレゼント▼」を明記<br>リンクページの最上部にLINE登録CTAを配置</td>
+    </tr>
+    <tr>
+      <td><strong>リンク → LINE登録</strong></td>
+      <td>ページを見たが登録しない</td>
+      <td>特典の中身を具体的に見せる（診断/習慣/7日間プログラム）<br>「無料」「30秒で登録」を強調</td>
+    </tr>
+  </table>
+
+  <div style="background:#fef8fa; border:1.5px solid #f0e0e8; border-radius:12px; padding:16px; margin:16px 0;">
+    <div style="font-size:0.75rem; font-weight:900; color:#5a1838; margin-bottom:8px;">直接LINE誘導 vs プロフィール経由、どっちがいい？</div>
+    <div style="font-size:0.72rem; line-height:1.8; color:#666;">
+      <strong>リンクスタンプで直接LINE → </strong>即効性は高い。LINE誘導ストーリー（水・土）で使う<br>
+      <strong>プロフィール経由 → </strong>プロフィール訪問が増える＝アルゴリズム評価UP＝リーチ拡大。普段のストーリーではこちら<br>
+      <strong>結論：</strong>LINE誘導回は直接リンク、それ以外は「@seitai_shiga をチェック」でプロフィール誘導。<strong>使い分けが正解。</strong>
+    </div>
+  </div>
+
+  <!-- ===== 11. ビジュアルガイド ===== -->
+  <div class="sec-title">
+    <span class="sec-num">11</span>
+    ビジュアルガイド
+  </div>
+
+  <p style="font-size:0.8rem; color:#666; margin-bottom:16px;">テキストの内容が良くても、見た目で離脱されたら意味がない。スマホの小さい画面で「瞬時に読める」デザインを。</p>
+
+  <div class="visual-grid">
+    <div class="visual-card">
+      <div class="visual-label">文字サイズ</div>
+      <div class="visual-do">大きく、少なく</div>
+      <div class="visual-detail">1枚あたり最大5〜6行。文字は画面の1/3以上の大きさ。小さい文字は読まれない</div>
+    </div>
+    <div class="visual-card">
+      <div class="visual-label">背景</div>
+      <div class="visual-do">シンプルな写真 or 単色</div>
+      <div class="visual-detail">白・ベージュ・淡いピンクが安定。ごちゃごちゃした背景は文字が読めない</div>
+    </div>
+    <div class="visual-card">
+      <div class="visual-label">フォント</div>
+      <div class="visual-do">手書き風 or ゴシック太字</div>
+      <div class="visual-detail">手書き風 = 親近感。ゴシック太字 = 信頼感。細い明朝体はNG（読みにくい）</div>
+    </div>
+    <div class="visual-card">
+      <div class="visual-label">強調</div>
+      <div class="visual-do">マーカー線で1箇所だけ</div>
+      <div class="visual-detail">全部太字にすると何も目立たない。「一番伝えたい1行」だけにマーカーを引く</div>
+    </div>
+    <div class="visual-card">
+      <div class="visual-label">写真の撮り方</div>
+      <div class="visual-do">自然光 + 引きすぎない</div>
+      <div class="visual-detail">暗い写真NG。窓際の自然光がベスト。顔出しは信頼感UP。施術の手元アップも効果的</div>
+    </div>
+    <div class="visual-card">
+      <div class="visual-label">色使い</div>
+      <div class="visual-do">メインカラーは2色まで</div>
+      <div class="visual-detail">ベース色（白 or ベージュ）+ アクセント色（ピンク or 茶）。カラフルにしすぎない</div>
+    </div>
+    <div class="visual-card">
+      <div class="visual-label">動画ストーリー</div>
+      <div class="visual-do">15秒以内 + 字幕必須</div>
+      <div class="visual-detail">音なしで見る人が7割。字幕がないと何も伝わらない。テンポよくカット</div>
+    </div>
+    <div class="visual-card">
+      <div class="visual-label">統一感</div>
+      <div class="visual-do">「テンプレ」を3つ作る</div>
+      <div class="visual-detail">朝用 / 昼用 / 夜用のテンプレートを作っておけば毎回迷わない。Canvaがおすすめ</div>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-box ng">
+      <div class="compare-label">NGデザイン</div>
+      <ul class="compare-list">
+        <li>文字が小さくて読めない</li>
+        <li>背景がごちゃごちゃしている</li>
+        <li>色が5色以上使われている</li>
+        <li>1枚に情報を詰め込みすぎ</li>
+        <li>毎回デザインがバラバラ</li>
+      </ul>
+    </div>
+    <div class="compare-box ok">
+      <div class="compare-label">OKデザイン</div>
+      <ul class="compare-list">
+        <li>文字が大きくて一瞬で読める</li>
+        <li>白 or ベージュのシンプルな背景</li>
+        <li>メイン2色で統一感がある</li>
+        <li>1枚1メッセージ（5〜6行）</li>
+        <li>テンプレで統一感を出す</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 12. 今日から始める5ステップ ===== -->
+  <div class="sec-title">
+    <span class="sec-num">12</span>
+    今日から始める5ステップ
+  </div>
+
+  <ol class="checklist">
+    <li><span class="check-num">1</span><strong>朝のルーティンを1枚撮ってストーリーに出す。</strong>ストレッチ or 出勤風景 + 「おはようございます」。これだけでOK。毎日の習慣にする。</li>
+    <li><span class="check-num">2</span><strong>施術後に感じたことを1枚出す。</strong>お客様の声（個人特定なし）+ 自分の気持ち。「この一言のために仕事してる」系。</li>
+    <li><span class="check-num">3</span><strong>週に1回、パリコレへの想いを出す。</strong>「今日もパリコレの映像見て勉強してた」「あの舞台の裏側に立つ日のために」。夢の進捗を見せる。</li>
+    <li><span class="check-num">4</span><strong>2〜3日に1回、LINE誘導を挟む。</strong>質問BOX or クイズ → タイプ診断 → LINE登録。日常ストーリーの間に自然に。</li>
+    <li><span class="check-num">5</span><strong>1ヶ月続ける。</strong>最初は反応が薄くてもOK。ストーリーは「続けること」自体が資産。接触回数が信頼を作る。</li>
+  </ol>
+
+</div>
+
+<footer>AILE SHIGA AI SNS部 - B2Cコンサル事業部 ストーリー戦略</footer>
+
+</body>
+</html>

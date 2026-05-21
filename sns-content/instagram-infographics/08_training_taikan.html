@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;min-height:1920px;font-family:'Helvetica Neue','Hiragino Sans','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;background:linear-gradient(180deg,#FFF3E0 0%,#FFF9F0 30%,#FFFEF8 100%);padding:40px 36px}
+.header{text-align:center;margin-bottom:24px}
+.header-badge{display:inline-block;background:linear-gradient(135deg,#E64A19,#FF7043);color:#fff;font-size:28px;font-weight:700;padding:12px 36px;border-radius:40px;letter-spacing:2px;box-shadow:0 4px 15px rgba(230,74,25,0.25)}
+.main-title{font-size:66px;font-weight:900;color:#BF360C;margin:20px 0 8px;line-height:1.3}
+.main-title span{color:#FF6F00;font-size:78px}
+.subtitle{font-size:26px;color:#666;margin-bottom:10px}
+.level-badge{display:inline-block;padding:6px 20px;border-radius:20px;font-size:22px;font-weight:700;margin:4px 6px}
+.level-1{background:#E8F5E9;color:#2E7D32}
+.level-2{background:#FFF3E0;color:#E65100}
+.level-3{background:#FFEBEE;color:#C62828}
+.card-grid{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border-radius:20px;padding:24px 28px;box-shadow:0 3px 12px rgba(0,0,0,0.05);display:grid;grid-template-columns:70px 1fr 140px;gap:16px;align-items:center;border-left:8px solid #FF7043}
+.card.lv2{border-left-color:#E64A19}
+.card.lv3{border-left-color:#BF360C}
+.card-num{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff}
+.card h3{font-size:28px;color:#BF360C;margin-bottom:4px;line-height:1.4}
+.card p{font-size:22px;color:#666;line-height:1.65}
+.card .tag{display:inline-block;font-size:19px;font-weight:700;padding:4px 12px;border-radius:12px;margin-top:6px}
+.card-right{text-align:center}
+.card-right .time{font-size:32px;font-weight:900;color:#E64A19;font-family:Inter,sans-serif}
+.card-right .unit{font-size:18px;color:#999}
+.card-right .level{margin-top:4px}
+.merit-box{background:#fff;border-radius:20px;padding:28px;margin:20px 0;box-shadow:0 3px 12px rgba(0,0,0,0.04);border:2px solid #FFCCBC}
+.merit-title{font-size:32px;font-weight:900;color:#BF360C;margin-bottom:14px;text-align:center}
+.merit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.merit-item{text-align:center;padding:14px 8px;background:#FFF3E0;border-radius:12px}
+.merit-item .m-icon{font-size:36px;margin-bottom:6px}
+.merit-item .m-text{font-size:20px;font-weight:700;color:#E65100;line-height:1.4}
+.footer{text-align:center;margin-top:24px;padding:24px;background:linear-gradient(135deg,#FFF3E0,#FFCCBC);border-radius:20px}
+.footer p{font-size:26px;color:#BF360C;font-weight:700;line-height:1.8}
+.footer .brand{font-size:22px;color:#999;margin-top:8px;font-weight:400}
+</style></head><body>
+
+<div class="header">
+  <div class="header-badge">姿勢が変われば見た目が変わる！</div>
+  <div class="main-title">おうちでできる<br>体幹トレーニング<br><span>7</span>選</div>
+  <div class="subtitle">レベル別だから初心者でも安心！</div>
+  <div><span class="level-badge level-1">🟢 初級</span><span class="level-badge level-2">🟠 中級</span><span class="level-badge level-3">🔴 上級</span></div>
+</div>
+
+<div class="merit-box">
+  <div class="merit-title">🔥 体幹を鍛える4つのメリット</div>
+  <div class="merit-grid">
+    <div class="merit-item"><div class="m-icon">🧍</div><div class="m-text">姿勢が<br>良くなる</div></div>
+    <div class="merit-item"><div class="m-icon">🔥</div><div class="m-text">代謝が<br>上がる</div></div>
+    <div class="merit-item"><div class="m-icon">💪</div><div class="m-text">腰痛が<br>改善する</div></div>
+    <div class="merit-item"><div class="m-icon">👗</div><div class="m-text">お腹が<br>引き締まる</div></div>
+  </div>
+</div>
+
+<div class="card-grid">
+  <div class="card"><div class="card-num" style="background:#4CAF50">1</div><div><h3>ドローイン</h3><p>お腹を凹ませてキープするだけ！腹横筋を鍛える基本中の基本。</p><div class="tag level-1">🟢 初級</div></div><div class="card-right"><div class="time">30</div><div class="unit">秒×3セット</div></div></div>
+
+  <div class="card"><div class="card-num" style="background:#4CAF50">2</div><div><h3>フロントプランク</h3><p>うつ伏せで肘をつき、体を一直線にキープ。全体幹を使う王道メニュー。</p><div class="tag level-1">🟢 初級</div></div><div class="card-right"><div class="time">20</div><div class="unit">秒×3セット</div></div></div>
+
+  <div class="card lv2"><div class="card-num" style="background:#E64A19">3</div><div><h3>サイドプランク</h3><p>横向きで肘をつきキープ。くびれ作り＆脇腹の引き締めに効果的。</p><div class="tag level-2">🟠 中級</div></div><div class="card-right"><div class="time">15</div><div class="unit">秒×左右各3</div></div></div>
+
+  <div class="card lv2"><div class="card-num" style="background:#E64A19">4</div><div><h3>ヒップリフト</h3><p>仰向けでお尻を持ち上げキープ。骨盤底筋群＆お尻を同時に鍛える。</p><div class="tag level-2">🟠 中級</div></div><div class="card-right"><div class="time">10</div><div class="unit">回×3セット</div></div></div>
+
+  <div class="card lv2"><div class="card-num" style="background:#E64A19">5</div><div><h3>バードドッグ</h3><p>四つん這いで対角の手足を伸ばす。バランス力＆体幹の連動性UP。</p><div class="tag level-2">🟠 中級</div></div><div class="card-right"><div class="time">10</div><div class="unit">回×左右各3</div></div></div>
+
+  <div class="card lv3"><div class="card-num" style="background:#C62828">6</div><div><h3>マウンテンクライマー</h3><p>プランク姿勢で足を交互に引きつける。有酸素＋体幹のW効果！</p><div class="tag level-3">🔴 上級</div></div><div class="card-right"><div class="time">20</div><div class="unit">秒×3セット</div></div></div>
+
+  <div class="card lv3"><div class="card-num" style="background:#C62828">7</div><div><h3>プランクウォーク</h3><p>プランクから腕を伸ばす→戻すを繰り返す。最強の体幹トレーニング。</p><div class="tag level-3">🔴 上級</div></div><div class="card-right"><div class="time">10</div><div class="unit">回×3セット</div></div></div>
+</div>
+
+<div class="footer">
+  <p>🔥 まずは初級から！1日5分で体が変わる ♪<br>無理せず「毎日少しずつ」が最強の習慣です💪</p>
+  <div class="brand">AILE SHIGA｜小顔・姿勢・骨盤矯正専門整体</div>
+</div>
+</body></html>

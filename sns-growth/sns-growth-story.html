@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ストーリー作成｜SNSグロース部</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f8f5ee;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(232,184,48,0.06) 0%, transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(40,180,140,0.05) 0%, transparent 55%);
+      min-height: 100vh;
+      color: #2a2a2a;
+    }
+
+    /* ===== ヘッダー ===== */
+    .header {
+      background: linear-gradient(135deg, #c89820 0%, #8a6a10 100%);
+      padding: 28px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      box-shadow: 0 4px 24px rgba(138,106,16,0.3);
+    }
+    .header-left { display: flex; align-items: center; gap: 18px; }
+    .header-icon { font-size: 2.4rem; }
+    .header-text h1 { font-size: 1.3rem; font-weight: 900; color: white; letter-spacing: 2px; }
+    .header-text p { font-size: 0.75rem; color: rgba(255,255,255,0.8); margin-top: 4px; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: white; padding: 10px 22px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.35); }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ===== コンセプト ===== */
+    .concept-box {
+      background: linear-gradient(135deg, #3a2a08, #5a4418);
+      border: 1.5px solid #c89820; border-radius: 16px;
+      padding: 28px 32px; margin-bottom: 40px;
+      box-shadow: 0 4px 20px rgba(58,42,8,0.2);
+    }
+    .concept-label {
+      font-size: 0.6rem; font-weight: 900; color: #f0d878;
+      letter-spacing: 4px; margin-bottom: 10px;
+    }
+    .concept-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem; font-weight: 900; color: #fff;
+      line-height: 1.8; margin-bottom: 14px;
+    }
+    .concept-tags { display: flex; gap: 10px; flex-wrap: wrap; }
+    .concept-tag {
+      background: rgba(200,152,32,0.25); border: 1px solid rgba(200,152,32,0.5);
+      color: #f0e0a0; font-size: 0.68rem; font-weight: 700;
+      padding: 5px 14px; border-radius: 99px;
+    }
+
+    /* ===== セクションタイトル ===== */
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem; font-weight: 900; color: #5a4418;
+      letter-spacing: 4px; margin: 48px 0 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title::before, .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, #c89820, transparent);
+    }
+
+    .section-sub {
+      text-align: center; font-size: 0.72rem; color: #8a7a5a;
+      margin: -16px 0 28px; line-height: 1.7;
+    }
+
+    /* ===== 目的カード ===== */
+    .purpose-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 48px;
+    }
+    .purpose-card {
+      background: #fff; border-radius: 14px;
+      border: 1.5px solid #e8dcc0; padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .purpose-icon { font-size: 2rem; margin-bottom: 10px; }
+    .purpose-title { font-size: 0.82rem; font-weight: 900; color: #3a2a08; margin-bottom: 6px; }
+    .purpose-desc { font-size: 0.68rem; color: #8a7a5a; line-height: 1.7; }
+
+    /* ===== ターゲット別バッジ ===== */
+    .target-badge {
+      font-size: 0.5rem; font-weight: 900; color: #fff;
+      padding: 2px 8px; border-radius: 4px;
+      display: inline-block; margin-right: 4px; vertical-align: middle;
+    }
+    .badge-b2c { background: #c45585; }
+    .badge-b2b { background: #2a6cb8; }
+    .badge-recruit { background: #e0a048; }
+    .badge-bestbody { background: #d06020; }
+    .badge-paris { background: #8a48c8; }
+
+    /* ===== 週間カレンダー ===== */
+    .week-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 0; margin-bottom: 48px;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1.5px solid #e0d8c0;
+    }
+    .day-col {
+      background: #fff;
+      border-right: 1px solid #f0e8d8;
+      min-height: 240px;
+      display: flex; flex-direction: column;
+    }
+    .day-col:last-child { border-right: none; }
+    .day-header {
+      padding: 12px 8px; text-align: center;
+      font-size: 0.68rem; font-weight: 900; letter-spacing: 2px;
+      color: #fff;
+    }
+    .day-mon .day-header { background: #e07878; }
+    .day-tue .day-header { background: #2a6cb8; }
+    .day-wed .day-header { background: #58b878; }
+    .day-thu .day-header { background: #d06020; }
+    .day-fri .day-header { background: #2a6cb8; }
+    .day-sat .day-header { background: #8a48c8; }
+    .day-sun .day-header { background: #78a0b8; }
+
+    .day-body { padding: 14px 10px; flex: 1; }
+    .day-theme {
+      font-size: 0.72rem; font-weight: 900; color: #3a2a08;
+      margin-bottom: 8px; line-height: 1.5;
+    }
+    .day-category {
+      font-size: 0.55rem; font-weight: 700; color: #fff;
+      padding: 2px 8px; border-radius: 99px;
+      display: inline-block; margin-bottom: 4px;
+    }
+    .cat-b2c { background: #c45585; }
+    .cat-b2b { background: #2a6cb8; }
+    .cat-body { background: #58b878; }
+    .cat-bestbody { background: #d06020; }
+    .cat-paris { background: #8a48c8; }
+    .cat-mix { background: #c89820; }
+    .day-engage {
+      font-size: 0.6rem; color: #8a7a5a; line-height: 1.6;
+    }
+    .day-engage strong { color: #5a4418; }
+
+    /* ===== 戦略マトリクス ===== */
+    .strategy-matrix {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 48px;
+    }
+    .strategy-card {
+      background: #fff; border-radius: 14px;
+      border: 1.5px solid #e8dcc0; padding: 22px 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .strategy-card-title {
+      font-size: 0.82rem; font-weight: 900; color: #3a2a08;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .strategy-list {
+      list-style: none; font-size: 0.7rem; color: #5a4418; line-height: 1.8;
+    }
+    .strategy-list li { padding: 3px 0; display: flex; gap: 6px; }
+    .strategy-list li::before { content: '▸'; color: #c89820; font-weight: 900; flex-shrink: 0; }
+
+    /* ===== 詳細テーマテーブル ===== */
+    .theme-block {
+      background: #fff; border-radius: 16px;
+      border: 1.5px solid #e8dcc0; padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .theme-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 2px solid #f0e8d8;
+      flex-wrap: wrap;
+    }
+    .theme-day-badge {
+      font-size: 0.6rem; font-weight: 900; color: #fff;
+      padding: 6px 14px; border-radius: 8px;
+      letter-spacing: 1px;
+    }
+    .theme-block-title {
+      font-size: 0.95rem; font-weight: 900; color: #3a2a08;
+    }
+    .theme-block-cat {
+      font-size: 0.6rem; font-weight: 700; color: #c89820;
+      margin-left: auto;
+    }
+    .theme-targets {
+      width: 100%; display: flex; gap: 6px; margin-top: 4px;
+    }
+
+    .story-example {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .story-card {
+      background: #faf6ee; border-radius: 12px;
+      border: 1px solid #f0e8d8; padding: 16px 18px;
+    }
+    .story-card-label {
+      font-size: 0.55rem; font-weight: 900; color: #c89820;
+      letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .story-card-text {
+      font-size: 0.75rem; font-weight: 700; color: #3a2a08;
+      line-height: 1.7; margin-bottom: 10px;
+    }
+    .story-card-engage {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .engage-item {
+      font-size: 0.65rem; color: #5a4418;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .engage-item .tag {
+      font-size: 0.55rem; font-weight: 900; color: #fff;
+      padding: 2px 8px; border-radius: 4px; flex-shrink: 0;
+    }
+    .tag-poll { background: #4898d0; }
+    .tag-quiz { background: #e07878; }
+    .tag-slider { background: #e0a048; }
+    .tag-question { background: #58b878; }
+    .tag-countdown { background: #a868c8; }
+    .tag-reaction { background: #d06898; }
+    .tag-link { background: #2a6cb8; }
+
+    /* ===== エンゲージメント機能ガイド ===== */
+    .engage-guide {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 48px;
+    }
+    .engage-guide-card {
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #e8dcc0; padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .engage-guide-icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .engage-guide-name { font-size: 0.78rem; font-weight: 900; color: #3a2a08; margin-bottom: 4px; }
+    .engage-guide-desc { font-size: 0.62rem; color: #8a7a5a; line-height: 1.6; }
+    .engage-guide-effect {
+      font-size: 0.58rem; font-weight: 700; color: #c89820;
+      margin-top: 8px; padding-top: 8px;
+      border-top: 1px solid #f0e8d8;
+    }
+
+    /* ===== 運用ルール ===== */
+    .rules-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 48px;
+    }
+    .rule-card {
+      background: #fff; border-radius: 14px;
+      border: 1.5px solid #e8dcc0; padding: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .rule-title {
+      font-size: 0.82rem; font-weight: 900; color: #3a2a08;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .rule-list { list-style: none; }
+    .rule-list li {
+      font-size: 0.72rem; color: #5a4418; line-height: 1.8;
+      padding: 4px 0;
+      border-bottom: 1px solid #f8f0e0;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .rule-list li::before {
+      content: '▸'; color: #c89820; font-weight: 900; flex-shrink: 0;
+    }
+
+    /* ===== パリ挑戦ロードマップ ===== */
+    .roadmap {
+      background: linear-gradient(135deg, #3a2040, #5a2868);
+      border: 1.5px solid #a068d0; border-radius: 16px;
+      padding: 28px 32px; margin-bottom: 48px;
+      box-shadow: 0 4px 20px rgba(138,72,200,0.2);
+    }
+    .roadmap-label {
+      font-size: 0.6rem; font-weight: 900; color: #d0a8f0;
+      letter-spacing: 4px; margin-bottom: 10px;
+    }
+    .roadmap-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem; font-weight: 900; color: #fff;
+      line-height: 1.6; margin-bottom: 18px;
+    }
+    .roadmap-phases {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .roadmap-phase {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px; padding: 16px 14px;
+    }
+    .phase-period {
+      font-size: 0.6rem; font-weight: 900; color: #d0a8f0;
+      letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .phase-title {
+      font-size: 0.78rem; font-weight: 900; color: #fff;
+      margin-bottom: 6px;
+    }
+    .phase-desc {
+      font-size: 0.62rem; color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+
+    .footer-note {
+      text-align: center; font-size: 0.65rem; color: #a09070;
+      margin-top: 20px; letter-spacing: 1px;
+    }
+
+    @media (max-width: 900px) {
+      .week-grid { grid-template-columns: repeat(3, 1fr); }
+      .story-example { grid-template-columns: 1fr; }
+      .purpose-grid { grid-template-columns: 1fr; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .strategy-matrix { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .week-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <div class="header-icon">📖</div>
+    <div class="header-text">
+      <h1>ストーリー作成</h1>
+      <p>SNSグロース部｜B2C × B2B × 集客 × 求人 × ベストボディ挑戦</p>
+    </div>
+  </div>
+  <a href="chat-sns-growth.html" class="back-btn">← SNSグロース部へ戻る</a>
+</header>
+
+<div class="container">
+
+  <!-- コンセプト -->
+  <div class="concept-box">
+    <div class="concept-label">CONCEPT</div>
+    <div class="concept-title">
+      「見てる人」を「反応する人」に変える。<br>
+      B2C顧客もB2B企業も、集客も求人も――<br>
+      毎日のストーリーで、全方位にファンを作る。
+    </div>
+    <div class="concept-tags">
+      <span class="concept-tag">B2C集客</span>
+      <span class="concept-tag">B2B企業アプローチ</span>
+      <span class="concept-tag">求人・採用ブランディング</span>
+      <span class="concept-tag">ベストボディ挑戦記</span>
+      <span class="concept-tag">パリ挑戦 × クラファン</span>
+      <span class="concept-tag">曜日別テーマ運用</span>
+    </div>
+  </div>
+
+  <!-- ===== ストーリーの目的 ===== -->
+  <div class="section-title">ストーリーの5つの目的</div>
+
+  <div class="purpose-grid">
+    <div class="purpose-card">
+      <div class="purpose-icon">🔥</div>
+      <div class="purpose-title">接触頻度を上げる</div>
+      <div class="purpose-desc">毎日ストーリーに出ることで<br>フォロワーの「見慣れた存在」になる</div>
+    </div>
+    <div class="purpose-card">
+      <div class="purpose-icon">💼</div>
+      <div class="purpose-title">B2B企業にリーチ</div>
+      <div class="purpose-desc">福利厚生・健康経営の文脈で<br>法人案件・提携先を開拓する</div>
+    </div>
+    <div class="purpose-card">
+      <div class="purpose-icon">💬</div>
+      <div class="purpose-title">集客 × 求人の両立</div>
+      <div class="purpose-desc">「通いたい」「働きたい」<br>の両方を引き出すストーリー設計</div>
+    </div>
+    <div class="purpose-card">
+      <div class="purpose-icon">💪</div>
+      <div class="purpose-title">挑戦の過程で共感</div>
+      <div class="purpose-desc">ベストボディ挑戦のリアルを見せ<br>「応援したい」を生み出す</div>
+    </div>
+    <div class="purpose-card">
+      <div class="purpose-icon">🗼</div>
+      <div class="purpose-title">パリ挑戦で巻き込む</div>
+      <div class="purpose-desc">クラファン・応援文化で<br>コミュニティを大きく育てる</div>
+    </div>
+  </div>
+
+  <!-- ===== ターゲット戦略 ===== -->
+  <div class="section-title">ターゲット別 ストーリー戦略</div>
+  <div class="section-sub">1週間のストーリーの中で、B2C・B2B・求人・挑戦系をバランスよく配置する</div>
+
+  <div class="strategy-matrix">
+    <div class="strategy-card">
+      <div class="strategy-card-title"><span class="target-badge badge-b2c">B2C</span> 個人のお客様向け（週3回）</div>
+      <ul class="strategy-list">
+        <li>美容・健康の悩み解決コンテンツ</li>
+        <li>セルフケア動画・食事改善の知識提供</li>
+        <li>施術ビフォーアフターで「通いたい」を喚起</li>
+        <li>LINE登録・予約への誘導CTA</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-card-title"><span class="target-badge badge-b2b">B2B</span> 企業・法人向け（週2回）</div>
+      <ul class="strategy-list">
+        <li>「従業員の健康」にフォーカスした企業向け価値提案</li>
+        <li>健康経営・福利厚生としての整体導入事例</li>
+        <li>社内研修・出張ケアの紹介</li>
+        <li>経営者・人事担当者に刺さるデータ活用</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-card-title"><span class="target-badge badge-recruit">求人</span> 採用ブランディング（週2回に組込）</div>
+      <ul class="strategy-list">
+        <li>スタッフの日常・成長ストーリーを配信</li>
+        <li>「こんな職場で働きたい」を感じさせる裏側</li>
+        <li>研修風景・チーム文化の発信</li>
+        <li>B2B回・交流回に自然に求人要素を混ぜる</li>
+      </ul>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-card-title"><span class="target-badge badge-bestbody">挑戦</span> ベストボディ × パリ（週2回に組込）</div>
+      <ul class="strategy-list">
+        <li>トレーニング・食事管理のリアル記録</li>
+        <li>体の変化をビフォーアフターで可視化</li>
+        <li>パリ挑戦への道のり＝ブランドストーリー化</li>
+        <li>クラファン告知・応援参加を促すCTA</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 週間カレンダー ===== -->
+  <div class="section-title">週間ストーリーカレンダー</div>
+  <div class="section-sub">曜日ごとにテーマを固定。B2Bは火・金の週2回。ベストボディは木曜メイン＋土曜に組込</div>
+
+  <div class="week-grid">
+    <div class="day-col day-mon">
+      <div class="day-header">MON</div>
+      <div class="day-body">
+        <span class="day-category cat-b2c">B2C 美容ケア</span>
+        <div class="day-theme">フェイシャル &<br>セルフケア</div>
+        <div class="day-engage">
+          <strong>週のスタート</strong><br>
+          美容の悩み解決。アンケートで悩み収集→集客導線
+        </div>
+      </div>
+    </div>
+    <div class="day-col day-tue">
+      <div class="day-header">TUE</div>
+      <div class="day-body">
+        <span class="day-category cat-b2b">B2B 企業向け</span>
+        <div class="day-theme">健康経営 &<br>福利厚生</div>
+        <div class="day-engage">
+          <strong>法人アプローチ</strong><br>
+          企業の健康課題を提起。導入事例・データで信頼構築
+        </div>
+      </div>
+    </div>
+    <div class="day-col day-wed">
+      <div class="day-header">WED</div>
+      <div class="day-body">
+        <span class="day-category cat-b2c">B2C 身体習慣</span>
+        <div class="day-theme">姿勢改善 &<br>日常ケア</div>
+        <div class="day-engage">
+          <strong>気づき × 実践</strong><br>
+          「やってませんか？」で自分ごと化→セルフケア動画
+        </div>
+      </div>
+    </div>
+    <div class="day-col day-thu">
+      <div class="day-header">THU</div>
+      <div class="day-body">
+        <span class="day-category cat-bestbody">ベストボディ挑戦</span>
+        <div class="day-theme">トレーニング &<br>挑戦記録</div>
+        <div class="day-engage">
+          <strong>リアルな過程</strong><br>
+          筋トレ・食事管理の記録。応援&一緒にやろう促進
+        </div>
+      </div>
+    </div>
+    <div class="day-col day-fri">
+      <div class="day-header">FRI</div>
+      <div class="day-body">
+        <span class="day-category cat-b2b">B2B × 求人</span>
+        <div class="day-theme">チーム紹介 &<br>法人実績</div>
+        <div class="day-engage">
+          <strong>採用 × 企業案件</strong><br>
+          スタッフ紹介・研修裏側→「働きたい」「依頼したい」
+        </div>
+      </div>
+    </div>
+    <div class="day-col day-sat">
+      <div class="day-header">SAT</div>
+      <div class="day-body">
+        <span class="day-category cat-paris">パリ挑戦 × まとめ</span>
+        <div class="day-theme">週間まとめ &<br>パリへの道</div>
+        <div class="day-engage">
+          <strong>振り返り × 挑戦</strong><br>
+          ビフォーアフター・パリ目標・クラファン告知
+        </div>
+      </div>
+    </div>
+    <div class="day-col day-sun">
+      <div class="day-header">SUN</div>
+      <div class="day-body">
+        <span class="day-category cat-mix">交流 × Q&A</span>
+        <div class="day-theme">フリートーク &<br>質問回答</div>
+        <div class="day-engage">
+          <strong>距離を縮める</strong><br>
+          質問BOX・日常・B2C/B2B両方の相談受付
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== パリ挑戦ロードマップ ===== -->
+  <div class="roadmap">
+    <div class="roadmap-label">ROAD TO PARIS 2026</div>
+    <div class="roadmap-title">
+      ベストボディ挑戦 → パリ渡航（9〜10月）→ クラウドファンディング<br>
+      挑戦の過程そのものをストーリーコンテンツ化し、ファンと共に歩む
+    </div>
+    <div class="roadmap-phases">
+      <div class="roadmap-phase">
+        <div class="phase-period">4月〜5月</div>
+        <div class="phase-title">挑戦宣言フェーズ</div>
+        <div class="phase-desc">ベストボディ挑戦を宣言。トレーニング開始の様子を毎週共有。「一緒に頑張ろう」でコミュニティ形成</div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-period">6月〜7月</div>
+        <div class="phase-title">変化の見える化フェーズ</div>
+        <div class="phase-desc">体の変化をビフォーアフターで定期報告。クラファンの構想を小出しに。パリ挑戦の理由を語る</div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-period">7月〜8月</div>
+        <div class="phase-title">クラファン実施フェーズ</div>
+        <div class="phase-desc">クラウドファンディング開始。カウントダウン・応援メッセージ紹介。リターン設計と連動したストーリー</div>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-period">9月〜10月</div>
+        <div class="phase-title">パリ渡航 × 発信フェーズ</div>
+        <div class="phase-desc">パリからのリアルタイムストーリー。大会参加・現地レポート。支援者への感謝発信</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== エンゲージメント機能ガイド ===== -->
+  <div class="section-title">使うエンゲージメント機能</div>
+  <div class="section-sub">Instagramストーリーズの機能を使い分けて、フォロワーの「タップ」を引き出す</div>
+
+  <div class="engage-guide">
+    <div class="engage-guide-card">
+      <div class="engage-guide-icon">📊</div>
+      <div class="engage-guide-name">アンケート</div>
+      <div class="engage-guide-desc">2択で簡単に答えられる質問。<br>タップのハードルが最も低い</div>
+      <div class="engage-guide-effect">効果：反応率 UP / 悩み収集</div>
+    </div>
+    <div class="engage-guide-card">
+      <div class="engage-guide-icon">❓</div>
+      <div class="engage-guide-name">クイズ</div>
+      <div class="engage-guide-desc">3〜4択の正解あり問題。<br>「知りたい」欲求を刺激</div>
+      <div class="engage-guide-effect">効果：滞在時間 UP / 教育</div>
+    </div>
+    <div class="engage-guide-card">
+      <div class="engage-guide-icon">🎚️</div>
+      <div class="engage-guide-name">絵文字スライダー</div>
+      <div class="engage-guide-desc">スライドで度合いを回答。<br>感情を可視化できる</div>
+      <div class="engage-guide-effect">効果：気軽なリアクション促進</div>
+    </div>
+    <div class="engage-guide-card">
+      <div class="engage-guide-icon">💭</div>
+      <div class="engage-guide-name">質問BOX</div>
+      <div class="engage-guide-desc">自由記述で回答を募集。<br>DM導線にも活用可能</div>
+      <div class="engage-guide-effect">効果：深い交流 / コンテンツ発掘</div>
+    </div>
+    <div class="engage-guide-card">
+      <div class="engage-guide-icon">⏳</div>
+      <div class="engage-guide-name">カウントダウン</div>
+      <div class="engage-guide-desc">クラファン開始・パリ出発など<br>大型イベントの期待感醸成</div>
+      <div class="engage-guide-effect">効果：期待感 / 再訪誘導</div>
+    </div>
+    <div class="engage-guide-card">
+      <div class="engage-guide-icon">🔗</div>
+      <div class="engage-guide-name">リンクスタンプ</div>
+      <div class="engage-guide-desc">予約・LINE登録・クラファンページ<br>への直接導線として活用</div>
+      <div class="engage-guide-effect">効果：CV導線 / 集客 / 支援</div>
+    </div>
+  </div>
+
+  <!-- ===== 曜日別 詳細テーマ ===== -->
+  <div class="section-title">曜日別ストーリー設計</div>
+  <div class="section-sub">各曜日のテーマに沿った具体的なストーリー構成とエンゲージメント設計</div>
+
+  <!-- 月曜：B2C 美容ケア -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <span class="theme-day-badge" style="background:#e07878;">MON</span>
+      <span class="theme-block-title">フェイシャル & セルフケア</span>
+      <span class="theme-block-cat">B2C 美容ケア × 集客</span>
+    </div>
+    <div class="story-example">
+      <div class="story-card">
+        <div class="story-card-label">STORY 1 / 問いかけ</div>
+        <div class="story-card-text">「朝の洗顔、お湯で洗ってませんか？」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-poll">アンケート</span>お湯派 / ぬるま湯派</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 2 / 解説</div>
+        <div class="story-card-text">「実はぬるま湯が正解。理由は…」→ ケア方法を紹介</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-slider">スライダー</span>🔥 知ってた度チェック</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 3 / 実践</div>
+        <div class="story-card-text">「1分でできるフェイシャルマッサージ」動画</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-reaction">リアクション</span>やってみた人は🙋‍♀️送って！</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 4 / 集客CTA</div>
+        <div class="story-card-text">「プロのケアで根本から変えたい方はLINEへ」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-link">リンク</span>LINE登録 or 予約ページへ誘導</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 火曜：B2B 企業向け -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <span class="theme-day-badge" style="background:#2a6cb8;">TUE</span>
+      <span class="theme-block-title">健康経営 & 福利厚生</span>
+      <span class="theme-block-cat">B2B 法人向け × 求人</span>
+    </div>
+    <div class="story-example">
+      <div class="story-card">
+        <div class="story-card-label">STORY 1 / 課題提起</div>
+        <div class="story-card-text">「従業員の腰痛・肩こり、年間○万円の損失って知ってますか？」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-quiz">クイズ</span>腰痛による企業損失は年間？ 1万/5万/10万円</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 2 / 事例紹介</div>
+        <div class="story-card-text">「導入企業の声：出張整体で離職率が下がった理由」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-poll">アンケート</span>会社に整体あったら嬉しい？ 嬉しい / 最高</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 3 / チーム紹介（求人兼用）</div>
+        <div class="story-card-text">「うちのスタッフの1日」研修・施術風景を見せる</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-slider">スライダー</span>🏥 こんな職場で働きたい度は？</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 4 / 法人CTA</div>
+        <div class="story-card-text">「法人向けプラン・出張ケアのご相談はDMで」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-question">質問BOX</span>企業の健康課題、聞かせてください</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 水曜：B2C 身体習慣 -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <span class="theme-day-badge" style="background:#58b878;">WED</span>
+      <span class="theme-block-title">姿勢改善 & 日常ケア</span>
+      <span class="theme-block-cat">B2C 身体習慣 × 集客</span>
+    </div>
+    <div class="story-example">
+      <div class="story-card">
+        <div class="story-card-label">STORY 1 / 気づき</div>
+        <div class="story-card-text">「スマホ見るとき、こうなってませんか？」<br>（悪い姿勢の写真）</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-poll">アンケート</span>なってる😱 / 気をつけてる💪</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 2 / 解説</div>
+        <div class="story-card-text">「首に5kgの負荷がかかってます」→ 正しい姿勢を比較</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-quiz">クイズ</span>首の負荷、何kgでしょう？</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 3 / 実践</div>
+        <div class="story-card-text">「寝る前30秒ストレッチ」で翌朝変わる</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-reaction">リアクション</span>今夜やる人は🙋送って！</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 4 / 集客CTA</div>
+        <div class="story-card-text">「セルフケアで限界を感じたら、プロにお任せ」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-link">リンク</span>LINE相談 or 予約ページ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 木曜：ベストボディ挑戦 -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <span class="theme-day-badge" style="background:#d06020;">THU</span>
+      <span class="theme-block-title">ベストボディ挑戦記</span>
+      <span class="theme-block-cat">挑戦 × 共感 × ファン化</span>
+    </div>
+    <div class="story-example">
+      <div class="story-card">
+        <div class="story-card-label">STORY 1 / 今日のトレーニング</div>
+        <div class="story-card-text">「今週の追い込みメニュー公開！一緒にやろう💪」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-poll">アンケート</span>今日トレした？ まだ / これから！</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 2 / 食事管理</div>
+        <div class="story-card-text">「大会に向けた今日の食事」減量飯をリアルに紹介</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-slider">スライダー</span>🔥 ストイック度チェック</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 3 / 体の変化</div>
+        <div class="story-card-text">「○週目のビフォーアフター」体の変化を定点観測</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-reaction">リアクション</span>変化に気づいた人は🔥送って！</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 4 / 応援CTA</div>
+        <div class="story-card-text">「パリ大会まであと○日。応援してくれる方はタップ」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-countdown">カウントダウン</span>パリ大会までのカウントダウン</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 金曜：B2B × 求人 -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <span class="theme-day-badge" style="background:#2a6cb8;">FRI</span>
+      <span class="theme-block-title">チーム紹介 & 法人実績</span>
+      <span class="theme-block-cat">B2B × 求人 × 信頼構築</span>
+    </div>
+    <div class="story-example">
+      <div class="story-card">
+        <div class="story-card-label">STORY 1 / スタッフ紹介</div>
+        <div class="story-card-text">「今日のスタッフ紹介！○○さんが整体師を目指した理由」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-question">質問BOX</span>○○さんに聞きたいことある？</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 2 / 研修・成長</div>
+        <div class="story-card-text">「今日の勉強会の様子」「新人スタッフの成長記録」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-poll">アンケート</span>こういう成長環境、気になる？</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 3 / 法人実績</div>
+        <div class="story-card-text">「企業様への出張ケア実績」「社員様の声」紹介</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-slider">スライダー</span>🏢 自分の会社にも欲しい度は？</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 4 / 求人 × 法人CTA</div>
+        <div class="story-card-text">「一緒に働きたい方・法人のご相談はこちら」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-link">リンク</span>採用ページ or 法人問い合わせ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 土曜：パリ挑戦 × まとめ -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <span class="theme-day-badge" style="background:#8a48c8;">SAT</span>
+      <span class="theme-block-title">週間まとめ & パリへの道</span>
+      <span class="theme-block-cat">振り返り × 挑戦 × クラファン</span>
+    </div>
+    <div class="story-example">
+      <div class="story-card">
+        <div class="story-card-label">STORY 1 / 振り返り</div>
+        <div class="story-card-text">「今週のケア、いくつ実践できた？」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-poll">アンケート</span>3つ以上 / まだこれから</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 2 / ビフォーアフター</div>
+        <div class="story-card-text">「施術前後の変化」「ベストボディ挑戦の週間レポート」</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-slider">スライダー</span>😲 驚き度チェック</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 3 / パリ挑戦ストーリー</div>
+        <div class="story-card-text">「なぜパリを目指すのか」「挑戦の裏にある想い」を語る</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-reaction">リアクション</span>応援してくれる方は❤️送って！</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 4 / クラファン × CTA</div>
+        <div class="story-card-text">「パリ挑戦を一緒に実現しませんか？」クラファン告知</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-link">リンク</span>クラファンページ or LINE登録</div>
+          <div class="engage-item"><span class="tag tag-countdown">カウントダウン</span>クラファン終了まで○日</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 日曜：交流 × Q&A -->
+  <div class="theme-block">
+    <div class="theme-header">
+      <span class="theme-day-badge" style="background:#78a0b8;">SUN</span>
+      <span class="theme-block-title">フリートーク & Q&A</span>
+      <span class="theme-block-cat">交流（B2C + B2B + 求人 全対象）</span>
+    </div>
+    <div class="story-example">
+      <div class="story-card">
+        <div class="story-card-label">STORY 1 / 質問募集</div>
+        <div class="story-card-text">「身体・美容・仕事のこと、何でも聞いて！」<br>個人も企業も求職者もOK</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-question">質問BOX</span>自由に質問を募集</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 2 / 回答</div>
+        <div class="story-card-text">届いた質問に動画 or テキストで回答</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-reaction">リアクション</span>参考になったら❤️送って！</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 3 / 裏側</div>
+        <div class="story-card-text">施術風景・チームの日常・ベストボディ準備の裏側</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-poll">アンケート</span>こういう裏側、もっと見たい？</div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-card-label">STORY 4 / 来週予告</div>
+        <div class="story-card-text">「来週も一緒に頑張ろう！」+ 来週のテーマ予告</div>
+        <div class="story-card-engage">
+          <div class="engage-item"><span class="tag tag-slider">スライダー</span>💪 来週のやる気度は？</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 運用ルール ===== -->
+  <div class="section-title">運用ルール</div>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-title">📋 投稿ルール</div>
+      <ul class="rule-list">
+        <li>1日3〜5枚のストーリーを投稿</li>
+        <li>最低1つはインタラクション機能を入れる</li>
+        <li>朝 8:00〜9:00 or 夜 20:00〜21:00 に投稿</li>
+        <li>テキストは1画面30文字以内で簡潔に</li>
+        <li>B2Bストーリーは火・金を固定（週2回）</li>
+        <li>ベストボディは木曜メイン＋土曜に週間レポート</li>
+        <li>ハイライトに保存する価値があるものは残す</li>
+      </ul>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">🎨 デザインルール</div>
+      <ul class="rule-list">
+        <li>ブランドカラー（白・青・オレンジ）を基調に</li>
+        <li>B2B回はネイビー系の落ち着いたトーンで差別化</li>
+        <li>ベストボディ回はオレンジ系で情熱を表現</li>
+        <li>顔出し or 施術写真を必ず1枚は入れる</li>
+        <li>テンプレートを作り統一感を出す</li>
+        <li>文字だけストーリーは極力避ける</li>
+      </ul>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">📈 効果測定</div>
+      <ul class="rule-list">
+        <li>毎週のストーリー閲覧率をチェック</li>
+        <li>アンケート回答率 20%以上を目標</li>
+        <li>B2B回のDM・問い合わせ数を記録</li>
+        <li>求人関連ストーリーからの応募数を追跡</li>
+        <li>クラファン期間中は支援数との相関を確認</li>
+        <li>反応が良かったテーマは翌週も深掘り</li>
+      </ul>
+    </div>
+    <div class="rule-card">
+      <div class="rule-title">⚠️ NG事項</div>
+      <ul class="rule-list">
+        <li>宣伝ばかりの連投（CTA は最後の1枚だけ）</li>
+        <li>B2B回で硬すぎるビジネス用語の羅列</li>
+        <li>ベストボディ回で過度な自慢・マウント</li>
+        <li>無反応のまま一方的に投稿し続ける</li>
+        <li>画質が悪い写真・動画の使用</li>
+        <li>他者の悪口や否定的な表現</li>
+        <li>2日以上ストーリーを空けない</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-note">― SNSグロース部 バジオウ ― ストーリー作成マニュアル v2.0</div>
+
+</div>
+
+</body>
+</html>

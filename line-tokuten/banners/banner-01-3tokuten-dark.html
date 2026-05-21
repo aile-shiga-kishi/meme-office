@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE登録バナー1 - 3大プレゼント</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f0f0f0;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .banner {
+      width: 1080px;
+      height: 1080px;
+      background: linear-gradient(160deg, #1a0a12 0%, #2d1020 30%, #1a0a12 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 背景装飾 */
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(196,85,133,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(6,199,85,0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* トップバッジ */
+    .top-badge {
+      margin-top: 50px;
+      background: linear-gradient(135deg, #06c755, #05a847);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 10px 36px;
+      border-radius: 99px;
+      letter-spacing: 2px;
+      box-shadow: 0 4px 20px rgba(6,199,85,0.4);
+      z-index: 1;
+    }
+
+    /* メインタイトル */
+    .main-title {
+      margin-top: 28px;
+      text-align: center;
+      z-index: 1;
+    }
+    .main-title .line1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.4;
+      letter-spacing: 2px;
+    }
+    .main-title .highlight {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 64px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f5c77e, #e8a84c, #f5d89a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.3;
+      letter-spacing: 3px;
+    }
+    .main-title .sub {
+      font-size: 22px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* 3特典カード */
+    .gifts-row {
+      display: flex;
+      gap: 20px;
+      margin-top: 36px;
+      padding: 0 40px;
+      z-index: 1;
+    }
+    .gift-item {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 28px 18px 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+    .gift-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 20px 20px 0 0;
+    }
+    .gift-item:nth-child(1)::before { background: linear-gradient(90deg, #c9956b, #e8c07a); }
+    .gift-item:nth-child(2)::before { background: linear-gradient(90deg, #4a9a74, #6bc49a); }
+    .gift-item:nth-child(3)::before { background: linear-gradient(90deg, #c45585, #e87aaa); }
+
+    .gift-num {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+    .gift-item:nth-child(1) .gift-num { color: #e8c07a; }
+    .gift-item:nth-child(2) .gift-num { color: #6bc49a; }
+    .gift-item:nth-child(3) .gift-num { color: #e87aaa; }
+
+    .gift-icon {
+      font-size: 48px;
+      margin-bottom: 14px;
+    }
+    .gift-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .gift-price {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+    .gift-item:nth-child(1) .gift-price { background: rgba(201,149,107,0.2); color: #e8c07a; }
+    .gift-item:nth-child(2) .gift-price { background: rgba(74,154,116,0.2); color: #6bc49a; }
+    .gift-item:nth-child(3) .gift-price { background: rgba(196,85,133,0.2); color: #e87aaa; }
+
+    /* 価値バー */
+    .value-bar {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      z-index: 1;
+    }
+    .original {
+      font-size: 26px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.4);
+      text-decoration: line-through;
+      text-decoration-color: rgba(255,100,100,0.6);
+      text-decoration-thickness: 3px;
+    }
+    .arrow-icon {
+      font-size: 36px;
+      color: #e87aaa;
+    }
+    .free-text {
+      font-size: 48px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #06c755, #08e862);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+
+    /* CTA */
+    .cta-area {
+      margin-top: 32px;
+      z-index: 1;
+      text-align: center;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #06c755, #05a847);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      padding: 20px 60px;
+      border-radius: 99px;
+      letter-spacing: 2px;
+      box-shadow: 0 8px 30px rgba(6,199,85,0.4);
+      text-decoration: none;
+    }
+    .cta-note {
+      margin-top: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* アカウント */
+    .account {
+      margin-top: 20px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .account-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #c45585, #e87aaa);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #fff;
+      font-weight: 900;
+    }
+    .account-info {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+    }
+    .account-info .name {
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="top-badge">🟢 LINE登録 完全無料</div>
+
+    <div class="main-title">
+      <div class="line1">LINE登録するだけで</div>
+      <div class="highlight">有料級 3大特典</div>
+      <div class="line1">全てプレゼント！</div>
+      <div class="sub">12店舗・数千人を見てきた美容整体師が届ける</div>
+    </div>
+
+    <div class="gifts-row">
+      <div class="gift-item">
+        <div class="gift-num">GIFT 01</div>
+        <div class="gift-icon">🎬</div>
+        <div class="gift-name">「頑張っているのに<br>変わらない本当の理由」<br>解説動画</div>
+        <div class="gift-price">20,000円相当</div>
+      </div>
+      <div class="gift-item">
+        <div class="gift-num">GIFT 02</div>
+        <div class="gift-icon">💪</div>
+        <div class="gift-name">「体の土台を整える<br>3つの習慣」<br>実践動画</div>
+        <div class="gift-price">30,000円相当</div>
+      </div>
+      <div class="gift-item">
+        <div class="gift-num">GIFT 03</div>
+        <div class="gift-icon">📋</div>
+        <div class="gift-name">「今日からできる！<br>7日間習慣<br>チェックシート」</div>
+        <div class="gift-price">10,000円相当</div>
+      </div>
+    </div>
+
+    <div class="value-bar">
+      <span class="original">合計 60,000円相当</span>
+      <span class="arrow-icon">▶</span>
+      <span class="free-text">今すぐ無料！</span>
+    </div>
+
+    <div class="cta-area">
+      <div class="cta-btn">▶ LINEに登録して受け取る</div>
+      <div class="cta-note">※ 完全無料・いつでも解除OK・勧誘なし</div>
+    </div>
+
+    <div class="account">
+      <div class="account-icon">A</div>
+      <div class="account-info">
+        <div class="name">AILE SHIGA｜体が変わる習慣講座</div>
+        <div>@seitai_shiga</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

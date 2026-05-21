@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AILE SHIGA｜月次損益計算書（PL）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Serif JP', serif; background: #fdf6e3; color: #3a2000; min-height: 100vh; padding-bottom: 60px; }
+
+    /* ===== ヘッダー ===== */
+    .header {
+      background: linear-gradient(135deg, #3a2000 0%, #5c3500 50%, #3a2000 100%);
+      border-bottom: 3px solid #c9a227;
+      padding: 20px 20px 16px;
+      text-align: center;
+      position: relative;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23c9a227' stroke-width='0.6'%3E%3Crect x='4' y='4' width='72' height='72'/%3E%3Crect x='16' y='16' width='48' height='48'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23c9a227'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px; opacity: 0.08; pointer-events: none;
+    }
+    .header-inner { position: relative; z-index: 1; }
+    .header-badge { display: inline-block; font-family: 'Noto Sans JP', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: #c9a227; border: 1px solid #c9a227; padding: 2px 10px; margin-bottom: 6px; }
+    .header h1 { font-size: clamp(16px, 4vw, 24px); font-weight: 900; color: #fdf6e3; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .header h1 span { color: #c9a227; }
+    .header-sub { font-family: 'Noto Sans JP', sans-serif; font-size: 11px; color: rgba(253,246,227,0.7); letter-spacing: 0.1em; }
+
+    /* ===== 月選択タブ ===== */
+    .month-tabs-wrap { background: #3a2000; border-bottom: 2px solid #c9a227; padding: 0 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+    .month-tabs { display: inline-flex; gap: 2px; padding: 8px 0; }
+    .month-tab {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px; font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      color: rgba(201,162,39,0.6);
+      background: transparent;
+      border: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .month-tab:hover { color: #c9a227; background: rgba(201,162,39,0.1); }
+    .month-tab.active { color: #3a2000; background: #c9a227; font-weight: 900; }
+
+    /* ===== コンテナ ===== */
+    .container { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
+
+    /* ===== 月表示 ===== */
+    .month-view { display: none; }
+    .month-view.active { display: block; }
+
+    /* ===== KPI 上段 ===== */
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+    .kpi-card {
+      background: #fff;
+      border: 2px solid #c9a227;
+      border-radius: 8px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .kpi-label { font-family: 'Noto Sans JP', sans-serif; font-size: 10px; font-weight: 700; color: #8b6000; letter-spacing: 0.06em; margin-bottom: 6px; }
+    .kpi-value { font-size: clamp(16px, 3vw, 22px); font-weight: 900; color: #3a2000; line-height: 1.2; }
+    .kpi-value.up { color: #2a7a00; }
+    .kpi-value.down { color: #cc2200; }
+    .kpi-sub { font-family: 'Noto Sans JP', sans-serif; font-size: 10px; color: #a07040; margin-top: 3px; }
+
+    /* ===== PLブロック ===== */
+    .pl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 640px) { .pl-grid { grid-template-columns: 1fr; } .kpi-row { grid-template-columns: 1fr 1fr; } }
+
+    .pl-block {
+      background: #fff;
+      border: 1px solid #e8d5a0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .pl-block-head {
+      background: #3a2000;
+      color: #c9a227;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 8px 14px;
+    }
+    .pl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      border-bottom: 1px solid #f0e8d0;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+    }
+    .pl-row:last-child { border-bottom: none; }
+    .pl-row.total {
+      background: linear-gradient(135deg, #fdf6e3, #f5e8c8);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .pl-row .label { color: #5c3500; }
+    .pl-row .amount { font-weight: 600; color: #3a2000; }
+    .pl-row .amount.red { color: #cc2200; }
+    .pl-row .badge {
+      display: inline-block; font-size: 9px; padding: 1px 5px;
+      border-radius: 3px; margin-left: 4px;
+      background: rgba(204,85,0,0.12); color: #cc5500; border: 1px solid #cc5500;
+      vertical-align: middle;
+    }
+    .pl-row .badge.orange { background: rgba(230,120,0,0.12); color: #e67800; border-color: #e67800; }
+
+    /* 利益行 */
+    .profit-block {
+      background: linear-gradient(135deg, #3a2000, #5c3500);
+      border: 2px solid #c9a227;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .profit-label { font-family: 'Noto Sans JP', sans-serif; font-size: 11px; color: rgba(253,246,227,0.8); letter-spacing: 0.1em; }
+    .profit-value { font-size: clamp(20px, 4vw, 28px); font-weight: 900; color: #c9a227; }
+    .profit-value.low { color: #ff8888; }
+    .profit-rate { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: rgba(253,246,227,0.7); margin-top: 2px; }
+
+    /* ===== 銀行セクション ===== */
+    .bank-section {
+      background: #fff;
+      border: 2px solid #c9a227;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .bank-head {
+      background: linear-gradient(135deg, #1a4a6b, #1e5a82);
+      color: #a8d8ff;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid #e8d5a0;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+    }
+    .bank-row:last-child { border-bottom: none; }
+    .bank-name { color: #3a2000; font-weight: 600; }
+    .bank-note { font-size: 10px; color: #8a6a30; margin-top: 2px; }
+    .bank-amount { text-align: right; }
+    .bank-amount .val { font-size: 14px; font-weight: 700; color: #1a4a6b; }
+    .bank-amount .range { font-size: 10px; color: #8a6a30; }
+    .bank-total-row {
+      background: linear-gradient(135deg, #fdf6e3, #f0e4c4);
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 16px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #3a2000;
+    }
+    .bank-alert {
+      background: #fff8e0;
+      border-top: 1px solid #c9a227;
+      padding: 8px 16px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      color: #8b6000;
+      line-height: 1.7;
+    }
+
+    /* ===== 注釈バナー ===== */
+    .warning-banner {
+      background: linear-gradient(135deg, #fff3cd, #ffe8a1);
+      border: 1px solid #c9a227;
+      border-left: 5px solid #e67e00;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      color: #5c3500;
+      line-height: 1.6;
+    }
+
+    /* ===== 分析コメント ===== */
+    .comment-block {
+      background: linear-gradient(135deg, #fffbee, #fff8e0);
+      border: 1px solid #c9a227;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .comment-title { font-family: 'Noto Sans JP', sans-serif; font-size: 11px; font-weight: 700; color: #8b6000; letter-spacing: 0.1em; margin-bottom: 8px; }
+    .comment-text { font-family: 'Noto Sans JP', sans-serif; font-size: 12px; color: #5c3500; line-height: 1.8; }
+
+    /* ===== 全期間サマリータブ ===== */
+    .summary-view { display: none; }
+    .summary-view.active { display: block; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-family: 'Noto Sans JP', sans-serif; font-size: 12px; min-width: 680px; }
+    thead th { background: #3a2000; color: #c9a227; font-weight: 700; padding: 9px 10px; text-align: right; white-space: nowrap; }
+    thead th:first-child { text-align: left; }
+    tbody td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #e8d5a0; color: #3a2000; }
+    tbody td:first-child { text-align: left; font-weight: 600; }
+    tbody tr:hover { background: #fffbee; }
+    tr.row-best { background: #fff8e6 !important; }
+    tr.row-low { background: #fff5f5 !important; }
+    tr.row-total { background: #3a2000 !important; }
+    tr.row-total td { color: #c9a227 !important; font-weight: 700; }
+    .badge-tag { display: inline-block; font-size: 9px; padding: 1px 4px; border-radius: 2px; margin-left: 3px; vertical-align: middle; }
+    .badge-best { background: #c9a227; color: #fff; }
+    .badge-low  { background: #cc2200; color: #fff; }
+    .green { color: #2a7a00; font-weight: 700; }
+    .red   { color: #cc2200; font-weight: 700; }
+
+    /* ===== ボタン ===== */
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .btn { font-family: 'Noto Sans JP', sans-serif; font-size: 12px; font-weight: 700; padding: 9px 18px; border-radius: 6px; cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.85; }
+    .btn-back { background: #3a2000; color: #c9a227; border: 2px solid #c9a227; }
+    .btn-print { background: #c9a227; color: #3a2000; }
+    .btn-summary { background: #1a4a6b; color: #a8d8ff; border: 2px solid #a8d8ff; }
+
+    @media print { .btn-row, .month-tabs-wrap { display: none; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-badge">AI財務部 / Monthly PL</div>
+    <h1>AILE SHIGA｜<span>月次損益計算書（PL）</span></h1>
+    <p class="header-sub">2025年3月〜2026年3月　実績ベース　＋　銀行残高</p>
+  </div>
+</header>
+
+<!-- 月タブ -->
+<div class="month-tabs-wrap">
+  <div class="month-tabs" id="monthTabs">
+    <button class="month-tab active" onclick="showMonth('2025-03', this)">2025/3</button>
+    <button class="month-tab" onclick="showMonth('2025-04', this)">2025/4</button>
+    <button class="month-tab" onclick="showMonth('2025-05', this)">2025/5</button>
+    <button class="month-tab" onclick="showMonth('2025-06', this)">2025/6</button>
+    <button class="month-tab" onclick="showMonth('2025-07', this)">2025/7</button>
+    <button class="month-tab" onclick="showMonth('2025-08', this)">2025/8</button>
+    <button class="month-tab" onclick="showMonth('2025-09', this)">2025/9</button>
+    <button class="month-tab" onclick="showMonth('2025-10', this)">2025/10</button>
+    <button class="month-tab" onclick="showMonth('2025-11', this)">2025/11</button>
+    <button class="month-tab" onclick="showMonth('2025-12', this)">2025/12</button>
+    <button class="month-tab" onclick="showMonth('2026-01', this)">2026/1</button>
+    <button class="month-tab" onclick="showMonth('2026-02', this)">2026/2</button>
+    <button class="month-tab" onclick="showMonth('2026-03', this)">2026/3</button>
+    <button class="month-tab" style="background:rgba(26,74,107,0.3);color:#a8d8ff;" onclick="showSummary(this)">全期間</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="btn-row">
+    <a href="../index.html" class="btn btn-back">← オフィスへ戻る</a>
+    <button class="btn btn-print" onclick="window.print()">印刷 / PDF保存</button>
+  </div>
+
+  <div class="warning-banner">
+    ⚠️ <strong>注意：</strong>家賃・光熱費・借入返済は現金支払いのため含まず。実際の利益はここからさらに差し引いた金額になります。銀行残高は通帳読み取りによる概算値です。
+  </div>
+
+  <!-- ========== 月別ビュー ========== -->
+  <div id="monthViews"></div>
+
+  <!-- ========== 全期間サマリー ========== -->
+  <div class="summary-view" id="summaryView">
+    <div style="background:#fff;border:1px solid #e8d5a0;border-radius:8px;padding:20px;margin-bottom:20px;">
+      <div style="font-size:14px;font-weight:700;color:#3a2000;border-left:4px solid #c9a227;padding-left:12px;margin-bottom:16px;">全期間サマリー（13ヶ月：2025/3〜2026/3）</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:left;">月</th>
+              <th>売上実績</th>
+              <th>広告費</th>
+              <th>ツール・コンサル</th>
+              <th>変動CC費</th>
+              <th>人件費(推定)</th>
+              <th>費用計</th>
+              <th>概算営業利益</th>
+              <th>利益率</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTable"></tbody>
+        </table>
+      </div>
+      <div style="font-family:'Noto Sans JP',sans-serif;font-size:10px;color:#8b6000;margin-top:10px;line-height:1.7;">
+        ※ CC支出：Marriott Bonvoy AMEX請求期間（前月19日〜当月18日）を当月計上　／　人件費：月40万円推定（通帳実績）<br>
+        ※ 家賃・光熱費・借入返済・現金支払い固定費は含まず
+      </div>
+    </div>
+
+    <!-- 銀行残高サマリー -->
+    <div class="bank-section">
+      <div class="bank-head">
+        <span>🏦 銀行口座残高（概算・通帳読み取りベース）</span>
+        <span style="font-size:10px;opacity:0.8;">2026年3月末時点</span>
+      </div>
+      <div class="bank-row">
+        <div>
+          <div class="bank-name">関西みらい銀行（草津南支店）</div>
+          <div class="bank-note">メイン事業口座　売上入金・給与支払い</div>
+        </div>
+        <div class="bank-amount">
+          <div class="val">約 500〜2,000万円</div>
+          <div class="range">通帳確認範囲内</div>
+        </div>
+      </div>
+      <div class="bank-row">
+        <div>
+          <div class="bank-name">滋賀銀行（田上代理店）</div>
+          <div class="bank-note">AMEX支払い専用口座</div>
+        </div>
+        <div class="bank-amount">
+          <div class="val">約 300〜400万円</div>
+          <div class="range">毎月CC支払いで変動</div>
+        </div>
+      </div>
+      <div class="bank-row">
+        <div>
+          <div class="bank-name">京都信用金庫</div>
+          <div class="bank-note">サブ口座・各種サービス引落</div>
+        </div>
+        <div class="bank-amount">
+          <div class="val">約 200〜400万円</div>
+          <div class="range">通帳確認範囲内</div>
+        </div>
+      </div>
+      <div class="bank-total-row">
+        <span>3口座合計（概算）</span>
+        <span style="color:#1a4a6b;">約 1,000〜2,800万円</span>
+      </div>
+      <div class="bank-alert">
+        ⚠️ 残高は通帳の読み取り範囲による概算です。正確な残高は各通帳・ネットバンキングで確認してください。<br>
+        📌 滋賀銀行はAMEX支払い専用のため、毎月の請求額（平均約110万円）が引き落とされます。残高は常に110万円以上の維持が必要です。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ========== データ定義 ==========
+const months = [
+  {
+    id: '2025-03', label: '2025年3月',
+    sales: 3996725,
+    adCost: 180000,     // 広告費（Google+FB+トリドリ）
+    toolCost: 178000,   // ECツール
+    sysCost: 61000,     // システム費
+    consulCost: 45000,  // コンサル費
+    commCost: 26000,    // 通信・IT費
+    entertainFixed: 20000, // ゴルフ等固定交際費
+    varCC: 284114,      // 変動CC費（スポット）
+    payroll: 400000,
+    totalCC: 794114,
+    bankNote: '通常月。3月度予算3,864,000円に対し実績3,996,725円（予算達成）',
+    comment: '予算を32,725円上回る達成月。費用も最低水準で推移。利益率は13ヶ月中最高クラス。'
+  },
+  {
+    id: '2025-04', label: '2025年4月',
+    sales: 3870828,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 409206, payroll: 400000, totalCC: 919206,
+    bankNote: 'AMEX年会費49,500円含む。4月は年度初め',
+    comment: 'AMEX年会費（49,500円）が発生。売上は前月比-3.1%とやや低下。年会費を除けば費用は標準的。'
+  },
+  {
+    id: '2025-05', label: '2025年5月',
+    sales: 3845140,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 873756, payroll: 400000, totalCC: 1383756,
+    bankNote: '変動費が高水準。CC支出が13ヶ月中3位',
+    comment: '変動費が873,756円と大きく膨らんだ月。売上は前月比-0.7%と低迷。変動費の内容確認が必要。'
+  },
+  {
+    id: '2025-06', label: '2025年6月',
+    sales: 4059378,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 425262, payroll: 400000, totalCC: 935262,
+    bankNote: '売上が400万台を回復',
+    comment: '売上が400万円台を回復。費用も標準水準に収まり、利益率が改善。夏に向けた上昇基調の始まり。'
+  },
+  {
+    id: '2025-07', label: '2025年7月',
+    sales: 4403594,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 352350, payroll: 400000, totalCC: 862350,
+    bankNote: 'CC支出は少ないが8月分にアチーブメント313,500円が繰り越し',
+    comment: '売上440万超で好調。CC支出も低く抑えられ、利益率は71.3%と最高クラス。翌8月の大型出費に注意。'
+  },
+  {
+    id: '2025-08', label: '2025年8月',
+    sales: 4494700,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 1302874, payroll: 400000, totalCC: 1812874,
+    bankNote: 'アチーブメント313,500円・沖縄旅行含む。13ヶ月中最高CC支出',
+    comment: '⚠️ アチーブメント研修(313,500円)・沖縄旅行(推定10万円)で変動費が130万円超。売上は好調だが費用が最大。'
+  },
+  {
+    id: '2025-09', label: '2025年9月',
+    sales: 4386240,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 677175, payroll: 400000, totalCC: 1187175,
+    bankNote: '合同会社BTS165,000円・ベースコンディショニング100,000円含む',
+    comment: '外部コンサル(BTS 165,000円)と研修(ベースコンディショニング 100,000円)が重なった月。投資対効果の確認を推奨。'
+  },
+  {
+    id: '2025-10', label: '2025年10月',
+    sales: 5075264,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 1088325, payroll: 400000, totalCC: 1598325,
+    bankNote: '福岡出張含む。売上は13ヶ月中2位',
+    comment: '売上が507万円と過去最高水準。福岡出張費が変動費に加算。売上増加が費用増加を大きく上回り好決算。'
+  },
+  {
+    id: '2025-11', label: '2025年11月',
+    sales: 4400580,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 727950, payroll: 400000, totalCC: 1237950,
+    bankNote: 'シーオーエルストアフォープロ205,920円（物販仕入？）含む',
+    comment: '物販関連仕入れ(205,920円)が変動費を押し上げた月。売上は安定の440万円台。仕入れ在庫の活用状況を確認。'
+  },
+  {
+    id: '2025-12', label: '2025年12月',
+    sales: 4047780,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 296307, payroll: 400000, totalCC: 806307,
+    bankNote: '年末月。CC支出は低水準',
+    comment: '年末月ながら費用を低く抑えられた。変動費296,307円は13ヶ月中最低水準。利益率70%超の優良月。'
+  },
+  {
+    id: '2026-01', label: '2026年1月',
+    sales: 5786821,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 336598, payroll: 400000, totalCC: 846598,
+    bankNote: '売上・利益ともに13ヶ月最高。CC支出は低水準',
+    comment: '🏆 過去最高月。売上578万円、概算利益454万円、利益率78.5%。費用も低く抑えられた理想的な月。'
+  },
+  {
+    id: '2026-02', label: '2026年2月',
+    sales: 4868633,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 478950, payroll: 400000, totalCC: 988950,
+    bankNote: 'ベースコンディショニング Air 100,000円含む',
+    comment: '2回目の研修投資(10万円)あり。売上は引き続き高水準の487万円。費用も標準的で利益率71.5%を確保。'
+  },
+  {
+    id: '2026-03', label: '2026年3月',
+    sales: 3164919,
+    adCost: 180000, toolCost: 178000, sysCost: 61000, consulCost: 45000, commCost: 26000,
+    entertainFixed: 20000, varCC: 607266, payroll: 400000, totalCC: 1117266,
+    bankNote: '予算3,864,000円に対し実績3,164,919円（予算比-17.8%）',
+    comment: '⚠️ 売上が13ヶ月最低。予算比-17.8%の大幅未達。費用は110万円超で利益率52.1%まで低下。原因分析と4月の対策が急務。'
+  },
+];
+
+// ========== 月ビュー生成 ==========
+function fmt(n) { return n.toLocaleString('ja-JP'); }
+
+function genBankSection(m) {
+  let amexNote = '';
+  if (m.totalCC > 1000000) {
+    amexNote = `<div class="bank-alert">⚠️ 今月のCC支出は ${fmt(m.totalCC)}円と高水準です。翌月の滋賀銀行からの引落に注意してください。</div>`;
+  }
+  return `
+    <div class="bank-section">
+      <div class="bank-head">
+        <span>🏦 銀行口座状況</span>
+        <span style="font-size:10px;opacity:0.8;">${m.label}末 概算</span>
+      </div>
+      <div class="bank-row">
+        <div>
+          <div class="bank-name">関西みらい銀行（草津南支店）</div>
+          <div class="bank-note">メイン事業口座　売上入金・給与支払い</div>
+        </div>
+        <div class="bank-amount">
+          <div class="val">約 500〜2,000万円</div>
+          <div class="range">通帳読み取りベース</div>
+        </div>
+      </div>
+      <div class="bank-row">
+        <div>
+          <div class="bank-name">滋賀銀行（田上代理店）</div>
+          <div class="bank-note">AMEX支払い専用　翌月${fmt(m.totalCC)}円が引落予定</div>
+        </div>
+        <div class="bank-amount">
+          <div class="val">約 300〜400万円</div>
+          <div class="range">AMEX引落後の残高</div>
+        </div>
+      </div>
+      <div class="bank-row">
+        <div>
+          <div class="bank-name">京都信用金庫</div>
+          <div class="bank-note">サブ口座・各種サービス引落</div>
+        </div>
+        <div class="bank-amount">
+          <div class="val">約 200〜400万円</div>
+          <div class="range">通帳読み取りベース</div>
+        </div>
+      </div>
+      <div class="bank-total-row">
+        <span>3口座合計（概算）</span>
+        <span style="color:#1a4a6b;">約 1,000〜2,800万円</span>
+      </div>
+      <div class="bank-alert">
+        📌 ${m.bankNote}<br>
+        ✅ 滋賀銀行には翌月のAMEX引落 ${fmt(m.totalCC)}円分の残高確保が必要です。
+      </div>
+      ${amexNote}
+    </div>
+  `;
+}
+
+const container = document.getElementById('monthViews');
+
+months.forEach((m, idx) => {
+  const fixedCC = m.adCost + m.toolCost + m.sysCost + m.consulCost + m.commCost + m.entertainFixed;
+  const totalCost = fixedCC + m.varCC + m.payroll;
+  const profit = m.sales - totalCost;
+  const profitRate = ((profit / m.sales) * 100).toFixed(1);
+  const isHigh = m.id === '2026-01';
+  const isLow  = m.id === '2026-03';
+
+  const div = document.createElement('div');
+  div.className = 'month-view' + (idx === 0 ? ' active' : '');
+  div.id = 'view-' + m.id;
+
+  div.innerHTML = `
+    <!-- KPI -->
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">売上実績</div>
+        <div class="kpi-value">¥${fmt(m.sales)}</div>
+        <div class="kpi-sub">${m.label}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">費用計（CC+人件費）</div>
+        <div class="kpi-value">¥${fmt(totalCost)}</div>
+        <div class="kpi-sub">家賃等除く</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">概算営業利益</div>
+        <div class="kpi-value ${profit > 3000000 ? 'up' : profit < 2000000 ? 'down' : ''}">¥${fmt(profit)}</div>
+        <div class="kpi-sub">利益率 ${profitRate}%</div>
+      </div>
+    </div>
+
+    <!-- 利益強調 -->
+    <div class="profit-block">
+      <div>
+        <div class="profit-label">概算営業利益（${m.label}）</div>
+        <div class="profit-value ${isLow ? 'low' : ''}">¥${fmt(profit)}</div>
+        <div class="profit-rate">利益率 ${profitRate}%　${isHigh ? '🏆 13ヶ月最高' : isLow ? '⚠️ 13ヶ月最低' : ''}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Noto Sans JP',sans-serif;font-size:10px;color:rgba(253,246,227,0.6);">売上</div>
+        <div style="font-family:'Noto Sans JP',sans-serif;font-size:13px;color:#fdf6e3;font-weight:700;">¥${fmt(m.sales)}</div>
+        <div style="font-family:'Noto Sans JP',sans-serif;font-size:10px;color:rgba(253,246,227,0.6);margin-top:4px;">費用</div>
+        <div style="font-family:'Noto Sans JP',sans-serif;font-size:13px;color:#ff9966;font-weight:700;">▲¥${fmt(totalCost)}</div>
+      </div>
+    </div>
+
+    <!-- PL詳細 -->
+    <div class="pl-grid">
+      <!-- 収益 -->
+      <div class="pl-block">
+        <div class="pl-block-head">📈 売上（収益）</div>
+        <div class="pl-row total">
+          <span class="label">売上実績</span>
+          <span class="amount">¥${fmt(m.sales)}</span>
+        </div>
+        <div class="pl-row">
+          <span class="label">▶ 施術売上（推定）</span>
+          <span class="amount">約 ¥${fmt(Math.round(m.sales * 0.75))}</span>
+        </div>
+        <div class="pl-row">
+          <span class="label">▶ 物販・その他（推定）</span>
+          <span class="amount">約 ¥${fmt(Math.round(m.sales * 0.25))}</span>
+        </div>
+      </div>
+
+      <!-- 固定費 -->
+      <div class="pl-block">
+        <div class="pl-block-head">📌 固定費（毎月発生）</div>
+        <div class="pl-row">
+          <span class="label">広告費（Google・FB・トリドリ）</span>
+          <span class="amount red">▲¥${fmt(m.adCost)}</span>
+        </div>
+        <div class="pl-row">
+          <span class="label">ECツール（MARLO・YO-KI-HI等）<span class="badge">要見直し</span></span>
+          <span class="amount red">▲¥${fmt(m.toolCost)}</span>
+        </div>
+        <div class="pl-row">
+          <span class="label">システム費（UTAGE・Esthe等）</span>
+          <span class="amount">▲¥${fmt(m.sysCost)}</span>
+        </div>
+        <div class="pl-row">
+          <span class="label">コンサル費（4社）<span class="badge orange">確認</span></span>
+          <span class="amount">▲¥${fmt(m.consulCost)}</span>
+        </div>
+        <div class="pl-row">
+          <span class="label">通信・ITツール費</span>
+          <span class="amount">▲¥${fmt(m.commCost)}</span>
+        </div>
+        <div class="pl-row">
+          <span class="label">接待交際費（ゴルフ等固定）<span class="badge">要確認</span></span>
+          <span class="amount">▲¥${fmt(m.entertainFixed)}</span>
+        </div>
+        <div class="pl-row total">
+          <span class="label">固定費計</span>
+          <span class="amount red">▲¥${fmt(fixedCC)}</span>
+        </div>
+      </div>
+
+      <!-- 変動費 -->
+      <div class="pl-block">
+        <div class="pl-block-head">📊 変動費（スポット支出）</div>
+        <div class="pl-row">
+          <span class="label">変動CC支出（飲食・出張・研修等）</span>
+          <span class="amount ${m.varCC > 700000 ? 'red' : ''}">▲¥${fmt(m.varCC)}</span>
+        </div>
+        ${m.varCC > 700000 ? '<div class="pl-row"><span class="label" style="color:#cc5500;font-size:11px;">⚠️ 変動費が高水準です</span><span></span></div>' : ''}
+        <div class="pl-row total">
+          <span class="label">変動費計</span>
+          <span class="amount red">▲¥${fmt(m.varCC)}</span>
+        </div>
+      </div>
+
+      <!-- 人件費 -->
+      <div class="pl-block">
+        <div class="pl-block-head">👥 人件費（推定）</div>
+        <div class="pl-row">
+          <span class="label">スタッフ給与（4名）</span>
+          <span class="amount">▲¥${fmt(m.payroll)}</span>
+        </div>
+        <div class="pl-row" style="font-size:11px;">
+          <span class="label" style="color:#8a6a30;">※通帳実績の中央値（30〜50万円）</span>
+          <span></span>
+        </div>
+        <div class="pl-row total">
+          <span class="label">人件費計</span>
+          <span class="amount red">▲¥${fmt(m.payroll)}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 銀行 -->
+    ${genBankSection(m)}
+
+    <!-- コメント -->
+    <div class="comment-block">
+      <div class="comment-title">💬 AI財務部コメント（${m.label}）</div>
+      <div class="comment-text">${m.comment}</div>
+    </div>
+  `;
+
+  container.appendChild(div);
+});
+
+// ========== 全期間サマリーテーブル ==========
+const tbody = document.getElementById('summaryTable');
+let totalSales = 0, totalCC_sum = 0, totalPayroll = 0, totalProfit = 0;
+
+months.forEach(m => {
+  const fixedCC = m.adCost + m.toolCost + m.sysCost + m.consulCost + m.commCost + m.entertainFixed;
+  const toolTotal = m.toolCost + m.sysCost + m.consulCost + m.commCost;
+  const totalCost = fixedCC + m.varCC + m.payroll;
+  const profit = m.sales - totalCost;
+  const rate = ((profit / m.sales) * 100).toFixed(1);
+
+  totalSales   += m.sales;
+  totalCC_sum  += m.totalCC;
+  totalPayroll += m.payroll;
+  totalProfit  += profit;
+
+  const isHigh = m.id === '2026-01';
+  const isLow  = m.id === '2026-03';
+
+  const tr = document.createElement('tr');
+  if (isHigh) tr.className = 'row-best';
+  if (isLow)  tr.className = 'row-low';
+
+  tr.innerHTML = `
+    <td>${m.label.replace('年','/')}${isHigh ? '<span class="badge-tag badge-best">最高</span>' : isLow ? '<span class="badge-tag badge-low">最低</span>' : ''}</td>
+    <td>¥${fmt(m.sales)}</td>
+    <td>¥${fmt(m.adCost)}</td>
+    <td>¥${fmt(toolTotal)}</td>
+    <td>¥${fmt(m.varCC)}</td>
+    <td>¥${fmt(m.payroll)}</td>
+    <td>¥${fmt(totalCost)}</td>
+    <td class="${profit > 3000000 ? 'green' : profit < 2000000 ? 'red' : ''}">¥${fmt(profit)}</td>
+    <td class="${parseFloat(rate) < 55 ? 'red' : ''}">${rate}%</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+const tfoot = document.createElement('tr');
+tfoot.className = 'row-total';
+const totalCostAll = totalCC_sum + totalPayroll;
+tfoot.innerHTML = `
+  <td>合計 / 平均</td>
+  <td>¥${fmt(totalSales)}</td>
+  <td colspan="2" style="text-align:center;">—</td>
+  <td colspan="2" style="text-align:center;">—</td>
+  <td>¥${fmt(Math.round(totalCostAll))}</td>
+  <td>¥${fmt(totalProfit)}</td>
+  <td>${((totalProfit/totalSales)*100).toFixed(1)}%</td>
+`;
+tbody.appendChild(tfoot);
+
+// ========== 月切り替え ==========
+function showMonth(id, btn) {
+  document.querySelectorAll('.month-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.summary-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.month-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function showSummary(btn) {
+  document.querySelectorAll('.month-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.summary-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.month-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('summaryView').classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

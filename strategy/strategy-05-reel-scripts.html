@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料5｜リール台本テンプレート（4パターン）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f0f4ff; color: #1a2040; line-height: 1.7; }
+
+    header {
+      background: linear-gradient(135deg, #4a68c4 0%, #2a3888 100%);
+      color: #fff; padding: 32px 24px 28px; text-align: center;
+    }
+    header .label { font-size: 0.72rem; letter-spacing: 3px; opacity: 0.8; margin-bottom: 6px; }
+    header h1 { font-size: 1.5rem; font-weight: 900; line-height: 1.4; }
+    header .sub { font-size: 0.8rem; opacity: 0.85; margin-top: 8px; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    .sec-title {
+      font-size: 1rem; font-weight: 900; color: #2a3888;
+      border-left: 4px solid #4a68c4; padding-left: 12px;
+      margin: 36px 0 18px;
+    }
+
+    /* 型カード */
+    .type-card {
+      border-radius: 14px; padding: 22px 22px;
+      margin-bottom: 24px; border: 2px solid;
+    }
+    .type-card.t1 { background: #fce4ee; border-color: #c45585; }
+    .type-card.t2 { background: #e2f5ea; border-color: #3dab72; }
+    .type-card.t3 { background: #fff8e8; border-color: #d09030; }
+    .type-card.t4 { background: #e8e0f8; border-color: #8b68c4; }
+
+    .type-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .type-badge {
+      padding: 4px 14px; border-radius: 99px; color: #fff;
+      font-size: 0.72rem; font-weight: 900; flex-shrink: 0;
+    }
+    .t1 .type-badge { background: #c45585; }
+    .t2 .type-badge { background: #3dab72; }
+    .t3 .type-badge { background: #d09030; }
+    .t4 .type-badge { background: #8b68c4; }
+
+    .type-title { font-size: 0.92rem; font-weight: 900; }
+
+    /* 秒数バー */
+    .timing-bar {
+      display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .timing-item {
+      flex: 1; min-width: 90px;
+      background: rgba(255,255,255,0.7); border-radius: 8px;
+      padding: 8px 10px; text-align: center;
+    }
+    .timing-sec { font-size: 0.72rem; font-weight: 900; }
+    .timing-label { font-size: 0.6rem; opacity: 0.7; margin-top: 2px; }
+    .t1 .timing-sec { color: #c45585; }
+    .t2 .timing-sec { color: #2a9a5a; }
+    .t3 .timing-sec { color: #b07020; }
+    .t4 .timing-sec { color: #7a48c4; }
+
+    /* スクリプト */
+    .script-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; margin-bottom: 14px; }
+    .script-table th {
+      padding: 8px 12px; text-align: left; font-weight: 700; font-size: 0.66rem;
+      background: rgba(0,0,0,0.07); color: #2a1820;
+    }
+    .script-table td { padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,0.05); vertical-align: top; }
+    .script-table tr:last-child td { border-bottom: none; }
+    .part-tag {
+      display: inline-block; font-size: 0.6rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px; color: #fff;
+    }
+    .t1 .part-tag { background: #c45585; }
+    .t2 .part-tag { background: #3dab72; }
+    .t3 .part-tag { background: #d09030; }
+    .t4 .part-tag { background: #8b68c4; }
+
+    .script-text {
+      background: rgba(255,255,255,0.8); border-radius: 6px;
+      padding: 6px 10px; font-style: italic; color: #3a2840;
+      font-size: 0.76rem; margin-top: 4px;
+    }
+
+    .type-point {
+      display: flex; gap: 8px; font-size: 0.74rem;
+      border-radius: 8px; padding: 10px 14px;
+    }
+    .t1 .type-point { background: rgba(196,85,133,0.1); color: #7a1840; }
+    .t2 .type-point { background: rgba(61,171,114,0.1); color: #1a5a30; }
+    .t3 .type-point { background: rgba(208,144,48,0.1); color: #705010; }
+    .t4 .type-point { background: rgba(139,104,196,0.1); color: #401870; }
+
+    /* 週間プラン */
+    .week-plan {
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #c0cce0; padding: 22px;
+      margin-bottom: 28px;
+    }
+    .week-plan h3 { font-size: 0.9rem; font-weight: 900; color: #2a3888; margin-bottom: 16px; }
+    .week-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid #eef0f8;
+      font-size: 0.78rem;
+    }
+    .week-row:last-child { border-bottom: none; }
+    .week-day {
+      min-width: 40px; font-weight: 900; color: #4a68c4;
+    }
+    .week-type {
+      flex: 1; font-weight: 700;
+    }
+    .week-reason { color: #5a6090; font-size: 0.7rem; }
+    .type-pill {
+      padding: 3px 10px; border-radius: 99px; color: #fff;
+      font-size: 0.65rem; font-weight: 700;
+    }
+    .tp1 { background: #c45585; }
+    .tp2 { background: #3dab72; }
+    .tp3 { background: #d09030; }
+    .tp4 { background: #8b68c4; }
+    .tp-off { background: #b0b8c4; }
+
+    /* キャプション */
+    .caption-box {
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #c0cce0; padding: 22px;
+    }
+    .caption-box h3 { font-size: 0.9rem; font-weight: 900; color: #2a3888; margin-bottom: 16px; }
+    .caption-template {
+      background: #f0f4ff; border-radius: 10px;
+      border: 1px solid #c0cce0; padding: 16px 18px;
+      font-size: 0.78rem; white-space: pre-wrap; line-height: 2;
+      color: #1a2040; margin-bottom: 16px;
+    }
+    .caption-note { font-size: 0.72rem; color: #5a6090; margin-top: 8px; }
+
+    footer { text-align: center; padding: 30px; font-size: 0.7rem; color: #7a80a0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">資料 5 / 5</div>
+  <h1>リール台本テンプレート（4パターン）</h1>
+  <div class="sub">型別スクリプト ＋ 週間投稿プラン ＋ キャプションテンプレート</div>
+</header>
+
+<div class="container">
+
+  <!-- 型① 共感→解決型 -->
+  <div class="sec-title">🎬 型① 共感→解決型</div>
+  <div class="type-card t1">
+    <div class="type-head">
+      <span class="type-badge">型①</span>
+      <div class="type-title">共感→解決型 ／ フォロワーが「自分のことだ」と止まる</div>
+    </div>
+    <div class="timing-bar">
+      <div class="timing-item"><div class="timing-sec">0〜3秒</div><div class="timing-label">フック（共感）</div></div>
+      <div class="timing-item"><div class="timing-sec">3〜10秒</div><div class="timing-label">問題提起</div></div>
+      <div class="timing-item"><div class="timing-sec">10〜40秒</div><div class="timing-label">解決策（本題）</div></div>
+      <div class="timing-item"><div class="timing-sec">40〜55秒</div><div class="timing-label">CTA</div></div>
+    </div>
+    <table class="script-table">
+      <thead><tr><th>パート</th><th>スクリプト例</th><th>意図</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="part-tag">フック</span></td>
+          <td>
+            「頑張っても何しても痩せない人、ちょっと聞いてください」
+            <div class="script-text">「（カメラ目線で）これ、あなたのことかもしれません」</div>
+          </td>
+          <td>「自分のことかも」と思わせて再生を止める。3秒が勝負</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">問題提起</span></td>
+          <td>「食事制限しても運動しても変わらない人、全員に共通点があります」</td>
+          <td>「共通点」というワードが続きを見たくさせる</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">解決策</span></td>
+          <td>「それは〇〇です。具体的には△△を△△するだけ。私がみてきた数千人の中で変わった人は全員〇〇してました」</td>
+          <td>専門家視点＋具体性。抽象だけで終わらせない</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">CTA</span></td>
+          <td>「もっと詳しく知りたい方は、プロフィールのリンクから無料動画を受け取ってください」</td>
+          <td>プロフィールリンクへ誘導。LINEへのハードルを低く</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="type-point t1">
+      <div>💡</div>
+      <div><strong>使いどき:</strong> 月曜・火曜など週頭の投稿に最適。週の最初に「自分ごと」と感じてもらうことでフォロー率が上がる。35〜50代女性の「あるある」で始めると特に効果的。</div>
+    </div>
+  </div>
+
+  <!-- 型② ビフォーアフター型 -->
+  <div class="sec-title">🎬 型② ビフォーアフター型</div>
+  <div class="type-card t2">
+    <div class="type-head">
+      <span class="type-badge">型②</span>
+      <div class="type-title">ビフォーアフター型 ／ 「私もなれるかも」の希望を見せる</div>
+    </div>
+    <div class="timing-bar">
+      <div class="timing-item"><div class="timing-sec">0〜3秒</div><div class="timing-label">フック（数字）</div></div>
+      <div class="timing-item"><div class="timing-sec">3〜15秒</div><div class="timing-label">ビフォー状態</div></div>
+      <div class="timing-item"><div class="timing-sec">15〜40秒</div><div class="timing-label">やったこと</div></div>
+      <div class="timing-item"><div class="timing-sec">40〜50秒</div><div class="timing-label">アフター＋CTA</div></div>
+    </div>
+    <table class="script-table">
+      <thead><tr><th>パート</th><th>スクリプト例</th><th>意図</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="part-tag">フック</span></td>
+          <td>
+            「3ヶ月で−5kg、しかも顔のたるみも改善したお客様の話をします」
+            <div class="script-text">「食事制限なし、特別な運動もなし。何をしたかというと…」</div>
+          </td>
+          <td>「数字」と「意外性（制限なし）」を最初の3秒で出す</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">ビフォー</span></td>
+          <td>「最初にご相談いただいたとき、〇〇さんは△△という状態でした。3年間ダイエットしてきたけど全部リバウンドして、もう諦めかけていたそうです」</td>
+          <td>視聴者が「自分と同じだ」と感じるほどリアルに描写する</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">やったこと</span></td>
+          <td>「やったのはたった3つ。①〇〇、②△△、③□□。全部今日から始められることです」</td>
+          <td>「難しくなさそう」と思わせる。ハードル低め表現</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">アフター</span></td>
+          <td>「3ヶ月後、体重が−5kgになっただけでなく、毎朝鏡を見るのが楽しくなったと言ってくれました。詳しくはプロフィールリンクから」</td>
+          <td>「数字の結果」＋「感情の変化」の両方を出す</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="type-point t2">
+      <div>💡</div>
+      <div><strong>使いどき:</strong> 水曜・木曜の投稿に最適。週の中盤で「希望」を見せることで視聴者のモチベーションが上がる。実際のお客様の事例（許可取得済み）を使うと信頼度が大幅に上がる。</div>
+    </div>
+  </div>
+
+  <!-- 型③ 常識破壊型 -->
+  <div class="sec-title">🎬 型③ 常識破壊型</div>
+  <div class="type-card t3">
+    <div class="type-head">
+      <span class="type-badge">型③</span>
+      <div class="type-title">常識破壊型 ／ 意外性でシェアされやすい</div>
+    </div>
+    <div class="timing-bar">
+      <div class="timing-item"><div class="timing-sec">0〜3秒</div><div class="timing-label">フック（意外性）</div></div>
+      <div class="timing-item"><div class="timing-sec">3〜15秒</div><div class="timing-label">常識の否定</div></div>
+      <div class="timing-item"><div class="timing-sec">15〜45秒</div><div class="timing-label">本当の解決策</div></div>
+      <div class="timing-item"><div class="timing-sec">45〜55秒</div><div class="timing-label">CTA</div></div>
+    </div>
+    <table class="script-table">
+      <thead><tr><th>パート</th><th>スクリプト例</th><th>意図</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="part-tag">フック</span></td>
+          <td>
+            「実はマッサージだけじゃ小顔にならないって知ってました？」
+            <div class="script-text">「12店舗で数千人を見てきた私が言うので、聞いてください」</div>
+          </td>
+          <td>「え、そうなの？」という驚きが再生を止める</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">常識の否定</span></td>
+          <td>「多くの人が〇〇をすれば解決すると思っています。でも実際は△△が原因のことが多い。マッサージはあくまで一時的な対処なんです」</td>
+          <td>「今まで信じてたことが違ったかも」という驚き</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">本当の解決策</span></td>
+          <td>「本当に変えるべきは〇〇です。具体的には△△と△△を意識してください。これ、施術だけに頼ってる人が99%気づいていないことです」</td>
+          <td>「他では聞けない話」という希少性を演出</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">CTA</span></td>
+          <td>「もっと詳しい話を動画でまとめました。プロフィールリンクから受け取れます」</td>
+          <td>「続きが気になる」状態でプロフリンクへ</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="type-point t3">
+      <div>💡</div>
+      <div><strong>使いどき:</strong> 金曜・土曜の週末に最適。意外性のある内容はシェアされやすく、新規フォロワーを獲得しやすい。「整骨院出身の視点」という独自性が特に活きる型。</div>
+    </div>
+  </div>
+
+  <!-- 型④ How To型 -->
+  <div class="sec-title">🎬 型④ How To型（やり方解説）</div>
+  <div class="type-card t4">
+    <div class="type-head">
+      <span class="type-badge">型④</span>
+      <div class="type-title">How To型 ／ 保存率が高く、アルゴリズムに強い</div>
+    </div>
+    <div class="timing-bar">
+      <div class="timing-item"><div class="timing-sec">0〜3秒</div><div class="timing-label">フック（ベネフィット）</div></div>
+      <div class="timing-item"><div class="timing-sec">3〜10秒</div><div class="timing-label">なぜ効くか</div></div>
+      <div class="timing-item"><div class="timing-sec">10〜45秒</div><div class="timing-label">やり方実演</div></div>
+      <div class="timing-item"><div class="timing-sec">45〜55秒</div><div class="timing-label">CTA</div></div>
+    </div>
+    <table class="script-table">
+      <thead><tr><th>パート</th><th>スクリプト例</th><th>意図</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="part-tag">フック</span></td>
+          <td>
+            「朝これやるだけで代謝が上がります」
+            <div class="script-text">「時間は30秒だけ。道具も何もいりません」</div>
+          </td>
+          <td>「簡単にできる」「効果がある」を同時に伝える</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">なぜ効くか</span></td>
+          <td>「理由は〇〇です。朝の△△することで体が☓☓状態になる。これを整骨院でも患者さんに教えてきました」</td>
+          <td>専門家が理由を説明することで「なんとなく」でなく信頼につながる</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">やり方実演</span></td>
+          <td>「①まず〇〇を〇〇します。②次に△△します。③最後に□□。これだけです」（実際に体を動かしながら説明）</td>
+          <td>画面を見ながら一緒にやれる内容にする。テロップで補足</td>
+        </tr>
+        <tr>
+          <td><span class="part-tag">CTA</span></td>
+          <td>「保存して毎朝試してみてください。他にも役立つ情報をLINEで配信中。プロフィールリンクからどうぞ」</td>
+          <td>「保存」を促すことでリーチが伸びる。LINE誘導も自然に</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="type-point t4">
+      <div>💡</div>
+      <div><strong>使いどき:</strong> 日曜や週の最後に最適。保存率が上がるコンテンツはInstagramアルゴリズムに高評価される。「今日から試せる」ものを1本ずつ蓄積することが長期的なフォロワー増加につながる。</div>
+    </div>
+  </div>
+
+  <!-- 週間投稿プラン -->
+  <div class="sec-title">📅 週間投稿プラン例</div>
+  <div class="week-plan">
+    <h3>📌 月・水・金・日の4本投稿ローテーション</h3>
+    <div class="week-row">
+      <div class="week-day">月</div>
+      <div class="week-type"><span class="type-pill tp1">型① 共感→解決</span></div>
+      <div class="week-reason">週明けの「動機づけ」に共感コンテンツが最適</div>
+    </div>
+    <div class="week-row">
+      <div class="week-day">火</div>
+      <div class="week-type"><span class="type-pill tp-off">休み</span></div>
+      <div class="week-reason">ストーリーのみ（月リールのシェア）</div>
+    </div>
+    <div class="week-row">
+      <div class="week-day">水</div>
+      <div class="week-type"><span class="type-pill tp2">型② ビフォーアフター</span></div>
+      <div class="week-reason">週の中盤で「希望と実績」を見せる</div>
+    </div>
+    <div class="week-row">
+      <div class="week-day">木</div>
+      <div class="week-type"><span class="type-pill tp-off">休み</span></div>
+      <div class="week-reason">ストーリーのみ（水リールのシェア ＋ 質問BOX）</div>
+    </div>
+    <div class="week-row">
+      <div class="week-day">金</div>
+      <div class="week-type"><span class="type-pill tp3">型③ 常識破壊</span></div>
+      <div class="week-reason">週末前でシェアされやすい「驚き」コンテンツ</div>
+    </div>
+    <div class="week-row">
+      <div class="week-day">土</div>
+      <div class="week-type"><span class="type-pill tp-off">休み</span></div>
+      <div class="week-reason">ストーリーのみ（LINE誘導・アンケート）</div>
+    </div>
+    <div class="week-row">
+      <div class="week-day">日</div>
+      <div class="week-type"><span class="type-pill tp4">型④ How To</span></div>
+      <div class="week-reason">週の締めに「保存してもらえる実用コンテンツ」</div>
+    </div>
+    <div style="margin-top:14px; font-size:0.74rem; color:#5a6090; background:#f0f4ff; border-radius:8px; padding:12px 14px;">
+      📌 週3〜5本を目標に。まず週4本（月・水・金・日）を2ヶ月続けることがスタートラインです。慣れてきたら火・木にも追加して週5本体制へ。
+    </div>
+  </div>
+
+  <!-- キャプションテンプレート -->
+  <div class="sec-title">📝 キャプションテンプレート</div>
+  <div class="caption-box">
+    <h3>✍️ 汎用キャプション構成（全型共通）</h3>
+    <div class="caption-template">【タイトル（リールの内容を一言で）】
+
+▼ この投稿で伝えたいこと
+（2〜3行で要点をまとめる）
+
+━━━━━━━━━━
+
+✔ ポイント①
+✔ ポイント②
+✔ ポイント③
+
+━━━━━━━━━━
+
+💌 より詳しい話はLINEで無料動画を配信しています
+→ プロフィールリンクから受け取れます
+
+━━━━━━━━━━
+#美容整体 #40代ダイエット #ダイエット
+#小顔 #姿勢改善 #美容整体師
+#体質改善 #習慣化 #40代女性
+#ダイエット方法 #セルフケア</div>
+    <div class="caption-note">📌 ハッシュタグは5〜15個が目安。多すぎるとスパム扱いされる場合があります。投稿内容に合ったタグを選んで使ってください。</div>
+    <div style="margin-top:16px; background:#f0f4ff; border-radius:8px; padding:12px 14px; font-size:0.74rem; color:#3a4890;">
+      <strong>💡 キャプションの3原則</strong><br>
+      ①1行目（冒頭2行）がタイムラインに表示される ＝ 最も重要な場所<br>
+      ②「続きを読む」を押させる内容にする（冒頭で全部言い切らない）<br>
+      ③CTAは1つに絞る（LINEへの誘導だけにフォーカス）
+    </div>
+  </div>
+
+</div>
+
+<footer>資料5 / リール台本テンプレート（4パターン） ｜ AILE SHIGA B2Cダイエットコンサル事業</footer>
+</body>
+</html>

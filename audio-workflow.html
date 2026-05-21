@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI音声処理部 - 昌文君</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background: #f7f7f5;
+      color: #2a2a2a;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: #fff;
+      padding: 32px 24px 28px;
+      text-align: center;
+      border-bottom: 2px solid #e8e4dc;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+      position: relative;
+    }
+
+    .header-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 3px solid #c9a227;
+      overflow: hidden;
+      margin: 0 auto 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .header-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      margin-bottom: 4px;
+    }
+    .header-sub {
+      font-size: 0.75rem;
+      color: #b08c20;
+      letter-spacing: 0.15em;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .header-quote {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 16px; left: 16px;
+      color: #6a5a3a;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .back-btn:hover { opacity: 1; }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    /* フロー図 */
+    .flow-section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 2px solid #e8e4dc;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .flow-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(232,228,220,0.4);
+      border-radius: 10px;
+      margin-bottom: 4px;
+    }
+    .flow-step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c9a227, #e6c54b);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .flow-step-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #2a2a2a;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .flow-step-desc {
+      font-size: 0.7rem;
+      color: #888;
+      margin-top: 2px;
+    }
+    .flow-arrow {
+      text-align: center;
+      color: #c9a227;
+      font-size: 1.2rem;
+
+      padding: 2px 0;
+    }
+
+    /* 出力ファイル */
+    .output-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .output-card {
+      background: #fafaf8;
+      border: 1.5px solid #e8e4dc;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .output-card-icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .output-card-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #2a2a2a;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .output-card-desc {
+      font-size: 0.6rem;
+      color: #999;
+      margin-top: 4px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* ドロップゾーン */
+    .drop-zone {
+      border: 3px dashed #e8e4dc;
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+      background: rgba(232,228,220,0.2);
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: #c9a227;
+      background: rgba(201,162,39,0.06);
+    }
+    .drop-zone-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .drop-zone-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #2a2a2a;
+      margin-bottom: 6px;
+    }
+    .drop-zone-sub {
+      font-size: 0.7rem;
+      color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .drop-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* ステータス */
+    .status-section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 2px solid #e8e4dc;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .status-idle {
+      text-align: center;
+      padding: 20px;
+    }
+    .status-idle-icon { font-size: 2rem; margin-bottom: 8px; opacity: 0.5; }
+    .status-idle-text {
+      font-size: 0.8rem;
+      color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .status-processing { display: none; }
+    .status-processing.active { display: block; }
+
+    .process-log {
+      background: #f5f5f3;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: 'SF Mono', 'Menlo', monospace;
+      font-size: 0.7rem;
+      color: #555;
+      border: 1px solid #e8e4dc;
+      max-height: 200px;
+      overflow-y: auto;
+      line-height: 1.6;
+    }
+    .log-line { margin-bottom: 2px; }
+    .log-line.success { color: #10b981; }
+    .log-line.error { color: #ef4444; }
+
+    /* 起動ボタン */
+    .start-section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 2px solid #e8e4dc;
+      text-align: center;
+    }
+    .start-cmd {
+      background: #f5f5f3;
+      border: 1px solid #e8e4dc;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-family: 'SF Mono', 'Menlo', monospace;
+      font-size: 0.75rem;
+      color: #555;
+      margin: 12px 0;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .start-cmd:hover { background: #eeeee9; }
+    .start-cmd::after {
+      content: 'クリックでコピー';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.6rem;
+      color: #999;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .start-cmd.copied::after {
+      content: 'コピーしました！';
+      color: #10b981;
+    }
+
+    .start-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #c9a227, #e6c54b);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 12px 32px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Noto Serif JP', serif;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(201,162,39,0.2);
+      text-decoration: none;
+    }
+    .start-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(201,162,39,0.25);
+    }
+
+    /* 用途セクション */
+    .use-cases {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .use-case {
+      background: rgba(232,228,220,0.4);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .use-case-icon { font-size: 1.3rem; margin-bottom: 6px; }
+    .use-case-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #2a2a2a;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* フッター */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.65rem;
+      color: #999;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* 対応形式バッジ */
+    .format-badges {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .format-badge {
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 50px;
+      background: rgba(232,228,220,0.3);
+      color: #888;
+      border: 1px solid #e8e4dc;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <a href="index.html" class="back-btn">← オフィスに戻る</a>
+    <div class="header-avatar">
+      <img src="images/characters/昌文君.png" alt="昌文君">
+    </div>
+    <div class="header-title">AI音声処理部</div>
+    <div class="header-sub">AUDIO WORKFLOW SYSTEM</div>
+    <div class="header-quote">「記録は任せよ」─ 昌文君</div>
+  </div>
+
+  <div class="container">
+
+    <!-- 処理フロー -->
+    <div class="flow-section">
+      <div class="flow-title">🎙️ 処理フロー</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-num">1</div>
+          <div>
+            <div class="flow-step-text">音声ファイルを投入</div>
+            <div class="flow-step-desc">mp3 / m4a / wav / webm 等を入れるだけ</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">
+          <div class="flow-step-num">2</div>
+          <div>
+            <div class="flow-step-text">AIが文字起こし</div>
+            <div class="flow-step-desc">OpenAI Speech-to-Text で高精度な文字起こし</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">
+          <div class="flow-step-num">3</div>
+          <div>
+            <div class="flow-step-text">整形 → 資料化 → NotebookLM</div>
+            <div class="flow-step-desc">4つのファイルを自動生成</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 出力ファイル -->
+      <div class="output-grid">
+        <div class="output-card">
+          <div class="output-card-icon">📝</div>
+          <div class="output-card-name">生の文字起こし</div>
+          <div class="output-card-desc">raw_transcript.md</div>
+        </div>
+        <div class="output-card">
+          <div class="output-card-icon">✨</div>
+          <div class="output-card-name">整形ノート</div>
+          <div class="output-card-desc">cleaned_notes.md</div>
+        </div>
+        <div class="output-card">
+          <div class="output-card-icon">📊</div>
+          <div class="output-card-name">スライド構成案</div>
+          <div class="output-card-desc">slide_outline.md</div>
+        </div>
+        <div class="output-card">
+          <div class="output-card-icon">🧠</div>
+          <div class="output-card-name">NotebookLMソース</div>
+          <div class="output-card-desc">notebooklm_source.md</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ファイル投入 -->
+    <div class="drop-zone" id="dropZone">
+      <input type="file" id="fileInput" accept=".mp3,.m4a,.wav,.webm,.mp4,.ogg,.flac" multiple>
+      <div class="drop-zone-icon">📂</div>
+      <div class="drop-zone-text">音声ファイルをドラッグ＆ドロップ</div>
+      <div class="drop-zone-sub">またはクリックしてファイルを選択</div>
+      <div class="format-badges">
+        <span class="format-badge">MP3</span>
+        <span class="format-badge">M4A</span>
+        <span class="format-badge">WAV</span>
+        <span class="format-badge">WEBM</span>
+        <span class="format-badge">MP4</span>
+      </div>
+    </div>
+
+    <!-- ステータス -->
+    <div class="status-section">
+      <div class="flow-title">📡 処理ステータス</div>
+      <div class="status-idle" id="statusIdle">
+        <div class="status-idle-icon">💤</div>
+        <div class="status-idle-text">待機中 ─ 音声ファイルを投入してください</div>
+      </div>
+      <div class="status-processing" id="statusProcessing">
+        <div class="process-log" id="processLog"></div>
+      </div>
+    </div>
+
+    <!-- 起動方法 -->
+    <div class="start-section">
+      <div class="flow-title" style="justify-content:center;">⚡ 起動方法</div>
+      <p style="font-size:0.75rem; color:#888; font-family:'Noto Sans JP',sans-serif; margin-bottom:12px;">
+        ターミナルで以下のコマンドを実行してシステムを起動してください
+      </p>
+      <div class="start-cmd" id="cmdBox" onclick="copyCmd()">
+        cd ~/Documents/Claudeプロジェクトファイル/audio-workflow && npm run dev
+      </div>
+      <p style="font-size:0.65rem; color:#999; font-family:'Noto Sans JP',sans-serif; margin-top:8px;">
+        起動後、input_audio/ に音声ファイルを入れると自動で処理が始まります
+      </p>
+      <br>
+      <a class="start-btn" href="#" onclick="openFolder(); return false;">
+        📂 入力フォルダを開く
+      </a>
+    </div>
+
+    <!-- 用途 -->
+    <div class="flow-section">
+      <div class="flow-title">🎯 活用シーン</div>
+      <div class="use-cases">
+        <div class="use-case">
+          <div class="use-case-icon">👥</div>
+          <div class="use-case-name">社内共有</div>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">📖</div>
+          <div class="use-case-name">スタッフ教育</div>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">🎤</div>
+          <div class="use-case-name">セミナー整理</div>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">📋</div>
+          <div class="use-case-name">コンサル資料化</div>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">🧠</div>
+          <div class="use-case-name">NotebookLM</div>
+        </div>
+        <div class="use-case">
+          <div class="use-case-icon">📊</div>
+          <div class="use-case-name">スライド作成</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    AI音声処理部 ─ 昌文君（ショウブンクン）<br>
+    AILE SHIGA AI EXECUTIVE TEAM
+  </div>
+
+  <script>
+    // ドロップゾーン
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('dragover');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+    });
+
+    function handleFiles(files) {
+      if (files.length === 0) return;
+
+      const log = document.getElementById('processLog');
+      const statusIdle = document.getElementById('statusIdle');
+      const statusProcessing = document.getElementById('statusProcessing');
+
+      statusIdle.style.display = 'none';
+      statusProcessing.classList.add('active');
+      log.innerHTML = '';
+
+      for (const file of files) {
+        addLog(`📂 ファイル検知: ${file.name} (${(file.size / 1024 / 1024).toFixed(1)}MB)`);
+      }
+
+      addLog('');
+      addLog('⚠️ ブラウザからの直接処理はセキュリティ制限があります。');
+      addLog('');
+      addLog('以下の手順で処理してください：');
+      addLog('1. ターミナルで起動コマンドを実行');
+      addLog('2. input_audio/ フォルダに音声ファイルを入れる');
+      addLog('3. 自動で処理が開始されます');
+      addLog('');
+      addLog('💡 下の「入力フォルダを開く」ボタンでフォルダを開けます', 'success');
+    }
+
+    function addLog(text, type = '') {
+      const log = document.getElementById('processLog');
+      const line = document.createElement('div');
+      line.className = 'log-line' + (type ? ' ' + type : '');
+      line.textContent = text;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // コマンドコピー
+    function copyCmd() {
+      const cmd = 'cd ~/Documents/Claudeプロジェクトファイル/audio-workflow && npm run dev';
+      navigator.clipboard.writeText(cmd).then(() => {
+        const box = document.getElementById('cmdBox');
+        box.classList.add('copied');
+        setTimeout(() => box.classList.remove('copied'), 2000);
+      });
+    }
+
+    // フォルダを開く
+    function openFolder() {
+      window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/audio-workflow/input_audio/');
+    }
+  </script>
+
+</body>
+</html>

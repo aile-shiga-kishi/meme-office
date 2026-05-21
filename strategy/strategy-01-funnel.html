@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料1｜全体設計・ファネル＆アクション優先順位</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #fdf5f2;
+      color: #2d1a24;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #c45585 0%, #8b3878 100%);
+      color: #fff;
+      padding: 32px 24px 28px;
+      text-align: center;
+    }
+    header .label { font-size: 0.72rem; letter-spacing: 3px; opacity: 0.8; margin-bottom: 6px; }
+    header h1 { font-size: 1.5rem; font-weight: 900; line-height: 1.4; }
+    header .sub { font-size: 0.8rem; opacity: 0.85; margin-top: 8px; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    /* KPI帯 */
+    .kpi-bar {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      background: linear-gradient(135deg, #3d1428, #5a1e40);
+      border-radius: 14px; padding: 20px 22px; margin-bottom: 36px;
+    }
+    .kpi-item {
+      flex: 1; min-width: 140px;
+      text-align: center;
+    }
+    .kpi-num { font-size: 1.4rem; font-weight: 900; color: #f8a8c4; }
+    .kpi-label { font-size: 0.65rem; color: #e8c8d8; margin-top: 2px; }
+    .kpi-arrow { font-size: 1.2rem; color: #c9748a; align-self: center; }
+
+    /* セクションタイトル */
+    .sec-title {
+      font-size: 1rem; font-weight: 900; color: #7a2050;
+      border-left: 4px solid #c45585; padding-left: 12px;
+      margin: 36px 0 18px;
+    }
+
+    /* ファネルステップ */
+    .funnel { display: flex; flex-direction: column; gap: 0; }
+    .funnel-step {
+      border-radius: 12px; padding: 18px 20px;
+      position: relative;
+    }
+    .funnel-step.s1 { background: linear-gradient(135deg, #fce4ee, #fef0f5); border: 2px solid #e07898; }
+    .funnel-step.s2 { background: linear-gradient(135deg, #e2f5ea, #f0faf5); border: 2px solid #3dab72; }
+    .funnel-step.s3 { background: linear-gradient(135deg, #e8e0f8, #f2eefa); border: 2px solid #8b68c4; }
+    .funnel-step.s4 { background: linear-gradient(135deg, #fdeedd, #fff8f0); border: 2px solid #e09050; }
+    .funnel-step.s5 { background: linear-gradient(135deg, #e0eaf8, #f0f5fd); border: 2px solid #4a78c4; }
+    .step-num { font-size: 0.62rem; font-weight: 700; letter-spacing: 1px; opacity: 0.7; margin-bottom: 4px; }
+    .step-name { font-size: 1rem; font-weight: 900; margin-bottom: 8px; }
+    .step-items { font-size: 0.75rem; color: #4a3040; }
+    .step-items li { margin-bottom: 3px; list-style: none; padding-left: 14px; position: relative; }
+    .step-items li::before { content: "▸"; position: absolute; left: 0; color: #c45585; }
+
+    .funnel-arrow {
+      text-align: center; font-size: 1.4rem; color: #c45585;
+      margin: 4px 0; line-height: 1;
+    }
+
+    /* フェーズカード */
+    .phase-grid { display: flex; flex-direction: column; gap: 16px; }
+    .phase-card {
+      border-radius: 12px; padding: 18px 20px;
+      border-left: 5px solid;
+    }
+    .phase-card.p1 { background: #fff5f0; border-color: #e05030; }
+    .phase-card.p2 { background: #fff8e8; border-color: #d08020; }
+    .phase-card.p3 { background: #f0faf5; border-color: #3dab72; }
+    .phase-card.p4 { background: #f0f5fd; border-color: #4a78c4; }
+    .phase-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .phase-badge {
+      font-size: 0.65rem; font-weight: 900; padding: 3px 10px; border-radius: 99px; color: #fff;
+    }
+    .p1 .phase-badge { background: #e05030; }
+    .p2 .phase-badge { background: #d08020; }
+    .p3 .phase-badge { background: #3dab72; }
+    .p4 .phase-badge { background: #4a78c4; }
+    .phase-title { font-size: 0.9rem; font-weight: 700; }
+    .phase-items { font-size: 0.75rem; color: #3a2030; }
+    .phase-items li {
+      list-style: none; padding: 5px 0 5px 22px; position: relative;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .phase-items li:last-child { border-bottom: none; }
+    .phase-items li::before {
+      content: "✓"; position: absolute; left: 0;
+      font-weight: 900; font-size: 0.75rem;
+    }
+    .p1 .phase-items li::before { color: #e05030; }
+    .p2 .phase-items li::before { color: #d08020; }
+    .p3 .phase-items li::before { color: #3dab72; }
+    .p4 .phase-items li::before { color: #4a78c4; }
+
+    /* KPI目安 */
+    .kpi-funnel {
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid #e8d0dc;
+      padding: 22px;
+    }
+    .kpi-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0e0e8;
+    }
+    .kpi-row:last-child { border-bottom: none; }
+    .kpi-step-name { flex: 1; font-size: 0.82rem; font-weight: 700; color: #5a1838; }
+    .kpi-val { font-size: 1.1rem; font-weight: 900; color: #c45585; min-width: 80px; text-align: right; }
+    .kpi-rate { font-size: 0.68rem; color: #a07090; min-width: 60px; text-align: right; }
+
+    footer { text-align: center; padding: 30px; font-size: 0.7rem; color: #b09098; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">資料 1 / 5</div>
+  <h1>全体設計<br>ファネル構造 ＆ アクション優先順位</h1>
+  <div class="sub">Instagram 8.9万フォロワー → 高単価サービス成約 完全ロードマップ</div>
+</header>
+
+<div class="container">
+
+  <!-- KPI帯 -->
+  <div class="kpi-bar">
+    <div class="kpi-item">
+      <div class="kpi-num">8.9万</div>
+      <div class="kpi-label">Instagram フォロワー</div>
+    </div>
+    <div class="kpi-arrow">→</div>
+    <div class="kpi-item">
+      <div class="kpi-num">1,000人</div>
+      <div class="kpi-label">LINE登録目標</div>
+    </div>
+    <div class="kpi-arrow">→</div>
+    <div class="kpi-item">
+      <div class="kpi-num">30人</div>
+      <div class="kpi-label">無料相談目標</div>
+    </div>
+    <div class="kpi-arrow">→</div>
+    <div class="kpi-item">
+      <div class="kpi-num">3人</div>
+      <div class="kpi-label">成約目標</div>
+    </div>
+    <div class="kpi-item" style="min-width:160px;">
+      <div class="kpi-num" style="color:#f8e060;">100〜150万円</div>
+      <div class="kpi-label">売上目標（月次）</div>
+    </div>
+  </div>
+
+  <!-- ファネル構造 -->
+  <div class="sec-title">📊 ファネル全体像（5ステップ）</div>
+  <div class="funnel">
+
+    <div class="funnel-step s1">
+      <div class="step-num">STEP 1</div>
+      <div class="step-name">📸 Instagram（認知・興味喚起）</div>
+      <ul class="step-items">
+        <li>リール投稿（週3〜5本）：共感・解決・ビフォーアフター</li>
+        <li>ストーリー投稿（毎日）：接触頻度UP ＋ LINE誘導</li>
+        <li>プロフィール最適化：「LINE無料特典」を最上部に</li>
+        <li>作るもの: リール台本4型 / プロフィール文3案</li>
+      </ul>
+    </div>
+    <div class="funnel-arrow">↓</div>
+
+    <div class="funnel-step s2">
+      <div class="step-num">STEP 2</div>
+      <div class="step-name">💚 LINE登録（無料特典で誘導）</div>
+      <ul class="step-items">
+        <li>特典: 「頑張っている人の体が変わる習慣講座」動画3本</li>
+        <li>登録即日: ウェルカムメッセージ + 動画1配信</li>
+        <li>作るもの: LINE公式アカウント開設 / 特典動画3本撮影</li>
+        <li>目標: 登録率1%（フォロワー8.9万→1,000人）</li>
+      </ul>
+    </div>
+    <div class="funnel-arrow">↓</div>
+
+    <div class="funnel-step s3">
+      <div class="step-num">STEP 3</div>
+      <div class="step-name">📩 ステップ配信（教育・信頼構築）</div>
+      <ul class="step-items">
+        <li>7日間シナリオ：動画 → Tips → 実績紹介 → 相談誘導</li>
+        <li>Day0〜Day10で関係性を深めて温度感を上げる</li>
+        <li>作るもの: 7日間メッセージ全文（Day0〜Day10）</li>
+      </ul>
+    </div>
+    <div class="funnel-arrow">↓</div>
+
+    <div class="funnel-step s4">
+      <div class="step-num">STEP 4</div>
+      <div class="step-name">🎥 無料相談（Zoom・クロージング）</div>
+      <ul class="step-items">
+        <li>Zoom30〜45分：現状ヒアリング → 課題の明確化 → オファー</li>
+        <li>相談申し込みフォーム設置（LINE内またはGoogleフォーム）</li>
+        <li>作るもの: 相談フロートーク台本 / 申し込みフォーム</li>
+        <li>目標: 相談率3%（LINE登録1,000人→30人）</li>
+      </ul>
+    </div>
+    <div class="funnel-arrow">↓</div>
+
+    <div class="funnel-step s5">
+      <div class="step-num">STEP 5</div>
+      <div class="step-name">💎 高単価サービス成約（30〜50万円）</div>
+      <ul class="step-items">
+        <li>6ヶ月プログラム：生活習慣改善 × 食事 × セルフケア指導</li>
+        <li>成約率10%（相談30人→3人）× 単価50万円 = 月150万円</li>
+        <li>作るもの: サービス説明資料 / 契約書雛形 / 決済手段</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- アクション優先順位 -->
+  <div class="sec-title">🗓 アクション優先順位（PHASE 1〜4）</div>
+  <div class="phase-grid">
+
+    <div class="phase-card p1">
+      <div class="phase-head">
+        <span class="phase-badge">PHASE 1</span>
+        <span class="phase-title">今すぐ着手（設計フェーズ）</span>
+      </div>
+      <ul class="phase-items">
+        <li>LINE特典の構成を決める（動画3本のテーマ・台本）</li>
+        <li>7日間ステップ配信のメッセージ全文を書く</li>
+        <li>プロフィール文を3案作ってABテスト準備</li>
+        <li>リール台本を4型×1本分 書き溜める</li>
+        <li>高単価サービスの内容・価格・期間を確定させる</li>
+      </ul>
+    </div>
+
+    <div class="phase-card p2">
+      <div class="phase-head">
+        <span class="phase-badge">PHASE 2</span>
+        <span class="phase-title">1週間以内（環境整備フェーズ）</span>
+      </div>
+      <ul class="phase-items">
+        <li>LINE公式アカウントを開設・設定する</li>
+        <li>ステップ配信をLINEに登録・テスト送信する</li>
+        <li>特典動画3本を撮影・編集する</li>
+        <li>プロフィールをPHASE1で作った案に変更する</li>
+        <li>プロフィールのリンクをLINE登録URLに変更する</li>
+      </ul>
+    </div>
+
+    <div class="phase-card p3">
+      <div class="phase-head">
+        <span class="phase-badge">PHASE 3</span>
+        <span class="phase-title">2週間以内（運用開始フェーズ）</span>
+      </div>
+      <ul class="phase-items">
+        <li>リール投稿を週3〜5本ペースで開始する</li>
+        <li>ストーリーで毎日LINE誘導を始める（朝・昼・夜）</li>
+        <li>LINE登録者数・ステップ配信開封率をチェックする</li>
+        <li>反応の良いリール型を分析し、量産できる体制を作る</li>
+      </ul>
+    </div>
+
+    <div class="phase-card p4">
+      <div class="phase-head">
+        <span class="phase-badge">PHASE 4</span>
+        <span class="phase-title">1ヶ月後〜（収益化フェーズ）</span>
+      </div>
+      <ul class="phase-items">
+        <li>無料相談（Zoom）の申し込みを受け付け開始</li>
+        <li>相談→成約のトーク台本を磨く（ロールプレイ練習）</li>
+        <li>成約者の声・変化をInstagramで発信する（口コミ獲得）</li>
+        <li>成約率・客単価を見ながらサービス内容を改善する</li>
+        <li>LINE登録数1,000人達成 → 次のステージへ</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- KPI目安 -->
+  <div class="sec-title">📈 KPI目安（転換率ロードマップ）</div>
+  <div class="kpi-funnel">
+    <div class="kpi-row">
+      <div class="kpi-step-name">📸 Instagramフォロワー</div>
+      <div class="kpi-val">89,000人</div>
+      <div class="kpi-rate">—</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-step-name">💚 LINE登録者数</div>
+      <div class="kpi-val">1,000人</div>
+      <div class="kpi-rate">登録率 1%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-step-name">🎥 無料相談申込数</div>
+      <div class="kpi-val">30人</div>
+      <div class="kpi-rate">相談率 3%</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-step-name">💎 高単価サービス成約数</div>
+      <div class="kpi-val">3人</div>
+      <div class="kpi-rate">成約率 10%</div>
+    </div>
+    <div class="kpi-row" style="background:#fff0f5; border-radius:8px; padding:12px 10px;">
+      <div class="kpi-step-name" style="color:#c45585;">💰 月間売上目標</div>
+      <div class="kpi-val" style="color:#c45585; font-size:1.3rem;">150万円</div>
+      <div class="kpi-rate" style="color:#c45585;">単価50万×3人</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>資料1 / 全体設計・ファネル＆アクション優先順位 ｜ AILE SHIGA B2Cダイエットコンサル事業</footer>
+</body>
+</html>

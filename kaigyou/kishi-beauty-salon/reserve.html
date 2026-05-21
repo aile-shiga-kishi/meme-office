@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご予約 | KISHI BEAUTY SALON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b8965a;
+      --gold-light: #d4b87c;
+      --gold-pale: #f5eed9;
+      --text: #2a2a2a;
+      --text-light: #6a6a6a;
+      --text-muted: #999;
+      --bg: #ffffff;
+      --bg-cream: #fdfbf7;
+      --bg-warm: #f9f6f1;
+      --border: #e8e2d8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--bg-cream);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232,226,216,0.5);
+      padding: 0 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      max-width: 100%;
+    }
+    .header-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-decoration: none;
+    }
+    .header-back {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    .header-back:hover { color: var(--gold); }
+
+    /* ===== Page Title ===== */
+    .page-hero {
+      text-align: center;
+      padding: 60px 32px 40px;
+    }
+    .page-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .page-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    .page-sub {
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+    .page-line {
+      width: 30px; height: 1px;
+      background: var(--gold);
+      margin: 24px auto 0;
+    }
+
+    /* ===== Form Container ===== */
+    .form-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ===== Step Indicator ===== */
+    .steps {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 40px;
+    }
+    .step {
+      display: flex; align-items: center; gap: 0;
+    }
+    .step-circle {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--bg-warm);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      transition: all 0.3s;
+    }
+    .step.active .step-circle {
+      background: var(--gold);
+      color: white;
+      border-color: var(--gold);
+    }
+    .step.done .step-circle {
+      background: #e8f5ee;
+      color: #2a8a5a;
+      border-color: #c8e8d4;
+    }
+    .step-line {
+      width: 48px; height: 1.5px;
+      background: var(--border);
+      margin: 0 8px;
+    }
+    .step-label {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+    .step.active .step-label { color: var(--gold); font-weight: 700; }
+
+    /* ===== Form Section ===== */
+    .form-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+    .form-section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 4px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* ===== Form Fields ===== */
+    .field {
+      margin-bottom: 24px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .field-required {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #c05050;
+      background: #fef0f0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184,150,90,0.1);
+    }
+    input::placeholder, textarea::placeholder {
+      color: #ccc;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    /* ===== Menu Select Cards ===== */
+    .menu-select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .menu-select-card {
+      position: relative;
+      cursor: pointer;
+    }
+    .menu-select-card input {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+    .menu-select-label {
+      display: block;
+      padding: 16px 14px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .menu-select-card input:checked + .menu-select-label {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+      box-shadow: 0 0 0 2px rgba(184,150,90,0.15);
+    }
+    .menu-select-label:hover {
+      border-color: var(--gold-light);
+    }
+    .menu-select-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .menu-select-info {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .menu-select-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    /* ===== Date/Time Grid ===== */
+    .datetime-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ===== Time Slots ===== */
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .time-slot {
+      position: relative;
+      cursor: pointer;
+    }
+    .time-slot input {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+    .time-slot-label {
+      display: block;
+      padding: 10px 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .time-slot input:checked + .time-slot-label {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .time-slot-label:hover {
+      border-color: var(--gold-light);
+    }
+
+    /* ===== Visit Type ===== */
+    .visit-toggle {
+      display: flex;
+      gap: 10px;
+    }
+    .visit-option {
+      flex: 1;
+      position: relative;
+      cursor: pointer;
+    }
+    .visit-option input {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+    .visit-option-label {
+      display: block;
+      padding: 14px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .visit-option input:checked + .visit-option-label {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+    }
+    .visit-option-label:hover {
+      border-color: var(--gold-light);
+    }
+    .visit-option-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .visit-option-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Submit ===== */
+    .submit-area {
+      text-align: center;
+      margin-top: 32px;
+    }
+    .submit-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 400px;
+      padding: 18px 40px;
+      background: var(--gold);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .submit-btn:hover {
+      background: #a68549;
+      box-shadow: 0 4px 16px rgba(184,150,90,0.3);
+    }
+    .submit-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    /* ===== Confirm Modal ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--bg);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 36px 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .modal-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .modal-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .confirm-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .confirm-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+    .confirm-table th {
+      text-align: left;
+      padding: 12px 12px 12px 0;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      width: 100px;
+      vertical-align: top;
+    }
+    .confirm-table td {
+      padding: 12px 0;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .modal-btn {
+      flex: 1;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: all 0.2s;
+    }
+    .modal-btn-back {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+    }
+    .modal-btn-back:hover { background: var(--bg-warm); }
+    .modal-btn-submit {
+      background: var(--gold);
+      color: white;
+      border: 1.5px solid var(--gold);
+    }
+    .modal-btn-submit:hover { background: #a68549; }
+
+    /* ===== Complete ===== */
+    .complete-screen {
+      display: none;
+      text-align: center;
+      padding: 80px 32px;
+    }
+    .complete-screen.show { display: block; }
+    .complete-icon {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .complete-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .complete-text {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 2;
+      margin-bottom: 32px;
+    }
+    .complete-back {
+      display: inline-block;
+      padding: 14px 36px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .complete-back:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.5);
+      padding: 32px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+    .footer-copy {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 600px) {
+      .form-section { padding: 28px 20px; }
+      .menu-select-grid { grid-template-columns: 1fr; }
+      .time-slots { grid-template-columns: repeat(3, 1fr); }
+      .header { padding: 0 20px; }
+      .page-hero { padding: 48px 24px 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <a href="index.html" class="header-logo">KISHI BEAUTY SALON</a>
+  <a href="index.html" class="header-back">TOP</a>
+</div>
+
+<!-- Page Title -->
+<div class="page-hero">
+  <div class="page-label">RESERVATION</div>
+  <h1 class="page-title">ご予約</h1>
+  <p class="page-sub">完全予約制 ── ご希望の日時・メニューをお選びください</p>
+  <div class="page-line"></div>
+</div>
+
+<!-- Step Indicator -->
+<div class="form-container">
+  <div class="steps">
+    <div class="step active" id="step1-ind">
+      <div>
+        <div class="step-circle">1</div>
+        <div class="step-label">MENU</div>
+      </div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step2-ind">
+      <div>
+        <div class="step-circle">2</div>
+        <div class="step-label">DATE</div>
+      </div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" id="step3-ind">
+      <div>
+        <div class="step-circle">3</div>
+        <div class="step-label">INFO</div>
+      </div>
+    </div>
+  </div>
+
+  <form id="reserveForm" onsubmit="return false;">
+
+    <!-- STEP 1: Menu -->
+    <div class="form-step" id="step1">
+      <div class="form-section">
+        <div class="form-section-title">VISIT TYPE</div>
+        <div class="field">
+          <div class="field-label">ご来院 <span class="field-required">必須</span></div>
+          <div class="visit-toggle">
+            <label class="visit-option">
+              <input type="radio" name="visitType" value="first" checked>
+              <div class="visit-option-label">
+                <div class="visit-option-title">初めての方</div>
+                <div class="visit-option-sub">初回限定料金</div>
+              </div>
+            </label>
+            <label class="visit-option">
+              <input type="radio" name="visitType" value="repeat">
+              <div class="visit-option-label">
+                <div class="visit-option-title">2回目以降の方</div>
+                <div class="visit-option-sub">通常料金</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">MENU SELECT</div>
+        <div class="field">
+          <div class="field-label">ご希望メニュー <span class="field-required">必須</span></div>
+          <div class="menu-select-grid">
+            <label class="menu-select-card">
+              <input type="radio" name="menu" value="30min" checked>
+              <div class="menu-select-label">
+                <div class="menu-select-name">美容整体コース</div>
+                <div class="menu-select-info">約30分</div>
+                <div class="menu-select-price">¥8,800</div>
+                <div style="font-size:0.65rem; color:#b07040; margin-top:4px;">初回 ¥5,980</div>
+              </div>
+            </label>
+            <label class="menu-select-card">
+              <input type="radio" name="menu" value="45min">
+              <div class="menu-select-label">
+                <div class="menu-select-name">小顔＋整体コース</div>
+                <div class="menu-select-info">約45分</div>
+                <div class="menu-select-price">¥12,000</div>
+                <div style="font-size:0.65rem; color:#b07040; margin-top:4px;">初回 ¥7,980</div>
+              </div>
+            </label>
+          </div>
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:10px; text-align:center;">
+            初回はカウンセリング込みで +15分ほどお時間をいただきます
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-area">
+        <button type="button" class="submit-btn" onclick="goStep(2)">日時の選択へ</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Date/Time -->
+    <div class="form-step" id="step2" style="display:none;">
+      <div class="form-section">
+        <div class="form-section-title">DATE & TIME</div>
+        <div class="field">
+          <div class="field-label">ご希望日 <span class="field-required">必須</span></div>
+          <div class="datetime-grid">
+            <div>
+              <input type="date" id="date1" name="date1" required>
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:4px;">第1希望</div>
+            </div>
+            <div>
+              <input type="date" id="date2" name="date2">
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:4px;">第2希望（任意）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">ご希望時間帯 <span class="field-required">必須</span></div>
+          <div class="time-slots">
+            <label class="time-slot">
+              <input type="radio" name="time" value="10:00" checked>
+              <div class="time-slot-label">10:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="11:00">
+              <div class="time-slot-label">11:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="12:00">
+              <div class="time-slot-label">12:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="13:00">
+              <div class="time-slot-label">13:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="14:00">
+              <div class="time-slot-label">14:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="15:00">
+              <div class="time-slot-label">15:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="16:00">
+              <div class="time-slot-label">16:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="17:00">
+              <div class="time-slot-label">17:00</div>
+            </label>
+            <label class="time-slot">
+              <input type="radio" name="time" value="18:00">
+              <div class="time-slot-label">18:00</div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-area" style="display:flex; gap:12px; justify-content:center;">
+        <button type="button" class="submit-btn" style="background:var(--bg); color:var(--text-muted); border:1.5px solid var(--border); max-width:160px;" onclick="goStep(1)">戻る</button>
+        <button type="button" class="submit-btn" onclick="goStep(3)">お客様情報の入力へ</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Customer Info -->
+    <div class="form-step" id="step3" style="display:none;">
+      <div class="form-section">
+        <div class="form-section-title">CUSTOMER INFO</div>
+        <div class="field">
+          <div class="field-label">お名前 <span class="field-required">必須</span></div>
+          <input type="text" id="customerName" name="name" placeholder="例：岸 ゆうき" required>
+        </div>
+        <div class="field">
+          <div class="field-label">フリガナ <span class="field-required">必須</span></div>
+          <input type="text" id="customerKana" name="kana" placeholder="例：キシ ユウキ" required>
+        </div>
+        <div class="field">
+          <div class="field-label">電話番号 <span class="field-required">必須</span></div>
+          <input type="tel" id="customerTel" name="tel" placeholder="例：090-1234-5678" required>
+        </div>
+        <div class="field">
+          <div class="field-label">メールアドレス</div>
+          <input type="email" id="customerEmail" name="email" placeholder="例：example@email.com">
+        </div>
+        <div class="field">
+          <div class="field-label">ご要望・お悩み</div>
+          <textarea id="customerNote" name="note" placeholder="気になる部位やお悩みがあればご記入ください"></textarea>
+        </div>
+      </div>
+
+      <div class="submit-area" style="display:flex; gap:12px; justify-content:center;">
+        <button type="button" class="submit-btn" style="background:var(--bg); color:var(--text-muted); border:1.5px solid var(--border); max-width:160px;" onclick="goStep(2)">戻る</button>
+        <button type="button" class="submit-btn" onclick="showConfirm()">確認画面へ</button>
+      </div>
+    </div>
+
+  </form>
+
+  <!-- Complete Screen -->
+  <div class="complete-screen" id="completeScreen">
+    <div class="complete-icon">&#10003;</div>
+    <div class="complete-title">ご予約を承りました</div>
+    <div class="complete-text">
+      ご予約ありがとうございます。<br>
+      内容を確認の上、LINE またはお電話にて<br>
+      確定のご連絡をさせていただきます。<br><br>
+      <span style="font-size:0.75rem; color:var(--text-muted);">※ 通常24時間以内にご連絡いたします</span>
+    </div>
+    <a href="index.html" class="complete-back">TOP</a>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-title">ご予約内容の確認</div>
+    <div class="modal-sub">以下の内容でよろしいですか？</div>
+    <table class="confirm-table">
+      <tr><th>ご来院</th><td id="conf-visit"></td></tr>
+      <tr><th>メニュー</th><td id="conf-menu"></td></tr>
+      <tr><th>第1希望日</th><td id="conf-date1"></td></tr>
+      <tr><th>第2希望日</th><td id="conf-date2"></td></tr>
+      <tr><th>希望時間</th><td id="conf-time"></td></tr>
+      <tr><th>お名前</th><td id="conf-name"></td></tr>
+      <tr><th>フリガナ</th><td id="conf-kana"></td></tr>
+      <tr><th>電話番号</th><td id="conf-tel"></td></tr>
+      <tr><th>メール</th><td id="conf-email"></td></tr>
+      <tr><th>ご要望</th><td id="conf-note"></td></tr>
+    </table>
+    <div class="modal-buttons">
+      <button class="modal-btn modal-btn-back" onclick="closeConfirm()">修正する</button>
+      <button class="modal-btn modal-btn-submit" onclick="submitReservation()">予約を確定する</button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">KISHI BEAUTY SALON</div>
+  <div class="footer-copy">&copy; 2026 KISHI BEAUTY SALON. All rights reserved.</div>
+</footer>
+
+<script>
+// Menu label map
+const menuLabels = {
+  '30min': '美容整体コース（30分）',
+  '45min': '小顔＋整体コース（45分）'
+};
+
+const menuPrices = {
+  '30min': { normal: '¥8,800', first: '¥5,980' },
+  '45min': { normal: '¥12,000', first: '¥7,980' }
+};
+
+// === Google Apps Script endpoint (デプロイ後にURLを設定) ===
+const GAS_ENDPOINT = '';
+
+// Set min date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('date1').setAttribute('min', today);
+document.getElementById('date2').setAttribute('min', today);
+
+// Step navigation
+function goStep(n) {
+  // Validation
+  if (n === 2) {
+    // No extra validation for step 1
+  }
+  if (n === 3) {
+    if (!document.getElementById('date1').value) {
+      alert('第1希望日を選択してください');
+      return;
+    }
+  }
+
+  document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+  document.getElementById('step' + n).style.display = 'block';
+
+  // Update step indicators
+  for (let i = 1; i <= 3; i++) {
+    const ind = document.getElementById('step' + i + '-ind');
+    ind.classList.remove('active', 'done');
+    if (i < n) ind.classList.add('done');
+    if (i === n) ind.classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Show confirm
+function showConfirm() {
+  const name = document.getElementById('customerName').value;
+  const kana = document.getElementById('customerKana').value;
+  const tel = document.getElementById('customerTel').value;
+
+  if (!name || !kana || !tel) {
+    alert('お名前・フリガナ・電話番号は必須です');
+    return;
+  }
+
+  const visitType = document.querySelector('input[name="visitType"]:checked').value;
+  const menu = document.querySelector('input[name="menu"]:checked').value;
+  const time = document.querySelector('input[name="time"]:checked').value;
+
+  const price = visitType === 'first' ? menuPrices[menu].first : menuPrices[menu].normal;
+  document.getElementById('conf-visit').textContent = visitType === 'first' ? '初めての方（' + price + '）' : '2回目以降の方（' + price + '）';
+  document.getElementById('conf-menu').textContent = menuLabels[menu] || menu;
+  document.getElementById('conf-date1').textContent = document.getElementById('date1').value || '-';
+  document.getElementById('conf-date2').textContent = document.getElementById('date2').value || '-';
+  document.getElementById('conf-time').textContent = time;
+  document.getElementById('conf-name').textContent = name;
+  document.getElementById('conf-kana').textContent = kana;
+  document.getElementById('conf-tel').textContent = tel;
+  document.getElementById('conf-email').textContent = document.getElementById('customerEmail').value || '-';
+  document.getElementById('conf-note').textContent = document.getElementById('customerNote').value || '-';
+
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirmModal').classList.remove('open');
+}
+
+async function submitReservation() {
+  const submitBtn = document.querySelector('.modal-btn-submit');
+  submitBtn.textContent = '送信中...';
+  submitBtn.disabled = true;
+
+  const visitType = document.querySelector('input[name="visitType"]:checked').value;
+  const menu = document.querySelector('input[name="menu"]:checked').value;
+  const time = document.querySelector('input[name="time"]:checked').value;
+
+  const data = {
+    visitType: visitType === 'first' ? '初回' : 'リピート',
+    menu: menuLabels[menu] || menu,
+    date1: document.getElementById('date1').value,
+    date2: document.getElementById('date2').value || '-',
+    time: time,
+    name: document.getElementById('customerName').value,
+    kana: document.getElementById('customerKana').value,
+    tel: document.getElementById('customerTel').value,
+    email: document.getElementById('customerEmail').value || '-',
+    note: document.getElementById('customerNote').value || '-'
+  };
+
+  // GASエンドポイントが設定されている場合は送信
+  if (GAS_ENDPOINT) {
+    try {
+      await fetch(GAS_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (e) {
+      console.error('送信エラー:', e);
+    }
+  }
+
+  document.getElementById('confirmModal').classList.remove('open');
+  document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+  document.querySelector('.steps').style.display = 'none';
+  document.getElementById('completeScreen').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Close modal on overlay click
+document.getElementById('confirmModal').addEventListener('click', function(e) {
+  if (e.target === this) closeConfirm();
+});
+</script>
+
+</body>
+</html>

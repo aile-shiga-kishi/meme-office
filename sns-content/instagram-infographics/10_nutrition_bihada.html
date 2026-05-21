@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;min-height:1920px;font-family:'Helvetica Neue','Hiragino Sans','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;background:linear-gradient(180deg,#FCE4EC 0%,#FFF5F7 30%,#FFFEF8 100%);padding:40px 36px}
+.header{text-align:center;margin-bottom:24px}
+.header-badge{display:inline-block;background:linear-gradient(135deg,#EC407A,#F48FB1);color:#fff;font-size:28px;font-weight:700;padding:12px 36px;border-radius:40px;letter-spacing:2px;box-shadow:0 4px 15px rgba(236,64,122,0.25)}
+.main-title{font-size:66px;font-weight:900;color:#C2185B;margin:20px 0 8px;line-height:1.3}
+.main-title span{color:#FF8F00;font-size:80px}
+.subtitle{font-size:26px;color:#666;margin-bottom:10px}
+.table-wrap{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);border:2px solid #F8BBD0}
+.table-header{display:grid;grid-template-columns:180px 1fr 1fr 220px;background:linear-gradient(135deg,#EC407A,#E91E63);color:#fff;font-weight:700;font-size:26px;text-align:center;padding:20px 0}
+.table-header div{padding:10px 8px}
+.row{display:grid;grid-template-columns:180px 1fr 1fr 220px;align-items:center;border-bottom:1.5px solid #FCE4EC;padding:8px 0;min-height:132px}
+.row:nth-child(even){background:#FFFAFC}
+.row:last-child{border-bottom:none}
+.cell{padding:10px 14px;font-size:22px;line-height:1.65;color:#444}
+.cell-name{display:flex;align-items:center;gap:10px;padding-left:14px;font-weight:700;font-size:24px;color:#333}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:21px;flex-shrink:0}
+.cell-effect{color:#C2185B;font-weight:600;font-size:22px}
+.cell-food{color:#555;font-size:22px}
+.cell-tip{text-align:center;font-size:21px;color:#666;font-weight:500}
+.footer{text-align:center;margin-top:24px;padding:24px;background:linear-gradient(135deg,#FCE4EC,#F8BBD0);border-radius:20px}
+.footer p{font-size:26px;color:#C2185B;font-weight:700;line-height:1.8}
+.footer .brand{font-size:22px;color:#999;margin-top:8px;font-weight:400}
+</style></head><body>
+
+<div class="header">
+  <div class="header-badge">内側からキレイに！</div>
+  <div class="main-title">美肌をつくる<br>栄養素<span>10</span>選</div>
+  <div class="subtitle">スキンケアだけじゃ足りない！食べて美肌へ ♡</div>
+  <svg width="300" height="70" viewBox="0 0 300 70" style="display:block;margin:10px auto">
+    <circle cx="40" cy="35" r="25" fill="#FFCDD2"/><text x="40" y="40" text-anchor="middle" font-size="24">🍅</text>
+    <circle cx="100" cy="35" r="25" fill="#C8E6C9"/><text x="100" y="40" text-anchor="middle" font-size="24">🥬</text>
+    <circle cx="160" cy="35" r="25" fill="#FFE0B2"/><text x="160" y="40" text-anchor="middle" font-size="24">🍊</text>
+    <circle cx="220" cy="35" r="25" fill="#BBDEFB"/><text x="220" y="40" text-anchor="middle" font-size="24">🐟</text>
+    <circle cx="280" cy="35" r="25" fill="#F3E5F5"/><text x="280" y="40" text-anchor="middle" font-size="24">🥜</text>
+  </svg>
+</div>
+
+<div class="table-wrap">
+  <div class="table-header"><div>栄養素</div><div>美肌への効果</div><div>おすすめ食材</div><div>摂り方のコツ</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#EC407A">1</div>ビタミンC</div><div class="cell cell-effect">コラーゲン生成を促進<br>シミ・くすみを防ぐ ✨</div><div class="cell cell-food">🍊 キウイ・いちご<br>パプリカ・ブロッコリー</div><div class="cell cell-tip">熱に弱いので<br>生で食べるのが◎</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#F48FB1">2</div>ビタミンA</div><div class="cell cell-effect">肌のターンオーバーを<br>正常化・乾燥を防ぐ 💧</div><div class="cell cell-food">🥕 にんじん・かぼちゃ<br>レバー・うなぎ</div><div class="cell cell-tip">油と一緒に摂ると<br>吸収率UP</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#EC407A">3</div>ビタミンE</div><div class="cell cell-effect">抗酸化作用で<br>肌の老化を防ぐ 🛡</div><div class="cell cell-food">🥜 アーモンド・アボカド<br>オリーブオイル</div><div class="cell cell-tip">ビタミンCと一緒に<br>摂ると相乗効果</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#F48FB1">4</div>たんぱく質</div><div class="cell cell-effect">肌・髪・爪の<br>原材料そのもの 💪</div><div class="cell cell-food">🥚 卵・鶏むね肉<br>豆腐・魚</div><div class="cell cell-tip">毎食手のひら1枚分<br>を目安に</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#EC407A">5</div>亜鉛</div><div class="cell cell-effect">肌の再生を助ける<br>ニキビ予防にも 🔄</div><div class="cell cell-food">🦪 牡蠣・牛肉<br>納豆・チーズ</div><div class="cell cell-tip">ビタミンCと一緒に<br>摂ると吸収UP</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#F48FB1">6</div>鉄分</div><div class="cell cell-effect">血流改善で<br>くすみ・クマを解消 🩸</div><div class="cell cell-food">🥩 レバー・赤身肉<br>ほうれん草・あさり</div><div class="cell cell-tip">ヘム鉄（動物性）の方が<br>吸収率が高い</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#EC407A">7</div>オメガ3<br>脂肪酸</div><div class="cell cell-effect">肌の保湿力UP<br>炎症を抑える効果 🐟</div><div class="cell cell-food">🐟 サーモン・さば<br>くるみ・亜麻仁油</div><div class="cell cell-tip">週2〜3回の<br>魚料理が理想</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#F48FB1">8</div>食物繊維</div><div class="cell cell-effect">腸内環境を整え<br>肌荒れを内側から改善 🌿</div><div class="cell cell-food">🥬 きのこ類・海藻<br>ごぼう・オートミール</div><div class="cell cell-tip">水溶性と不溶性<br>バランスよく</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#EC407A">9</div>ビタミンB群</div><div class="cell cell-effect">皮脂コントロール<br>肌荒れ・口内炎を防ぐ ⚡</div><div class="cell cell-food">🐷 豚肉・バナナ<br>玄米・サプリもOK</div><div class="cell cell-tip">水溶性なので<br>毎日こまめに摂取</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#F48FB1">10</div>水分</div><div class="cell cell-effect">肌の水分量を保ち<br>乾燥・たるみを防ぐ 💦</div><div class="cell cell-food">💧 水・白湯<br>ハーブティー</div><div class="cell cell-tip">1日1.5〜2L<br>常温がおすすめ</div></div>
+</div>
+
+<div class="footer">
+  <p>💕 美肌は「外側のケア」×「内側の栄養」で完成♪<br>まずは1つ、今日の食事に取り入れてみて ♡</p>
+  <div class="brand">AILE SHIGA｜小顔・姿勢・骨盤矯正専門整体</div>
+</div>
+</body></html>

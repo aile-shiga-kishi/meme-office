@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小顔コース 専用問診 | KISHI BEAUTY SALON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.8; }
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; }
+    .header p { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .container { max-width: 700px; margin: 0 auto; padding: 32px 20px 60px; }
+    .form-title { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; text-align: center; margin-bottom: 8px; }
+    .form-sub { text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 32px; }
+    .section { margin-bottom: 32px; }
+    .section-label { font-size: 0.78rem; font-weight: 700; color: #b8965a; letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e8e2d8; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; }
+    .field input[type="text"], .field textarea, .field select {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.85rem; font-family: inherit; background: #fff;
+    }
+    .field textarea { height: 80px; resize: vertical; }
+    .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .radio-group label, .check-group label { font-size: 0.82rem; font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .radio-group input, .check-group input { width: 18px; height: 18px; accent-color: #b8965a; }
+    .note { font-size: 0.72rem; color: #999; margin-top: 4px; }
+    .face-diagram { text-align: center; margin: 16px 0; padding: 20px; background: #fff; border: 1px solid #e8e2d8; border-radius: 12px; }
+    .face-diagram p { font-size: 0.78rem; color: #666; }
+    .submit-area { text-align: center; margin-top: 40px; }
+    .submit-btn { background: #b8965a; color: #fff; border: none; padding: 14px 48px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    @media print { .header, .back-btn, .submit-area { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>小顔美容整体コース 専用問診</h1>
+    <p>KISHI BEAUTY SALON</p>
+  </div>
+  <a href="index.html" class="back-btn">&#8592; 問診一覧</a>
+</div>
+
+<div class="container">
+  <div class="form-title">小顔コース カウンセリングシート</div>
+  <div class="form-sub">FACIAL BEAUTY COURSE ── より効果的な施術のためにお聞かせください</div>
+
+  <div class="section">
+    <div class="section-label">お顔のお悩み</div>
+    <div class="field">
+      <label>一番気になる箇所はどこですか？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> エラの張り</label>
+        <label><input type="checkbox"> フェイスラインのたるみ</label>
+        <label><input type="checkbox"> 顔の大きさ（横幅）</label>
+        <label><input type="checkbox"> 顔のむくみ</label>
+        <label><input type="checkbox"> 左右の非対称</label>
+        <label><input type="checkbox"> 二重あご</label>
+        <label><input type="checkbox"> 頬のたるみ</label>
+        <label><input type="checkbox"> おでこの広がり</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>お顔のむくみを感じるのはいつですか？</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 朝起きた時</label>
+        <label><input type="checkbox"> 夕方</label>
+        <label><input type="checkbox"> お酒を飲んだ翌日</label>
+        <label><input type="checkbox"> 生理前</label>
+        <label><input type="checkbox"> 常にむくんでいる</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">顎関節・噛み合わせ</div>
+    <div class="field">
+      <label>食いしばり・歯ぎしりの自覚はありますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="clenching" value="no"> なし</label>
+        <label><input type="radio" name="clenching" value="day"> 日中に自覚あり</label>
+        <label><input type="radio" name="clenching" value="night"> 就寝中（指摘された）</label>
+        <label><input type="radio" name="clenching" value="both"> 日中・就寝中ともに</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>口を大きく開けた時に以下の症状はありますか？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> カクカク音がする</label>
+        <label><input type="checkbox"> 痛みがある</label>
+        <label><input type="checkbox"> 口が大きく開かない</label>
+        <label><input type="checkbox"> 開ける時に左右にずれる</label>
+        <label><input type="checkbox"> 特にない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>顎関節症の診断を受けたことはありますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="tmj" value="no"> なし</label>
+        <label><input type="radio" name="tmj" value="past"> 過去にあり（現在は問題なし）</label>
+        <label><input type="radio" name="tmj" value="current"> 現在通院中</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>歯列矯正をしていますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="ortho" value="no"> していない</label>
+        <label><input type="radio" name="ortho" value="wire"> ワイヤー矯正中</label>
+        <label><input type="radio" name="ortho" value="mouthpiece"> マウスピース矯正中</label>
+        <label><input type="radio" name="ortho" value="past"> 過去にしていた</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">過去の美容施術</div>
+    <div class="field">
+      <label>以下の施術を受けたことはありますか？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 小顔矯正（他院）</label>
+        <label><input type="checkbox"> フェイシャルエステ</label>
+        <label><input type="checkbox"> ボトックス注射</label>
+        <label><input type="checkbox"> ヒアルロン酸注入</label>
+        <label><input type="checkbox"> 糸リフト</label>
+        <label><input type="checkbox"> HIFU</label>
+        <label><input type="checkbox"> 受けたことはない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>上記で直近3ヶ月以内に受けたものがあればご記入ください</label>
+      <input type="text" placeholder="例：1ヶ月前にHIFUを受けた">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">目標・ご希望</div>
+    <div class="field">
+      <label>特に近いイベント・目標はありますか？</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 結婚式（自分）</label>
+        <label><input type="checkbox"> 写真撮影</label>
+        <label><input type="checkbox"> 同窓会・イベント</label>
+        <label><input type="checkbox"> 特になし（日常のケア）</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>理想のフェイスラインのイメージがあれば教えてください</label>
+      <textarea placeholder="例：シャープな輪郭になりたい / 左右対称にしたい / むくみを取りたい など"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="window.print()">この内容で印刷する</button>
+  </div>
+</div>
+
+</body>
+</html>

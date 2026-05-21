@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI社長室コマンドセンター セットアップガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .header-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    color: #94a3b8;
+    font-size: 16px;
+  }
+
+  .step-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .step-number {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .step-content {
+    padding-left: 64px;
+  }
+
+  .code-block {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+    font-family: 'SF Mono', 'Monaco', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .code-block code {
+    color: #e2e8f0;
+  }
+
+  .code-comment {
+    color: #64748b;
+  }
+
+  .code-command {
+    color: #22c55e;
+  }
+
+  .tip {
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .tip-icon {
+    font-size: 20px;
+  }
+
+  .tip-content {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+
+  .departments-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .dept-card {
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .dept-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .dept-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .dept-key {
+    font-size: 12px;
+    color: #64748b;
+    font-family: monospace;
+  }
+
+  .usage-example {
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+
+  .usage-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #a855f7;
+    margin-bottom: 12px;
+  }
+
+  .usage-list {
+    list-style: none;
+  }
+
+  .usage-list li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .usage-list li::before {
+    content: '▶';
+    color: #a855f7;
+    font-size: 10px;
+  }
+
+  .final-section {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .final-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+
+  .final-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .final-desc {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+  }
+
+  @media (max-width: 768px) {
+    .departments-grid {
+      grid-template-columns: 1fr;
+    }
+    .step-content {
+      padding-left: 0;
+      margin-top: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-icon">🏢</div>
+    <h1>AI社長室 コマンドセンター</h1>
+    <p>3部門を同時並行で動かすCLIツール セットアップガイド</p>
+  </div>
+
+  <!-- 部門一覧 -->
+  <div class="departments-grid">
+    <div class="dept-card">
+      <div class="dept-icon">📱</div>
+      <div class="dept-name">AI SNS部</div>
+      <div class="dept-key">--dept sns</div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-icon">⚙️</div>
+      <div class="dept-name">AI整体仕組み化部</div>
+      <div class="dept-key">--dept seitai</div>
+    </div>
+    <div class="dept-card">
+      <div class="dept-icon">📣</div>
+      <div class="dept-name">AI集客部</div>
+      <div class="dept-key">--dept marketing</div>
+    </div>
+  </div>
+
+  <!-- Step 1 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">1</div>
+      <div class="step-title">ダウンロード & 配置</div>
+    </div>
+    <div class="step-content">
+      <p>ダウンロードしたZIPを解凍し、Documentsフォルダに配置</p>
+      <div class="code-block">
+        <code>
+<span class="code-comment"># ZIPを解凍後、フォルダを移動</span>
+<span class="code-command">mv</span> ~/Downloads/ai-ceo-center ~/Documents/
+        </code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">2</div>
+      <div class="step-title">セットアップ実行</div>
+    </div>
+    <div class="step-content">
+      <p>ターミナルで以下を実行</p>
+      <div class="code-block">
+        <code>
+<span class="code-command">cd</span> ~/Documents/ai-ceo-center
+<span class="code-command">bash</span> setup.sh
+        </code>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div class="tip-content">
+          anthropicパッケージのインストールとAPIキーの確認を自動で行います
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">3</div>
+      <div class="step-title">APIキー設定（まだの場合）</div>
+    </div>
+    <div class="step-content">
+      <p>ゆうきさんの「ゆうkey」を設定</p>
+      <div class="code-block">
+        <code>
+<span class="code-comment"># 一時的に設定</span>
+<span class="code-command">export</span> ANTHROPIC_API_KEY="sk-ant-..."
+
+<span class="code-comment"># 永続化する場合</span>
+<span class="code-command">echo</span> 'export ANTHROPIC_API_KEY="sk-ant-..."' >> ~/.zshrc
+<span class="code-command">source</span> ~/.zshrc
+        </code>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🔐</span>
+        <div class="tip-content">
+          すでに ~/.zshrc に設定済みなら、このステップはスキップ！
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-number">4</div>
+      <div class="step-title">使ってみる！</div>
+    </div>
+    <div class="step-content">
+      <div class="usage-example">
+        <p class="usage-title">📋 基本コマンド</p>
+        <ul class="usage-list">
+          <li><code>python3 ceo.py --morning</code> — 朝のブリーフィング</li>
+          <li><code>python3 ceo.py "今週の優先タスク"</code> — 全部門に指示</li>
+          <li><code>python3 ceo.py --dept sns "投稿案を3つ"</code> — SNS部に指示</li>
+          <li><code>python3 ceo.py -i</code> — 対話モード</li>
+        </ul>
+      </div>
+
+      <div class="usage-example">
+        <p class="usage-title">💬 対話モードでの使い方</p>
+        <div class="code-block">
+          <code>
+<span class="code-command">python3</span> ceo.py -i
+
+CEO > @sns 今日の投稿案を3つ
+CEO > @seitai CRM設計の次のステップは？
+CEO > @marketing MEO改善案を出して
+CEO > @all 今週の目標を整理して
+CEO > quit
+          </code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完了 -->
+  <div class="final-section">
+    <div class="final-icon">🎉</div>
+    <div class="final-title">これで準備完了！</div>
+    <div class="final-desc">
+      毎朝 <code>python3 ceo.py --morning</code> を実行するだけで<br>
+      3部門から今日の優先タスクが届きます。<br><br>
+      または <code>morning.command</code> をダブルクリック！
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

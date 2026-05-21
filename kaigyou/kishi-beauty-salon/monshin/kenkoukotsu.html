@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>肩甲骨はがしコース 専用問診 | KISHI BEAUTY SALON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.8; }
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; }
+    .header p { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .container { max-width: 700px; margin: 0 auto; padding: 32px 20px 60px; }
+    .form-title { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; text-align: center; margin-bottom: 8px; }
+    .form-sub { text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 32px; }
+    .section { margin-bottom: 32px; }
+    .section-label { font-size: 0.78rem; font-weight: 700; color: #b8965a; letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e8e2d8; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; }
+    .field input[type="text"], .field textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.85rem; font-family: inherit; background: #fff;
+    }
+    .field textarea { height: 80px; resize: vertical; }
+    .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .radio-group label, .check-group label { font-size: 0.82rem; font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .radio-group input, .check-group input { width: 18px; height: 18px; accent-color: #b8965a; }
+    .submit-area { text-align: center; margin-top: 40px; }
+    .submit-btn { background: #b8965a; color: #fff; border: none; padding: 14px 48px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    @media print { .header, .back-btn, .submit-area { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>肩甲骨はがしコース 専用問診</h1>
+    <p>KISHI BEAUTY SALON</p>
+  </div>
+  <a href="index.html" class="back-btn">&#8592; 問診一覧</a>
+</div>
+
+<div class="container">
+  <div class="form-title">肩甲骨はがしコース カウンセリングシート</div>
+  <div class="form-sub">SHOULDER BLADE RELEASE COURSE</div>
+
+  <div class="section">
+    <div class="section-label">肩・背中のお悩み</div>
+    <div class="field">
+      <label>気になる症状を選んでください（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 肩こりがひどい</label>
+        <label><input type="checkbox"> 背中が硬い・重い</label>
+        <label><input type="checkbox"> 腕が上がりにくい</label>
+        <label><input type="checkbox"> 後ろで手が組めない</label>
+        <label><input type="checkbox"> 巻き肩が気になる</label>
+        <label><input type="checkbox"> 背中のラインを整えたい</label>
+        <label><input type="checkbox"> 肩甲骨が動かない感じ</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>症状はいつ頃から気になりますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="onset" value="1month"> 1ヶ月以内</label>
+        <label><input type="radio" name="onset" value="6month"> 1〜6ヶ月</label>
+        <label><input type="radio" name="onset" value="1year"> 半年〜1年</label>
+        <label><input type="radio" name="onset" value="years"> 数年前から</label>
+        <label><input type="radio" name="onset" value="always"> ずっと前から</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">自己チェック</div>
+    <div class="field">
+      <label>以下の動作を試してみてください</label>
+    </div>
+    <div class="field">
+      <label>① 両手を背中に回して手をつなげますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="back_clasp" value="easy"> 簡単につなげる</label>
+        <label><input type="radio" name="back_clasp" value="touch"> 指先がギリギリ触れる</label>
+        <label><input type="radio" name="back_clasp" value="cant"> つなげない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>② 腕をまっすぐ上に挙げられますか？（耳の横まで）</label>
+      <div class="radio-group">
+        <label><input type="radio" name="arm_raise" value="full"> 耳の横まで挙がる</label>
+        <label><input type="radio" name="arm_raise" value="partial"> 途中までしか挙がらない</label>
+        <label><input type="radio" name="arm_raise" value="pain"> 痛みで挙げられない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>③ 背中で両手を合わせられますか？（合掌）</label>
+      <div class="radio-group">
+        <label><input type="radio" name="back_prayer" value="easy"> できる</label>
+        <label><input type="radio" name="back_prayer" value="hard"> 少しできる</label>
+        <label><input type="radio" name="back_prayer" value="cant"> できない</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">肩の既往歴</div>
+    <div class="field">
+      <label>以下に当てはまるものはありますか？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 五十肩（凍結肩）になったことがある</label>
+        <label><input type="checkbox"> 肩の脱臼歴がある</label>
+        <label><input type="checkbox"> 腱板損傷と言われたことがある</label>
+        <label><input type="checkbox"> 肋骨を骨折したことがある</label>
+        <label><input type="checkbox"> 特になし</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>現在、肩に夜間痛（寝ている時の痛み）はありますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="night_pain" value="no"> なし</label>
+        <label><input type="radio" name="night_pain" value="sometimes"> たまにある</label>
+        <label><input type="radio" name="night_pain" value="often"> よくある（寝返りで痛い）</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">過去のケア</div>
+    <div class="field">
+      <label>肩こり・背中のケアで通ったことがあるものは？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> マッサージ</label>
+        <label><input type="checkbox"> 整体</label>
+        <label><input type="checkbox"> 整骨院</label>
+        <label><input type="checkbox"> 鍼灸</label>
+        <label><input type="checkbox"> ヨガ・ピラティス</label>
+        <label><input type="checkbox"> 通ったことはない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>上記で効果を感じましたか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="past_effect" value="good"> 効果があった</label>
+        <label><input type="radio" name="past_effect" value="temp"> 一時的に楽になった</label>
+        <label><input type="radio" name="past_effect" value="no"> あまり変わらなかった</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">目標</div>
+    <div class="field">
+      <label>肩甲骨はがしで期待することは？</label>
+      <textarea placeholder="例：慢性的な肩こりを改善したい / 後ろ姿を綺麗にしたい / 腕の動きを良くしたい"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="window.print()">この内容で印刷する</button>
+  </div>
+</div>
+
+</body>
+</html>

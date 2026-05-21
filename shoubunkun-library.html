@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI戦略知庫 | 那貴（ナキ）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f7f7f5;
+  color: #2a2a2a;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #fff;
+  border-bottom: 2px solid #e8e4dc;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #c9a227;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(201,162,39,0.2);
+}
+.header-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #2a2a2a;
+  letter-spacing: 0.12em;
+}
+
+.header-sub {
+  font-size: 0.7rem;
+  color: #a09070;
+  letter-spacing: 0.15em;
+  margin-top: 2px;
+}
+
+.back-btn {
+  padding: 8px 20px;
+  background: #f7f5f0;
+  border: 1px solid #e0dcd4;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  color: #6a5a3a;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.back-btn:hover {
+  background: #ede9e0;
+  border-color: #c9a227;
+  color: #4a3a1a;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(160deg, #ffffff 0%, #faf8f4 40%, #f5f2ec 100%);
+  padding: 48px 28px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #e8e4dc;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 50% 50%, rgba(201,162,39,0.04) 0%, transparent 60%);
+  animation: pulse 6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.hero-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 3px solid #c9a227;
+  margin: 0 auto 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(201,162,39,0.15);
+  position: relative;
+}
+.hero-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #2a2a2a;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.hero-desc {
+  font-size: 0.8rem;
+  color: #8a7a5a;
+  letter-spacing: 0.1em;
+  position: relative;
+}
+
+.hero-quote {
+  margin-top: 16px;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  color: #5a5a5a;
+  font-style: italic;
+  position: relative;
+}
+
+/* ===== STEP FLOW ===== */
+.step-flow {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8e4dc;
+  overflow: hidden;
+}
+.step-flow-item {
+  flex: 1;
+  min-width: 120px;
+  padding: 14px 8px;
+  border-right: 1px solid #e8e4dc;
+}
+.step-flow-item:last-child {
+  border-right: none;
+}
+.step-flow-icon { font-size: 1.2rem; margin-bottom: 4px; }
+.step-flow-label { font-size: 0.6rem; color: #b08c20; font-weight: 700; letter-spacing: 0.1em; }
+.step-flow-desc { font-size: 0.65rem; color: #999; margin-top: 2px; }
+
+/* ===== CONTENT ===== */
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  color: #b08c20;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e8e4dc;
+}
+
+/* ===== 塾バナー ===== */
+.juku-banner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  background: #fff;
+  border: 1.5px solid #e0dcd4;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.juku-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  border-color: #c9a227;
+}
+
+.juku-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(201,162,39,0.2);
+}
+
+.juku-body { flex: 1; }
+
+.juku-label {
+  font-size: 0.6rem;
+  color: #b08c20;
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+
+.juku-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #2a2a2a;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.juku-desc {
+  font-size: 0.72rem;
+  color: #888;
+  line-height: 1.6;
+}
+
+.juku-arrow {
+  color: #c9a227;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.juku-banner:hover .juku-arrow {
+  transform: translateX(4px);
+}
+
+/* カテゴリカード */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.category-card {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 12px;
+  padding: 24px 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+  display: block;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.category-card:hover {
+  transform: translateY(-3px);
+  border-color: #c9a227;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.7rem;
+  color: #888;
+  line-height: 1.6;
+}
+
+.card-count {
+  margin-top: 12px;
+  font-size: 0.65rem;
+  color: #b08c20;
+  letter-spacing: 0.1em;
+}
+
+/* REVENUE BOX */
+.revenue-box {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.revenue-label {
+  font-size: 0.65rem;
+  color: #b08c20;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.revenue-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #faf8f4;
+  border-radius: 10px;
+  border-left: 3px solid #c9a227;
+  margin-bottom: 10px;
+}
+.revenue-item:last-child { margin-bottom: 0; }
+.revenue-icon { font-size: 1.3rem; }
+.revenue-title { font-size: 0.82rem; font-weight: 700; color: #2a2a2a; }
+.revenue-desc { font-size: 0.65rem; color: #888; margin-top: 2px; }
+
+/* フッター */
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.6rem;
+  color: #bbb;
+  letter-spacing: 0.15em;
+  border-top: 1px solid #e8e4dc;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">
+      <img src="images/characters/那貴.png" alt="那貴">
+    </div>
+    <div>
+      <div class="header-title">AI戦略知庫</div>
+      <div class="header-sub">STRATEGIC KNOWLEDGE VAULT</div>
+    </div>
+  </div>
+  <a href="index.html" class="back-btn">← 本部へ戻る</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-avatar">
+    <img src="images/characters/那貴.png" alt="那貴">
+  </div>
+  <div class="hero-title">AI戦略知庫</div>
+  <div class="hero-desc">学びを整え、成果に変え、収益に変える</div>
+  <div class="hero-quote">「情報は全て掴んである。一つ残らずな。」</div>
+
+  <!-- ミッション -->
+  <div class="step-flow">
+    <div class="step-flow-item">
+      <div class="step-flow-icon">📥</div>
+      <div class="step-flow-label">INPUT</div>
+      <div class="step-flow-desc">学ぶ・集める</div>
+    </div>
+    <div class="step-flow-item">
+      <div class="step-flow-icon">⚙️</div>
+      <div class="step-flow-label">TRANSFORM</div>
+      <div class="step-flow-desc">整える・資料化</div>
+    </div>
+    <div class="step-flow-item">
+      <div class="step-flow-icon">📤</div>
+      <div class="step-flow-label">OUTPUT</div>
+      <div class="step-flow-desc">実行・成果を出す</div>
+    </div>
+    <div class="step-flow-item">
+      <div class="step-flow-icon">💰</div>
+      <div class="step-flow-label">MONETIZE</div>
+      <div class="step-flow-desc">転用・収益化</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ===== STEP 1: INPUT（学ぶ・集める） ===== -->
+  <div class="section-label">STEP 1 — INPUT</div>
+  <div class="section-title">学ぶ・集める</div>
+
+  <a class="juku-banner" href="hiramori-juku.html">
+    <div class="juku-icon">🏯</div>
+    <div class="juku-body">
+      <div class="juku-label">HIRAMORI ACADEMY</div>
+      <div class="juku-title">平森塾</div>
+      <div class="juku-desc">経営・集客・組織の実践ノウハウを学ぶ</div>
+    </div>
+    <div class="juku-arrow">→</div>
+  </a>
+
+  <div class="category-grid">
+    <div class="category-card">
+      <div class="card-icon">🏥</div>
+      <div class="card-title">経営・マネジメント</div>
+      <div class="card-desc">整体院経営、スタッフ育成、組織づくり</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">📱</div>
+      <div class="card-title">集客・マーケティング</div>
+      <div class="card-desc">SNS集客、広告運用、LP制作、SEO</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">🤖</div>
+      <div class="card-title">AI・テクノロジー</div>
+      <div class="card-desc">Claude Code、ChatGPT、自動化ツール</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">💰</div>
+      <div class="card-title">財務・資金繰り</div>
+      <div class="card-desc">会計、キャッシュフロー、融資、補助金</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">🏗️</div>
+      <div class="card-title">FC・事業拡大</div>
+      <div class="card-desc">フランチャイズ展開、多店舗、M&A</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">🧘</div>
+      <div class="card-title">施術・技術</div>
+      <div class="card-desc">施術テクニック、新メニュー、症例研究</div>
+      <div class="card-count">0 件</div>
+    </div>
+  </div>
+
+  <!-- ===== STEP 2: TRANSFORM（整える・資料化） ===== -->
+  <div class="section-label" style="margin-top:40px;">STEP 2 — TRANSFORM</div>
+  <div class="section-title">整える・資料化する</div>
+
+  <div class="category-grid">
+    <div class="category-card">
+      <div class="card-icon">🎙️</div>
+      <div class="card-title">音声 → 文字起こし</div>
+      <div class="card-desc">セミナー音声をAIで文字起こし・整形ノート化</div>
+      <div class="card-count">AI音声処理部と連携</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">📊</div>
+      <div class="card-title">スライド構成案</div>
+      <div class="card-desc">学びをそのまま資料化できる構成を自動生成</div>
+      <div class="card-count">自動生成</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">NotebookLM投入</div>
+      <div class="card-desc">深掘り分析・質疑応答用のソース文書を作成</div>
+      <div class="card-count">自動生成</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">📋</div>
+      <div class="card-title">実務チェックリスト</div>
+      <div class="card-desc">学びを現場で使えるアクション項目に落とし込む</div>
+      <div class="card-count">0 件</div>
+    </div>
+  </div>
+
+  <!-- ===== STEP 3: OUTPUT（実行・成果を出す） ===== -->
+  <div class="section-label" style="margin-top:40px;">STEP 3 — OUTPUT</div>
+  <div class="section-title">実行して成果を出す</div>
+
+  <div class="category-grid">
+    <div class="category-card">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">自社で実行した施策</div>
+      <div class="card-desc">学びを元に自社で実行した内容とその成果を記録</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">📈</div>
+      <div class="card-title">成果レポート</div>
+      <div class="card-desc">実行前後の数値比較、ビフォーアフター</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">📖</div>
+      <div class="card-title">スタッフ教育資料</div>
+      <div class="card-desc">学びを自社スタッフ向けの教育コンテンツに変換</div>
+      <div class="card-count">0 件</div>
+    </div>
+  </div>
+
+  <!-- ===== STEP 4: MONETIZE（転用・収益化） ===== -->
+  <div class="section-label" style="margin-top:40px;">STEP 4 — MONETIZE</div>
+  <div class="section-title">転用して収益化する</div>
+
+  <div class="revenue-box">
+    <div class="revenue-label">REVENUE STREAMS</div>
+    <div class="revenue-item">
+      <div class="revenue-icon">🏢</div>
+      <div>
+        <div class="revenue-title">toBコンサル転用</div>
+        <div class="revenue-desc">学んだノウハウを他院・他社向けのコンサルティングサービスとして提供</div>
+      </div>
+    </div>
+    <div class="revenue-item">
+      <div class="revenue-icon">📦</div>
+      <div>
+        <div class="revenue-title">独自コンテンツ販売</div>
+        <div class="revenue-desc">自社の実績・成果を加えてオリジナル教材・資料として販売</div>
+      </div>
+    </div>
+    <div class="revenue-item">
+      <div class="revenue-icon">🎓</div>
+      <div>
+        <div class="revenue-title">セミナー・講座化</div>
+        <div class="revenue-desc">学び×自社実績をベースにした有料セミナー・オンライン講座を開催</div>
+      </div>
+    </div>
+    <div class="revenue-item">
+      <div class="revenue-icon">🔄</div>
+      <div>
+        <div class="revenue-title">FCパッケージ組込</div>
+        <div class="revenue-desc">ノウハウをFC展開の教育パッケージに組み込み、加盟価値を向上</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-grid">
+    <div class="category-card">
+      <div class="card-icon">📝</div>
+      <div class="card-title">コンサル提案書</div>
+      <div class="card-desc">toB向けコンサル提案資料</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">🛒</div>
+      <div class="card-title">販売コンテンツ</div>
+      <div class="card-desc">独自性を加えたオリジナル教材</div>
+      <div class="card-count">0 件</div>
+    </div>
+    <div class="category-card">
+      <div class="card-icon">💹</div>
+      <div class="card-title">収益実績</div>
+      <div class="card-desc">コンサル・販売の売上記録</div>
+      <div class="card-count">0 件</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  — AILE SHIGA AI EXECUTIVE TEAM — AI戦略知庫 —
+</div>
+
+</body>
+</html>

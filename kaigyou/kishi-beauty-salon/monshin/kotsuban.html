@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>産後骨盤矯正コース 専用問診 | KISHI BEAUTY SALON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.8; }
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; }
+    .header p { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .container { max-width: 700px; margin: 0 auto; padding: 32px 20px 60px; }
+    .form-title { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; text-align: center; margin-bottom: 8px; }
+    .form-sub { text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 32px; }
+    .section { margin-bottom: 32px; }
+    .section-label { font-size: 0.78rem; font-weight: 700; color: #b8965a; letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e8e2d8; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; }
+    .field input[type="text"], .field input[type="date"], .field textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.85rem; font-family: inherit; background: #fff;
+    }
+    .field textarea { height: 80px; resize: vertical; }
+    .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .radio-group label, .check-group label { font-size: 0.82rem; font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .radio-group input, .check-group input { width: 18px; height: 18px; accent-color: #b8965a; }
+    .important-note { background: #fdf2f2; border: 1px solid #f5b7b1; border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.78rem; color: #922b21; }
+    .submit-area { text-align: center; margin-top: 40px; }
+    .submit-btn { background: #b8965a; color: #fff; border: none; padding: 14px 48px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    @media print { .header, .back-btn, .submit-area { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>産後骨盤矯正コース 専用問診</h1>
+    <p>KISHI BEAUTY SALON</p>
+  </div>
+  <a href="index.html" class="back-btn">&#8592; 問診一覧</a>
+</div>
+
+<div class="container">
+  <div class="form-title">産後骨盤矯正コース カウンセリングシート</div>
+  <div class="form-sub">POSTPARTUM PELVIS COURSE</div>
+
+  <div class="important-note">
+    ※ 産後1ヶ月検診をクリアされた方が対象となります。帝王切開の場合は産後3ヶ月以降が目安です。
+  </div>
+
+  <div class="section">
+    <div class="section-label">出産に関する情報</div>
+    <div class="field">
+      <label>出産日</label>
+      <input type="date">
+    </div>
+    <div class="field">
+      <label>出産方法</label>
+      <div class="radio-group">
+        <label><input type="radio" name="delivery" value="natural"> 自然分娩</label>
+        <label><input type="radio" name="delivery" value="induced"> 誘発分娩</label>
+        <label><input type="radio" name="delivery" value="vacuum"> 吸引分娩</label>
+        <label><input type="radio" name="delivery" value="csection"> 帝王切開</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>出産人数（今回が何人目ですか？）</label>
+      <div class="radio-group">
+        <label><input type="radio" name="parity" value="1"> 1人目</label>
+        <label><input type="radio" name="parity" value="2"> 2人目</label>
+        <label><input type="radio" name="parity" value="3"> 3人目</label>
+        <label><input type="radio" name="parity" value="4plus"> 4人目以上</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>1ヶ月検診は受けましたか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="checkup" value="yes_ok"> 受けた（問題なし）</label>
+        <label><input type="radio" name="checkup" value="yes_issue"> 受けた（指摘あり）</label>
+        <label><input type="radio" name="checkup" value="no"> まだ受けていない</label>
+      </div>
+      <input type="text" placeholder="指摘がある場合、内容をご記入ください" style="margin-top: 8px;">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">産後の体の状態</div>
+    <div class="field">
+      <label>現在気になる症状を選んでください（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 骨盤の開き・広がり感</label>
+        <label><input type="checkbox"> 腰痛</label>
+        <label><input type="checkbox"> 恥骨の痛み</label>
+        <label><input type="checkbox"> 尾骨の痛み</label>
+        <label><input type="checkbox"> 尿もれ</label>
+        <label><input type="checkbox"> ぽっこりお腹が戻らない</label>
+        <label><input type="checkbox"> 体型が戻らない</label>
+        <label><input type="checkbox"> お尻の形が変わった</label>
+        <label><input type="checkbox"> 股関節の痛み</label>
+        <label><input type="checkbox"> 膝の痛み</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>尿もれについて（該当する方のみ）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> くしゃみ・咳で漏れる</label>
+        <label><input type="checkbox"> 走る・ジャンプで漏れる</label>
+        <label><input type="checkbox"> トイレに間に合わない</label>
+        <label><input type="checkbox"> 該当しない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>妊娠前に履いていたパンツ（ズボン）は入りますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="pants" value="same"> 同じサイズが入る</label>
+        <label><input type="radio" name="pants" value="tight"> 入るがきつい</label>
+        <label><input type="radio" name="pants" value="cant"> 入らない</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">授乳・育児の状況</div>
+    <div class="field">
+      <label>授乳方法</label>
+      <div class="radio-group">
+        <label><input type="radio" name="feeding" value="breast"> 完全母乳</label>
+        <label><input type="radio" name="feeding" value="mixed"> 混合（母乳＋ミルク）</label>
+        <label><input type="radio" name="feeding" value="formula"> 完全ミルク</label>
+        <label><input type="radio" name="feeding" value="weaned"> 卒乳済み</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>育児中、体がつらいと感じる場面は？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 抱っこ</label>
+        <label><input type="checkbox"> 授乳</label>
+        <label><input type="checkbox"> おむつ替え</label>
+        <label><input type="checkbox"> 沐浴・お風呂</label>
+        <label><input type="checkbox"> 床からの立ち上がり</label>
+        <label><input type="checkbox"> 夜間の授乳（寝不足）</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>お子様を連れてのご来院ですか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="baby" value="yes"> はい（一緒に来ます）</label>
+        <label><input type="radio" name="baby" value="no"> いいえ（預けて来ます）</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">目標</div>
+    <div class="field">
+      <label>骨盤矯正で一番期待することは？</label>
+      <textarea placeholder="例：腰痛をなくしたい / 妊娠前の体型に戻りたい / 尿もれを改善したい"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="window.print()">この内容で印刷する</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>完全マニュアル｜初診カウンセリング × LTV最大化設計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f7f7f5;
+  color: #2a2a2a;
+  min-height: 100vh;
+  line-height: 1.8;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #fff;
+  border-bottom: 2px solid #e8e4dc;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.header-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.header-title { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; font-weight: 900; color: #2a2a2a; }
+.header-sub { font-size: 0.65rem; color: #a09070; letter-spacing: 0.1em; }
+.back-btn {
+  padding: 8px 18px; background: #f7f5f0; border: 1px solid #e0dcd4;
+  border-radius: 50px; font-size: 0.72rem; color: #6a5a3a;
+  text-decoration: none; transition: all 0.2s;
+}
+.back-btn:hover { background: #ede9e0; border-color: #c9a227; }
+
+/* ===== TOC ===== */
+.toc {
+  max-width: 900px; margin: 0 auto; padding: 28px 20px 0;
+}
+.toc-title {
+  font-family: 'Noto Serif JP', serif; font-size: 0.9rem; font-weight: 700;
+  color: #2a2a2a; margin-bottom: 12px;
+}
+.toc-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px; margin-bottom: 32px;
+}
+.toc-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; background: #fff; border: 1px solid #e8e4dc;
+  border-radius: 10px; text-decoration: none; color: #2a2a2a;
+  font-size: 0.72rem; font-weight: 600; transition: all 0.2s;
+}
+.toc-item:hover { border-color: #c9a227; background: #faf8f4; }
+.toc-num {
+  width: 26px; height: 26px; border-radius: 8px;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  color: #fff; font-size: 0.6rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+/* ===== CONTENT ===== */
+.content { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+
+/* セクション */
+.manual-section {
+  margin-bottom: 48px;
+  scroll-margin-top: 80px;
+}
+.section-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 14px; background: rgba(201,162,39,0.08);
+  border: 1px solid rgba(201,162,39,0.2); border-radius: 50px;
+  font-size: 0.6rem; color: #b08c20; letter-spacing: 0.15em;
+  font-weight: 700; margin-bottom: 10px;
+}
+.section-title-main {
+  font-family: 'Noto Serif JP', serif; font-size: 1.3rem; font-weight: 900;
+  color: #2a2a2a; margin-bottom: 6px;
+}
+.section-desc {
+  font-size: 0.78rem; color: #888; margin-bottom: 20px;
+  padding-bottom: 16px; border-bottom: 2px solid #e8e4dc;
+}
+
+/* カード */
+.card {
+  background: #fff; border: 1.5px solid #e8e4dc; border-radius: 14px;
+  padding: 24px; margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+.card-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+}
+.card-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.card-icon.gold { background: linear-gradient(135deg, rgba(201,162,39,0.1), rgba(201,162,39,0.05)); }
+.card-icon.blue { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(59,130,246,0.05)); }
+.card-icon.green { background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(16,185,129,0.05)); }
+.card-icon.purple { background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(139,92,246,0.05)); }
+.card-icon.red { background: linear-gradient(135deg, rgba(239,68,68,0.1), rgba(239,68,68,0.05)); }
+.card-icon.orange { background: linear-gradient(135deg, rgba(249,115,22,0.1), rgba(249,115,22,0.05)); }
+.card-title {
+  font-family: 'Noto Serif JP', serif; font-size: 0.95rem; font-weight: 700; color: #2a2a2a;
+}
+.card-sub { font-size: 0.65rem; color: #888; margin-top: 2px; }
+
+/* ステップフロー */
+.step-flow { display: flex; flex-direction: column; gap: 0; }
+.step-item {
+  display: flex; gap: 16px; padding: 18px 0;
+  border-bottom: 1px solid #f0ece4;
+}
+.step-item:last-child { border-bottom: none; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  color: #fff; font-size: 0.75rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.step-body { flex: 1; }
+.step-title { font-weight: 700; font-size: 0.88rem; color: #2a2a2a; margin-bottom: 4px; }
+.step-desc { font-size: 0.75rem; color: #555; line-height: 1.8; }
+.step-point {
+  margin-top: 8px; padding: 10px 14px;
+  background: #faf8f4; border-radius: 8px; border-left: 3px solid #c9a227;
+  font-size: 0.72rem; color: #5a4a2a;
+}
+.step-talk {
+  margin-top: 8px; padding: 10px 14px;
+  background: #f0f7ff; border-radius: 8px; border-left: 3px solid #3b82f6;
+  font-size: 0.72rem; color: #1e40af;
+}
+.step-ng {
+  margin-top: 8px; padding: 10px 14px;
+  background: #fef2f2; border-radius: 8px; border-left: 3px solid #ef4444;
+  font-size: 0.72rem; color: #991b1b;
+}
+.step-time {
+  display: inline-block; padding: 2px 10px; background: rgba(201,162,39,0.08);
+  border: 1px solid rgba(201,162,39,0.2); border-radius: 50px;
+  font-size: 0.6rem; color: #b08c20; font-weight: 700; margin-bottom: 6px;
+}
+
+/* テーブル */
+.manual-table {
+  width: 100%; border-collapse: collapse; margin: 12px 0;
+  font-size: 0.72rem;
+}
+.manual-table th {
+  background: #faf8f4; padding: 10px 12px;
+  text-align: left; font-weight: 700; color: #2a2a2a;
+  border-bottom: 2px solid #e8e4dc;
+  font-size: 0.68rem; letter-spacing: 0.05em;
+}
+.manual-table td {
+  padding: 10px 12px; border-bottom: 1px solid #f0ece4;
+  color: #444; vertical-align: top;
+}
+.manual-table tr:last-child td { border-bottom: none; }
+.manual-table .highlight { background: rgba(201,162,39,0.04); }
+
+/* フェーズカード */
+.phase-card {
+  background: #fff; border: 1.5px solid #e8e4dc; border-radius: 14px;
+  overflow: hidden; margin-bottom: 16px;
+}
+.phase-header {
+  padding: 16px 20px; display: flex; align-items: center; gap: 14px;
+}
+.phase-num {
+  width: 48px; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  font-size: 0.55rem; font-weight: 900; color: #fff; flex-shrink: 0;
+}
+.phase-num .num { font-size: 1.1rem; line-height: 1; }
+.phase-1 .phase-num { background: linear-gradient(135deg, #ef4444, #f87171); }
+.phase-2 .phase-num { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+.phase-3 .phase-num { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+.phase-4 .phase-num { background: linear-gradient(135deg, #10b981, #34d399); }
+.phase-info { flex: 1; }
+.phase-title { font-family: 'Noto Serif JP', serif; font-size: 0.95rem; font-weight: 700; }
+.phase-period { font-size: 0.65rem; color: #888; margin-top: 2px; }
+.phase-body { padding: 0 20px 20px; }
+
+/* プロダクトカード */
+.product-card {
+  background: #fff; border: 1.5px solid #e8e4dc; border-radius: 14px;
+  padding: 24px; margin-bottom: 16px;
+}
+.product-header {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+  padding-bottom: 12px; border-bottom: 1px solid #f0ece4;
+}
+.product-icon { font-size: 2rem; }
+.product-name { font-family: 'Noto Serif JP', serif; font-size: 1rem; font-weight: 900; }
+.product-price { font-size: 0.7rem; color: #888; }
+
+/* チェックリスト */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0; font-size: 0.75rem; color: #444;
+}
+.checklist li::before {
+  content: ''; width: 18px; height: 18px; border: 2px solid #d0ccc4;
+  border-radius: 4px; flex-shrink: 0; margin-top: 2px;
+}
+
+/* 比較テーブル */
+.compare-box {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  margin: 12px 0;
+}
+.compare-item {
+  padding: 16px; border-radius: 12px;
+}
+.compare-item.bad { background: #fef2f2; border: 1px solid rgba(239,68,68,0.2); }
+.compare-item.good { background: #f0fdf4; border: 1px solid rgba(16,185,129,0.2); }
+.compare-label {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.compare-item.bad .compare-label { color: #ef4444; }
+.compare-item.good .compare-label { color: #10b981; }
+.compare-list { font-size: 0.72rem; line-height: 2; color: #444; }
+
+/* アラートボックス */
+.alert-box {
+  padding: 16px 20px; border-radius: 12px; margin: 12px 0;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.alert-box.warn { background: #fffbeb; border: 1px solid rgba(245,158,11,0.3); }
+.alert-box.info { background: #eff6ff; border: 1px solid rgba(59,130,246,0.2); }
+.alert-box.success { background: #f0fdf4; border: 1px solid rgba(16,185,129,0.2); }
+.alert-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.alert-text { font-size: 0.75rem; color: #444; }
+.alert-text strong { color: #2a2a2a; }
+
+/* 数式ボックス */
+.formula-box {
+  text-align: center; padding: 20px; margin: 16px 0;
+  background: #faf8f4; border-radius: 12px;
+  border: 1px solid #e8e4dc;
+}
+.formula {
+  font-family: 'Noto Serif JP', serif; font-size: 1.1rem;
+  font-weight: 900; color: #2a2a2a; letter-spacing: 0.05em;
+}
+.formula .accent { color: #c9a227; }
+.formula-note { font-size: 0.65rem; color: #888; margin-top: 6px; }
+
+/* フッター */
+.footer {
+  text-align: center; padding: 24px; font-size: 0.6rem;
+  color: #bbb; letter-spacing: 0.15em; border-top: 1px solid #e8e4dc;
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+  .compare-box { grid-template-columns: 1fr; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .phase-header { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">📖</div>
+    <div>
+      <div class="header-title">完全マニュアル</div>
+      <div class="header-sub">初診カウンセリング × LTV最大化設計</div>
+    </div>
+  </div>
+  <a href="hiramori-juku.html" class="back-btn">← 平森塾へ戻る</a>
+</div>
+
+<!-- 目次 -->
+<div class="toc">
+  <div class="toc-title">📋 目次</div>
+  <div class="toc-grid">
+    <a href="#sec1" class="toc-item"><span class="toc-num">1</span>経営の基本公式</a>
+    <a href="#sec2" class="toc-item"><span class="toc-num">2</span>初診ゴールデンフロー</a>
+    <a href="#sec3" class="toc-item"><span class="toc-num">3</span>4つの教育項目</a>
+    <a href="#sec4" class="toc-item"><span class="toc-num">4</span>15ヶ月サブスクモデル</a>
+    <a href="#sec5" class="toc-item"><span class="toc-num">5</span>フェーズ別 施術・評価</a>
+    <a href="#sec6" class="toc-item"><span class="toc-num">6</span>検査物販マニュアル</a>
+    <a href="#sec7" class="toc-item"><span class="toc-num">7</span>トライアングル理論</a>
+    <a href="#sec8" class="toc-item"><span class="toc-num">8</span>23時間の習慣設計</a>
+    <a href="#sec9" class="toc-item"><span class="toc-num">9</span>離脱防止チェック</a>
+    <a href="#sec10" class="toc-item"><span class="toc-num">10</span>スタッフ教育体制</a>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ============================================================ -->
+<!-- SECTION 1: 経営の基本公式 -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec1">
+  <div class="section-badge">SECTION 01</div>
+  <div class="section-title-main">経営の基本公式 ー なぜLTVが最重要なのか</div>
+  <div class="section-desc">まずはこの数式を全スタッフが理解すること。売上は「患者数の多さ」ではなく「関係の深さ」で決まる。</div>
+
+  <div class="formula-box">
+    <div class="formula">売上 = 患者数(N) × 単価(P) × <span class="accent">継続率(R)</span></div>
+    <div class="formula-note">継続率こそが最大のレバレッジ。ここを変えれば売上構造が根本から変わる</div>
+  </div>
+
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <div class="card-icon gold">📊</div>
+      <div>
+        <div class="card-title">離脱率の恐ろしさ（12ヶ月後のシミュレーション）</div>
+        <div class="card-sub">初期100名からスタートした場合</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th>離脱率</th><th>12ヶ月後の患者数</th><th>差</th><th>イメージ</th></tr>
+      <tr class="highlight"><td><strong>3%（目標）</strong></td><td><strong>206名</strong></td><td>--</td><td>🟢 安定成長</td></tr>
+      <tr><td>5%</td><td>184名</td><td>-22名</td><td>🟡 やや不安定</td></tr>
+      <tr><td>10%</td><td>143名</td><td>-63名</td><td>🟠 新規依存</td></tr>
+      <tr><td>20%</td><td>93名</td><td>-113名</td><td>🔴 自転車操業</td></tr>
+    </table>
+    <div class="alert-box warn">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text"><strong>離脱率3%と20%では、12ヶ月後に約2倍の差が開く。</strong>新規を増やすより、既存の離脱を防ぐ方がはるかに効率が良い。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon red">🎯</div>
+      <div>
+        <div class="card-title">自院の目標数値（必達KPI）</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th>指標</th><th>目標値</th><th>なぜこの数値？</th></tr>
+      <tr><td>🔄 新規リピート率</td><td><strong>80%以上</strong></td><td>初診の教育で80%は継続できる設計にする</td></tr>
+      <tr><td>📅 平均通院期間</td><td><strong>18ヶ月</strong></td><td>15ヶ月モデル＋メンテナンス移行を含む</td></tr>
+      <tr><td>💰 LTV（一人あたり売上）</td><td><strong>35万円</strong></td><td>単価1万円 × 月2回 × 18ヶ月 で算出</td></tr>
+      <tr><td>📉 離患率</td><td><strong>3%以下</strong></td><td>農耕型経営に必要な最低ライン</td></tr>
+      <tr><td>🤝 紹介率</td><td><strong>20%以上</strong></td><td>検査物販による体感価値で自然発生させる</td></tr>
+    </table>
+  </div>
+
+  <div class="compare-box">
+    <div class="compare-item bad">
+      <div class="compare-label">🚫 狩猟型経営（やめるべき）</div>
+      <div class="compare-list">
+        ・広告・キャンペーンに依存<br>
+        ・毎月ゼロからスタート<br>
+        ・忙しいのに利益が残らない<br>
+        ・新規が止まると売上が止まる<br>
+        ・スタッフが疲弊する
+      </div>
+    </div>
+    <div class="compare-item good">
+      <div class="compare-label">✅ 農耕型経営（目指す姿）</div>
+      <div class="compare-list">
+        ・信頼関係ベースの継続<br>
+        ・既存患者が売上の80%<br>
+        ・紹介が自然に発生<br>
+        ・来月の予約が既に埋まっている<br>
+        ・スタッフも安心して働ける
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: 初診ゴールデンフロー -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec2">
+  <div class="section-badge">SECTION 02</div>
+  <div class="section-title-main">初診ゴールデンフロー ー 7STEP完全ガイド</div>
+  <div class="section-desc">初診は「施術日」ではなく「教育日」。LTV・紹介・単価のすべてがこの初診で決まる。</div>
+
+  <div class="alert-box info">
+    <div class="alert-icon">💡</div>
+    <div class="alert-text"><strong>新人スタッフへ：</strong>初診で患者さんが「ここに通い続けたい」と思うかどうかは、施術の上手さではなく「説明の丁寧さ」で決まります。技術は後からついてきます。まずはこのフローを完璧に覚えてください。</div>
+  </div>
+
+  <div class="card">
+    <div class="step-flow">
+
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-time">目安：3分</div>
+          <div class="step-title">🤝 挨拶 ー 「来てよかった」の第一印象</div>
+          <div class="step-desc">
+            患者さんは不安な状態で来院しています。<br>
+            「本当に良くなるのかな？」「高額を請求されないかな？」<br>
+            この不安を最初の3分で取り除くことが最重要です。
+          </div>
+          <div class="step-talk">
+            💬 <strong>トーク例：</strong>「〇〇さん、本日はお越しいただきありがとうございます。今日は〇〇さんの体の状態をしっかり調べて、なぜ痛みが出ているのか、どうすれば良くなるのかを一緒に確認していきますね。何でも気になることがあればいつでも聞いてください。」
+          </div>
+          <div class="step-point">
+            ✏️ <strong>ポイント：</strong>名前を必ず呼ぶ ／ 笑顔＋アイコンタクト ／「今日の流れ」を先に伝えて安心させる ／ 白衣は清潔に
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-time">目安：10〜15分</div>
+          <div class="step-title">👂 ヒアリング ー 症状の奥にある「本当の悩み」を引き出す</div>
+          <div class="step-desc">
+            痛みの部位だけを聞くのはNG。<br>
+            患者さんの「生活背景」と「将来の不安」まで深掘りします。<br>
+            ここで得た情報が、後の提案の説得力を左右します。
+          </div>
+          <div class="step-talk">
+            💬 <strong>聞くべき5つの質問：</strong><br>
+            ① 「いつ頃から気になり始めましたか？」（時期）<br>
+            ② 「一日の中でいつが一番つらいですか？」（タイミング）<br>
+            ③ 「どんな時に悪化しますか？」（動作・姿勢）<br>
+            ④ 「これまで何か対処はされましたか？」（既往歴）<br>
+            ⑤ 「痛みがなくなったら何がしたいですか？」（未来＝ゴール）
+          </div>
+          <div class="step-point">
+            ✏️ <strong>ポイント：</strong>⑤が最重要。「痛みを取る」ではなく「理想の未来」を共有することで、通院が「投資」に変わる。メモを取りながら聞くことで「ちゃんと聞いてくれている」という安心感を与える。
+          </div>
+          <div class="step-ng">
+            🚫 <strong>NGパターン：</strong>問診票を読み上げるだけの機械的な質問 ／ 患者が話し終わる前に遮る ／ PCやタブレットだけ見て目を合わせない
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-time">目安：10分</div>
+          <div class="step-title">🔬 検査 ー 科学的データで「見える化」する</div>
+          <div class="step-desc">
+            主観（「痛いですか？」）ではなく、<br>
+            客観データ（数値・写真・可動域）で現状を記録します。<br>
+            これが後の「Before → After」の根拠になります。
+          </div>
+          <div class="step-talk">
+            💬 <strong>トーク例：</strong>「今から体の状態を細かく検査していきます。写真を撮って姿勢のバランスを見たり、動きのチェックをします。これがすべての基準になるので、しっかり記録しますね。」
+          </div>
+          <div class="step-point">
+            ✏️ <strong>検査項目チェックリスト：</strong><br>
+            □ 姿勢写真（前面・側面・背面）<br>
+            □ 可動域テスト（首・腰・肩・股関節）<br>
+            □ 圧痛・筋硬結の確認<br>
+            □ 歩行分析（足のバランス）<br>
+            □ InBody（体組成）※該当者のみ<br>
+            ※必ず検査結果を「数値」で残す。感覚ではなくデータで語る。
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-time">目安：10分</div>
+          <div class="step-title">📋 原因説明 ー 「なぜ痛いのか」を明確に伝える</div>
+          <div class="step-desc">
+            検査データを使って、痛みの原因を患者さんに説明します。<br>
+            ここで「なるほど、だから痛かったんだ」と<strong>納得</strong>してもらうことが最重要。
+          </div>
+          <div class="step-talk">
+            💬 <strong>トーク例：</strong>「〇〇さんの写真を見てください。ここ、骨盤が右に傾いていますよね。この傾きが原因で、左の腰に常に負担がかかっている状態です。つまり、痛い場所が悪いのではなく、骨盤のバランスが原因なんです。」
+          </div>
+          <div class="step-point">
+            ✏️ <strong>原因説明の2軸：</strong><br>
+            <strong>① 構造的原因</strong>（骨格の歪み・筋肉の硬さなど）<br>
+            → 「〇〇が△△しているから痛みが出ています」<br>
+            <strong>② 機能的原因</strong>（姿勢・動作パターン・生活習慣）<br>
+            → 「普段の座り方・歩き方が負担をかけています」
+          </div>
+          <div class="step-ng">
+            🚫 <strong>NGパターン：</strong>専門用語の羅列（「仙腸関節の変位が...」→ 患者に伝わらない）／ 写真やデータを見せずに口頭だけで説明
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-time">目安：5分</div>
+          <div class="step-title">🎯 ゴール設定 ー 「痛みゼロ」の先にある未来を提示</div>
+          <div class="step-desc">
+            「痛みを取る」をゴールにすると3〜4ヶ月で離脱する。<br>
+            「予防・未来の体」をゴールにすると15ヶ月以上続く。<br>
+            ここが<strong>LTVを決める最大の分岐点</strong>です。
+          </div>
+          <div class="step-talk">
+            💬 <strong>トーク例：</strong>「〇〇さん、まず3ヶ月で今の痛みを改善していきます。その後は痛みが出ない体をつくるフェーズに入ります。最終的には〇〇さんが最初におっしゃっていた『△△（ヒアリングで聞いた夢）』ができる体を一緒に目指しましょう。」
+          </div>
+          <div class="step-point">
+            ✏️ <strong>ポイント：</strong>ヒアリングSTEP2の⑤で聞いた「やりたいこと」をここで使う。患者の言葉をそのまま返すことで「この先生はわかってくれている」という信頼が生まれる。
+          </div>
+          <div class="compare-box">
+            <div class="compare-item bad">
+              <div class="compare-label">🚫 従来のゴール設定</div>
+              <div class="compare-list">
+                ・「痛みが取れたら卒業」<br>
+                ・短期的な投資（3〜4ヶ月で離脱）<br>
+                ・「治してもらう」受け身の意識
+              </div>
+            </div>
+            <div class="compare-item good">
+              <div class="compare-label">✅ LTV型ゴール設定</div>
+              <div class="compare-list">
+                ・「痛みの出ない体づくり」<br>
+                ・長期的な投資（15ヶ月以上）<br>
+                ・「一緒に作る」能動的な意識
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-time">目安：5分</div>
+          <div class="step-title">📝 提案 ー 具体的な改善プランを提示し合意を得る</div>
+          <div class="step-desc">
+            検査結果（STEP3）と原因（STEP4）に基づいて、<br>
+            具体的な通院頻度・期間・料金を提案します。<br>
+            <strong>評価なき提案 = 売り込み</strong>。必ずデータに基づくこと。
+          </div>
+          <div class="step-talk">
+            💬 <strong>トーク例：</strong>「検査結果から見ると、まず最初の1ヶ月は週2回のペースで集中的にケアして、痛みを落ち着かせましょう。2〜3ヶ月目は週1回に移行して、体のバランスを整えていきます。料金は1回〇〇円で、月額プランもございます。どちらが〇〇さんに合いそうですか？」
+          </div>
+          <div class="step-ng">
+            🚫 <strong>絶対にやってはいけないこと：</strong>検査・原因説明をせずにいきなり「回数券どうですか？」→ これは「売り込み」。患者は逃げる。
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <div class="step-time">目安：2分</div>
+          <div class="step-title">📅 次回予約 ー その場で確定させる</div>
+          <div class="step-desc">
+            「また連絡しますね」は離脱の始まり。<br>
+            必ず初診のその場で次回予約を取ります。
+          </div>
+          <div class="step-talk">
+            💬 <strong>トーク例：</strong>「では次回は〇日後、△曜日はいかがですか？早めに2回目を受けていただいた方が効果の定着が良いので、なるべく近い日程にしましょう。」
+          </div>
+          <div class="step-point">
+            ✏️ <strong>ポイント：</strong>「いつがいいですか？」ではなく「〇曜日か△曜日どちらがいいですか？」と選択肢を2つに絞る。患者の「考えます」を防ぐ。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: 4つの教育項目 -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec3">
+  <div class="section-badge">SECTION 03</div>
+  <div class="section-title-main">初診で必ず伝える「4つの教育」</div>
+  <div class="section-desc">この4項目を初診で伝えられたかどうかで、リピート率が劇的に変わる。チェックリストとして毎回確認すること。</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon red">1️⃣</div>
+      <div>
+        <div class="card-title">痛みの「原因」を正しく理解してもらう</div>
+        <div class="card-sub">「なぜ痛いのか」がわかると、人は行動する</div>
+      </div>
+    </div>
+    <div class="step-talk">
+      💬 <strong>伝え方：</strong>「痛い場所が悪いわけではないんです。検査で見ていただいた通り、骨盤の傾き → 筋肉のバランス崩壊 → 特定部位に負荷集中、という連鎖で痛みが出ています。痛い場所だけ揉んでも、原因がここにある限り繰り返します。」
+    </div>
+    <div class="step-point">
+      ✏️ <strong>新人向けコツ：</strong>模型や写真を使って指さしながら説明する。口だけの説明は50%しか伝わらない。視覚を使えば90%伝わる。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon orange">2️⃣</div>
+      <div>
+        <div class="card-title">「放置」のリスクを伝える</div>
+        <div class="card-sub">「今は大丈夫」が将来の大きなリスクになることを理解してもらう</div>
+      </div>
+    </div>
+    <div class="step-talk">
+      💬 <strong>伝え方：</strong>「この骨盤の歪みを放置すると、今は腰だけですが、次第に膝や肩にも影響が出てきます。実は今の腰痛の原因が、5年前の〇〇から始まっているように、体は連鎖的に崩れていきます。だから今のうちに根本から整えることが大事なんです。」
+    </div>
+    <div class="alert-box warn">
+      <div class="alert-icon">⚠️</div>
+      <div class="alert-text"><strong>注意：</strong>脅かしすぎない。「大変なことになりますよ」はNG。あくまで事実として、やさしく丁寧に伝えること。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon blue">3️⃣</div>
+      <div>
+        <div class="card-title">「生活習慣」の改善が不可欠であること</div>
+        <div class="card-sub">施術1時間 vs 日常23時間。23時間をデザインしないと意味がない</div>
+      </div>
+    </div>
+    <div class="step-talk">
+      💬 <strong>伝え方：</strong>「痛みの100%は生活習慣に原因があります。施術で整えても、同じ座り方・歩き方・寝方を続けたらまた戻ります。だから施術と合わせて、歩き方・座り方・寝方の3つを一緒に改善していきましょう。これが根本改善の鍵です。」
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon green">4️⃣</div>
+      <div>
+        <div class="card-title">「継続」が投資であること</div>
+        <div class="card-sub">「通い続けるコスト」→「未来の体への投資」に意味を書き換える</div>
+      </div>
+    </div>
+    <div class="step-talk">
+      💬 <strong>伝え方：</strong>「痛みが取れたら終わり、ではないんです。痛みが取れてからがスタートで、そこから『痛みが出ない体をつくる』フェーズに入ります。歯医者さんの定期検診と同じで、3ヶ月に1回のメンテナンスで体の状態を維持していく。それが最も効率的で、長い目で見れば最もお金がかからない方法です。」
+    </div>
+  </div>
+
+  <div class="alert-box success">
+    <div class="alert-icon">✅</div>
+    <div class="alert-text"><strong>初診後チェックリスト：</strong>以下4つすべてに「はい」と言えるか確認。1つでも「いいえ」があれば次回来院時にフォローする。<br>
+    □ 痛みの原因を患者が自分の言葉で説明できるか？<br>
+    □ 放置リスクを理解しているか？<br>
+    □ 生活習慣の改善が必要と認識しているか？<br>
+    □ 通院を「投資」として捉えているか？</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: 15ヶ月サブスクモデル -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec4">
+  <div class="section-badge">SECTION 04</div>
+  <div class="section-title-main">15ヶ月サブスクモデル ー 全体設計図</div>
+  <div class="section-desc">「患者様は施術ではなく未来に通う」。痛みを取るだけなら1ヶ月。人生を変えるなら15ヶ月。</div>
+
+  <div class="alert-box info">
+    <div class="alert-icon">💡</div>
+    <div class="alert-text"><strong>なぜ15ヶ月？：</strong>① 毎月新しい価値を提供し飽きさせない ② 定期評価で「良くなっている自分」を実感させる ③ 「理想の自分」の追求は終わらない</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon gold">📐</div>
+      <div>
+        <div class="card-title">サブスクの5つの要素</div>
+        <div class="card-sub">この5つが組み合わさって初めて「サブスク」と定義できる</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th>要素</th><th>内容</th><th>具体例</th></tr>
+      <tr><td>🩺 施術改善</td><td>根本改善のための定期施術</td><td>骨格矯正・筋膜リリース</td></tr>
+      <tr><td>🏠 習慣改善</td><td>生活習慣の見直し・指導</td><td>座り方・歩き方・寝方の指導</td></tr>
+      <tr><td>🏋️ 運動管理</td><td>パーソナルトレーニング</td><td>機能改善トレーニング・ストレッチ</td></tr>
+      <tr><td>🥗 栄養管理</td><td>食事・サプリメント指導</td><td>プロテイン・ビタミン・食事記録</td></tr>
+      <tr><td>📊 総合管理</td><td>定期評価で進捗を可視化</td><td>InBody・姿勢写真・可動域テスト</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: フェーズ別 -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec5">
+  <div class="section-badge">SECTION 05</div>
+  <div class="section-title-main">フェーズ別 施術・評価・頻度ガイド</div>
+  <div class="section-desc">各フェーズで「何をするか」「どの頻度で」「何を評価するか」を明確にする。スタッフ全員が同じ品質を提供するための指針。</div>
+
+  <!-- Phase 1 -->
+  <div class="phase-card phase-1">
+    <div class="phase-header">
+      <div class="phase-num"><div class="num">1</div>PHASE</div>
+      <div class="phase-info">
+        <div class="phase-title">痛み改善フェーズ</div>
+        <div class="phase-period">📅 1〜3ヶ月目 ｜ 🔄 週2回 → 週1回</div>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table class="manual-table">
+        <tr><th style="width:25%">項目</th><th>詳細</th></tr>
+        <tr><td><strong>🎯 ゴール</strong></td><td>主訴（メインの痛み）の改善。日常生活に支障がないレベルへ</td></tr>
+        <tr><td><strong>🩺 施術内容</strong></td><td>骨格矯正 ／ 筋膜リリース ／ トリガーポイント療法 ／ 電気治療</td></tr>
+        <tr><td><strong>📅 頻度</strong></td><td><strong>最初の1ヶ月：週2回</strong>（間隔を詰めて集中改善）<br><strong>2〜3ヶ月目：週1回</strong>（安定期に移行）</td></tr>
+        <tr><td><strong>📊 評価項目</strong></td><td>・痛みスケール（NRS 0-10）を毎回記録<br>・可動域テスト（2週間ごと）<br>・姿勢写真の比較（月1回）</td></tr>
+        <tr><td><strong>🏠 ホームケア</strong></td><td>・痛みのある部位のセルフストレッチ指導（2〜3種目）<br>・アイシング or 温め方の指導<br>・避けるべき動作・姿勢の説明</td></tr>
+        <tr><td><strong>⚠️ 離脱リスク</strong></td><td>「痛みが取れた＝卒業」と思われる。<strong>ゴール設定で「これは第1ステップ」と必ず伝えること</strong></td></tr>
+        <tr><td><strong>📝 声かけ例</strong></td><td>「痛みが減ってきましたね。でもここからが大事です。今は痛みを抑えている段階なので、次のフェーズで『痛みが出ない体づくり』を始めましょう。」</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="phase-card phase-2">
+    <div class="phase-header">
+      <div class="phase-num"><div class="num">2</div>PHASE</div>
+      <div class="phase-info">
+        <div class="phase-title">生活習慣改善フェーズ</div>
+        <div class="phase-period">📅 4〜6ヶ月目 ｜ 🔄 週1回 → 2週に1回</div>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table class="manual-table">
+        <tr><th style="width:25%">項目</th><th>詳細</th></tr>
+        <tr><td><strong>🎯 ゴール</strong></td><td>痛みの再発防止。生活習慣レベルでの行動変容を定着させる</td></tr>
+        <tr><td><strong>🩺 施術内容</strong></td><td>骨格矯正（維持）＋ 機能改善トレーニング導入<br>Mobility & Stability（関節可動域＋安定性）トレーニング</td></tr>
+        <tr><td><strong>📅 頻度</strong></td><td><strong>4ヶ月目：週1回</strong><br><strong>5〜6ヶ月目：2週に1回</strong>（自立を促す）</td></tr>
+        <tr><td><strong>📊 評価項目</strong></td><td>・姿勢写真比較（月1回・Phase1との変化を見せる）<br>・InBody測定（体組成の変化）<br>・生活習慣チェックシート（歩く・座る・寝るの3項目）</td></tr>
+        <tr><td><strong>🏠 ホームケア</strong></td><td>・歩き方の修正指導（正しい歩行フォーム）<br>・デスクワーク姿勢の改善（骨盤を立てる座り方）<br>・枕・寝具の見直し相談 → クロスセルの機会</td></tr>
+        <tr><td><strong>🛒 クロスセル</strong></td><td>このフェーズが<strong>検査物販の最適タイミング</strong><br>・骨盤ベルト（歩行改善に合わせて）<br>・インソール（歩行分析から提案）<br>・枕（睡眠の質改善として）</td></tr>
+        <tr><td><strong>📝 声かけ例</strong></td><td>「フェーズ2に入りました。ここからは施術だけでなく、日常の歩き方や座り方を一緒に変えていきます。施術の1時間より、残りの23時間の過ごし方が大事です。」</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="phase-card phase-3">
+    <div class="phase-header">
+      <div class="phase-num"><div class="num">3</div>PHASE</div>
+      <div class="phase-info">
+        <div class="phase-title">体質改善・予防フェーズ</div>
+        <div class="phase-period">📅 7〜12ヶ月目 ｜ 🔄 2週に1回 → 月1回</div>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table class="manual-table">
+        <tr><th style="width:25%">項目</th><th>詳細</th></tr>
+        <tr><td><strong>🎯 ゴール</strong></td><td>体組成の変化（筋肉量UP・体脂肪DOWN）。体質そのものを変える</td></tr>
+        <tr><td><strong>🩺 施術内容</strong></td><td>矯正（月1メンテナンス）＋ 機能改善トレーニング本格化<br>Functional Movement（動作パターン矯正・日常動作の再学習）</td></tr>
+        <tr><td><strong>📅 頻度</strong></td><td><strong>7〜9ヶ月目：2週に1回</strong><br><strong>10〜12ヶ月目：月1回</strong>（自立＋定期メンテナンス）</td></tr>
+        <tr><td><strong>📊 評価項目</strong></td><td>・InBody測定（3ヶ月ごとの体組成変化を数値で共有）<br>・姿勢写真（Phase1→2→3の変化をまとめて見せる）<br>・筋力テスト（自体重トレーニングの回数変化）<br>・睡眠の質スコア</td></tr>
+        <tr><td><strong>🥗 栄養管理</strong></td><td>・食事記録の導入（3日間）<br>・プロテイン・サプリメントの提案<br>・水分摂取量の目標設定（体重×30ml）</td></tr>
+        <tr><td><strong>🛒 クロスセル</strong></td><td>・CBDオイル（筋緊張のセルフケア）<br>・InBody定期測定（データ蓄積価値）<br>・サプリメント（栄養管理フェーズの必然）</td></tr>
+        <tr><td><strong>📝 声かけ例</strong></td><td>「Phase3に入りました。ここからは『痛みの出ない体を作る』本番です。InBodyのデータを見てください。筋肉量が〇〇kg増えています。この調子で体質そのものを変えていきましょう。」</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="phase-card phase-4">
+    <div class="phase-header">
+      <div class="phase-num"><div class="num">4</div>PHASE</div>
+      <div class="phase-info">
+        <div class="phase-title">最適状態維持フェーズ</div>
+        <div class="phase-period">📅 13〜15ヶ月目〜 ｜ 🔄 月1回（メンテナンス継続）</div>
+      </div>
+    </div>
+    <div class="phase-body">
+      <table class="manual-table">
+        <tr><th style="width:25%">項目</th><th>詳細</th></tr>
+        <tr><td><strong>🎯 ゴール</strong></td><td>最適な状態を維持。ここからが「生涯の健康パートナー」フェーズ</td></tr>
+        <tr><td><strong>🩺 施術内容</strong></td><td>月1回のメンテナンス矯正 ＋ 再発防止トレーニング<br>Relapse Prevention（脳-筋協調トレーニング・無意識レベルの姿勢改善）</td></tr>
+        <tr><td><strong>📅 頻度</strong></td><td><strong>月1回</strong>（歯医者の定期検診と同じ感覚で継続）</td></tr>
+        <tr><td><strong>📊 評価項目</strong></td><td>・総合評価レポート（15ヶ月間のBefore→After全データ）<br>・体組成の変化グラフ<br>・姿勢の変化写真タイムライン<br>・生活習慣スコアの推移</td></tr>
+        <tr><td><strong>🤝 紹介促進</strong></td><td>このフェーズの患者さんは最も紹介が出やすい。<br>「家族にも受けさせたい」「友達に教えてあげたい」が自然に発生する<br>→ 紹介カード・紹介特典を整備しておく</td></tr>
+        <tr><td><strong>📝 声かけ例</strong></td><td>「〇〇さん、15ヶ月間の変化をまとめました。最初の写真と比べてください。体が変わりましたね。ここからは月1回のメンテナンスで、この状態をキープしていきましょう。」</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula">LTV = 単価 ¥10,000 × 月2回 × <span class="accent">18ヶ月</span> = <span class="accent">¥360,000</span></div>
+    <div class="formula-note">15ヶ月モデル＋メンテナンス移行で平均18ヶ月、一人あたりLTV 35万円以上を実現</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: 検査物販マニュアル -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec6">
+  <div class="section-badge">SECTION 06</div>
+  <div class="section-title-main">検査物販マニュアル ー 「商品を売るな、評価を売れ」</div>
+  <div class="section-desc">物販の成功率は「売り方」ではなく「評価の仕方」で決まる。患者が「納得」すれば自然に買う。</div>
+
+  <div class="formula-box">
+    <div class="formula">評価 × 納得 × 必要性 = <span class="accent">クロージング</span></div>
+    <div class="formula-note">この3つが揃って初めて提案が成立する。1つでも欠けると「売り込み」になる</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon gold">🔄</div>
+      <div>
+        <div class="card-title">検査物販の正しいフロー（Before→After法）</div>
+      </div>
+    </div>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num" style="width:28px;height:28px;font-size:0.6rem;">1</div>
+        <div class="step-body">
+          <div class="step-title">🔬 検査（Before）</div>
+          <div class="step-desc">商品に関連する部位の状態を検査・記録する</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="width:28px;height:28px;font-size:0.6rem;">2</div>
+        <div class="step-body">
+          <div class="step-title">📸 Before確認</div>
+          <div class="step-desc">「今この状態です」と患者に現状を見せる</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="width:28px;height:28px;font-size:0.6rem;">3</div>
+        <div class="step-body">
+          <div class="step-title">🩺 施術 + 商品体感</div>
+          <div class="step-desc">施術中に商品を使用し、効果を体感してもらう</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="width:28px;height:28px;font-size:0.6rem;">4</div>
+        <div class="step-body">
+          <div class="step-title">📸 After確認</div>
+          <div class="step-desc">「変わりましたね」と変化を見せる</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="width:28px;height:28px;font-size:0.6rem;">5</div>
+        <div class="step-body">
+          <div class="step-title">💬 「どう感じましたか？」</div>
+          <div class="step-desc">患者自身の言葉で変化を語らせる（ここが最重要）</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="width:28px;height:28px;font-size:0.6rem;">6</div>
+        <div class="step-body">
+          <div class="step-title">📝 提案</div>
+          <div class="step-desc">「この効果を施術時間以外でも維持するために」と提案</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 商品別マニュアル -->
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon">🦴</div>
+      <div>
+        <div class="product-name">骨盤ベルト</div>
+        <div class="product-price">推奨フェーズ：Phase 1〜2</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th style="width:30%">評価ポイント</th><td>骨盤前傾 ／ スウェイバック ／ 腰痛 ／ 骨盤浮き ／ 下半身太り</td></tr>
+      <tr><th>検査方法</th><td>① 姿勢写真で骨盤の傾きを確認<br>② ベルトなしで前屈・後屈テスト → 可動域と痛みを記録<br>③ ベルト装着して同じテスト → 変化を記録</td></tr>
+      <tr><th>トークスクリプト</th><td>「〇〇さんの腰痛の原因は、骨盤が不安定なことです。今ベルトを付けた状態で前屈してみてください。...どうですか？さっきと全然違いますよね。外すと元に戻ります。施術以外の時間もこの安定感を維持するために、骨盤ベルトでサポートしてあげることが大切です。」</td></tr>
+      <tr><th>NGな売り方</th><td class="step-ng" style="border:none;border-radius:0;margin:0;padding:10px 0;">「骨盤ベルトおすすめですよ。買いませんか？」→ 評価なしの売り込み。100%嫌がられる</td></tr>
+    </table>
+  </div>
+
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon">💧</div>
+      <div>
+        <div class="product-name">CBDオイル</div>
+        <div class="product-price">推奨フェーズ：Phase 2〜3</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th style="width:30%">評価ポイント</th><td>筋緊張が強い ／ 首肩こり ／ 眠りが浅い ／ 自律神経の乱れ</td></tr>
+      <tr><th>検査方法</th><td>① 首・肩の筋硬結を触診で確認し、圧痛スケールを記録<br>② 患部にCBDオイルを塗布して施術<br>③ 施術後に同じ部位の圧痛スケールを再測定</td></tr>
+      <tr><th>トークスクリプト</th><td>「この筋肉の硬さ、触ってわかりますか？これは自律神経の緊張が原因で筋肉が常に縮んでいる状態です。今オイルを使いながらほぐしましたが...触ってみてください。柔らかくなっていますよね。ご自宅でもお風呂上がりに塗っていただくと、次回来院までの間も楽な状態を維持できます。」</td></tr>
+    </table>
+  </div>
+
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon">🛏️</div>
+      <div>
+        <div class="product-name">枕</div>
+        <div class="product-price">推奨フェーズ：Phase 2</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th style="width:30%">評価ポイント</th><td>朝起きた時の痛み ／ 首肩の張り ／ 疲れが取れない ／ 寝つきが悪い</td></tr>
+      <tr><th>検査方法</th><td>① ヒアリングで「朝の状態」を確認（朝の痛み・だるさ）<br>② 頚椎の可動域テスト<br>③ 仰向けで首のカーブと枕の高さの適正チェック</td></tr>
+      <tr><th>トークスクリプト</th><td>「〇〇さん、朝起きた時に首が痛いとおっしゃっていましたよね。それ、枕が合っていない可能性が高いです。今チェックした結果、首のカーブに対して枕が高すぎます。寝ている6〜8時間、ずっと首に負担がかかっている状態です。枕を変えるだけで施術の効果が持続しやすくなりますよ。」</td></tr>
+    </table>
+  </div>
+
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon">👟</div>
+      <div>
+        <div class="product-name">インソール</div>
+        <div class="product-price">推奨フェーズ：Phase 2〜3</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th style="width:30%">評価ポイント</th><td>スウェイバック ／ 外反母趾 ／ 扁平足 ／ 膝痛 ／ O脚</td></tr>
+      <tr><th>検査方法</th><td>① 歩行分析（歩き方の動画撮影）<br>② 足底圧分布チェック<br>③ インソールなし vs インソールありで片足立ちテスト</td></tr>
+      <tr><th>トークスクリプト</th><td>「歩行分析の結果を見てください。〇〇さんの足は内側に倒れていて、それが膝・股関節・骨盤まで連鎖して歪みを生んでいます。歩くたびに体が歪む、という状態です。インソールを入れた状態で歩いてみてください。...全然違いますよね。毎日の歩行を土台から整えることで、施術の効果が格段に長持ちします。」</td></tr>
+    </table>
+  </div>
+
+  <div class="product-card">
+    <div class="product-header">
+      <div class="product-icon">⚖️</div>
+      <div>
+        <div class="product-name">InBody（体組成測定）</div>
+        <div class="product-price">推奨フェーズ：Phase 2〜4（定期測定）</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th style="width:30%">評価ポイント</th><td>体脂肪率 ／ 筋肉量不足 ／ 水分不足 ／ 代謝低下</td></tr>
+      <tr><th>検査方法</th><td>① InBody測定（3ヶ月ごと定期）<br>② 前回データとの比較表を作成<br>③ 筋肉量・体脂肪の変化グラフを患者に見せる</td></tr>
+      <tr><th>トークスクリプト</th><td>「InBodyの結果を見てみましょう。筋肉量がここ、体脂肪がここです。今の体は代謝が落ちている状態です。体が必要としている栄養は100%食事から来るので、食事の見直しも一緒にやっていきましょう。」</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: トライアングル理論 -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec7">
+  <div class="section-badge">SECTION 07</div>
+  <div class="section-title-main">トライアングル理論TM ー 3本柱の全体像</div>
+  <div class="section-desc">骨格・筋肉・栄養の3つを同時にアプローチしないと根本改善にならない。1つでも欠けると「対症療法」のまま。</div>
+
+  <div class="card">
+    <table class="manual-table">
+      <tr>
+        <th>柱</th><th>役割</th><th>アプローチ</th><th>関連商品</th>
+      </tr>
+      <tr>
+        <td>🦴 <strong>骨格</strong></td>
+        <td>体の土台。正しいアライメント（配列）を保つ</td>
+        <td>骨格矯正・姿勢改善・歩行修正</td>
+        <td>骨盤ベルト・インソール</td>
+      </tr>
+      <tr>
+        <td>💪 <strong>筋肉</strong></td>
+        <td>動きを支え、関節を安定させる</td>
+        <td>機能改善トレーニング・ストレッチ・セルフケア</td>
+        <td>CBDオイル・ストレッチポール</td>
+      </tr>
+      <tr>
+        <td>🥗 <strong>栄養</strong></td>
+        <td>回復を促進し、細胞レベルで体を変える</td>
+        <td>食事指導・サプリメント・水分管理</td>
+        <td>プロテイン・サプリメント</td>
+      </tr>
+    </table>
+    <div class="alert-box info" style="margin-top:16px;">
+      <div class="alert-icon">💡</div>
+      <div class="alert-text"><strong>新人向け説明のコツ：</strong>「家を建てるのに、柱（骨格）だけあっても壁（筋肉）がなければ崩れます。さらに建材（栄養）が悪ければどんな家も長持ちしません。体も同じで、3つ揃って初めて健康な状態が完成します。」</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: 23時間の習慣設計 -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec8">
+  <div class="section-badge">SECTION 08</div>
+  <div class="section-title-main">23時間の習慣設計 ー 施術以外の時間が勝負</div>
+  <div class="section-desc">施術は1日のうちたった1時間。残りの23時間をどう過ごすかで体は変わる。人間の行動は「歩く・座る・寝る」の3つだけ。</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon blue">🚶</div>
+      <div>
+        <div class="card-title">歩く ー 毎日の歩行を治療に変える</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th>評価方法</th><td>歩行動画撮影 → 足の接地パターン・重心移動・骨盤の揺れをチェック</td></tr>
+      <tr><th>指導内容</th><td>・正しい歩行フォームの3ポイント（踵接地→母趾球→蹴り出し）<br>・骨盤を前に送るイメージ<br>・腕振りの修正（肩甲骨から動かす）</td></tr>
+      <tr><th>クロスセル</th><td>🔗 インソール（足のバランス矯正）</td></tr>
+      <tr><th>頻度</th><td>毎来院時に歩行チェック ／ 自宅では1日8,000歩を目標</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon purple">🪑</div>
+      <div>
+        <div class="card-title">座る ー デスクワークの負担を最小化</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th>評価方法</th><td>座位写真撮影 → 骨盤の後傾・猫背・頭部前方位をチェック</td></tr>
+      <tr><th>指導内容</th><td>・坐骨で座る感覚の体感（施術台で実演）<br>・30分に1回のリセットエクササイズ（立ち上がり＋背伸び＋骨盤回し）<br>・モニター位置・椅子の高さの適正値</td></tr>
+      <tr><th>クロスセル</th><td>🔗 骨盤ベルト（座位の骨盤安定）</td></tr>
+      <tr><th>頻度</th><td>Phase2で重点的に指導 ／ 自宅・職場の環境写真を撮ってきてもらう</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon green">🛏️</div>
+      <div>
+        <div class="card-title">寝る ー 睡眠の質が回復の質を決める</div>
+      </div>
+    </div>
+    <table class="manual-table">
+      <tr><th>評価方法</th><td>問診で睡眠の質を確認 ／ 仰向け・横向きでの頚椎アライメントチェック</td></tr>
+      <tr><th>指導内容</th><td>・寝る前のストレッチ3種（首・腰・股関節）<br>・枕の高さの適正チェック（仰向けで額と顎が水平）<br>・就寝前2時間のブルーライトカット<br>・寝室の温度・湿度の目安（18-22℃・40-60%）</td></tr>
+      <tr><th>クロスセル</th><td>🔗 枕（睡眠姿勢の改善） ／ 🔗 CBDオイル（リラックス・入眠改善）</td></tr>
+      <tr><th>頻度</th><td>Phase2で枕チェック ／ 朝の状態ヒアリングを毎回実施</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 9: 離脱防止チェック -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec9">
+  <div class="section-badge">SECTION 09</div>
+  <div class="section-title-main">離脱防止チェックリスト</div>
+  <div class="section-desc">患者が離脱する原因は4つだけ。すべて「院側の対応」で防げる。</div>
+
+  <div class="card">
+    <table class="manual-table">
+      <tr><th>離脱原因</th><th>なぜ起きる？</th><th>防ぐための対応</th><th>チェック</th></tr>
+      <tr>
+        <td>❶ 説明不足</td>
+        <td>「なぜ通うのか」が伝わっていない</td>
+        <td>初診4教育を毎回チェック ／ 2回目来院時に再確認</td>
+        <td>□</td>
+      </tr>
+      <tr>
+        <td>❷ ゴール未共有</td>
+        <td>「いつまで通えばいいの？」の不安</td>
+        <td>15ヶ月モデルの4フェーズを初診時に提示 ／ 各フェーズ移行時に声かけ</td>
+        <td>□</td>
+      </tr>
+      <tr>
+        <td>❸ 変化の実感なし</td>
+        <td>「良くなっているのかわからない」</td>
+        <td>毎回Before→After比較 ／ 月1の姿勢写真 ／ 3ヶ月ごとInBody</td>
+        <td>□</td>
+      </tr>
+      <tr>
+        <td>❹ 教育不足</td>
+        <td>「施術以外に何をすればいいの？」</td>
+        <td>歩く・座る・寝るの具体的指導 ／ ホームケアシートの配布</td>
+        <td>□</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="alert-box warn">
+    <div class="alert-icon">🚨</div>
+    <div class="alert-text"><strong>月次離脱チェックルール：</strong>毎月1日に前月の離脱患者リストを作成。離脱理由を上記4カテゴリに分類し、最も多いカテゴリの対策をスタッフミーティングで決定。目標：離脱率3%以下。</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 10: スタッフ教育体制 -->
+<!-- ============================================================ -->
+<div class="manual-section" id="sec10">
+  <div class="section-badge">SECTION 10</div>
+  <div class="section-title-main">スタッフ教育体制 ー 「院長だけが売れる」を脱却</div>
+  <div class="section-desc">個人の能力に依存しない。台本化・共有・教育の3ステップで「誰でもできる仕組み」を作る。</div>
+
+  <div class="card">
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">📝 台本化（スクリプティング）</div>
+          <div class="step-desc">
+            初診7STEPフロー、4つの教育トーク、検査物販5商品のトークスクリプトをすべて文書化。<br>
+            <strong>週1回のロープレ</strong>で全スタッフが自然に話せるまで練習する。<br>
+            ロープレでは「患者役」と「施術者役」を交互に行い、フィードバックし合う。
+          </div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">🏆 成功事例共有（月次ミーティング）</div>
+          <div class="step-desc">
+            月1回のスタッフミーティングで「今月の成功事例」を共有。<br>
+            ・どの商品が売れたか？<br>
+            ・どんなトークが効果的だったか？<br>
+            ・患者の反応はどうだったか？<br>
+            成功体験を共有することで、全員のモチベーションと再現性が上がる。
+          </div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">🎓 評価知識の教育（誰に何の検査をすべきか）</div>
+          <div class="step-desc">
+            「この症状の人にはこの検査」を判断できるようにする。<br>
+            <strong>判断基準シート：</strong><br>
+            ・腰痛 → 骨盤ベルトチェック + 歩行分析<br>
+            ・首肩こり → CBDオイル + 枕チェック<br>
+            ・膝痛 / O脚 → インソール + 歩行分析<br>
+            ・朝の疲れ → 枕チェック + 睡眠環境ヒアリング<br>
+            ・体重増加 / 代謝低下 → InBody測定 + 栄養指導
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-box">
+    <div class="compare-item bad">
+      <div class="compare-label">🚫 売れない人の特徴</div>
+      <div class="compare-list">
+        ・商品説明から入る<br>
+        ・変化を見せずに提案する<br>
+        ・自信がない<br>
+        ・「買いませんか？」と聞く
+      </div>
+    </div>
+    <div class="compare-item good">
+      <div class="compare-label">✅ 売れる人の特徴</div>
+      <div class="compare-list">
+        ・施術の流れの中で自然に入る<br>
+        ・Before→Afterで変化を見せてから提案<br>
+        ・データに基づく強い確信がある<br>
+        ・「どう感じましたか？」と体感を聞く
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  — AILE SHIGA ｜ 完全マニュアル ー 初診カウンセリング × LTV最大化設計 —<br>
+  平森塾 第9期 第1回講義に基づき作成
+</div>
+
+</body>
+</html>

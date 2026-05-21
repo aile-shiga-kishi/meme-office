@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE登録バナー2 - 受け取りステップ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f0f0f0;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .banner {
+      width: 1080px;
+      height: 1080px;
+      background: linear-gradient(160deg, #0a1a10 0%, #0d2818 30%, #0a1a10 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 背景装飾 */
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: -150px; left: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(6,199,85,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .banner::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(196,85,133,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* ヘッダー */
+    .header {
+      margin-top: 50px;
+      text-align: center;
+      z-index: 1;
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(6,199,85,0.15);
+      border: 1px solid rgba(6,199,85,0.3);
+      color: #06c755;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      padding: 8px 28px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+    .header h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.4;
+    }
+    .header h1 span {
+      background: linear-gradient(135deg, #06c755, #08e862);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header .sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 8px;
+    }
+
+    /* ステップ */
+    .steps {
+      margin-top: 44px;
+      display: flex;
+      gap: 24px;
+      padding: 0 50px;
+      z-index: 1;
+    }
+    .step-card {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+    .step-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #06c755, #08e862);
+      border-radius: 24px 24px 0 0;
+    }
+
+    .step-number {
+      width: 80px; height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(145deg, #06c755, #05a847);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(6,199,85,0.3);
+    }
+    .step-number .label {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 2px;
+    }
+    .step-number .num {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .step-icon {
+      font-size: 52px;
+      margin-bottom: 16px;
+    }
+    .step-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    /* 矢印（ステップ間） */
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 32px;
+      color: rgba(6,199,85,0.5);
+      font-weight: 900;
+      z-index: 1;
+      margin: 0 -12px;
+      align-self: center;
+    }
+
+    /* 特典サマリー */
+    .summary {
+      margin-top: 40px;
+      z-index: 1;
+      text-align: center;
+    }
+    .summary-box {
+      display: inline-block;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 24px 48px;
+      backdrop-filter: blur(10px);
+    }
+    .summary-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .summary-gifts {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .sg-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 12px 18px;
+      text-align: center;
+    }
+    .sg-item .sg-icon { font-size: 24px; margin-bottom: 4px; }
+    .sg-item .sg-name {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.4;
+    }
+    .sg-item .sg-price {
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .sg-item:nth-child(1) .sg-price { color: #e8c07a; }
+    .sg-item:nth-child(2) .sg-price { color: #6bc49a; }
+    .sg-item:nth-child(3) .sg-price { color: #e87aaa; }
+
+    .summary-total {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .st-original {
+      font-size: 20px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.35);
+      text-decoration: line-through;
+      text-decoration-color: rgba(255,100,100,0.5);
+    }
+    .st-arrow {
+      font-size: 24px;
+      color: #06c755;
+    }
+    .st-free {
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #06c755, #08e862);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* CTA */
+    .cta {
+      margin-top: 36px;
+      z-index: 1;
+      text-align: center;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #06c755, #05a847);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      padding: 18px 56px;
+      border-radius: 99px;
+      letter-spacing: 2px;
+      box-shadow: 0 8px 30px rgba(6,199,85,0.4);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+      animation: shine 3s infinite;
+    }
+    @keyframes shine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .cta-sub {
+      margin-top: 14px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* アカウント */
+    .account {
+      margin-top: 24px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .account-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #c45585, #e87aaa);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+      font-weight: 900;
+    }
+    .account-text {
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+    }
+    .account-text .name {
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="header">
+      <div class="header-badge">HOW TO GET</div>
+      <h1><span>3ステップ</span>で<br>今すぐ受け取れます</h1>
+      <div class="sub">たった10秒の登録で60,000円相当の特典が届きます</div>
+    </div>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-number">
+          <div class="label">STEP</div>
+          <div class="num">1</div>
+        </div>
+        <div class="step-icon">📱</div>
+        <div class="step-title">LINEを<br>友だち追加</div>
+        <div class="step-desc">ボタンをタップするだけ<br>たった10秒で完了</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">
+          <div class="label">STEP</div>
+          <div class="num">2</div>
+        </div>
+        <div class="step-icon">🎁</div>
+        <div class="step-title">すぐに特典を<br>受け取る</div>
+        <div class="step-desc">登録直後に<br>自動でお届け</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">
+          <div class="label">STEP</div>
+          <div class="num">3</div>
+        </div>
+        <div class="step-icon">✨</div>
+        <div class="step-title">今日から<br>習慣が変わる</div>
+        <div class="step-desc">7日間で<br>小さな変化を体感</div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary-box">
+        <div class="summary-label">受け取れる3大特典</div>
+        <div class="summary-gifts">
+          <div class="sg-item">
+            <div class="sg-icon">🎬</div>
+            <div class="sg-name">解説動画</div>
+            <div class="sg-price">20,000円</div>
+          </div>
+          <div class="sg-item">
+            <div class="sg-icon">💪</div>
+            <div class="sg-name">実践動画</div>
+            <div class="sg-price">30,000円</div>
+          </div>
+          <div class="sg-item">
+            <div class="sg-icon">📋</div>
+            <div class="sg-name">チェックシート</div>
+            <div class="sg-price">10,000円</div>
+          </div>
+        </div>
+        <div class="summary-total">
+          <span class="st-original">合計 60,000円</span>
+          <span class="st-arrow">▶</span>
+          <span class="st-free">全て無料！</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="cta-btn">▶ 今すぐLINEで受け取る（無料）</div>
+      <div class="cta-sub">※ 完全無料・いつでもブロックOK・勧誘なし</div>
+    </div>
+
+    <div class="account">
+      <div class="account-icon">A</div>
+      <div class="account-text">
+        <div class="name">AILE SHIGA｜体が変わる習慣講座</div>
+        <div>@seitai_shiga</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

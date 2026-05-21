@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本部 AI幹部｜AILE SHIGA</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    padding: 32px 24px 48px;
+    background-color: #c9a96e;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  }
+  .page-header { text-align: right; margin-bottom: 28px; padding-right: 4px; }
+  .page-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2rem; font-weight: 900;
+    color: #2c1a0a; letter-spacing: 0.18em;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.35);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .card {
+    background: linear-gradient(160deg, #fdf8ee 0%, #f4e5c8 100%);
+    border: 2px solid #c9a227;
+    border-radius: 12px;
+    padding: 18px 14px 14px;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.75);
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.75); }
+
+  /* AI財務部：雛形注目カード */
+  .card.featured {
+    border-color: #d4a017;
+    border-width: 3px;
+    box-shadow: 0 4px 24px rgba(212,160,23,0.5), inset 0 1px 0 rgba(255,255,255,0.75);
+  }
+  .card.featured::before {
+    content: '★ 雛形';
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: #d4a017; color: white;
+    font-size: 0.68rem; font-weight: 700;
+    padding: 3px 16px; border-radius: 20px;
+    white-space: nowrap; letter-spacing: 0.08em;
+  }
+
+  .level-badge {
+    position: absolute; top: 10px; right: 12px;
+    width: 26px; height: 26px;
+    background: radial-gradient(circle at 40% 35%, #6ee373, #22a827);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 900; color: white; font-style: italic;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .char-area {
+    height: 150px;
+    display: flex; align-items: flex-end; justify-content: center;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  .char-area img {
+    max-height: 150px; max-width: 100%;
+    object-fit: contain; object-position: bottom;
+    filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.28));
+  }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, #c9a227, transparent); margin-bottom: 9px; }
+  .dept-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem; font-weight: 700; color: #1a0f00;
+    text-align: center; margin-bottom: 5px; letter-spacing: 0.04em;
+  }
+  .char-name { font-size: 0.8rem; color: #b07d1a; text-align: center; font-weight: 700; margin-bottom: 3px; }
+  .char-quote { font-size: 0.76rem; color: #7a5a2a; text-align: center; margin-bottom: 13px; font-style: italic; }
+  .btn-row { display: flex; gap: 7px; justify-content: center; }
+  .btn {
+    flex: 1; padding: 7px 0;
+    border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+    border: none; cursor: pointer; letter-spacing: 0.04em;
+    transition: filter 0.1s;
+  }
+  .btn:hover { filter: brightness(1.1); }
+  .btn-active { background: linear-gradient(135deg,#2ecc71,#1aab57); color:white; box-shadow: 0 2px 6px rgba(34,197,94,0.4); }
+  .btn-standby { background: linear-gradient(135deg,#e8e0d0,#d0c4a8); color:#6b5a3e; border:1px solid #b8a882; }
+  .btn-role { background: linear-gradient(135deg,#e8e0d0,#d0c4a8); color:#3a2a10; border:1px solid #b8a882; }
+
+  /* モーダル */
+  #modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 100;
+    align-items: center; justify-content: center;
+  }
+  .modal-box {
+    background: linear-gradient(160deg,#fdf8ef,#f0ddb0);
+    border: 2px solid #c9a227; border-radius: 14px;
+    padding: 28px 30px; max-width: 420px; width: 90%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 12px; right: 16px;
+    background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #7a5a2a;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">本部　AI幹部</div>
+</div>
+
+<div class="grid">
+
+  <!-- ★ AI財務部（雛形） -->
+  <div class="card featured" onclick="openDept('finance')">
+    <div class="level-badge">Z</div>
+    <div class="char-area"><img src="../キャラクター画像/リボク.png" alt="リボク"></div>
+    <div class="divider"></div>
+    <div class="dept-name">AI財務部</div>
+    <div class="char-name">リボク（李牧）</div>
+    <div class="char-quote">「想定の範囲内です」</div>
+    <div class="btn-row">
+      <button class="btn btn-standby">待機中</button>
+      <button class="btn btn-role" onclick="event.stopPropagation();showRole('finance')">役割</button>
+    </div>
+  </div>
+
+  <!-- AI社長室 -->
+  <div class="card" onclick="openDept('ceo')">
+    <div class="level-badge">Z</div>
+    <div class="char-area"><img src="../キャラクター画像/セイ.png" alt="セイ"></div>
+    <div class="divider"></div>
+    <div class="dept-name">AI社長室</div>
+    <div class="char-name">セイ（嬴政）</div>
+    <div class="char-quote">「光だ！」</div>
+    <div class="btn-row">
+      <button class="btn btn-active">稼働中</button>
+      <button class="btn btn-role" onclick="event.stopPropagation();showRole('ceo')">役割</button>
+    </div>
+  </div>
+
+  <!-- AI整体事業部 -->
+  <div class="card" onclick="openDept('seitai')">
+    <div class="level-badge">Z</div>
+    <div class="char-area"><img src="../キャラクター画像/オウキ.png" alt="オウキ"></div>
+    <div class="divider"></div>
+    <div class="dept-name">AI整体事業部</div>
+    <div class="char-name">オウキ（王騎）</div>
+    <div class="char-quote">「ンフフフフ」</div>
+    <div class="btn-row">
+      <button class="btn btn-active">稼働中</button>
+      <button class="btn btn-role" onclick="event.stopPropagation();showRole('seitai')">役割</button>
+    </div>
+  </div>
+
+  <!-- AI人事部 -->
+  <div class="card" onclick="openDept('hr')">
+    <div class="level-badge">Z</div>
+    <div class="char-area"><img src="../キャラクター画像/ショウヘイクン.png" alt="ショウヘイクン"></div>
+    <div class="divider"></div>
+    <div class="dept-name">AI人事部</div>
+    <div class="char-name">ショウヘイクン</div>
+    <div class="char-quote">「整理すると〜」</div>
+    <div class="btn-row">
+      <button class="btn btn-standby">待機中</button>
+      <button class="btn btn-role" onclick="event.stopPropagation();showRole('hr')">役割</button>
+    </div>
+  </div>
+
+  <!-- AI介護・請求部 -->
+  <div class="card" onclick="openDept('care')">
+    <div class="level-badge">Z</div>
+    <div class="char-area"><img src="../キャラクター画像/キョウカイ.png" alt="キョウカイ"></div>
+    <div class="divider"></div>
+    <div class="dept-name">AI介護・請求部</div>
+    <div class="char-name">キョウカイ（羌瘣）</div>
+    <div class="char-quote">「以上！」</div>
+    <div class="btn-row">
+      <button class="btn btn-active">稼働中</button>
+      <button class="btn btn-role" onclick="event.stopPropagation();showRole('care')">役割</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- 役割モーダル -->
+<div id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const roles = {
+  finance: {
+    name:"AI財務部", char:"リボク（李牧）",
+    body:`・月次PL（損益計算書）・BS（貸借対照表）の自動生成<br>・固定費・変動費の分析と削減提案<br>・銀行口座・クレジットカード使用状況の把握<br>・5カ年事業計画・予算の見える化<br>・銀行提出・労務提出用資料の作成支援`,
+    cmd:`cd 1_AI財務部 && claude`
+  },
+  ceo: {
+    name:"AI社長室", char:"セイ（嬴政）",
+    body:`・経営戦略の立案・意思決定支援<br>・全部門の統括・KPI管理<br>・ビジョン設定・事業計画策定`,
+    cmd:`cd ai-ceo-center && claude`
+  },
+  seitai: {
+    name:"AI整体事業部", char:"オウキ（王騎）",
+    body:`・施術メニュー・予約管理の最適化<br>・顧客カルテ・リピート率分析<br>・スタッフ教育・研修資料作成`,
+    cmd:`cd 2_AI整体事業部 && claude`
+  },
+  hr: {
+    name:"AI人事部", char:"ショウヘイクン",
+    body:`・採用・労務管理の効率化<br>・給与計算・社会保険手続き支援<br>・組織図・評価制度の設計`,
+    cmd:`cd 5_AI人事部 && claude`
+  },
+  care: {
+    name:"AI介護・請求部", char:"キョウカイ（羌瘣）",
+    body:`・介護保険請求書類の作成・管理<br>・ケアプラン・記録の効率化<br>・国保連への請求業務支援`,
+    cmd:`cd 6_AI介護請求部 && claude`
+  }
+};
+
+function showRole(k) {
+  const d = roles[k];
+  document.getElementById("modal-content").innerHTML = `
+    <h2 style="font-family:'Noto Serif JP',serif;font-size:1.15rem;color:#2c1a0a;margin-bottom:3px;">${d.name}</h2>
+    <p style="color:#b07d1a;font-size:0.82rem;margin-bottom:14px;font-weight:700;">${d.char}</p>
+    <p style="font-size:0.86rem;color:#3a2a10;line-height:2.0;">${d.body}</p>
+    <p style="margin-top:16px;font-size:0.78rem;color:#7a5a2a;font-weight:700;">起動コマンド</p>
+    <code style="display:block;background:#1a1a1a;color:#4ade80;padding:7px 12px;border-radius:6px;font-size:0.82rem;margin-top:5px;">${d.cmd}</code>
+  `;
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() { document.getElementById("modal").style.display = "none"; }
+
+function openDept(k) {
+  const map = {
+    finance: '../1_AI財務部/dashboard.html',
+    ceo: 'index.html'
+  };
+  if (map[k]) window.open(map[k], '_blank');
+}
+
+document.getElementById("modal").addEventListener("click", e => { if(e.target===document.getElementById("modal")) closeModal(); });
+</script>
+</body>
+</html>

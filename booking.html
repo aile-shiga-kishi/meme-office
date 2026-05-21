@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>予約 | Pain Conditioning Gym</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg2: #f7f7f7;
+  --text: #1a1a1a;
+  --text2: #6b6b6b;
+  --text3: #999;
+  --border: #e5e5e5;
+  --accent: #1a1a1a;
+  --btn: #6b7b8d;
+  --btn-hover: #5a6a7c;
+  --green: #7ab648;
+  --green-bg: #f0f7e8;
+  --radius: 8px;
+  --max-w: 480px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+/* ===== ヘッダー ===== */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: var(--max-w); margin: 0 auto;
+}
+.header-logo {
+  display: flex; align-items: center; gap: 8px;
+}
+.logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, #f0f7e8, #e8f0e0);
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.42rem; font-weight: 700; color: #555;
+  text-align: center; line-height: 1.2; padding: 4px;
+}
+.header-menu {
+  width: 36px; height: 36px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.header-menu span {
+  display: block; width: 22px; height: 2px; background: var(--text); border-radius: 1px;
+}
+.header-back {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.4rem; color: var(--text); padding: 4px 8px;
+  display: flex; align-items: center;
+}
+
+/* ===== コンテンツ ===== */
+.container {
+  max-width: var(--max-w); margin: 0 auto;
+  padding-bottom: 100px;
+}
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ===== パンくずリスト ===== */
+.breadcrumb {
+  padding: 12px 16px;
+  font-size: 0.78rem; color: var(--text2);
+}
+.breadcrumb a { color: var(--text3); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb span { margin: 0 6px; color: var(--text3); }
+
+/* ===== サービス一覧 ===== */
+.service-list { padding: 0; }
+.service-item {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.service-item:hover { background: var(--bg2); }
+.service-info { flex: 1; padding-right: 16px; }
+.service-name {
+  font-size: 0.95rem; font-weight: 700; color: var(--text);
+  margin-bottom: 4px;
+}
+.service-desc {
+  font-size: 0.75rem; color: var(--text2); margin-bottom: 2px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.service-price {
+  font-size: 0.78rem; color: var(--text); margin-top: 6px;
+}
+.service-thumb {
+  width: 110px; height: 110px; min-width: 110px;
+  border-radius: 6px; overflow: hidden;
+  background: #f0ede8;
+}
+.service-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.service-thumb-placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #e8e0d4, #d4ccc0);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; opacity: 0.4;
+}
+
+/* ===== サービス詳細 ===== */
+.detail-image {
+  width: 100%; aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #e8e0d4, #d4ccc0);
+  overflow: hidden;
+}
+.detail-image img { width: 100%; height: 100%; object-fit: cover; }
+.detail-body { padding: 20px 16px; }
+.detail-title {
+  font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;
+}
+.detail-price {
+  font-size: 0.88rem; color: var(--text2); margin-bottom: 16px;
+}
+.detail-desc {
+  font-size: 0.82rem; color: var(--text2); line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* ===== カレンダー ===== */
+.calendar-section { padding: 0 16px; }
+.calendar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0 12px;
+}
+.calendar-title {
+  font-size: 1.2rem; font-weight: 800;
+}
+.calendar-nav {
+  display: flex; gap: 8px;
+}
+.calendar-nav button {
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.calendar-nav button:hover { background: var(--bg2); }
+.calendar-nav button:disabled { opacity: 0.3; cursor: default; }
+
+.week-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 4px; text-align: center; margin-bottom: 8px;
+}
+.week-day {
+  font-size: 0.7rem; color: var(--text3); font-weight: 500;
+  padding: 4px 0;
+}
+.week-date {
+  padding: 8px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none; background: none;
+  font-family: inherit;
+}
+.week-date .d-day { font-size: 0.68rem; color: var(--text3); }
+.week-date .d-num { font-size: 1rem; font-weight: 600; color: var(--text); }
+.week-date:hover { background: var(--bg2); }
+.week-date.today { background: var(--bg2); border-radius: 8px; }
+.week-date.today .d-num { font-weight: 700; }
+.week-date.selected { background: var(--accent); border-radius: 8px; }
+.week-date.selected .d-day,
+.week-date.selected .d-num { color: #fff; }
+.week-date.past { opacity: 0.3; pointer-events: none; }
+
+.expand-btn {
+  display: flex; justify-content: center; padding: 8px 0 16px;
+}
+.expand-btn button {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--bg);
+  cursor: pointer; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.tz-note {
+  text-align: center; font-size: 0.72rem; color: var(--text3);
+  padding: 8px 0; border-top: 1px solid var(--border);
+}
+
+.date-label {
+  font-size: 1.05rem; font-weight: 800;
+  padding: 16px 0 12px;
+}
+
+.time-section { margin-bottom: 16px; }
+.time-label {
+  font-size: 0.82rem; font-weight: 600; color: var(--text);
+  margin-bottom: 8px;
+}
+.time-empty {
+  font-size: 0.8rem; color: var(--text3); padding: 4px 0 8px;
+}
+.time-slots {
+  display: flex; flex-wrap: wrap; gap: 10px;
+}
+.time-slot {
+  padding: 12px 24px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font-family: inherit;
+  font-size: 0.88rem; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  min-width: 90px; text-align: center;
+}
+.time-slot:hover { border-color: var(--accent); background: var(--bg2); }
+.time-slot.selected { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+/* 選択中サービスバー */
+.selected-service-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 14px 16px;
+  display: none; justify-content: space-between; align-items: center;
+  z-index: 90;
+}
+.selected-service-bar.show { display: flex; }
+.ssb-info { flex: 1; }
+.ssb-name { font-size: 0.82rem; font-weight: 700; }
+.ssb-detail { font-size: 0.72rem; color: var(--text2); }
+.ssb-toggle {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--bg);
+  cursor: pointer; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ===== お会計 ===== */
+.checkout-section { padding: 0 16px; }
+.checkout-title {
+  text-align: center; padding: 20px 0 4px;
+}
+.checkout-title h2 {
+  font-size: 1.15rem; font-weight: 800;
+}
+.checkout-title p {
+  font-size: 0.72rem; color: var(--text3); margin-top: 4px;
+}
+.checkout-timer { color: var(--text2); }
+
+.booking-card {
+  margin: 16px 0;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.booking-icon {
+  width: 42px; height: 42px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.booking-details { flex: 1; }
+.booking-date {
+  font-size: 0.92rem; font-weight: 700;
+}
+.booking-time {
+  font-size: 0.82rem; color: var(--text2);
+}
+.booking-pay {
+  font-size: 0.78rem; color: var(--text2); margin-top: 2px;
+}
+.booking-toggle {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1.5px solid var(--border); background: var(--bg);
+  cursor: pointer; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  align-self: center;
+}
+
+/* フォーム */
+.form-section { margin-top: 24px; }
+.form-section-title {
+  font-size: 0.95rem; font-weight: 700;
+  margin-bottom: 4px;
+}
+.form-section-sub {
+  font-size: 0.72rem; color: var(--text2);
+  margin-bottom: 16px;
+}
+.login-link {
+  float: right; font-size: 0.82rem; color: var(--text2);
+  text-decoration: none; font-weight: 600;
+}
+.login-link:hover { text-decoration: underline; }
+
+.phone-row {
+  display: flex; gap: 0; margin-bottom: 8px;
+}
+.phone-country {
+  display: flex; align-items: center; gap: 6px;
+  padding: 14px 12px;
+  border: 1.5px solid var(--border);
+  border-right: none;
+  border-radius: var(--radius) 0 0 var(--radius);
+  font-size: 0.85rem; font-weight: 500;
+  background: var(--bg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.phone-country .flag { font-size: 1.1rem; }
+.phone-input {
+  flex: 1;
+  padding: 14px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-family: inherit; font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.phone-input:focus { border-color: var(--accent); }
+
+.sms-note {
+  font-size: 0.7rem; color: var(--text2); line-height: 1.6;
+  margin-bottom: 4px;
+}
+.sms-more {
+  font-size: 0.7rem; color: var(--text2); cursor: pointer;
+  margin-bottom: 16px; display: inline-block;
+}
+
+.name-row {
+  display: flex; gap: 10px; margin-bottom: 12px;
+}
+.form-input {
+  width: 100%; padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit; font-size: 0.88rem;
+  outline: none; transition: border-color 0.15s;
+  background: var(--bg);
+}
+.form-input:focus { border-color: var(--accent); }
+.form-input::placeholder { color: var(--text3); }
+
+.divider {
+  border: none; border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* 予約メモ */
+.memo-section {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0;
+}
+.memo-title { font-size: 0.92rem; font-weight: 700; }
+.memo-add {
+  font-size: 0.82rem; color: #4a90d9; font-weight: 600;
+  background: none; border: none; cursor: pointer; font-family: inherit;
+}
+.memo-textarea {
+  width: 100%; min-height: 80px;
+  padding: 12px; border: 1.5px solid var(--border);
+  border-radius: var(--radius); font-family: inherit;
+  font-size: 0.82rem; resize: vertical; outline: none;
+  margin-top: 8px; display: none;
+}
+.memo-textarea.show { display: block; }
+.memo-textarea:focus { border-color: var(--accent); }
+
+/* キャンセルポリシー */
+.cancel-section {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.cancel-title {
+  font-size: 0.95rem; font-weight: 700; margin-bottom: 10px;
+}
+.cancel-text {
+  font-size: 0.82rem; color: var(--text); line-height: 1.7;
+  margin-bottom: 6px;
+}
+.cancel-link {
+  font-size: 0.78rem; color: #4a90d9; cursor: pointer;
+  background: none; border: none; font-family: inherit;
+  text-decoration: none;
+}
+.cancel-link:hover { text-decoration: underline; }
+
+/* ===== ボタン ===== */
+.btn-primary {
+  display: block; width: 100%;
+  padding: 16px;
+  background: var(--btn);
+  color: #fff;
+  border: none; border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.95rem; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  margin: 20px 0;
+}
+.btn-primary:hover { background: var(--btn-hover); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.5; cursor: default; }
+
+/* フッター */
+.footer {
+  text-align: center; padding: 16px 0 24px;
+  border-top: 1px solid var(--border);
+}
+.footer-logo { font-size: 1.2rem; margin-bottom: 4px; }
+.footer-text { font-size: 0.68rem; color: var(--text3); }
+.footer-link {
+  font-size: 0.68rem; color: #4a90d9;
+  text-decoration: none; display: block; margin-top: 2px;
+}
+
+/* ===== モーダル ===== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal-content {
+  background: var(--bg);
+  border-radius: 16px 16px 0 0;
+  padding: 28px 24px 32px;
+  width: 100%; max-width: var(--max-w);
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.modal-title {
+  font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;
+}
+.modal-text {
+  font-size: 0.85rem; color: var(--text); line-height: 1.7;
+  margin-bottom: 20px;
+}
+.modal-btn {
+  display: block; width: 100%;
+  padding: 16px;
+  background: var(--btn);
+  color: #fff;
+  border: none; border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 0.95rem; font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== 完了画面 ===== */
+.complete-section {
+  text-align: center; padding: 60px 24px;
+}
+.complete-icon {
+  font-size: 3.5rem; margin-bottom: 16px;
+}
+.complete-title {
+  font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;
+}
+.complete-sub {
+  font-size: 0.82rem; color: var(--text2); line-height: 1.7;
+  margin-bottom: 24px;
+}
+.complete-card {
+  background: var(--bg2);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  margin-bottom: 24px;
+}
+.cc-row {
+  display: flex; justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.82rem;
+}
+.cc-label { color: var(--text2); }
+.cc-value { font-weight: 600; }
+
+/* ===== バリデーション ===== */
+.form-input.error, .phone-input.error {
+  border-color: #e74c3c;
+}
+.error-msg {
+  font-size: 0.68rem; color: #e74c3c;
+  margin-top: 4px; display: none;
+}
+.error-msg.show { display: block; }
+
+/* ===== レスポンシブ ===== */
+@media (min-width: 481px) {
+  body { background: #f0f0f0; }
+  .container, .header {
+    max-width: var(--max-w);
+    background: var(--bg);
+    box-shadow: 0 0 20px rgba(0,0,0,0.08);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="header" id="header">
+  <div class="header-logo" id="header-left">
+    <div class="logo-icon">Pain<br>Conditioning<br>Gym</div>
+  </div>
+  <button class="header-menu" id="header-right" onclick="goToScreen('services')">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="container">
+
+  <!-- ===== 画面1: サービス一覧 ===== -->
+  <div class="screen active" id="screen-services">
+    <div class="service-list" id="service-list"></div>
+  </div>
+
+  <!-- ===== 画面2: サービス詳細 ===== -->
+  <div class="screen" id="screen-detail">
+    <div class="breadcrumb">
+      <a href="#" onclick="goToScreen('services');return false;">すべてのサービス</a>
+      <span>/</span>
+      <span id="detail-breadcrumb"></span>
+    </div>
+    <div class="detail-image" id="detail-image"></div>
+    <div class="detail-body">
+      <h1 class="detail-title" id="detail-title"></h1>
+      <p class="detail-price" id="detail-price"></p>
+      <p class="detail-desc" id="detail-desc"></p>
+    </div>
+    <div style="padding:0 16px;">
+      <button class="btn-primary" onclick="goToScreen('calendar')">予約</button>
+    </div>
+  </div>
+
+  <!-- ===== 画面3: カレンダー ===== -->
+  <div class="screen" id="screen-calendar">
+    <div class="calendar-section">
+      <div class="calendar-header">
+        <div class="calendar-title" id="calendar-month-label"></div>
+        <div class="calendar-nav">
+          <button onclick="moveWeek(-1)" id="cal-prev">&#8592;</button>
+          <button onclick="moveWeek(1)" id="cal-next">&#8594;</button>
+        </div>
+      </div>
+      <div class="week-grid" id="week-grid"></div>
+      <div class="expand-btn"><button>&#709;</button></div>
+      <div class="tz-note">時刻は<b>JST</b>で表示されます。</div>
+      <div class="date-label" id="date-label"></div>
+      <div id="time-slots-area"></div>
+    </div>
+
+    <div class="selected-service-bar show" id="ssb">
+      <div class="ssb-info">
+        <div class="ssb-name" id="ssb-name"></div>
+        <div class="ssb-detail" id="ssb-detail"></div>
+      </div>
+      <button class="ssb-toggle">&#709;</button>
+    </div>
+  </div>
+
+  <!-- ===== 画面4: お会計（連絡先入力） ===== -->
+  <div class="screen" id="screen-checkout">
+    <div class="checkout-section">
+      <div class="checkout-title">
+        <h2>お会計</h2>
+        <p class="checkout-timer">予約が<span id="timer">10:00</span>間確保されます</p>
+      </div>
+
+      <div class="booking-card" id="booking-card">
+        <div class="booking-icon">📅</div>
+        <div class="booking-details">
+          <div class="booking-date" id="booking-date"></div>
+          <div class="booking-time" id="booking-time"></div>
+          <div class="booking-pay" id="booking-pay"></div>
+        </div>
+        <button class="booking-toggle" onclick="goToScreen('calendar')">&#709;</button>
+      </div>
+
+      <div class="form-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="form-section-title">連絡先情報</div>
+          <a href="#" class="login-link" onclick="return false;">ログイン</a>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="phone-row">
+            <div class="phone-country">
+              <span class="flag">🇯🇵</span>
+              <span>+81</span>
+              <span style="font-size:0.7rem;">&#709;</span>
+            </div>
+            <input type="tel" class="phone-input" id="input-phone" placeholder="電話番号" inputmode="tel">
+          </div>
+          <div class="error-msg" id="err-phone">電話番号を入力してください</div>
+          <p class="sms-note">このビジネスオーナーからモバイル端末で自動配信を含むあらゆる情報のSMSを不定期に受け取ることを承認した上で、電話番号をご...</p>
+          <button class="sms-more">さらに詳しく &#709;</button>
+        </div>
+
+        <hr class="divider">
+
+        <div class="name-row">
+          <input type="text" class="form-input" id="input-last" placeholder="姓">
+          <input type="text" class="form-input" id="input-first" placeholder="名">
+        </div>
+        <div class="error-msg" id="err-name">お名前を入力してください</div>
+
+        <input type="email" class="form-input" id="input-email" placeholder="メール" style="margin-bottom:4px;">
+        <div class="error-msg" id="err-email">メールアドレスを入力してください</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="memo-section">
+        <div class="memo-title">予約に関するメモ</div>
+        <button class="memo-add" onclick="toggleMemo()">追加</button>
+      </div>
+      <textarea class="memo-textarea" id="memo-area" placeholder="メモを入力..."></textarea>
+
+      <div class="cancel-section">
+        <div class="cancel-title">キャンセルポリシー</div>
+        <p class="cancel-text">キャンセル期間が過ぎているため、この予約のキャンセルやスケジュール変更はできません。</p>
+        <button class="cancel-link" onclick="showCancelModal()">すべてのポリシーを見る</button>
+      </div>
+
+      <hr class="divider">
+
+      <p style="font-size:0.72rem;color:var(--text2);text-align:center;line-height:1.7;margin-bottom:4px;">
+        予約すると、Square 予約でアカウントが自動的に作成されます。アカウントには、携帯電話番号を使っていつでもログインできます。
+        また、Squareからプロモーションメールが届く場合があります。
+      </p>
+
+      <button class="btn-primary" onclick="submitBooking()">予約する</button>
+
+      <div class="footer">
+        <div class="footer-logo">◻</div>
+        <div class="footer-text">Square 提供</div>
+        <a href="#" class="footer-link" onclick="return false;">クッキーの詳細設定</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 画面5: 完了 ===== -->
+  <div class="screen" id="screen-complete">
+    <div class="complete-section">
+      <div class="complete-icon">✅</div>
+      <h2 class="complete-title">ご予約ありがとうございます</h2>
+      <p class="complete-sub">
+        確認メールをお送りしました。<br>
+        ご予約の詳細は以下の通りです。
+      </p>
+      <div class="complete-card" id="complete-card"></div>
+      <button class="btn-primary" onclick="goToScreen('services')">トップに戻る</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- キャンセルポリシーモーダル -->
+<div class="modal-overlay" id="cancel-modal" onclick="closeCancelModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-title">キャンセルポリシー</div>
+    <div class="modal-text">
+      ご予約の変更やキャンセルは、ご予約開始の少なくとも1週間前までにお願いします。
+    </div>
+    <button class="modal-btn" onclick="closeCancelModal()">完了</button>
+  </div>
+</div>
+
+<script>
+// ===== データ =====
+const SERVICES = [
+  {
+    id: 1,
+    name: '直接施術 60分【初回限定】',
+    price: 9000,
+    duration: '1時間',
+    desc: '《施術場所について》\n※【水曜】の予約枠は【新宿】のレンタルサロンでの施術になります。\n※【金曜】の予約枠は【渋谷】のレンタルサロンでの施術になります。\n\n初回限定の特別価格です。お身体の状態を丁寧にカウンセリングし、最適な施術プランをご提案いたします。',
+    shortDesc: '《施術場所について》\n※【水曜】の予約枠は【新宿】...',
+  },
+  {
+    id: 2,
+    name: '直接施術 60分【2回目以降】',
+    price: 12000,
+    duration: '1時間',
+    desc: '《施術場所について》\n※【水曜】の予約枠は【新宿】のレンタルサロンでの施術になります。\n※【金曜】の予約枠は【渋谷】のレンタルサロンでの施術になります。\n\n2回目以降のお客様向けメニューです。前回の状態から改善度をチェックし、継続的にケアいたします。',
+    shortDesc: '《施術場所について》\n※【水曜】の予約枠は【新宿】...',
+  },
+  {
+    id: 3,
+    name: '直接施術 90分【初回限定】',
+    price: 14000,
+    duration: '1時間30分',
+    desc: '《施術場所について》\n※【水曜】の予約枠は【新宿】のレンタルサロンでの施術になります。\n※【金曜】の予約枠は【渋谷】のレンタルサロンでの施術になります。\n\n初回限定90分コース。60分コースよりもじっくりとお身体全体をケアいたします。',
+    shortDesc: '《施術場所について》\n※【水曜】の予約枠は【新宿】...',
+  },
+  {
+    id: 4,
+    name: '直接施術 90分【2回目以降】',
+    price: 17000,
+    duration: '1時間30分',
+    desc: '《施術場所について》\n※【水曜】の予約枠は【新宿】のレンタルサロンでの施術になります。\n※【金曜】の予約枠は【渋谷】のレンタルサロンでの施術になります。\n\n2回目以降の90分コースです。',
+    shortDesc: '《施術場所について》\n※【水曜】の予約枠は【新宿】...',
+  },
+  {
+    id: 5,
+    name: '直接施術 120分【初回限定】',
+    price: 18000,
+    duration: '2時間',
+    desc: '《施術場所について》\n※【水曜】の予約枠は【新宿】のレンタルサロンでの施術になります。\n※【金曜】の予約枠は【渋谷】のレンタルサロンでの施術になります。\n\n初回限定120分のフルコース。全身を徹底的にケアいたします。',
+    shortDesc: '《施術場所について》\n※【水曜】の予約枠は【新宿】...',
+  },
+  {
+    id: 6,
+    name: '直接施術 120分【2回目以降】',
+    price: 22000,
+    duration: '2時間',
+    desc: '《施術場所について》\n※【水曜】の予約枠は【新宿】のレンタルサロンでの施術になります。\n※【金曜】の予約枠は【渋谷】のレンタルサロンでの施術になります。\n\n2回目以降の120分フルコースです。',
+    shortDesc: '《施術場所について》\n※【水曜】の予約枠は【新宿】...',
+  }
+];
+
+// 予約可能時間帯を曜日ごとに定義（0=日〜6=土）
+const AVAILABLE_SLOTS = {
+  0: [], // 日曜：休み
+  1: [], // 月曜：休み
+  2: [], // 火曜：休み
+  3: ['10:00','11:30','14:00','15:30','17:00'], // 水曜
+  4: [], // 木曜：休み
+  5: ['12:30','14:00','15:30','17:00'], // 金曜
+  6: ['10:00','11:30','14:00','15:30'], // 土曜
+};
+
+// ===== 状態 =====
+let selectedService = null;
+let selectedDate = null;
+let selectedTime = null;
+let currentWeekStart = null;
+let timerInterval = null;
+
+// ===== サービス一覧生成 =====
+function renderServices() {
+  const list = document.getElementById('service-list');
+  list.innerHTML = SERVICES.map(s => `
+    <div class="service-item" onclick="selectService(${s.id})">
+      <div class="service-info">
+        <div class="service-name">${s.name}</div>
+        <div class="service-desc">${s.shortDesc}</div>
+        <div class="service-price">¥${s.price.toLocaleString()}  ·  ${s.duration}</div>
+      </div>
+      <div class="service-thumb">
+        <div class="service-thumb-placeholder">🏥</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== サービス選択 =====
+function selectService(id) {
+  selectedService = SERVICES.find(s => s.id === id);
+  document.getElementById('detail-breadcrumb').textContent = selectedService.name;
+  document.getElementById('detail-title').textContent = selectedService.name;
+  document.getElementById('detail-price').textContent = `¥${selectedService.price.toLocaleString()}  ·  ${selectedService.duration}`;
+  document.getElementById('detail-desc').textContent = selectedService.desc;
+  document.getElementById('detail-image').innerHTML = '<div class="service-thumb-placeholder" style="width:100%;height:100%;font-size:4rem;">🏥</div>';
+  goToScreen('detail');
+}
+
+// ===== カレンダー =====
+const DAY_NAMES = ['日','月','火','水','木','金','土'];
+
+function initCalendar() {
+  const today = new Date();
+  // 今週の日曜日を起点にする
+  const dayOfWeek = today.getDay();
+  currentWeekStart = new Date(today);
+  currentWeekStart.setDate(today.getDate() - dayOfWeek);
+  currentWeekStart.setHours(0,0,0,0);
+  renderWeek();
+}
+
+function renderWeek() {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const grid = document.getElementById('week-grid');
+
+  // 月ラベル
+  const monthDate = new Date(currentWeekStart);
+  monthDate.setDate(monthDate.getDate() + 3); // 週の中間日
+  document.getElementById('calendar-month-label').textContent =
+    `${monthDate.getFullYear()}年${monthDate.getMonth()+1}月`;
+
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(currentWeekStart);
+    d.setDate(d.getDate() + i);
+
+    const isPast = d < today;
+    const isToday = d.getTime() === today.getTime();
+    const isSelected = selectedDate && d.getTime() === selectedDate.getTime();
+
+    let cls = 'week-date';
+    if (isPast) cls += ' past';
+    if (isToday) cls += ' today';
+    if (isSelected) cls += ' selected';
+
+    html += `<button class="${cls}" onclick="selectDate(${d.getTime()})">
+      <div class="d-day">${DAY_NAMES[d.getDay()]}</div>
+      <div class="d-num">${d.getDate()}</div>
+    </button>`;
+  }
+  grid.innerHTML = html;
+
+  // 前週ボタン制御
+  const prevWeekEnd = new Date(currentWeekStart);
+  prevWeekEnd.setDate(prevWeekEnd.getDate() - 1);
+  document.getElementById('cal-prev').disabled = prevWeekEnd < today;
+
+  if (selectedDate) {
+    renderTimeSlots();
+  }
+}
+
+function moveWeek(dir) {
+  currentWeekStart.setDate(currentWeekStart.getDate() + dir * 7);
+  renderWeek();
+}
+
+function selectDate(timestamp) {
+  selectedDate = new Date(timestamp);
+  renderWeek();
+  renderTimeSlots();
+}
+
+function renderTimeSlots() {
+  const area = document.getElementById('time-slots-area');
+  const dow = selectedDate.getDay();
+  const slots = AVAILABLE_SLOTS[dow] || [];
+
+  const dateLabelEl = document.getElementById('date-label');
+  dateLabelEl.textContent = `${selectedDate.getFullYear()}年${selectedDate.getMonth()+1}月${selectedDate.getDate()}日 ${DAY_NAMES[dow]}曜日`;
+
+  if (slots.length === 0) {
+    area.innerHTML = `
+      <div class="time-section">
+        <div class="time-empty">予約可能な時間がありません</div>
+      </div>`;
+    return;
+  }
+
+  // 午前/午後/夜間に分類
+  const morning = slots.filter(t => parseInt(t) < 12);
+  const afternoon = slots.filter(t => parseInt(t) >= 12 && parseInt(t) < 17);
+  const evening = slots.filter(t => parseInt(t) >= 17);
+
+  let html = '';
+
+  if (morning.length > 0 || afternoon.length > 0 || evening.length > 0) {
+    html += '<div class="time-section"><div class="time-label">午前</div>';
+    if (morning.length > 0) {
+      html += '<div class="time-slots">' + morning.map(t =>
+        `<button class="time-slot${selectedTime===t?' selected':''}" onclick="selectTime('${t}')">${t}</button>`
+      ).join('') + '</div>';
+    } else {
+      html += '<div class="time-empty">予約可能な時間がありません</div>';
+    }
+    html += '</div>';
+
+    if (afternoon.length > 0) {
+      html += '<div class="time-section"><div class="time-label">午後</div>';
+      html += '<div class="time-slots">' + afternoon.map(t =>
+        `<button class="time-slot${selectedTime===t?' selected':''}" onclick="selectTime('${t}')">${t}</button>`
+      ).join('') + '</div></div>';
+    }
+
+    if (evening.length > 0) {
+      html += '<div class="time-section"><div class="time-label">夜間</div>';
+      html += '<div class="time-slots">' + evening.map(t =>
+        `<button class="time-slot${selectedTime===t?' selected':''}" onclick="selectTime('${t}')">${t}</button>`
+      ).join('') + '</div></div>';
+    }
+  }
+
+  area.innerHTML = html;
+
+  // 選択中サービスバー更新
+  document.getElementById('ssb-name').textContent = selectedService.name;
+  document.getElementById('ssb-detail').textContent = `¥${selectedService.price.toLocaleString()}  ·  ${selectedService.duration}`;
+}
+
+function selectTime(time) {
+  selectedTime = time;
+  renderTimeSlots();
+  // 少し待ってからお会計画面へ
+  setTimeout(() => goToScreen('checkout'), 300);
+}
+
+// ===== お会計 =====
+function renderCheckout() {
+  const dateStr = `${selectedDate.getMonth()+1}月${selectedDate.getDate()}日 ${DAY_NAMES[selectedDate.getDay()]}曜日`;
+  // 終了時間計算
+  const [h, m] = selectedTime.split(':').map(Number);
+  const durationMin = selectedService.duration.includes('30') ?
+    (selectedService.duration.includes('1時間30') ? 90 : 30) :
+    (selectedService.duration.includes('2') ? 120 : 60);
+  const endH = h + Math.floor((m + durationMin) / 60);
+  const endM = (m + durationMin) % 60;
+  const endTime = `${String(endH).padStart(2,'0')}:${String(endM).padStart(2,'0')}`;
+
+  document.getElementById('booking-date').textContent = dateStr;
+  document.getElementById('booking-time').textContent = `${selectedTime} – ${endTime}`;
+  document.getElementById('booking-pay').textContent = `予約当日のお支払い：¥${selectedService.price.toLocaleString()}`;
+
+  // タイマー
+  startTimer(10 * 60);
+}
+
+function startTimer(seconds) {
+  if (timerInterval) clearInterval(timerInterval);
+  let remaining = seconds;
+  const timerEl = document.getElementById('timer');
+  timerInterval = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      timerEl.textContent = '0:00';
+      return;
+    }
+    const mm = Math.floor(remaining / 60);
+    const ss = remaining % 60;
+    timerEl.textContent = `${mm}:${String(ss).padStart(2,'0')}`;
+  }, 1000);
+}
+
+// ===== バリデーション =====
+function submitBooking() {
+  let valid = true;
+
+  const phone = document.getElementById('input-phone').value.trim();
+  const last = document.getElementById('input-last').value.trim();
+  const first = document.getElementById('input-first').value.trim();
+  const email = document.getElementById('input-email').value.trim();
+
+  // リセット
+  document.querySelectorAll('.error-msg').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.form-input, .phone-input').forEach(e => e.classList.remove('error'));
+
+  if (!phone) {
+    document.getElementById('input-phone').classList.add('error');
+    document.getElementById('err-phone').classList.add('show');
+    valid = false;
+  }
+  if (!last || !first) {
+    if (!last) document.getElementById('input-last').classList.add('error');
+    if (!first) document.getElementById('input-first').classList.add('error');
+    document.getElementById('err-name').classList.add('show');
+    valid = false;
+  }
+  if (!email) {
+    document.getElementById('input-email').classList.add('error');
+    document.getElementById('err-email').classList.add('show');
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // 完了画面表示
+  renderComplete(last, first, email, phone);
+  goToScreen('complete');
+  if (timerInterval) clearInterval(timerInterval);
+}
+
+function renderComplete(last, first, email, phone) {
+  const dateStr = `${selectedDate.getFullYear()}年${selectedDate.getMonth()+1}月${selectedDate.getDate()}日（${DAY_NAMES[selectedDate.getDay()]}）`;
+  const card = document.getElementById('complete-card');
+  card.innerHTML = `
+    <div class="cc-row"><span class="cc-label">サービス</span><span class="cc-value">${selectedService.name}</span></div>
+    <div class="cc-row"><span class="cc-label">日時</span><span class="cc-value">${dateStr} ${selectedTime}</span></div>
+    <div class="cc-row"><span class="cc-label">お名前</span><span class="cc-value">${last} ${first}</span></div>
+    <div class="cc-row"><span class="cc-label">お支払い</span><span class="cc-value">¥${selectedService.price.toLocaleString()}</span></div>
+  `;
+}
+
+// ===== メモ =====
+function toggleMemo() {
+  document.getElementById('memo-area').classList.toggle('show');
+}
+
+// ===== キャンセルモーダル =====
+function showCancelModal() {
+  document.getElementById('cancel-modal').classList.add('show');
+}
+function closeCancelModal(e) {
+  if (!e || e.target === document.getElementById('cancel-modal')) {
+    document.getElementById('cancel-modal').classList.remove('show');
+  }
+}
+
+// ===== 画面切り替え =====
+function goToScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+
+  // ヘッダー制御
+  const headerLeft = document.getElementById('header-left');
+  const headerRight = document.getElementById('header-right');
+
+  if (name === 'services') {
+    headerLeft.innerHTML = '<div class="logo-icon">Pain<br>Conditioning<br>Gym</div>';
+    headerRight.innerHTML = '<span></span><span></span><span></span>';
+    headerRight.className = 'header-menu';
+    headerRight.onclick = null;
+    selectedTime = null;
+  } else {
+    headerLeft.innerHTML = '<button class="header-back" onclick="goBack()">&larr;</button><div class="logo-icon" style="width:36px;height:36px;font-size:0.36rem;">Pain<br>Conditioning<br>Gym</div>';
+    headerRight.innerHTML = '<span></span><span></span><span></span>';
+  }
+
+  // カレンダー初期化
+  if (name === 'calendar') {
+    initCalendar();
+    document.getElementById('ssb').classList.add('show');
+  } else {
+    document.getElementById('ssb').classList.remove('show');
+  }
+
+  // お会計表示
+  if (name === 'checkout') {
+    renderCheckout();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  const active = document.querySelector('.screen.active');
+  if (active.id === 'screen-detail') goToScreen('services');
+  else if (active.id === 'screen-calendar') goToScreen('detail');
+  else if (active.id === 'screen-checkout') goToScreen('calendar');
+  else goToScreen('services');
+}
+
+// ===== 初期化 =====
+renderServices();
+</script>
+
+</body>
+</html>

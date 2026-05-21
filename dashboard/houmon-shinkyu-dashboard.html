@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>訪問鍼灸・新規事業部 ダッシュボード</title>
+<style>
+  :root {
+    --main: #38a169;
+    --main-dark: #276749;
+    --main-light: #f0fff4;
+    --accent: #2b6cb0;
+    --text: #2d3748;
+    --text-light: #718096;
+    --border: #e2e8f0;
+    --white: #ffffff;
+    --success: #48bb78;
+    --warning: #ed8936;
+    --bg: #f7faf8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hiragino Sans', 'Meiryo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  #sidebar {
+    width: 230px;
+    min-width: 230px;
+    background: linear-gradient(180deg, var(--main-dark) 0%, #1a4731 100%);
+    color: white;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .sidebar-logo h1 { font-size: 14px; font-weight: 700; line-height: 1.5; letter-spacing: 0.03em; }
+  .sidebar-logo .subtitle { font-size: 10px; opacity: 0.7; margin-top: 4px; }
+
+  .nav-group { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .nav-group-label { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.5; padding: 4px 20px 6px; text-transform: uppercase; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 20px;
+    cursor: pointer; font-size: 12px; text-decoration: none;
+    color: rgba(255,255,255,0.85); transition: background 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover, .nav-item.active { background: rgba(255,255,255,0.15); border-left-color: white; color: white; }
+  .nav-icon { font-size: 14px; width: 18px; text-align: center; }
+
+  #main { margin-left: 230px; flex: 1; padding: 32px; max-width: calc(100% - 230px); }
+
+  .page-header {
+    background: linear-gradient(135deg, var(--main) 0%, var(--accent) 100%);
+    color: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .page-header h2 { font-size: 22px; font-weight: 700; }
+  .page-header p { font-size: 13px; opacity: 0.85; margin-top: 6px; }
+  .page-header .badge { background: rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 16px; font-size: 12px; font-weight: 600; }
+
+  .section { scroll-margin-top: 32px; margin-bottom: 36px; }
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 16px; font-weight: 700; color: var(--main-dark);
+    margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--main-light);
+  }
+  .section-title .icon {
+    width: 32px; height: 32px; background: var(--main); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; color: white; font-size: 15px;
+  }
+
+  .card-grid { display: grid; gap: 16px; }
+  .col-1 { grid-template-columns: 1fr; }
+  .col-2 { grid-template-columns: repeat(2, 1fr); }
+  .col-3 { grid-template-columns: repeat(3, 1fr); }
+  .col-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card { background: white; border-radius: 12px; padding: 20px; border: 1px solid var(--border); box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--main-dark); }
+  .card-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--main); flex-shrink: 0; }
+
+  .kpi-card { background: white; border-radius: 12px; padding: 20px; border: 1px solid var(--border); text-align: center; }
+  .kpi-label { font-size: 11px; color: var(--text-light); margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 700; color: var(--main); }
+  .kpi-unit { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--main-light); color: var(--main-dark); font-weight: 700; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--main); font-size: 12px; }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--main-light); }
+  .td-right { text-align: right; font-weight: 600; }
+  .td-highlight { color: var(--main); font-weight: 700; }
+
+  .list-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5; }
+  .list-item:last-child { border-bottom: none; }
+  .list-bullet { color: var(--main); font-size: 16px; line-height: 1.3; flex-shrink: 0; }
+
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; margin: 2px; }
+  .tag-green { background: #f0fff4; color: #276749; }
+  .tag-blue { background: #ebf8ff; color: #2b6cb0; }
+  .tag-orange { background: #fffaf0; color: #c05621; }
+  .tag-red { background: #fff5f5; color: #c53030; }
+  .tag-purple { background: #faf5ff; color: #553c9a; }
+
+  .value-card {
+    background: linear-gradient(135deg, var(--main-light) 0%, white 100%);
+    border: 1px solid rgba(56,161,105,0.2); border-radius: 12px; padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .value-num {
+    width: 28px; height: 28px; background: var(--main); color: white; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .value-text strong { display: block; font-size: 13px; color: var(--main-dark); margin-bottom: 3px; }
+  .value-text p { font-size: 12px; color: var(--text-light); }
+
+  .flow-list { display: flex; flex-direction: column; gap: 0; }
+  .flow-step { display: flex; align-items: flex-start; gap: 12px; position: relative; padding-bottom: 16px; }
+  .flow-step:last-child { padding-bottom: 0; }
+  .flow-line { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  .flow-circle {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--main); color: white;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .flow-connector { width: 2px; flex: 1; background: var(--main-light); min-height: 20px; margin-top: 2px; }
+  .flow-step:last-child .flow-connector { display: none; }
+  .flow-content { flex: 1; padding-top: 4px; }
+  .flow-content strong { font-size: 13px; color: var(--text); }
+  .flow-content p { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+  .org-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .org-card { background: white; border-radius: 12px; border: 2px solid var(--main-light); padding: 18px 14px; text-align: center; transition: box-shadow 0.2s; }
+  .org-card:hover { box-shadow: 0 4px 16px rgba(56,161,105,0.2); border-color: var(--main); }
+  .org-dept { font-size: 11px; color: var(--text-light); margin-bottom: 6px; }
+  .org-name { font-size: 15px; font-weight: 700; color: var(--main-dark); margin-bottom: 10px; }
+  .org-roles { list-style: none; text-align: left; }
+  .org-roles li { font-size: 11px; padding: 3px 0; border-bottom: 1px solid var(--border); color: var(--text); display: flex; gap: 6px; align-items: flex-start; }
+  .org-roles li:last-child { border-bottom: none; }
+  .org-roles li::before { content: '\25B8'; color: var(--main); flex-shrink: 0; }
+
+  .tool-card { display: flex; align-items: center; gap: 14px; background: white; border-radius: 10px; padding: 14px 16px; border: 1px solid var(--border); }
+  .tool-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .tool-name { font-size: 13px; font-weight: 700; }
+  .tool-desc { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+  .alert-card { background: #fff5f5; border: 1px solid #feb2b2; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; font-size: 13px; }
+  .alert-card strong { color: #c53030; display: block; margin-bottom: 4px; }
+
+  .task-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer; transition: background 0.15s; }
+  .task-row:hover { background: var(--main-light); }
+  .task-row:last-child { border-bottom: none; }
+  .task-check { width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; transition: all 0.2s; }
+  .task-check.done { background: var(--main); border-color: var(--main); }
+  .task-name { flex: 1; }
+  .task-name.done { text-decoration: line-through; color: var(--text-light); }
+  .task-badge { font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+  .task-badge.todo { background: #fff5f5; color: #c53030; }
+  .task-badge.done { background: #f0fff4; color: #276749; }
+
+  @media print {
+    #sidebar { display: none; }
+    #main { margin-left: 0; max-width: 100%; padding: 16px; }
+    .section { page-break-inside: avoid; }
+  }
+  @media (max-width: 1000px) {
+    .col-4 { grid-template-columns: repeat(2, 1fr); }
+    .col-3 { grid-template-columns: repeat(2, 1fr); }
+    .org-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <h1>訪問鍼灸・新規事業部</h1>
+    <div class="subtitle">ダッシュボード v1.0</div>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">概要</div>
+    <a class="nav-item active" href="#overview"><span class="nav-icon">🏢</span>事業概要</a>
+    <a class="nav-item" href="#vision"><span class="nav-icon">🎯</span>ビジョン・ミッション</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">数値・財務</div>
+    <a class="nav-item" href="#pricing"><span class="nav-icon">💴</span>料金体系</a>
+    <a class="nav-item" href="#plan"><span class="nav-icon">📈</span>事業計画・KPI</a>
+    <a class="nav-item" href="#salary"><span class="nav-icon">💼</span>給料・福利厚生</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">組織・業務</div>
+    <a class="nav-item" href="#org"><span class="nav-icon">👥</span>組織構造</a>
+    <a class="nav-item" href="#flow"><span class="nav-icon">🔄</span>業務フロー</a>
+    <a class="nav-item" href="#tools"><span class="nav-icon">🛠</span>ツール・システム</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">ルール・書類</div>
+    <a class="nav-item" href="#docs"><span class="nav-icon">📋</span>必要書類一覧</a>
+    <a class="nav-item" href="#rules"><span class="nav-icon">📌</span>会社ルール</a>
+    <a class="nav-item" href="#recruit"><span class="nav-icon">🎓</span>採用情報</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">タスク管理</div>
+    <a class="nav-item" href="#tasks"><span class="nav-icon">✅</span>やることリスト</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">関連リンク</div>
+    <a class="nav-item" href="care-acupuncture-dashboard-v2.html"><span class="nav-icon">📊</span>介護×鍼灸DB</a>
+    <a class="nav-item" href="../index.html"><span class="nav-icon">🏠</span>バーチャルオフィス</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <div class="page-header">
+    <div>
+      <h2>訪問鍼灸・新規事業部 ダッシュボード</h2>
+      <p>事業概要 / 料金 / KPI / 組織 / ルール / タスク — 統合管理</p>
+    </div>
+    <div class="badge">2026年5月 作成</div>
+  </div>
+
+  <!-- KPI サマリー -->
+  <div class="card-grid col-4" style="margin-bottom:28px;">
+    <div class="kpi-card">
+      <div class="kpi-label">3年目目標 契約施設数</div>
+      <div class="kpi-value">15</div>
+      <div class="kpi-unit">施設</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">3年目 月商目標</div>
+      <div class="kpi-value">1,250<span style="font-size:16px">万</span></div>
+      <div class="kpi-unit">円（上限）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">患者様負担（1回）</div>
+      <div class="kpi-value">&yen;580</div>
+      <div class="kpi-unit">保険適用（1割）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">やることリスト</div>
+      <div class="kpi-value" id="taskSummary">0/8</div>
+      <div class="kpi-unit">完了</div>
+    </div>
+  </div>
+
+  <!-- 1. 事業概要 -->
+  <section class="section" id="overview">
+    <div class="section-title"><div class="icon">🏢</div>事業概要</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">基本情報</div></div>
+        <table>
+          <tr><th style="width:38%">項目</th><th>内容</th></tr>
+          <tr><td>事業名</td><td class="td-highlight">訪問鍼灸事業部（AILE SHIGA内）</td></tr>
+          <tr><td>事業内容</td><td>介護施設・個人宅に鍼灸師を派遣し、高齢者向け施術を提供</td></tr>
+          <tr><td>ビジネスモデル</td><td><span class="tag tag-blue">B2B 施設契約</span> <span class="tag tag-purple">B2C 個人宅訪問</span></td></tr>
+          <tr><td>集客経路</td><td>デイサービス体験・ケアマネからの紹介</td></tr>
+          <tr><td>保険適用</td><td><span class="tag tag-green">あり（健康保険）</span></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">稼働スペック（1施設）</div></div>
+        <table>
+          <tr><th>項目</th><th>数値</th></tr>
+          <tr><td>1施設あたり利用者数</td><td class="td-right td-highlight">約40人</td></tr>
+          <tr><td>1日あたり施術人数</td><td class="td-right">10〜12人</td></tr>
+          <tr><td>週の訪問回数</td><td class="td-right">3回</td></tr>
+          <tr><td>月間訪問回数</td><td class="td-right">12回</td></tr>
+          <tr><td>勤務時間</td><td class="td-right">9:00〜18:00</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header"><div class="card-dot"></div><div class="card-title">経費・固定費</div></div>
+      <table>
+        <tr><th style="width:30%">項目</th><th>金額</th><th>備考</th></tr>
+        <tr><td>家賃</td><td class="td-highlight">&yen;120,000/月</td><td>確定</td></tr>
+        <tr><td>光熱費</td><td><span class="tag tag-orange">要確認</span></td><td>—</td></tr>
+        <tr><td>駐車場</td><td><span class="tag tag-orange">要確認</span></td><td>—</td></tr>
+        <tr><td>備品</td><td><span class="tag tag-orange">要確認</span></td><td>—</td></tr>
+      </table>
+      <div style="margin-top:10px; padding:8px 12px; background:var(--main-light); border-radius:6px; font-size:11px; color:var(--main-dark);">
+        詳細な経費シミュレーションは <a href="care-acupuncture-dashboard-v2.html#plan" style="color:var(--main); font-weight:700;">介護×鍼灸ダッシュボード</a> のKPIシミュレーターで計算できます
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ビジョン -->
+  <section class="section" id="vision">
+    <div class="section-title"><div class="icon">🎯</div>ビジョン・ミッション・バリュー</div>
+
+    <div class="card" style="margin-bottom:16px; background: linear-gradient(135deg,var(--main) 0%,var(--accent) 100%); color:white;">
+      <div style="font-size:11px; opacity:0.8; margin-bottom:4px; font-weight:700; letter-spacing:0.1em;">ビジョン（目指す未来）</div>
+      <div style="font-size:11px; opacity:0.65; margin-bottom:12px;">私たちが実現したい、未来の社会の姿</div>
+      <div style="font-size:20px; font-weight:700; line-height:1.4;">「あなたの手が、誰かの今日と未来を支えている」</div>
+    </div>
+
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">ミッション（果たすべき使命）</div></div>
+        <div class="card-grid col-1" style="gap:8px;">
+          <div class="value-card"><div class="value-num">1</div><div class="value-text"><strong>医療が届かない場所に、施術の力を届ける</strong></div></div>
+          <div class="value-card"><div class="value-num">2</div><div class="value-text"><strong>"生きる質"を高め、人生の時間に価値をつくる</strong></div></div>
+          <div class="value-card"><div class="value-num">3</div><div class="value-text"><strong>その手で、誰かの人生に必要とされる存在になる</strong></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">バリュー（行動指針）</div></div>
+        <div class="card-grid col-1" style="gap:8px;">
+          <div class="value-card"><div class="value-num">1</div><div class="value-text"><strong>必要とされる場所に、自ら価値を届けに行く</strong></div></div>
+          <div class="value-card"><div class="value-num">2</div><div class="value-text"><strong>その手の価値で、目の前の結果に責任を持つ</strong></div></div>
+          <div class="value-card"><div class="value-num">3</div><div class="value-text"><strong>"ありがとう"を生む選択を、現場で積み重ねる</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 料金体系 -->
+  <section class="section" id="pricing">
+    <div class="section-title"><div class="icon">💴</div>料金体系</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">施術単価（保険適用）</div></div>
+        <table>
+          <tr><th>施術種別</th><th class="td-right">単価</th></tr>
+          <tr><td>あん摩マッサージ</td><td class="td-right td-highlight">&yen;4,100</td></tr>
+          <tr><td>鍼灸</td><td class="td-right">&yen;1,700</td></tr>
+          <tr><td>灸のみ</td><td class="td-right">&yen;2,000</td></tr>
+          <tr><td>訪問施術料</td><td class="td-right">&yen;2,000</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">患者様負担（1回あたり）</div></div>
+        <table>
+          <tr><th>区分</th><th class="td-right">金額</th></tr>
+          <tr style="background:#f0fff4;"><td><strong>総額</strong></td><td class="td-right td-highlight">&yen;5,800</td></tr>
+          <tr><td>患者様負担（1割）</td><td class="td-right" style="color:#c53030; font-weight:700;">&yen;580</td></tr>
+          <tr><td>保険負担（9割）</td><td class="td-right">&yen;5,220</td></tr>
+        </table>
+        <div style="margin-top:12px; padding:10px 12px; background:var(--main-light); border-radius:8px; font-size:12px; color:var(--main-dark);">
+          支払い方法：アプラスによる引き落とし（ご家族を通して）
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header"><div class="card-dot"></div><div class="card-title">資格別 売上ポテンシャル（月22日×10人/日）</div></div>
+      <table>
+        <tr><th>資格</th><th class="td-right">単価/回</th><th class="td-right">月間ライン数</th><th class="td-right">月売上/1人</th></tr>
+        <tr><td style="color:#276749; font-weight:600;">鍼灸師</td><td class="td-right">&yen;1,700</td><td class="td-right">220回</td><td class="td-right td-highlight">&yen;374,000</td></tr>
+        <tr><td style="color:#c05621; font-weight:600;">あんま師</td><td class="td-right">&yen;4,100</td><td class="td-right">220回</td><td class="td-right td-highlight">&yen;902,000</td></tr>
+        <tr><td style="color:#c53030; font-weight:600;">あんま鍼灸師</td><td class="td-right">&yen;5,800</td><td class="td-right">220回</td><td class="td-right td-highlight">&yen;1,276,000</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 事業計画 -->
+  <section class="section" id="plan">
+    <div class="section-title"><div class="icon">📈</div>事業計画・KPI</div>
+    <div class="card-grid col-3" style="margin-bottom:16px;">
+      <div class="card" style="border-top:4px solid var(--main);">
+        <div style="font-size:11px; font-weight:700; color:var(--text-light); letter-spacing:0.1em;">1年目</div>
+        <div style="font-size:13px; font-weight:700; margin:8px 0 4px;">スタートアップ期</div>
+        <div style="font-size:12px; color:var(--text-light); line-height:1.6;">基盤構築・初期顧客獲得<br>施設への営業・ケアマネ関係構築</div>
+        <div style="margin-top:8px;"><span class="tag tag-green">基盤構築</span></div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent);">
+        <div style="font-size:11px; font-weight:700; color:var(--text-light); letter-spacing:0.1em;">2年目</div>
+        <div style="font-size:13px; font-weight:700; margin:8px 0 4px;">拡大期</div>
+        <div style="font-size:12px; color:var(--text-light); line-height:1.6;">エリア拡大・スタッフ増員<br>複数エリア展開・採用強化</div>
+        <div style="margin-top:8px;"><span class="tag tag-blue">拡大</span></div>
+      </div>
+      <div class="card" style="border-top:4px solid #e53e3e;">
+        <div style="font-size:11px; font-weight:700; color:var(--text-light); letter-spacing:0.1em;">3年目</div>
+        <div style="font-size:13px; font-weight:700; margin:8px 0 4px;">安定成長期</div>
+        <div style="font-size:12px; color:var(--text-light); line-height:1.6;">15施設・月商1,250万<br>FC展開準備・仕組み化完了</div>
+        <div style="margin-top:8px;"><span class="tag tag-orange">安定成長</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-dot"></div><div class="card-title">管理 KPI 指標</div></div>
+      <table>
+        <tr><th>KPI項目</th><th>単位</th><th>算出方法</th></tr>
+        <tr><td>契約施設数</td><td>施設</td><td>シミュレーター入力値</td></tr>
+        <tr><td>治療指数</td><td>回/月</td><td>総ライン数 x スタッフ数</td></tr>
+        <tr><td>売上高</td><td>円/月</td><td>治療指数 x 加重平均単価</td></tr>
+        <tr><td>粗利率</td><td>%</td><td>(売上 - 固定費) / 売上 x 100</td></tr>
+        <tr><td>1人あたり分配額</td><td>円/月</td><td>粗利 / 3人</td></tr>
+      </table>
+      <div style="margin-top:10px; padding:8px 12px; background:var(--main-light); border-radius:6px; font-size:11px; color:var(--main-dark);">
+        詳細なシミュレーションは <a href="care-acupuncture-dashboard-v2.html#plan" style="color:var(--main); font-weight:700;">介護×鍼灸ダッシュボード</a> のKPIシミュレーターで計算できます
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 給料 -->
+  <section class="section" id="salary">
+    <div class="section-title"><div class="icon">💼</div>給料・福利厚生</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">基本給</div></div>
+        <table>
+          <tr><th>区分</th><th class="td-right">給与</th></tr>
+          <tr><td>初任給（新卒・未経験）</td><td class="td-right td-highlight">25〜26万円</td></tr>
+          <tr><td>経験者</td><td class="td-right td-highlight">29〜30万円</td></tr>
+          <tr><td>売上分配率</td><td class="td-right">6:4（業界標準）</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">インセンティブ制度</div></div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:10px;">4ヶ月に1回支給（年3回）</div>
+        <table>
+          <tr><th>月売上</th><th class="td-right">インセンティブ</th></tr>
+          <tr><td>50万円達成</td><td class="td-right td-highlight">+2.5〜7.5万円</td></tr>
+          <tr><td>80万円達成</td><td class="td-right td-highlight">+4〜12万円</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <div class="card-header"><div class="card-dot"></div><div class="card-title">キャリアパス</div></div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+        <div style="flex:1; min-width:180px; padding:14px; background:linear-gradient(135deg,#f0fff4,#c6f6d5); border-radius:10px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-light); margin-bottom:4px;">STEP 1</div>
+          <div style="font-size:14px; font-weight:700; color:var(--main);">リーダー</div>
+          <div style="font-size:20px; font-weight:800; color:var(--main-dark); margin-top:4px;">+3万円</div>
+        </div>
+        <div style="flex:1; min-width:180px; padding:14px; background:linear-gradient(135deg,#ebf8ff,#bee3f8); border-radius:10px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-light); margin-bottom:4px;">STEP 2</div>
+          <div style="font-size:14px; font-weight:700; color:#2b6cb0;">マネージャー</div>
+          <div style="font-size:20px; font-weight:800; color:#2c5282; margin-top:4px;">+5〜10万円</div>
+        </div>
+        <div style="flex:1; min-width:180px; padding:14px; background:linear-gradient(135deg,#fffaf0,#feebc8); border-radius:10px; text-align:center;">
+          <div style="font-size:11px; color:var(--text-light); margin-bottom:4px;">STEP 3</div>
+          <div style="font-size:14px; font-weight:700; color:#c05621;">FCオーナー</div>
+          <div style="font-size:13px; font-weight:600; color:#9c4221; margin-top:4px;">独立支援</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-grid col-2" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">休日制度</div></div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+          <div style="font-size:13px; padding:8px 0; border-bottom:1px solid var(--border);">完全週休2日 or 2.5日</div>
+          <div style="font-size:13px; padding:8px 0; border-bottom:1px solid var(--border);">年間休日 110〜120日</div>
+          <div style="font-size:13px; padding:8px 0;">有給休暇 10〜20日</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">福利厚生</div></div>
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px; color:var(--text-light);">必須</div>
+        <div style="font-size:13px; padding:6px 0; border-bottom:1px solid var(--border);">社会保険完備</div>
+        <div style="font-size:13px; padding:6px 0; border-bottom:1px solid var(--border);">交通費支給</div>
+        <div style="font-size:13px; padding:6px 0; border-bottom:1px solid var(--border);">制服貸与</div>
+        <div style="font-size:12px; font-weight:700; margin:12px 0 6px; color:var(--text-light);">差別化</div>
+        <div style="font-size:13px; padding:6px 0; border-bottom:1px solid var(--border);">研修費全額負担</div>
+        <div style="font-size:13px; padding:6px 0; border-bottom:1px solid var(--border);">独立支援制度（FCオーナー）</div>
+        <div style="font-size:13px; padding:6px 0;">SNS発信サポート</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 組織 -->
+  <section class="section" id="org">
+    <div class="section-title"><div class="icon">👥</div>組織構造</div>
+    <div class="org-grid">
+      <div class="org-card">
+        <div class="org-dept">技術・教育部門</div>
+        <div class="org-name">みさき</div>
+        <ul class="org-roles">
+          <li>採用・人事</li>
+          <li>施術マニュアル作成</li>
+          <li>鍼灸師の教育・研修</li>
+          <li>施術品質の管理</li>
+          <li>新人育成プログラム</li>
+        </ul>
+      </div>
+      <div class="org-card">
+        <div class="org-dept">営業部門</div>
+        <div class="org-name">田口</div>
+        <ul class="org-roles">
+          <li>新規施設への営業</li>
+          <li>ケアマネへの営業・関係構築</li>
+          <li>施設との契約交渉</li>
+          <li>既存施設のフォロー</li>
+        </ul>
+      </div>
+      <div class="org-card">
+        <div class="org-dept">経営・組織部門</div>
+        <div class="org-name">岸</div>
+        <ul class="org-roles">
+          <li>部門間調整</li>
+          <li>財務管理</li>
+          <li>会社マニュアル作成</li>
+          <li>売上管理</li>
+        </ul>
+      </div>
+      <div class="org-card">
+        <div class="org-dept">現場オペレーション</div>
+        <div class="org-name">派遣鍼灸師</div>
+        <ul class="org-roles">
+          <li>施術実施</li>
+          <li>カルテ記録（Slack）</li>
+          <li>施設スタッフとの連携</li>
+          <li>日報・報告</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 業務フロー -->
+  <section class="section" id="flow">
+    <div class="section-title"><div class="icon">🔄</div>業務フロー</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">新規獲得フロー</div></div>
+        <div class="flow-list">
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">1</div><div class="flow-connector"></div></div><div class="flow-content"><strong>無料体験の案内</strong><p>チラシ配布</p></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">2</div><div class="flow-connector"></div></div><div class="flow-content"><strong>ケアマネさんからの紹介</strong></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">3</div><div class="flow-connector"></div></div><div class="flow-content"><strong>申し込み受付</strong></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">4</div><div class="flow-connector"></div></div><div class="flow-content"><strong>料金の案内</strong></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">5</div><div class="flow-connector"></div></div><div class="flow-content"><strong>利用者の状態説明（ヒアリング）</strong></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">6</div><div class="flow-connector"></div></div><div class="flow-content"><strong>引き落とし用紙を送付</strong><p>アプラス</p></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle" style="background:var(--success);">✓</div></div><div class="flow-content"><strong>施術開始</strong></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">日常オペレーションフロー</div></div>
+        <div class="flow-list">
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle" style="background:#718096;">前</div><div class="flow-connector"></div></div><div class="flow-content"><strong>前日：スケジュール確認</strong></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">1</div><div class="flow-connector"></div></div><div class="flow-content"><strong>施設/個人宅到着・挨拶</strong><p>予定時刻の10分前到着</p></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">2</div><div class="flow-connector"></div></div><div class="flow-content"><strong>施術前：利用者の状態確認</strong></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">3</div><div class="flow-connector"></div></div><div class="flow-content"><strong>施術中：施術実施</strong><p>手指消毒徹底</p></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle">4</div><div class="flow-connector"></div></div><div class="flow-content"><strong>施術後：カルテ記入</strong><p>Slackで当日中に記入</p></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle" style="background:var(--success);">✓</div></div><div class="flow-content"><strong>帰社後：日報提出</strong><p>当日18時までに提出</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. ツール -->
+  <section class="section" id="tools">
+    <div class="section-title"><div class="icon">🛠</div>ツール・システム</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">現行ツール</div></div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+          <div class="tool-card"><div class="tool-icon" style="background:#4A154B; color:white;">💬</div><div><div class="tool-name">Slack</div><div class="tool-desc">カルテ管理・日報報告</div></div></div>
+          <div class="tool-card"><div class="tool-icon" style="background:#0F9D58; color:white;">📊</div><div><div class="tool-name">スプレッドシート</div><div class="tool-desc">売上・施設管理</div></div></div>
+          <div class="tool-card"><div class="tool-icon" style="background:var(--main); color:white;">🧾</div><div><div class="tool-name">レセコン</div><div class="tool-desc">請求・お金の管理</div></div></div>
+          <div class="tool-card"><div class="tool-icon" style="background:#e53e3e; color:white;">💳</div><div><div class="tool-name">アプラス</div><div class="tool-desc">引き落とし処理（ご家族経由）</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">新規導入予定</div></div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+          <div class="tool-card" style="border:2px dashed var(--main);"><div class="tool-icon" style="background:#06c755; color:white;">💬</div><div><div class="tool-name">LINE公式 x3</div><div class="tool-desc">訪問鍼灸用 / コンサル用 / 田口営業用</div></div></div>
+          <div class="tool-card" style="border:2px dashed var(--main);"><div class="tool-icon" style="background:#e53e3e; color:white;">📝</div><div><div class="tool-name">チャットワーク</div><div class="tool-desc">社内コミュニケーション・タスク管理</div></div></div>
+        </div>
+        <div style="margin-top:10px; padding:8px 12px; background:#fffaf0; border-radius:6px; font-size:11px; color:#c05621;">
+          導入前にSlackとの棲み分けを明確にすること
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 必要書類 -->
+  <section class="section" id="docs">
+    <div class="section-title"><div class="icon">📋</div>必要書類一覧</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">営業用資料</div></div>
+        <div class="list-item"><span class="list-bullet">▸</span>会社案内パンフレット</div>
+        <div class="list-item"><span class="list-bullet">▸</span>サービス説明資料</div>
+        <div class="list-item"><span class="list-bullet">▸</span>料金表（患者様負担580円を明記）</div>
+        <div class="list-item"><span class="list-bullet">▸</span>契約書テンプレート</div>
+        <div class="list-item"><span class="list-bullet">▸</span>導入事例集</div>
+        <div class="list-item"><span class="list-bullet">▸</span>無料体験チラシ</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">現場用資料</div></div>
+        <div class="list-item"><span class="list-bullet">▸</span>施術マニュアル</div>
+        <div class="list-item"><span class="list-bullet">▸</span>利用者カルテ（Slack用テンプレート）</div>
+        <div class="list-item"><span class="list-bullet">▸</span>日報フォーマット</div>
+        <div class="list-item"><span class="list-bullet">▸</span>緊急時対応マニュアル</div>
+        <div class="list-item"><span class="list-bullet">▸</span>施設別注意事項シート</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">管理用資料</div></div>
+        <div class="list-item"><span class="list-bullet">▸</span>施設管理シート（契約情報）</div>
+        <div class="list-item"><span class="list-bullet">▸</span>売上管理表（スプレッドシート）</div>
+        <div class="list-item"><span class="list-bullet">▸</span>鍼灸師シフト表</div>
+        <div class="list-item"><span class="list-bullet">▸</span>研修カリキュラム</div>
+        <div class="list-item"><span class="list-bullet">▸</span>レセプト管理表</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">契約・申込用資料</div></div>
+        <div class="list-item"><span class="list-bullet">▸</span>利用申込書</div>
+        <div class="list-item"><span class="list-bullet">▸</span>引き落とし依頼書（アプラス用）</div>
+        <div class="list-item"><span class="list-bullet">▸</span>同意書（ご家族向け）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 会社ルール -->
+  <section class="section" id="rules">
+    <div class="section-title"><div class="icon">📌</div>会社ルール</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">勤務ルール</div></div>
+        <table>
+          <tr><td>勤務時間</td><td class="td-highlight">9:00〜18:00</td></tr>
+          <tr><td>施設到着</td><td>予定時刻の<strong>10分前</strong></td></tr>
+          <tr><td>服装</td><td>清潔感のある白衣 or ポロシャツ</td></tr>
+          <tr><td>名札</td><td>着用必須</td></tr>
+          <tr><td>手指消毒</td><td>施術前後に徹底</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">報告ルール</div></div>
+        <div class="list-item"><span class="list-bullet">▸</span>カルテはSlackで<strong>当日中</strong>に記入</div>
+        <div class="list-item"><span class="list-bullet">▸</span>日報は<strong>当日18時まで</strong>に提出</div>
+        <div class="list-item"><span class="list-bullet">▸</span>異常があった場合は<strong>即時報告</strong></div>
+        <div class="list-item"><span class="list-bullet">▸</span>週1回のチームMTG参加必須</div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">禁止事項</div></div>
+        <div class="alert-card"><strong>利用者への個人的な連絡先交換</strong></div>
+        <div class="alert-card"><strong>施設スタッフへの営業行為</strong></div>
+        <div class="alert-card" style="margin-bottom:0;"><strong>SNSへの施設・利用者情報の投稿</strong></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">緊急時対応</div></div>
+        <div class="flow-list">
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle" style="background:#e53e3e;">!</div><div class="flow-connector"></div></div><div class="flow-content"><strong>利用者の体調急変</strong><p>→ 施設スタッフ・ご家族に即報告</p></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle" style="background:#e53e3e;">!</div><div class="flow-connector"></div></div><div class="flow-content"><strong>事故発生</strong><p>→ 経営部門に即連絡</p></div></div>
+          <div class="flow-step"><div class="flow-line"><div class="flow-circle" style="background:#e53e3e;">!</div></div><div class="flow-content"><strong>クレーム発生</strong><p>→ 営業部門に即共有</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. 採用 -->
+  <section class="section" id="recruit">
+    <div class="section-title"><div class="icon">🎓</div>採用情報</div>
+    <div class="card-grid col-2">
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">採用対象の学校</div></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+          <span class="tag tag-green" style="font-size:14px; padding:6px 16px;">ゆきおか</span>
+          <span class="tag tag-green" style="font-size:14px; padding:6px 16px;">関西医療</span>
+          <span class="tag tag-green" style="font-size:14px; padding:6px 16px;">仏眼</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">求める人材</div></div>
+        <div class="list-item"><span class="list-bullet">▸</span>あん摩マッサージ指圧師 または 鍼灸師資格保有者</div>
+        <div class="list-item"><span class="list-bullet">▸</span>高齢者への対応に興味がある方</div>
+        <div class="list-item"><span class="list-bullet">▸</span>コミュニケーション能力がある方</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. やることリスト -->
+  <section class="section" id="tasks">
+    <div class="section-title"><div class="icon">✅</div>やることリスト</div>
+
+    <!-- カテゴリ1 -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header"><div class="card-dot" style="background:#06c755;"></div><div class="card-title">LINE公式アカウント開設（3件）</div><span class="tag tag-green" style="margin-left:auto;" id="cat1count">0/3</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">訪問鍼灸用アカウント登録</span><span class="task-badge todo">未着手</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">コンサルティング事業用アカウント登録</span><span class="task-badge todo">未着手</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">田口の営業用アカウント作成</span><span class="task-badge todo">未着手</span></div>
+    </div>
+
+    <!-- カテゴリ2 -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header"><div class="card-dot" style="background:#e53e3e;"></div><div class="card-title">チャットワーク導入・運用構築（2件）</div><span class="tag tag-blue" style="margin-left:auto;" id="cat2count">0/2</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">チャットワーク運用体制の整備</span><span class="task-badge todo">未着手</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">システム構築全般（仕様調査含む）</span><span class="task-badge todo">未着手</span></div>
+    </div>
+
+    <!-- カテゴリ3 -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header"><div class="card-dot" style="background:var(--accent);"></div><div class="card-title">組織・ブランド基盤の整備（2件）</div><span class="tag tag-purple" style="margin-left:auto;" id="cat3count">0/2</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">各会社のカスタマーサポート体制の作成</span><span class="task-badge todo">未着手</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">会社のロゴ作成</span><span class="task-badge todo">未着手</span></div>
+    </div>
+
+    <!-- カテゴリ4 -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header"><div class="card-dot" style="background:var(--warning);"></div><div class="card-title">Web制作（1件）</div><span class="tag tag-orange" style="margin-left:auto;" id="cat4count">0/1</span></div>
+      <div class="task-row" onclick="toggleTask(this)"><div class="task-check"></div><span class="task-name">各事業ごとのLP（ランディングページ）作成</span><span class="task-badge todo">未着手</span></div>
+    </div>
+
+    <!-- 進捗バー -->
+    <div class="card" style="text-align:center;">
+      <div style="font-size:13px; font-weight:700; color:var(--text-light); margin-bottom:12px;">全体進捗</div>
+      <div style="background:var(--border); border-radius:999px; height:24px; overflow:hidden; position:relative; margin-bottom:8px;">
+        <div id="progressBar" style="background:linear-gradient(90deg, var(--main), var(--accent)); height:100%; width:0%; border-radius:999px; transition:width 0.5s;"></div>
+        <div id="progressText" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:12px; font-weight:700; color:var(--text);">0/8 完了（0%）</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="text-align:center; padding:24px 0; color:var(--text-light); font-size:11px; border-top:1px solid var(--border); margin-top:16px;">
+    訪問鍼灸・新規事業部 ダッシュボード v1.0 &nbsp;|&nbsp; 作成日：2026年5月16日
+  </div>
+
+</main>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector('.nav-item[href="#' + entry.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Task toggle
+  var TASK_KEY = 'houmon-shinkyu-tasks';
+
+  function toggleTask(row) {
+    var check = row.querySelector('.task-check');
+    var name = row.querySelector('.task-name');
+    var badge = row.querySelector('.task-badge');
+    var isDone = check.classList.toggle('done');
+    name.classList.toggle('done', isDone);
+    if (isDone) {
+      check.textContent = '✓';
+      badge.textContent = '完了';
+      badge.className = 'task-badge done';
+    } else {
+      check.textContent = '';
+      badge.textContent = '未着手';
+      badge.className = 'task-badge todo';
+    }
+    updateProgress();
+    saveTasks();
+  }
+
+  function updateProgress() {
+    var allTasks = document.querySelectorAll('.task-row');
+    var doneTasks = document.querySelectorAll('.task-check.done');
+    var total = allTasks.length;
+    var done = doneTasks.length;
+    var pct = total > 0 ? Math.round(done / total * 100) : 0;
+
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressText').textContent = done + '/' + total + ' 完了（' + pct + '%）';
+    document.getElementById('taskSummary').textContent = done + '/' + total;
+
+    // Category counts
+    var cards = document.querySelectorAll('.card');
+    var catIds = ['cat1count', 'cat2count', 'cat3count', 'cat4count'];
+    var catSizes = [3, 2, 2, 1];
+    var offset = 0;
+    for (var i = 0; i < catIds.length; i++) {
+      var el = document.getElementById(catIds[i]);
+      if (!el) continue;
+      var catDone = 0;
+      for (var j = offset; j < offset + catSizes[i]; j++) {
+        if (allTasks[j] && allTasks[j].querySelector('.task-check.done')) catDone++;
+      }
+      el.textContent = catDone + '/' + catSizes[i];
+      offset += catSizes[i];
+    }
+  }
+
+  function saveTasks() {
+    var states = [];
+    document.querySelectorAll('.task-check').forEach(function(el) {
+      states.push(el.classList.contains('done'));
+    });
+    try { localStorage.setItem(TASK_KEY, JSON.stringify(states)); } catch(e) {}
+  }
+
+  function loadTasks() {
+    try {
+      var saved = localStorage.getItem(TASK_KEY);
+      if (!saved) return;
+      var states = JSON.parse(saved);
+      var rows = document.querySelectorAll('.task-row');
+      states.forEach(function(isDone, i) {
+        if (!rows[i] || !isDone) return;
+        var check = rows[i].querySelector('.task-check');
+        var name = rows[i].querySelector('.task-name');
+        var badge = rows[i].querySelector('.task-badge');
+        check.classList.add('done');
+        check.textContent = '✓';
+        name.classList.add('done');
+        badge.textContent = '完了';
+        badge.className = 'task-badge done';
+      });
+      updateProgress();
+    } catch(e) {}
+  }
+
+  loadTasks();
+  updateProgress();
+</script>
+
+</body>
+</html>

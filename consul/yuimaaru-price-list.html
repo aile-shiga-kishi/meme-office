@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゆいまーるサービス料金一覧｜集客部 参考資料</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f7f7f5;
+      color: #2a2a2a;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: #fff;
+      border-bottom: 2px solid #e8e4dc;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-left h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 2px;
+    }
+    .header-left p {
+      font-size: 0.72rem;
+      color: #888;
+      margin-top: 2px;
+    }
+    .back-btn {
+      background: #f7f5f0;
+      border: 1px solid #e0dcd4;
+      color: #6a5a3a;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .back-btn:hover { background: #c9a227; color: #fff; border-color: #c9a227; }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    .date-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #6a5a3a;
+      background: rgba(196,162,39,0.12);
+      border: 1px solid rgba(196,162,39,0.3);
+      padding: 4px 14px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #fff;
+      background: #3a3f4a;
+      padding: 12px 20px;
+      border-radius: 8px 8px 0 0;
+      letter-spacing: 2px;
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1.5px solid #e8e4dc;
+      border-top: none;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .service-card:last-child {
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 0;
+    }
+
+    .service-name {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fff;
+      background: #5a5f6a;
+      padding: 8px 16px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .price-group {
+      margin-bottom: 12px;
+    }
+    .price-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6a5a3a;
+      margin-bottom: 4px;
+    }
+    .price-list {
+      list-style: none;
+      padding: 0;
+    }
+    .price-list li {
+      font-size: 0.78rem;
+      color: #2a2a2a;
+      padding: 4px 0 4px 16px;
+      position: relative;
+      line-height: 1.6;
+    }
+    .price-list li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c9a227;
+    }
+    .price-amount {
+      font-weight: 900;
+      color: #c9a227;
+    }
+    .price-note {
+      font-size: 0.68rem;
+      color: #888;
+      margin-left: 8px;
+    }
+    .note-text {
+      font-size: 0.68rem;
+      color: #888;
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    .notice-box {
+      background: #fafaf8;
+      border: 1px solid #e8e4dc;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-top: 12px;
+    }
+    .notice-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6a5a3a;
+      margin-bottom: 6px;
+    }
+    .notice-list {
+      list-style: none;
+      padding: 0;
+    }
+    .notice-list li {
+      font-size: 0.72rem;
+      color: #555;
+      padding: 3px 0;
+      line-height: 1.6;
+    }
+
+    hr.section-divider {
+      border: none;
+      border-top: 1px solid #e8e4dc;
+      margin: 12px 0;
+    }
+
+    .source-note {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #aaa;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #e8e4dc;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>ゆいまーるサービス料金一覧</h1>
+    <p>集客部 参考資料｜AIコンサル事業部</p>
+  </div>
+  <a href="../index.html" class="back-btn">← トップへ戻る</a>
+</div>
+
+<div class="container">
+
+  <span class="date-badge">※2026年4月1日現在</span>
+
+  <!-- Web制作 -->
+  <div class="section">
+    <div class="section-title">Web制作</div>
+
+    <div class="service-card">
+      <div class="service-name">LP制作（フルカスタマイズ）</div>
+      <div class="price-group">
+        <div class="price-label">＜制作費＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">400,000円</span><span class="price-note">（税込：440,000円）から</span></li>
+        </ul>
+        <div class="note-text">※ページのボリューム、カスタマイズの内容により異なる</div>
+      </div>
+      <div class="price-group">
+        <div class="price-label">＜月額費用＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">60,000円</span><span class="price-note">（税込：66,000円）</span></li>
+        </ul>
+        <div class="note-text">※半年後にはダウングレード可能</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-name">HP制作（フルカスタマイズ）</div>
+      <div class="price-group">
+        <div class="price-label">＜制作費＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">1,000,000円</span><span class="price-note">（税込：1,100,000円）から</span></li>
+        </ul>
+        <div class="note-text">※ページのボリューム、カスタマイズの内容により異なる</div>
+      </div>
+      <div class="price-group">
+        <div class="price-label">＜月額費用＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">60,000円</span><span class="price-note">（税込66,000円）</span></li>
+        </ul>
+        <div class="note-text">※半年後にはダウングレード可能</div>
+      </div>
+    </div>
+
+    <div class="service-card" style="border-radius: 0 0 8px 8px;">
+      <div class="service-name">HP制作（集客特化型）</div>
+      <div class="price-group">
+        <div class="price-label">＜制作費＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">5Pプラン：198,000円</span><span class="price-note">（税込：217,800円）から</span></li>
+          <li><span class="price-amount">10Pプラン：298,000円</span><span class="price-note">（税込：327,800円）から</span></li>
+          <li><span class="price-amount">30Pプラン：398,000円</span><span class="price-note">（税込：437,800円）から</span></li>
+        </ul>
+        <div class="note-text">※30Pプランは症状ページ固定</div>
+      </div>
+      <div class="price-group">
+        <div class="price-label">＜月額費用＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">15,000円</span><span class="price-note">（税込16,500円）</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Web制作オプション -->
+  <div class="section">
+    <div class="section-title">Web制作オプション</div>
+
+    <div class="service-card">
+      <div class="service-name">部分カスタマイズ</div>
+      <div class="price-group">
+        <ul class="price-list">
+          <li>都度お見積り</li>
+        </ul>
+        <div class="note-text">※カスタマイズ内容により異なる</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-name">Google口コミ埋込（プラグイン設置対応）</div>
+      <div class="price-group">
+        <div class="price-label">＜初期構築費＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">20,000円</span><span class="price-note">（税込：22,000円）</span></li>
+        </ul>
+      </div>
+      <div class="price-group">
+        <div class="price-label">＜各ページへの設置費用＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">TOP+10P：20,000円</span><span class="price-note">（税込：22,000円）</span></li>
+        </ul>
+        <div class="note-text">※追加費用「10Pあたり：20,000円（税込：22,000円）」（10P単位でのみ対応）</div>
+      </div>
+    </div>
+
+    <div class="service-card" style="border-radius: 0 0 8px 8px;">
+      <div class="service-name">Web制作解約時のデータ抽出対応</div>
+      <div class="price-group">
+        <div class="price-label">＜費用＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">50,000円</span><span class="price-note">（税込：55,000円）</span></li>
+        </ul>
+      </div>
+      <div class="notice-box">
+        <div class="notice-title">＜注意事項＞</div>
+        <div style="font-size:0.72rem;color:#555;margin-bottom:8px;">以下のデータをXmlファイルでのお渡しとなります。</div>
+        <ol class="notice-list" style="list-style:decimal;padding-left:20px;">
+          <li>TOPページ</li>
+          <li>下層ページ</li>
+          <li>ブログ記事</li>
+          <li>画像</li>
+        </ol>
+        <div style="font-size:0.68rem;color:#888;margin-top:8px;line-height:1.6;">
+          ※データをお渡しする対応のみ<br>
+          ※WPの仕様上、弊社以外のテーマにてWebページの表示を再構築することは非常に困難です。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Web広告代行 -->
+  <div class="section">
+    <div class="section-title">Web広告代行</div>
+
+    <div class="service-card" style="border-radius: 0 0 8px 8px;">
+      <div class="service-name">各種Web広告代行</div>
+      <div class="price-group">
+        <div class="price-label">＜初期費用＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">30,000円</span><span class="price-note">（税込：33,000円）</span></li>
+        </ul>
+      </div>
+      <div class="price-group">
+        <div class="price-label">＜月額費用＞</div>
+        <ul class="price-list">
+          <li><span class="price-amount">30,000円</span><span class="price-note">（税込：33,000円）</span></li>
+        </ul>
+      </div>
+      <div class="notice-box">
+        <div class="notice-title">＜注意事項＞</div>
+        <ol class="notice-list" style="list-style:decimal;padding-left:20px;">
+          <li>1媒体、1サイト、1店舗ごとのご契約となります。<br>（1契約ごとに初期費用と月額費用が掛かります）</li>
+          <li>1契約の月額広告費が25万円を超える場合は「別途お見積り」となります。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="source-note">
+    出典：ゆいまーるサービス料金一覧（2026年4月1日現在）<br>
+    原本PDF：0uArp72JhMQzP9dKv0hpbYWm9FHHamcZh2VOeRCC.pdf
+  </div>
+
+</div>
+
+</body>
+</html>

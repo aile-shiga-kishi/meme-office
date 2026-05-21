@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>資料4｜Instagramプロフィール最適化</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #fff8f0; color: #2a1a0a; line-height: 1.7; }
+
+    header {
+      background: linear-gradient(135deg, #d07030 0%, #8a3a10 100%);
+      color: #fff; padding: 32px 24px 28px; text-align: center;
+    }
+    header .label { font-size: 0.72rem; letter-spacing: 3px; opacity: 0.8; margin-bottom: 6px; }
+    header h1 { font-size: 1.5rem; font-weight: 900; line-height: 1.4; }
+    header .sub { font-size: 0.8rem; opacity: 0.85; margin-top: 8px; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    .sec-title {
+      font-size: 1rem; font-weight: 900; color: #8a3a10;
+      border-left: 4px solid #d07030; padding-left: 12px;
+      margin: 36px 0 18px;
+    }
+
+    /* 重要度バー */
+    .importance-bar {
+      background: linear-gradient(135deg, #8a3a10, #d07030);
+      border-radius: 12px; padding: 20px 22px; margin-bottom: 36px; color: #fff;
+    }
+    .importance-bar h3 { font-size: 0.88rem; font-weight: 900; margin-bottom: 12px; }
+    .imp-items { display: flex; flex-wrap: wrap; gap: 10px; }
+    .imp-item {
+      flex: 1; min-width: 140px; background: rgba(255,255,255,0.15);
+      border-radius: 8px; padding: 10px 14px;
+    }
+    .imp-item .imp-num { font-size: 1.2rem; font-weight: 900; margin-bottom: 2px; }
+    .imp-item .imp-label { font-size: 0.68rem; opacity: 0.9; }
+
+    /* プロフィールカード */
+    .profile-card {
+      border-radius: 14px; padding: 22px 22px;
+      margin-bottom: 24px; border: 2px solid;
+    }
+    .profile-card.pa { background: #fff8f0; border-color: #d07030; }
+    .profile-card.pb { background: #fff0f6; border-color: #c45585; }
+    .profile-card.pc { background: #f0f4ff; border-color: #5a78c4; }
+
+    .profile-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .profile-badge {
+      padding: 4px 14px; border-radius: 99px; color: #fff;
+      font-size: 0.72rem; font-weight: 900;
+    }
+    .pa .profile-badge { background: #d07030; }
+    .pb .profile-badge { background: #c45585; }
+    .pc .profile-badge { background: #5a78c4; }
+
+    .profile-type-name { font-size: 0.88rem; font-weight: 900; }
+
+    .profile-display {
+      background: #fff; border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 18px 20px; font-size: 0.82rem; line-height: 2;
+      white-space: pre-wrap; margin-bottom: 14px; color: #1a1010;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .element-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; margin-bottom: 14px; }
+    .element-table th {
+      padding: 8px 12px; text-align: left; font-weight: 700; font-size: 0.68rem;
+      background: rgba(0,0,0,0.05); color: #3a2a20;
+    }
+    .element-table td { padding: 9px 12px; border-bottom: 1px solid rgba(0,0,0,0.05); vertical-align: top; }
+    .element-table tr:last-child td { border-bottom: none; }
+    .el-tag {
+      display: inline-block; font-size: 0.62rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px; color: #fff; margin-right: 4px;
+    }
+    .pa .el-tag { background: #d07030; }
+    .pb .el-tag { background: #c45585; }
+    .pc .el-tag { background: #5a78c4; }
+
+    .profile-point {
+      display: flex; gap: 8px; font-size: 0.74rem;
+      background: rgba(208,112,48,0.08); border-radius: 8px; padding: 10px 14px;
+    }
+    .pb .profile-point { background: rgba(196,85,133,0.08); color: #7a1840; }
+    .pc .profile-point { background: rgba(90,120,196,0.08); color: #1a2a7a; }
+
+    /* チェックリスト */
+    .checklist-box {
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #e8c090; padding: 22px;
+    }
+    .checklist-box h3 { font-size: 0.9rem; font-weight: 900; color: #8a3a10; margin-bottom: 16px; }
+    .check-section { margin-bottom: 18px; }
+    .check-section-title {
+      font-size: 0.72rem; font-weight: 700; color: #d07030;
+      letter-spacing: 1px; margin-bottom: 8px;
+      border-bottom: 1px solid #f0d0a0; padding-bottom: 4px;
+    }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 0.76rem; padding: 5px 0; color: #3a2a10;
+    }
+    .check-box {
+      width: 18px; height: 18px; border: 2px solid #d07030;
+      border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* ABテスト指針 */
+    .ab-box {
+      background: linear-gradient(135deg, #3a1e10, #6a3018);
+      color: #fff; border-radius: 12px; padding: 22px 24px; margin-bottom: 30px;
+    }
+    .ab-box h3 { font-size: 0.9rem; font-weight: 900; margin-bottom: 14px; }
+    .ab-item { font-size: 0.78rem; margin-bottom: 10px; opacity: 0.9; }
+    .ab-item strong { color: #f8c080; }
+
+    footer { text-align: center; padding: 30px; font-size: 0.7rem; color: #a08060; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">資料 4 / 5</div>
+  <h1>Instagramプロフィール最適化</h1>
+  <div class="sub">3パターン案 ＋ 各要素の解説 ＋ チェックリスト</div>
+</header>
+
+<div class="container">
+
+  <!-- 重要度バー -->
+  <div class="importance-bar">
+    <h3>📌 プロフィールはあなたの「無言のセールスマン」</h3>
+    <div class="imp-items">
+      <div class="imp-item">
+        <div class="imp-num">0.5秒</div>
+        <div class="imp-label">プロフィールを判断する時間</div>
+      </div>
+      <div class="imp-item">
+        <div class="imp-num">1行目</div>
+        <div class="imp-label">「誰のためのアカウントか」を示す最重要箇所</div>
+      </div>
+      <div class="imp-item">
+        <div class="imp-num">リンク</div>
+        <div class="imp-label">LINE登録URLを必ず最上部に設置する</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 案A -->
+  <div class="sec-title">📝 プロフィール案A｜シンプル・王道型</div>
+  <div class="profile-card pa">
+    <div class="profile-head">
+      <span class="profile-badge">案A</span>
+      <div class="profile-type-name">シンプル・王道型 ／ 最も読まれやすい構成</div>
+    </div>
+    <div class="profile-display">〇〇｜35歳からの美容整体
+📩 【無料】体が変わる習慣動画プレゼント中↓
+━━━━━━━━━━
+✔ ダイエット × 小顔 × 姿勢改善
+✔ 12店舗で培った独自メソッド
+✔ 8.9万人が見てる美容整体師
+━━━━━━━━━━
+▼ 無料動画を受け取る（LINE登録）</div>
+    <table class="element-table">
+      <thead><tr><th>要素</th><th>内容</th><th>ポイント</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="el-tag">名前欄</span></td>
+          <td>〇〇｜35歳からの美容整体</td>
+          <td>「名前」＋「キーワード」で検索に引っかかりやすく</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">1行目</span></td>
+          <td>📩 【無料】体が変わる習慣動画プレゼント中↓</td>
+          <td>最初に目を引く特典訴求。絵文字で視覚的に目立たせる</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">中間</span></td>
+          <td>ジャンル3点 ＋ 実績1点 ＋ 社会的証明1点</td>
+          <td>「自分に関係ある」と思わせる要素を並べる</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">リンク</span></td>
+          <td>▼ 無料動画を受け取る（LINE登録）</td>
+          <td>「押す理由」を明確に。URLはリンクツリー不要でLINE直リンクが最適</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="profile-point">
+      <div>👍</div>
+      <div><strong>推奨度:</strong> ★★★★★ 初めてプロフィールを書く場合はまずこの案から始める。読みやすく、行動を促す構成がしっかりしている。</div>
+    </div>
+  </div>
+
+  <!-- 案B -->
+  <div class="sec-title">📝 プロフィール案B｜ターゲット特化型</div>
+  <div class="profile-card pb">
+    <div class="profile-head">
+      <span class="profile-badge">案B</span>
+      <div class="profile-type-name">ターゲット特化型 ／ 「自分のことだ」と思わせる</div>
+    </div>
+    <div class="profile-display">〇〇｜40代からの体づくり専門
+「何をやっても変わらなかった」
+そんな方の"最後の選択肢"になります
+
+📩 無料動画で「変わらない理由」を解説↓
+━━━━━━━━━━
+🏥 元12店舗 副代表
+👩 40代女性の実績多数
+━━━━━━━━━━
+▼ 無料で動画を見る（LINE登録）</div>
+    <table class="element-table">
+      <thead><tr><th>要素</th><th>内容</th><th>ポイント</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="el-tag">名前欄</span></td>
+          <td>〇〇｜40代からの体づくり専門</td>
+          <td>「40代専門」という絞り込みがターゲットに刺さる</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">1行目</span></td>
+          <td>「何をやっても変わらなかった」そんな方の"最後の選択肢"</td>
+          <td>共感 → 強いキャッチコピー。「最後の選択肢」が独自性を演出</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">中間</span></td>
+          <td>元副代表の肩書き ＋ 40代女性実績</td>
+          <td>権威性と共感を両立。少ない行数で信頼を獲得</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">リンク</span></td>
+          <td>▼ 無料で動画を見る（LINE登録）</td>
+          <td>「見る」という動詞が「登録」より心理的ハードルが低い</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="profile-point pb">
+      <div>👍</div>
+      <div><strong>推奨度:</strong> ★★★★☆ ターゲットが「35〜50代の悩める女性」に絞れているなら案Aよりも効果的な場合がある。ABテストで比較するのが最善。</div>
+    </div>
+  </div>
+
+  <!-- 案C -->
+  <div class="sec-title">📝 プロフィール案C｜実績押し型</div>
+  <div class="profile-card pc">
+    <div class="profile-head">
+      <span class="profile-badge">案C</span>
+      <div class="profile-type-name">実績押し型 ／ 権威性・専門性で信頼を先取り</div>
+    </div>
+    <div class="profile-display">〇〇｜美容整体師
+📊 12店舗で数千人の体を見てきました
+📩 その経験をまとめた動画を無料公開中↓
+━━━━━━━━━━
+体も顔も整える「習慣」の話をします
+・ダイエットが続かない理由
+・小顔が戻る原因
+・姿勢と代謝の関係
+━━━━━━━━━━
+▼ 無料動画はこちら（LINE登録）</div>
+    <table class="element-table">
+      <thead><tr><th>要素</th><th>内容</th><th>ポイント</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="el-tag">名前欄</span></td>
+          <td>〇〇｜美容整体師</td>
+          <td>シンプルに職業のみ。実績で語る構成なので職業は短くでOK</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">1行目</span></td>
+          <td>12店舗で数千人の体を見てきました</td>
+          <td>実績を最初の一言で出す。数字の具体性が信頼の第一歩</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">中間</span></td>
+          <td>発信内容のキーワード3点（悩み別）</td>
+          <td>「自分の悩みが解決できる」と思わせる具体ワードで刺す</td>
+        </tr>
+        <tr>
+          <td><span class="el-tag">リンク</span></td>
+          <td>▼ 無料動画はこちら（LINE登録）</td>
+          <td>シンプルに動画訴求で完結。難しい言葉を使わない</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="profile-point pc">
+      <div>👍</div>
+      <div><strong>推奨度:</strong> ★★★☆☆ 実績がそのまま伝わるが、感情訴求が弱め。フォロワーが多い場合や、既に知名度がある段階で効果的。</div>
+    </div>
+  </div>
+
+  <!-- ABテスト -->
+  <div class="ab-box">
+    <h3>🔬 3案のABテスト指針</h3>
+    <div class="ab-item">
+      <strong>最初の2週間:</strong> 案Aを設置して基準のLINE登録率を測る（登録数÷プロフィールアクセス数）
+    </div>
+    <div class="ab-item">
+      <strong>3週目〜:</strong> 案Bに変更して同じ期間のデータを比較する
+    </div>
+    <div class="ab-item">
+      <strong>判断基準:</strong> 登録率が高い方を採用。リールの内容に合わせて使い分けるのも有効
+    </div>
+    <div class="ab-item">
+      <strong>計測ツール:</strong> LINE公式アカウントの友達追加経路 ＋ Instagramインサイトの「プロフィールへのアクセス」
+    </div>
+  </div>
+
+  <!-- チェックリスト -->
+  <div class="sec-title">✅ プロフィール最適化チェックリスト</div>
+  <div class="checklist-box">
+    <h3>📋 設定前・設定後の確認リスト</h3>
+
+    <div class="check-section">
+      <div class="check-section-title">▶ 名前・ユーザーネーム</div>
+      <div class="check-item"><div class="check-box"></div>名前欄に「ターゲットキーワード」（例: 美容整体 / 40代 / ダイエット）が入っている</div>
+      <div class="check-item"><div class="check-box"></div>ユーザーネームが覚えやすく、変更予定がない（SEOに影響）</div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-section-title">▶ プロフィール文</div>
+      <div class="check-item"><div class="check-box"></div>1行目に「LINE無料特典」の訴求が入っている</div>
+      <div class="check-item"><div class="check-box"></div>「誰のためのアカウントか」が1〜2行以内でわかる</div>
+      <div class="check-item"><div class="check-box"></div>実績・経歴（12店舗 / 数千人）が入っている</div>
+      <div class="check-item"><div class="check-box"></div>ハイフン（━）や記号で視覚的に区切りを作っている</div>
+      <div class="check-item"><div class="check-box"></div>最後に「▼ LINE登録の行動喚起（CTA）」が入っている</div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-section-title">▶ リンク設定</div>
+      <div class="check-item"><div class="check-box"></div>リンクにLINE公式アカウントの登録URLが設置されている</div>
+      <div class="check-item"><div class="check-box"></div>リンクテキストに「無料動画を受け取る」など行動を促す文言がある</div>
+      <div class="check-item"><div class="check-box"></div>LINEに登録したら自動でウェルカムメッセージが届く設定になっている</div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-section-title">▶ アイコン・ハイライト</div>
+      <div class="check-item"><div class="check-box"></div>アイコンは顔がはっきりわかる写真（笑顔 ＆ 明るい背景）</div>
+      <div class="check-item"><div class="check-box"></div>ストーリーハイライトに「LINE特典」「お客様の声」「発信内容紹介」がある</div>
+      <div class="check-item"><div class="check-box"></div>ハイライトのカバー画像が統一されてオシャレに見える</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>資料4 / Instagramプロフィール最適化 ｜ AILE SHIGA B2Cダイエットコンサル事業</footer>
+</body>
+</html>

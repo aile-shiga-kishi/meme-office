@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヒップ・お腹がたるむ原因タイプ診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #c45585;
+  --primary-light: #f5e0ea;
+  --primary-ultra-light: #fdf5f8;
+  --accent-gold: #c9956b;
+  --accent-gold-light: #f5e8d8;
+  --accent-green: #5ba88c;
+  --accent-green-light: #e0f2eb;
+  --text-dark: #2d2d2d;
+  --text-medium: #555;
+  --text-light: #888;
+  --bg-cream: #fefcfa;
+  --bg-white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.10);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 400;
+  color: var(--text-dark);
+  background: var(--bg-cream);
+  line-height: 1.8;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.serif {
+  font-family: 'Noto Serif JP', serif;
+}
+
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============ COVER ============ */
+.cover {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #fefcfa 0%, #fdf5f8 30%, #f5e0ea 60%, #f0d4e0 100%);
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -30%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201,149,107,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -40%;
+  left: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(91,168,140,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 60px 24px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.cover-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(196,85,133,0.15);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 28px;
+}
+
+.cover-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.cover-title span {
+  display: inline;
+  background: linear-gradient(transparent 60%, rgba(196,85,133,0.15) 60%);
+}
+
+.cover-subtitle {
+  font-size: 14px;
+  color: var(--text-medium);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+.cover-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.cover-meta-item {
+  font-size: 12px;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cover-meta-item .dot {
+  width: 4px;
+  height: 4px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+}
+
+.cover-divider {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  margin: 24px auto;
+}
+
+.cover-cta {
+  margin-top: 36px;
+}
+
+.btn-start {
+  display: inline-block;
+  padding: 16px 48px;
+  background: linear-gradient(135deg, var(--primary), #d4699a);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(196,85,133,0.3);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.btn-start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(196,85,133,0.4);
+}
+
+/* ============ SECTIONS ============ */
+.section {
+  padding: 64px 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+.section-line {
+  width: 32px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+  margin: 16px auto 0;
+  border-radius: 1px;
+}
+
+/* ============ INTRO ============ */
+.intro {
+  background: var(--bg-white);
+}
+
+.intro-card {
+  background: linear-gradient(135deg, var(--bg-cream), #fff);
+  border-radius: var(--radius-md);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(201,149,107,0.1);
+}
+
+.intro-lead {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.intro-text {
+  font-size: 14px;
+  color: var(--text-medium);
+  line-height: 2;
+  margin-bottom: 12px;
+}
+
+.intro-highlight {
+  background: linear-gradient(transparent 50%, var(--primary-light) 50%);
+  font-weight: 500;
+}
+
+.intro-types {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.intro-type-chip {
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid;
+}
+
+.intro-type-chip.gold {
+  color: var(--accent-gold);
+  border-color: rgba(201,149,107,0.3);
+  background: var(--accent-gold-light);
+}
+
+.intro-type-chip.green {
+  color: var(--accent-green);
+  border-color: rgba(91,168,140,0.3);
+  background: var(--accent-green-light);
+}
+
+.intro-type-chip.pink {
+  color: var(--primary);
+  border-color: rgba(196,85,133,0.3);
+  background: var(--primary-light);
+}
+
+.intro-bottom {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.intro-bottom p {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.intro-bottom strong {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* ============ DIAGNOSTIC ============ */
+.diagnostic {
+  background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-cream) 100%);
+}
+
+.progress-bar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  padding: 16px 0 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.progress-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: #f0ecec;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.question-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.question-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.question-card.answered {
+  border-color: rgba(196,85,133,0.15);
+  background: var(--primary-ultra-light);
+}
+
+.question-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--primary), #d4699a);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.question-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.answer-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.answer-btn {
+  flex: 1;
+  padding: 14px 0;
+  border: 2px solid #e8e4e4;
+  border-radius: var(--radius-sm);
+  background: var(--bg-white);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-medium);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.answer-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary), #d4699a);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.answer-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 12px rgba(196,85,133,0.12);
+}
+
+.answer-btn.selected {
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(196,85,133,0.25);
+  transform: translateY(-1px);
+}
+
+.answer-btn.selected::before {
+  opacity: 1;
+}
+
+.answer-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.answer-btn.selected-no {
+  border-color: #bbb;
+  background: #f5f5f5;
+  color: var(--text-light);
+}
+
+/* Submit */
+.submit-wrap {
+  text-align: center;
+  margin-top: 32px;
+  padding: 20px 0 0;
+}
+
+.btn-submit {
+  display: inline-block;
+  padding: 18px 56px;
+  background: linear-gradient(135deg, var(--primary), #d4699a);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 24px rgba(196,85,133,0.3);
+  letter-spacing: 0.08em;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn-submit.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-submit.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(196,85,133,0.4);
+}
+
+.btn-submit-hint {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 10px;
+  transition: opacity 0.3s;
+}
+
+/* ============ RESULT ============ */
+.result-section {
+  display: none;
+  padding: 48px 0 64px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.result-section.visible {
+  display: block;
+}
+
+.result-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.result-header {
+  padding: 40px 28px 32px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+}
+
+.result-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: var(--bg-white);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.result-type-label {
+  display: inline-block;
+  padding: 4px 16px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  backdrop-filter: blur(4px);
+}
+
+.result-type-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.result-type-sub {
+  font-size: 14px;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* Type A — Gold */
+.result-card.type-a .result-header {
+  background: linear-gradient(135deg, #c9956b, #b8845e, #d4a67a);
+}
+/* Type B — Green */
+.result-card.type-b .result-header {
+  background: linear-gradient(135deg, #5ba88c, #4a9579, #6dbfa0);
+}
+/* Type C — Pink */
+.result-card.type-c .result-header {
+  background: linear-gradient(135deg, #c45585, #b34474, #d4699a);
+}
+
+.result-body {
+  background: var(--bg-white);
+  padding: 20px 28px 36px;
+}
+
+.result-shock {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.result-detail {
+  font-size: 14px;
+  color: var(--text-medium);
+  line-height: 2;
+  margin-bottom: 24px;
+}
+
+.result-box {
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.result-box-risk {
+  background: #fff5f5;
+  border-left: 3px solid #e25c5c;
+}
+
+.result-box-risk .box-label {
+  color: #d44;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.result-box-hope {
+  border-left: 3px solid;
+}
+
+.result-box-hope .box-label {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.type-a .result-box-hope {
+  background: var(--accent-gold-light);
+  border-color: var(--accent-gold);
+}
+.type-a .result-box-hope .box-label { color: var(--accent-gold); }
+
+.type-b .result-box-hope {
+  background: var(--accent-green-light);
+  border-color: var(--accent-green);
+}
+.type-b .result-box-hope .box-label { color: var(--accent-green); }
+
+.type-c .result-box-hope {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.type-c .result-box-hope .box-label { color: var(--primary); }
+
+/* ============ POST-DIAGNOSIS ============ */
+.post-section {
+  display: none;
+  padding: 0 0 48px;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.post-section.visible {
+  display: block;
+}
+
+.post-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  border: 1px solid rgba(196,85,133,0.08);
+}
+
+.post-card .serif {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.9;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.post-card p {
+  font-size: 14px;
+  color: var(--text-medium);
+  line-height: 1.9;
+  margin-bottom: 10px;
+}
+
+.post-card .hope-text {
+  color: var(--primary);
+  font-weight: 500;
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+/* ============ NEXT STEP ============ */
+.next-section {
+  display: none;
+  padding: 0 0 64px;
+  animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+.next-section.visible {
+  display: block;
+}
+
+.next-card {
+  background: linear-gradient(160deg, #fefcfa, #fdf5f8);
+  border-radius: var(--radius-md);
+  padding: 36px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(201,149,107,0.12);
+}
+
+.next-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 28px;
+  color: var(--text-dark);
+}
+
+.next-steps {
+  list-style: none;
+}
+
+.next-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.next-step:last-child {
+  border-bottom: none;
+}
+
+.next-step-num {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--accent-gold));
+  color: #fff;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.next-step-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-medium);
+  padding-top: 4px;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  text-align: center;
+  padding: 32px 20px 48px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+}
+
+.footer p {
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.8;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 480px) {
+  .cover-title {
+    font-size: 24px;
+  }
+  .cover-content {
+    padding: 48px 16px;
+  }
+  .section {
+    padding: 48px 0;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .result-header {
+    padding: 32px 20px 28px;
+  }
+  .result-body {
+    padding: 16px 20px 28px;
+  }
+  .intro-card,
+  .post-card {
+    padding: 28px 20px;
+  }
+  .question-card {
+    padding: 24px 20px;
+  }
+  .result-type-name {
+    font-size: 22px;
+  }
+}
+
+/* ============ PRINT ============ */
+@media print {
+  body {
+    background: #fff;
+    font-size: 12px;
+  }
+  .cover {
+    min-height: auto;
+    padding: 40px 0;
+    background: #fff;
+    page-break-after: always;
+  }
+  .cover::before,
+  .cover::after {
+    display: none;
+  }
+  .btn-start,
+  .btn-submit,
+  .progress-bar-wrap,
+  .answer-buttons {
+    display: none;
+  }
+  .diagnostic {
+    display: none;
+  }
+  .section {
+    padding: 24px 0;
+    page-break-inside: avoid;
+  }
+  .result-section,
+  .post-section,
+  .next-section {
+    display: block !important;
+  }
+  .result-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  .question-card {
+    box-shadow: none;
+    border: 1px solid #eee;
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<section class="cover" id="cover">
+  <div class="cover-content">
+    <div class="cover-badge">GIFT 01 / 無料特典</div>
+    <h1 class="cover-title serif">
+      ヒップ・お腹がたるむ<br><span>原因タイプ診断</span>
+    </h1>
+    <p class="cover-subtitle">
+      たった6問・1分で、あなたのたるみタイプがわかる
+    </p>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span class="cover-meta-item"><span class="dot"></span>整骨院12店舗・数千人の施術データから作成</span>
+      <span class="cover-meta-item"><span class="dot"></span>所要時間：約1分</span>
+    </div>
+    <div class="cover-cta">
+      <a href="#intro" class="btn-start">診断をはじめる</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INTRO ==================== -->
+<section class="section intro" id="intro">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Introduction</p>
+      <h2 class="section-title serif">たるみの原因は<br>「太っている」からじゃない</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="intro-card">
+      <p class="intro-lead serif">
+        お腹やヒップがたるむのは<br>「太っているから」じゃありません。
+      </p>
+      <p class="intro-text">
+        実は、たるみの原因は大きく<span class="intro-highlight">3タイプ</span>に分かれます。
+      </p>
+      <div class="intro-types">
+        <span class="intro-type-chip gold">姿勢くずれタイプ</span>
+        <span class="intro-type-chip green">眠り筋タイプ</span>
+        <span class="intro-type-chip pink">めぐり停滞タイプ</span>
+      </div>
+      <p class="intro-text">
+        タイプを間違えたまま頑張っても、体は変わりません。
+      </p>
+      <p class="intro-text">
+        まずは6つの質問に答えて、あなたのたるみの「本当の原因」を確認してみてください。
+      </p>
+      <div class="intro-bottom">
+        <p><strong>6問</strong>すべてに答えると、結果が表示されます</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DIAGNOSTIC ==================== -->
+<section class="section diagnostic" id="diagnostic">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Diagnosis</p>
+      <h2 class="section-title serif">タイプ診断</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-info">
+        <span class="progress-label">回答の進捗</span>
+        <span class="progress-count"><span id="answered-count">0</span> / 6</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-card" data-q="1">
+      <div class="question-number">1</div>
+      <p class="question-text">デスクワークや家事中、気づくと背中が丸まっている</p>
+      <div class="answer-buttons">
+        <button class="answer-btn" data-q="1" data-a="yes" onclick="selectAnswer(1,'yes')"><span>はい</span></button>
+        <button class="answer-btn" data-q="1" data-a="no" onclick="selectAnswer(1,'no')"><span>いいえ</span></button>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" data-q="2">
+      <div class="question-number">2</div>
+      <p class="question-text">階段を上るとき、お尻よりも太ももの前側ばかり疲れる</p>
+      <div class="answer-buttons">
+        <button class="answer-btn" data-q="2" data-a="yes" onclick="selectAnswer(2,'yes')"><span>はい</span></button>
+        <button class="answer-btn" data-q="2" data-a="no" onclick="selectAnswer(2,'no')"><span>いいえ</span></button>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" data-q="3">
+      <div class="question-number">3</div>
+      <p class="question-text">夕方になると脚がむくみやすく、靴下の跡がくっきり残る</p>
+      <div class="answer-buttons">
+        <button class="answer-btn" data-q="3" data-a="yes" onclick="selectAnswer(3,'yes')"><span>はい</span></button>
+        <button class="answer-btn" data-q="3" data-a="no" onclick="selectAnswer(3,'no')"><span>いいえ</span></button>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-card" data-q="4">
+      <div class="question-number">4</div>
+      <p class="question-text">立っているとき、無意識にお腹を突き出すように立っている</p>
+      <div class="answer-buttons">
+        <button class="answer-btn" data-q="4" data-a="yes" onclick="selectAnswer(4,'yes')"><span>はい</span></button>
+        <button class="answer-btn" data-q="4" data-a="no" onclick="selectAnswer(4,'no')"><span>いいえ</span></button>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-card" data-q="5">
+      <div class="question-number">5</div>
+      <p class="question-text">お風呂に入ってもなかなか体が温まらない、冷え性だと思う</p>
+      <div class="answer-buttons">
+        <button class="answer-btn" data-q="5" data-a="yes" onclick="selectAnswer(5,'yes')"><span>はい</span></button>
+        <button class="answer-btn" data-q="5" data-a="no" onclick="selectAnswer(5,'no')"><span>いいえ</span></button>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-card" data-q="6">
+      <div class="question-number">6</div>
+      <p class="question-text">鏡で見たとき、お腹やヒップのラインが以前より崩れたと感じる</p>
+      <div class="answer-buttons">
+        <button class="answer-btn" data-q="6" data-a="yes" onclick="selectAnswer(6,'yes')"><span>はい</span></button>
+        <button class="answer-btn" data-q="6" data-a="no" onclick="selectAnswer(6,'no')"><span>いいえ</span></button>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-wrap">
+      <button class="btn-submit" id="btn-submit" onclick="showResult()">診断結果を見る</button>
+      <p class="btn-submit-hint" id="submit-hint">すべての質問に回答すると診断できます</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RESULT ==================== -->
+<section class="result-section" id="result-section">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:28px;">
+      <p class="section-label">Your Result</p>
+      <h2 class="section-title serif">あなたの診断結果</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- TYPE A -->
+    <div class="result-card type-a" id="result-a" style="display:none;">
+      <div class="result-header">
+        <div class="result-type-label">TYPE A</div>
+        <h3 class="result-type-name serif">姿勢くずれタイプ</h3>
+        <p class="result-type-sub">「支えるべき筋肉がサボっている体」</p>
+      </div>
+      <div class="result-body">
+        <p class="result-shock serif">このタイプは、ヒップの位置が年々下がり続けます。</p>
+        <p class="result-detail">
+          猫背・反り腰など、骨盤の前傾・後傾（骨盤が前や後ろに倒れた状態）がたるみの根本原因。本来お腹とお尻を支えるはずのインナーマッスル（体の深いところにある筋肉）がサボり、お腹がゆるみ、お尻が下がった状態が「普通」になっています。座り仕事が多い方、スマホを長時間見る方に多いタイプです。
+        </p>
+        <div class="result-box result-box-risk">
+          <p class="box-label">このままだと...</p>
+          <p>ぽっこりお腹と垂れ尻が年々加速。腰痛や肩こりも慢性化し、何をしても戻りにくい体になります。</p>
+        </div>
+        <div class="result-box result-box-hope">
+          <p class="box-label">でも大丈夫</p>
+          <p>姿勢を整えるだけで、お腹もヒップも見違えるほど変わります。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPE B -->
+    <div class="result-card type-b" id="result-b" style="display:none;">
+      <div class="result-header">
+        <div class="result-type-label">TYPE B</div>
+        <h3 class="result-type-name serif">眠り筋タイプ</h3>
+        <p class="result-type-sub">「動いているのに、効いていない体」</p>
+      </div>
+      <div class="result-body">
+        <p class="result-shock serif">このタイプは、運動しても体型が変わらない状態が続きます。</p>
+        <p class="result-detail">
+          歩いても、運動しても、本来使うべきお尻やお腹のインナーマッスル（深層筋）が眠ったまま。代わりに太ももの前や腰ばかりに負担がかかり、頑張っているのにシルエットが変わりません。「運動しているのに体型が変わらない」と感じている方はこのタイプの可能性大。
+        </p>
+        <div class="result-box result-box-risk">
+          <p class="box-label">このままだと...</p>
+          <p>太ももだけ太くなり、お尻はどんどん平らに。お腹は筋トレしても凹まず、疲れやすい体になっていきます。</p>
+        </div>
+        <div class="result-box result-box-hope">
+          <p class="box-label">でも大丈夫</p>
+          <p>「眠っている筋肉」を起こすだけで、同じ運動でも結果がまるで変わります。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPE C -->
+    <div class="result-card type-c" id="result-c" style="display:none;">
+      <div class="result-header">
+        <div class="result-type-label">TYPE C</div>
+        <h3 class="result-type-name serif">めぐり停滞タイプ</h3>
+        <p class="result-type-sub">「溜めやすく、流せない体」</p>
+      </div>
+      <div class="result-body">
+        <p class="result-shock serif">このタイプは、お腹だけが最後まで残る体型になりやすいです。</p>
+        <p class="result-detail">
+          血流やリンパの流れ（体の中を巡る水分・栄養の通り道）が滞り、老廃物・水分・脂肪が腰まわりやお腹に溜まりやすい状態。冷え性・むくみ・便秘を感じている方に多く、食事を減らしても体がスッキリしません。代謝が落ちているため、頑張っても「燃えない体」になっています。
+        </p>
+        <div class="result-box result-box-risk">
+          <p class="box-label">このままだと...</p>
+          <p>むくみが定着し、下半身が重くなる一方。セルライトも目立ちやすくなり、代謝はさらに落ち続けます。</p>
+        </div>
+        <div class="result-box result-box-hope">
+          <p class="box-label">でも大丈夫</p>
+          <p>巡りを整えるだけで、体が軽くなり、自然とサイズダウンが始まります。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== POST-DIAGNOSIS ==================== -->
+<section class="post-section" id="post-section">
+  <div class="container">
+    <div class="post-card">
+      <p class="serif">自分のタイプに合わない方法を続けても、<br>正直、変わりません。</p>
+      <p>多くの人がここを間違えているから、頑張っているのに結果が出ないままになっています。</p>
+      <p class="hope-text">でも、安心してください。<br>あなたのタイプに合った改善方法を、<br>次の特典でお伝えします。</p>
+      <div style="text-align:center;margin-top:24px;">
+        <a href="https://kishi-gifts.vercel.app/gift-02-type-habits.html" style="display:inline-block;padding:16px 40px;background:linear-gradient(135deg,#5ba88c,#4a9579);color:#fff;border-radius:50px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(91,168,140,0.3);letter-spacing:0.05em;">特典②を見る →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEXT STEP ==================== -->
+<section class="next-section" id="next-section">
+  <div class="container">
+    <div class="next-card">
+      <h3 class="next-title serif">診断後の流れ</h3>
+      <ul class="next-steps">
+        <li class="next-step">
+          <span class="next-step-num">1</span>
+          <p class="next-step-text">あなたのタイプに合った改善の方向性がわかる</p>
+        </li>
+        <li class="next-step">
+          <span class="next-step-num">2</span>
+          <a href="https://kishi-gifts.vercel.app/gift-02-type-habits.html" style="font-size:14px;line-height:1.8;color:#5ba88c;padding-top:4px;text-decoration:underline;font-weight:500;">特典②：タイプ別3つの習慣を見る →</a>
+        </li>
+        <li class="next-step">
+          <span class="next-step-num">3</span>
+          <a href="https://kishi-gifts.vercel.app/gift-03-7day-program.html" style="font-size:14px;line-height:1.8;color:#c45585;padding-top:4px;text-decoration:underline;font-weight:500;">特典③：7日間プログラムを見る →</a>
+        </li>
+        <li class="next-step">
+          <span class="next-step-num">4</span>
+          <a href="https://kishi-gifts.vercel.app/zoom-consultation.html" style="font-size:14px;line-height:1.8;color:#c9956b;padding-top:4px;text-decoration:underline;font-weight:500;">もっと詳しく知りたい方は無料Zoom相談へ →</a>
+        </li>
+      </ul>
+      <div style="text-align:center;margin-top:28px;">
+        <a href="https://kishi-gifts.vercel.app/zoom-consultation.html" style="display:inline-block;padding:14px 36px;background:linear-gradient(135deg,#c9956b,#b8845a);color:#fff;border-radius:50px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(201,149,107,0.3);letter-spacing:0.05em;">無料Zoom体型診断に申し込む →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <p>整骨院12店舗の副代表が監修</p>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+(function() {
+  'use strict';
+
+  var answers = {};
+  var totalQuestions = 6;
+
+  // Animate question cards on scroll
+  function initObserver() {
+    var cards = document.querySelectorAll('.question-card');
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      cards.forEach(function(card) { observer.observe(card); });
+    } else {
+      cards.forEach(function(card) { card.classList.add('visible'); });
+    }
+  }
+
+  window.selectAnswer = function(q, a) {
+    answers[q] = a;
+
+    // Update button states
+    var btns = document.querySelectorAll('.answer-btn[data-q="' + q + '"]');
+    btns.forEach(function(btn) {
+      btn.classList.remove('selected', 'selected-no');
+      if (btn.getAttribute('data-a') === a) {
+        btn.classList.add('selected');
+      } else {
+        btn.classList.add('selected-no');
+      }
+    });
+
+    // Mark card as answered
+    var card = document.querySelector('.question-card[data-q="' + q + '"]');
+    if (card) card.classList.add('answered');
+
+    updateProgress();
+  };
+
+  function updateProgress() {
+    var count = Object.keys(answers).length;
+    document.getElementById('answered-count').textContent = count;
+    document.getElementById('progress-fill').style.width = (count / totalQuestions * 100) + '%';
+
+    var btn = document.getElementById('btn-submit');
+    var hint = document.getElementById('submit-hint');
+    if (count === totalQuestions) {
+      btn.classList.add('active');
+      hint.style.opacity = '0';
+    } else {
+      btn.classList.remove('active');
+      hint.style.opacity = '1';
+    }
+  }
+
+  window.showResult = function() {
+    if (Object.keys(answers).length < totalQuestions) return;
+
+    var scoreA = 0, scoreB = 0, scoreC = 0;
+
+    // Q1 + Q4 combo
+    if (answers[1] === 'yes' && answers[4] === 'yes') {
+      scoreA += 2;
+    } else {
+      if (answers[1] === 'yes') scoreA += 1;
+      if (answers[4] === 'yes') scoreA += 1;
+    }
+
+    // Q2
+    if (answers[2] === 'yes') scoreB += 1;
+
+    // Q3
+    if (answers[3] === 'yes') scoreC += 1;
+
+    // Q5
+    if (answers[5] === 'yes') scoreC += 1;
+
+    // Q6 — general concern, +0.5 to all, slight lean toward highest
+    if (answers[6] === 'yes') {
+      scoreA += 0.5;
+      scoreB += 0.5;
+      scoreC += 0.5;
+    }
+
+    // Determine type (tie: A > B > C)
+    var type = 'a';
+    if (scoreB > scoreA && scoreB > scoreC) {
+      type = 'b';
+    } else if (scoreC > scoreA && scoreC > scoreB) {
+      type = 'c';
+    } else if (scoreA >= scoreB && scoreA >= scoreC) {
+      type = 'a';
+    } else if (scoreB >= scoreC) {
+      type = 'b';
+    } else {
+      type = 'c';
+    }
+
+    // Show result
+    document.getElementById('result-a').style.display = 'none';
+    document.getElementById('result-b').style.display = 'none';
+    document.getElementById('result-c').style.display = 'none';
+    document.getElementById('result-' + type).style.display = 'block';
+
+    document.getElementById('result-section').classList.add('visible');
+    document.getElementById('post-section').classList.add('visible');
+    document.getElementById('next-section').classList.add('visible');
+
+    // Smooth scroll to result
+    setTimeout(function() {
+      document.getElementById('result-section').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, 100);
+  };
+
+  // Init
+  document.addEventListener('DOMContentLoaded', function() {
+    initObserver();
+    updateProgress();
+  });
+})();
+</script>
+
+</body>
+</html>

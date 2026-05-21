@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AILE SHIGA｜月次財務諸表（P/L・B/S）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Noto Sans JP',sans-serif;background:#f7f7f5;color:#2a2a2a;line-height:1.7}
+    .header{background:#fff;border-bottom:2px solid #e8e2d8;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .header-left h1{font-family:'Noto Serif JP',serif;font-size:1.2rem;font-weight:900}
+    .header-left p{font-size:.72rem;color:#888;margin-top:2px}
+    .back-btn{background:#f7f5f0;border:1px solid #e0dcd4;color:#6a5a3a;padding:8px 18px;border-radius:6px;font-size:.8rem;font-weight:700;text-decoration:none;transition:all .2s}
+    .back-btn:hover{background:#3a3f4a;color:#fff;border-color:#3a3f4a}
+    .container{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+
+    .tabs{display:flex;gap:4px;margin-bottom:24px;border-bottom:2px solid #e8e2d8;padding-bottom:0}
+    .tab{padding:10px 24px;font-size:.82rem;font-weight:700;cursor:pointer;border:1.5px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:#f0ebe3;color:#888;transition:all .2s}
+    .tab:hover{background:#e8e2d8}
+    .tab.active{background:#fff;color:#2a2a2a;border-color:#e8e2d8;margin-bottom:-2px;padding-bottom:12px}
+    .tab-content{display:none}
+    .tab-content.active{display:block}
+
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+    .kpi-card{background:#fff;border:1.5px solid #e8e2d8;border-radius:10px;padding:14px;text-align:center}
+    .kpi-label{font-size:.65rem;color:#888;margin-bottom:2px}
+    .kpi-value{font-size:1.1rem;font-weight:900}
+    .kpi-value.green{color:#3a6b4a}.kpi-value.red{color:#c04040}.kpi-value.blue{color:#3a5a8a}.kpi-value.gold{color:#8a6a00}
+    .kpi-note{font-size:.58rem;color:#aaa;margin-top:2px}
+
+    .section{margin-bottom:28px}
+    .section-title{font-family:'Noto Serif JP',serif;font-size:.95rem;font-weight:900;color:#fff;padding:12px 20px;border-radius:8px 8px 0 0;letter-spacing:1px}
+    .st-pl{background:linear-gradient(135deg,#2a5a3a,#3a7b4a)}
+    .st-bs{background:linear-gradient(135deg,#2a3a5a,#3a5a8a)}
+    .st-bank{background:linear-gradient(135deg,#5a3a2a,#8a5a3a)}
+    .st-note{background:#3a3f4a}
+    .section-body{background:#fff;border:1.5px solid #e8e2d8;border-top:none;border-radius:0 0 8px 8px;overflow-x:auto}
+
+    table{width:100%;border-collapse:collapse;font-size:.76rem}
+    thead th{background:#faf7f2;padding:8px 12px;text-align:center;font-weight:700;color:#6a5a3a;border-bottom:2px solid #e8e2d8;font-size:.68rem;white-space:nowrap}
+    tbody td{padding:8px 12px;border-bottom:1px solid #f0ebe3}
+    tbody tr:last-child td{border-bottom:none}
+    .td-out{text-align:right;color:#c04040;font-weight:700}
+    .td-in{text-align:right;color:#3a6b4a;font-weight:700}
+    .td-bal{text-align:right;font-weight:700;white-space:nowrap}
+    .td-detail{font-size:.7rem;color:#666}
+    .td-src{font-size:.62rem;color:#aaa;white-space:nowrap}
+    .row-total{background:#faf7f2}
+    .row-total td{font-weight:900;border-top:2px solid #e8e2d8}
+    .row-grand{background:#f0f4e8}
+    .row-grand td{font-weight:900;border-top:3px solid #3a6b4a;font-size:.82rem}
+    .row-loss td{color:#c04040}
+    .row-sub{background:#fafafa}
+    .row-sub td{font-size:.7rem;color:#888;padding-left:28px}
+    .row-warn{background:#fff8f0}
+    .row-warn td{color:#c9a030}
+    .row-unknown{background:#f8f8f8}
+    .row-unknown td{color:#aaa;font-style:italic}
+    .row-bs-header td{background:#f0f4f8;font-weight:900;font-size:.78rem;border-top:2px solid #d0d8e0}
+    .row-bs-total td{font-weight:900;border-top:2px solid #3a5a8a;background:#eef2f8}
+    .indent{padding-left:28px}
+    .indent2{padding-left:44px}
+
+    .note-box{background:#fffcf5;border:1px solid #f0e8d4;border-radius:6px;padding:14px 18px;margin-top:20px;font-size:.72rem;color:#8a7a5a;line-height:1.8}
+    .note-title{font-weight:700;margin-bottom:4px}
+    .source-note{text-align:center;font-size:.65rem;color:#aaa;margin-top:24px}
+    .tag{display:inline-block;font-size:.58rem;padding:1px 6px;border-radius:3px;font-weight:700;vertical-align:middle;margin-left:4px}
+    .tag-ok{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7}
+    .tag-est{background:#fff8e1;color:#f57f17;border:1px solid #ffe082}
+    .tag-ng{background:#ffebee;color:#c62828;border:1px solid #ef9a9a}
+
+    @media(max-width:640px){
+      .kpi-grid{grid-template-columns:repeat(2,1fr)}
+      table{font-size:.68rem}
+      .tabs{overflow-x:auto}
+    }
+    @media print{body{background:#fff}.back-btn,.tabs{display:none}.tab-content{display:block!important}}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>AILE SHIGA 月次財務諸表</h1>
+    <p>財務部｜損益計算書（P/L）・貸借対照表（B/S）｜CSVデータ確定版</p>
+  </div>
+  <a href="../index.html" class="back-btn">&#8592; トップへ戻る</a>
+</div>
+
+<div class="container">
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('mar')">3月</div>
+    <div class="tab" onclick="switchTab('apr')">4月</div>
+  </div>
+
+  <!-- ==================== 3月 ==================== -->
+  <div class="tab-content active" id="tab-mar">
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">売上高</div>
+        <div class="kpi-value green">&yen;3,164,919</div>
+        <div class="kpi-note">行動計画書</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">関西みらい費用合計</div>
+        <div class="kpi-value red">&yen;2,855,143</div>
+        <div class="kpi-note">CSV確定値</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">暫定営業利益</div>
+        <div class="kpi-value gold">&yen;309,776</div>
+        <div class="kpi-note">滋賀銀行・京信費用除く</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預金残高（関西みらい）</div>
+        <div class="kpi-value blue">&yen;666,835</div>
+        <div class="kpi-note">3/31 CSV確定</div>
+      </div>
+    </div>
+
+    <!-- ===== 3月 P/L ===== -->
+    <div class="section">
+      <div class="section-title st-pl">損益計算書（P/L）── 2026年3月</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>勘定科目</th><th>金額</th><th>データソース</th><th>確認</th></tr></thead>
+          <tbody>
+            <tr class="row-total"><td><strong>I. 売上高</strong></td><td class="td-in">&yen;3,164,919</td><td class="td-src">行動計画書</td><td><span class="tag tag-ok">確認済</span></td></tr>
+            <tr class="row-unknown"><td><strong>II. 売上原価</strong></td><td class="td-bal">未計上</td><td class="td-src">-</td><td><span class="tag tag-ng">要確認</span></td></tr>
+            <tr class="row-total"><td><strong>売上総利益（粗利）</strong></td><td class="td-in">&yen;3,164,919</td><td class="td-src">原価未計上のため暫定</td><td></td></tr>
+
+            <tr style="background:#e8f0e8"><td colspan="4"><strong>III. 販売費及び一般管理費</strong></td></tr>
+
+            <!-- 人件費 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">人件費（関西みらい銀行 CSV確定）</td></tr>
+            <tr><td class="indent">ヤマグチ マヒロ</td><td class="td-out">&yen;251,317</td><td class="td-src">関西みらい 03/16</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">ナカノ シンヤ</td><td class="td-out">&yen;289,707</td><td class="td-src">関西みらい 03/16</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">オクムラ ユウマ</td><td class="td-out">&yen;321,762</td><td class="td-src">関西みらい 03/16</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">イナミ トモナリ</td><td class="td-out">&yen;367,102</td><td class="td-src">関西みらい 03/16</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">キシ トモミ</td><td class="td-out">&yen;98,700</td><td class="td-src">関西みらい 03/16</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>給与 小計</strong></td><td class="td-out">&yen;1,328,588</td><td></td><td></td></tr>
+
+            <!-- 役員報酬 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">役員報酬</td></tr>
+            <tr><td class="indent">キシ ユウキ（代表）</td><td class="td-out">&yen;450,000</td><td class="td-src">関西みらい 03/22</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+
+            <!-- 広告宣伝費 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">広告宣伝費</td></tr>
+            <tr><td class="indent">カ)リクルート（求人）</td><td class="td-out">&yen;67,204</td><td class="td-src">関西みらい 03/31</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">カ)リクルート（求人）</td><td class="td-out">&yen;44,000</td><td class="td-src">関西みらい 03/31</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>広告宣伝費 小計</strong></td><td class="td-out">&yen;111,204</td><td></td><td></td></tr>
+
+            <!-- 地代家賃 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">地代家賃</td></tr>
+            <tr><td class="indent">カ)リアルエステート（物件賃料）</td><td class="td-out">&yen;148,500</td><td class="td-src">関西みらい 03/06</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+
+            <!-- 外注費 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">外注費・業務委託</td></tr>
+            <tr><td class="indent">カ)ネクストイノベーション</td><td class="td-out">&yen;100,800</td><td class="td-src">関西みらい 03/02</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">カ)サツトウ</td><td class="td-out">&yen;61,600</td><td class="td-src">関西みらい 03/03</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">カ)ニューキャリア（人材）</td><td class="td-out">&yen;330,000</td><td class="td-src">関西みらい 03/10</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">カ)ネットプロ</td><td class="td-out">&yen;252,720</td><td class="td-src">関西みらい 03/19</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>外注費 小計</strong></td><td class="td-out">&yen;745,120</td><td></td><td></td></tr>
+
+            <!-- 共済 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">その他</td></tr>
+            <tr><td class="indent">小規模企業共済</td><td class="td-out">&yen;70,000</td><td class="td-src">関西みらい 03/18</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">振込手数料</td><td class="td-out">&yen;1,731</td><td class="td-src">関西みらい 各種</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+
+            <!-- 販管費合計 -->
+            <tr class="row-total"><td><strong>販管費合計（関西みらい分）</strong></td><td class="td-out">&yen;2,855,143</td><td class="td-src">CSV全額確定</td><td></td></tr>
+
+            <!-- 未計上 -->
+            <tr class="row-unknown"><td class="indent">+ 滋賀銀行経費（AMEX・KDDI等）</td><td class="td-out">別途計上</td><td class="td-src">滋賀銀行</td><td><span class="tag tag-est">別口座</span></td></tr>
+            <tr class="row-unknown"><td class="indent">+ 京都信用金庫経費（家賃・光熱費）</td><td class="td-out">未計上</td><td class="td-src">京信未取得</td><td><span class="tag tag-ng">未取得</span></td></tr>
+
+            <!-- 営業利益 -->
+            <tr class="row-grand"><td><strong>営業利益（暫定・関西みらい分のみ）</strong></td><td class="td-in">&yen;309,776</td><td class="td-src">売上-関西みらい費用</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 3月 B/S ===== -->
+    <div class="section">
+      <div class="section-title st-bs">貸借対照表（B/S）── 2026年3月31日時点</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>勘定科目</th><th>金額</th><th>データソース</th><th>確認</th></tr></thead>
+          <tbody>
+            <tr class="row-bs-header"><td colspan="4">資産の部</td></tr>
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">流動資産</td></tr>
+            <tr><td class="indent">普通預金（関西みらい銀行）</td><td class="td-bal">&yen;666,835</td><td class="td-src">CSV 3/31確定残高</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">普通預金（滋賀銀行）</td><td class="td-bal">&yen;27,069</td><td class="td-src">通帳 3/31残高</td><td><span class="tag tag-ok">確認済</span></td></tr>
+            <tr class="row-unknown"><td class="indent">普通預金（京都信用金庫）</td><td class="td-bal">未取得</td><td class="td-src">通帳未確認</td><td><span class="tag tag-ng">未取得</span></td></tr>
+            <tr class="row-unknown"><td class="indent">手元現金</td><td class="td-bal">未計上</td><td class="td-src">-</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>流動資産 小計</strong></td><td class="td-bal">&yen;693,904 +&alpha;</td><td></td><td></td></tr>
+
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">固定資産</td></tr>
+            <tr class="row-unknown"><td class="indent">固定資産（備品・内装等）</td><td class="td-bal">未計上</td><td class="td-src">固定資産台帳</td><td><span class="tag tag-ng">未確認</span></td></tr>
+
+            <tr class="row-bs-total"><td><strong>資産合計</strong></td><td class="td-bal">&yen;693,904 +&alpha;</td><td></td><td></td></tr>
+
+            <tr class="row-bs-header"><td colspan="4">負債の部</td></tr>
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">流動負債</td></tr>
+            <tr class="row-unknown"><td class="indent">未払金（AMEX 4月引落予定）</td><td class="td-bal">未計上</td><td class="td-src">AMEX明細</td><td><span class="tag tag-ng">未取得</span></td></tr>
+            <tr class="row-unknown"><td class="indent">未払金（楽天カード）</td><td class="td-bal">未計上</td><td class="td-src">-</td><td><span class="tag tag-ng">未確認</span></td></tr>
+
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">固定負債</td></tr>
+            <tr class="row-unknown"><td class="indent">長期借入金（関西みらい LANS）</td><td class="td-bal">未計上</td><td class="td-src">借入契約書</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-bs-total"><td><strong>負債合計</strong></td><td class="td-bal">未確定</td><td></td><td></td></tr>
+
+            <tr class="row-bs-header"><td colspan="4">純資産の部</td></tr>
+            <tr class="row-unknown"><td class="indent">資本金</td><td class="td-bal">未計上</td><td class="td-src">登記簿</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-unknown"><td class="indent">繰越利益剰余金</td><td class="td-bal">未計上</td><td class="td-src">前期決算書</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-bs-total"><td><strong>純資産合計</strong></td><td class="td-bal">未確定</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 3月 銀行別収支 ===== -->
+    <div class="section">
+      <div class="section-title st-bank">銀行別収支サマリー ── 3月</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>銀行</th><th>月初残高</th><th>入金合計</th><th>出金合計</th><th>月末残高</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>関西みらい銀行</strong></td>
+              <td class="td-bal">&yen;716,239</td>
+              <td class="td-in">&yen;2,805,739</td>
+              <td class="td-out">&yen;2,855,143</td>
+              <td class="td-bal">&yen;666,835</td>
+            </tr>
+            <tr class="row-sub"><td colspan="5">入金: 給与ﾏｲﾚ系¥350,739 + ATM現金¥1,855,000 + 預金機¥600,000。出金: 給与¥1,328,588 + 役員報酬¥450K + 広告¥111K + 家賃¥148.5K + 外注¥745K + 共済¥70K + 手数料¥1,731</td></tr>
+            <tr>
+              <td><strong>滋賀銀行</strong></td>
+              <td class="td-bal">&yen;58,962</td>
+              <td class="td-in">&yen;1,200,000</td>
+              <td class="td-out">&yen;1,231,893</td>
+              <td class="td-bal">&yen;27,069</td>
+            </tr>
+            <tr class="row-sub"><td colspan="5">出金: AMEX引落+楽天+KDDI+PAYPAY+県民共済+シガエステ等</td></tr>
+            <tr class="row-unknown">
+              <td><strong>京都信用金庫</strong></td>
+              <td class="td-bal">-</td><td>-</td><td>-</td>
+              <td class="td-bal">未取得</td>
+            </tr>
+            <tr class="row-total">
+              <td><strong>2行合計</strong></td>
+              <td class="td-bal">-</td>
+              <td class="td-in">-</td>
+              <td class="td-out">-</td>
+              <td class="td-bal">&yen;693,904</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /tab-mar -->
+
+  <!-- ==================== 4月 ==================== -->
+  <div class="tab-content" id="tab-apr">
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">売上高</div>
+        <div class="kpi-value" style="color:#aaa">未入力</div>
+        <div class="kpi-note">行動計画書 未取得</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">関西みらい費用合計</div>
+        <div class="kpi-value red">&yen;3,585,636</div>
+        <div class="kpi-note">CSV確定値</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">暫定利益</div>
+        <div class="kpi-value" style="color:#aaa">売上未入力</div>
+        <div class="kpi-note">算出不可</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">預金残高（関西みらい）</div>
+        <div class="kpi-value blue">&yen;41,199</div>
+        <div class="kpi-note">4/30 CSV確定</div>
+      </div>
+    </div>
+
+    <!-- ===== 4月 P/L ===== -->
+    <div class="section">
+      <div class="section-title st-pl">損益計算書（P/L）── 2026年4月</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>勘定科目</th><th>金額</th><th>データソース</th><th>確認</th></tr></thead>
+          <tbody>
+            <tr class="row-total row-unknown"><td><strong>I. 売上高</strong></td><td class="td-bal">未入力</td><td class="td-src">行動計画書 未取得</td><td><span class="tag tag-ng">要入力</span></td></tr>
+            <tr class="row-unknown"><td><strong>II. 売上原価</strong></td><td class="td-bal">未計上</td><td class="td-src">-</td><td><span class="tag tag-ng">要確認</span></td></tr>
+
+            <tr style="background:#e8f0e8"><td colspan="4"><strong>III. 販売費及び一般管理費</strong></td></tr>
+
+            <!-- 人件費 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">人件費（関西みらい銀行 CSV確定）</td></tr>
+            <tr><td class="indent">ヤマグチ マヒロ</td><td class="td-out">&yen;203,392</td><td class="td-src">関西みらい 04/15</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">ナカノ シンヤ</td><td class="td-out">&yen;245,192</td><td class="td-src">関西みらい 04/15</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">イナミ トモナリ</td><td class="td-out">&yen;324,797</td><td class="td-src">関西みらい 04/15</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">オクムラ ユウマ</td><td class="td-out">&yen;279,207</td><td class="td-src">関西みらい 04/15</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">キシ トモミ</td><td class="td-out">&yen;100,200</td><td class="td-src">関西みらい 04/15</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">オチアイ リオ</td><td class="td-out">&yen;83,366</td><td class="td-src">関西みらい 04/15</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">ワキヤマ ミライ</td><td class="td-out">&yen;49,895</td><td class="td-src">関西みらい 04/30</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>給与 小計</strong></td><td class="td-out">&yen;1,286,049</td><td></td><td></td></tr>
+
+            <!-- 役員報酬 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">役員報酬</td></tr>
+            <tr><td class="indent">キシ ユウキ（代表）04/10</td><td class="td-out">&yen;500,000</td><td class="td-src">関西みらい 04/10</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">キシ ユウキ（代表）04/17</td><td class="td-out">&yen;220,000</td><td class="td-src">関西みらい 04/17</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>役員報酬 小計</strong></td><td class="td-out">&yen;720,000</td><td></td><td></td></tr>
+
+            <!-- 広告宣伝費 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">広告宣伝費</td></tr>
+            <tr><td class="indent">カ)リクルート（求人）04/03</td><td class="td-out">&yen;66,000</td><td class="td-src">関西みらい 04/03</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">カ)リクルート（求人）04/03</td><td class="td-out">&yen;44,000</td><td class="td-src">関西みらい 04/03</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">カ)アイフラッグ（広告）</td><td class="td-out">&yen;68,640</td><td class="td-src">関西みらい 04/03</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>広告宣伝費 小計</strong></td><td class="td-out">&yen;178,640</td><td></td><td></td></tr>
+
+            <!-- 地代家賃 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">地代家賃</td></tr>
+            <tr><td class="indent">カ)リアルエステート（物件賃料）</td><td class="td-out">&yen;615,453</td><td class="td-src">関西みらい 04/29</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+
+            <!-- 外注費 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">外注費・業務委託</td></tr>
+            <tr><td class="indent">マイレア(カ（自社間送金）</td><td class="td-out">&yen;453,763</td><td class="td-src">関西みらい 04/08</td><td><span class="tag tag-est">資金移動?</span></td></tr>
+            <tr><td class="indent">カ)ニューキャリア（人材）</td><td class="td-out">&yen;330,000</td><td class="td-src">関西みらい 04/30</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>外注費 小計</strong></td><td class="td-out">&yen;783,763</td><td></td><td></td></tr>
+
+            <!-- その他 -->
+            <tr style="background:#f4f8f4"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a6b4a;padding-left:16px">その他</td></tr>
+            <tr><td class="indent">振込手数料</td><td class="td-out">&yen;1,731</td><td class="td-src">関西みらい 各種</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+
+            <!-- 販管費合計 -->
+            <tr class="row-total"><td><strong>販管費合計（関西みらい分）</strong></td><td class="td-out">&yen;3,585,636</td><td class="td-src">CSV全額確定</td><td></td></tr>
+
+            <tr class="row-unknown"><td class="indent">+ 滋賀銀行経費（AMEX・KDDI等）</td><td class="td-out">別途計上</td><td class="td-src">滋賀銀行</td><td><span class="tag tag-est">別口座</span></td></tr>
+            <tr class="row-unknown"><td class="indent">+ 京都信用金庫経費</td><td class="td-out">未計上</td><td class="td-src">京信未取得</td><td><span class="tag tag-ng">未取得</span></td></tr>
+
+            <tr class="row-unknown"><td colspan="4" style="text-align:center;padding:12px;font-size:.72rem;"><strong>営業利益：売上高の入力後に算出可能</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 4月 B/S ===== -->
+    <div class="section">
+      <div class="section-title st-bs">貸借対照表（B/S）── 2026年4月30日時点</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>勘定科目</th><th>金額</th><th>データソース</th><th>確認</th></tr></thead>
+          <tbody>
+            <tr class="row-bs-header"><td colspan="4">資産の部</td></tr>
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">流動資産</td></tr>
+            <tr><td class="indent">普通預金（関西みらい銀行）</td><td class="td-bal">&yen;41,199</td><td class="td-src">CSV 4/30確定残高</td><td><span class="tag tag-ok">CSV確定</span></td></tr>
+            <tr><td class="indent">普通預金（滋賀銀行）</td><td class="td-bal">&yen;24,728</td><td class="td-src">通帳 4/29残高</td><td><span class="tag tag-ok">確認済</span></td></tr>
+            <tr class="row-unknown"><td class="indent">普通預金（京都信用金庫）</td><td class="td-bal">未取得</td><td class="td-src">通帳未確認</td><td><span class="tag tag-ng">未取得</span></td></tr>
+            <tr class="row-unknown"><td class="indent">手元現金</td><td class="td-bal">未計上</td><td class="td-src">-</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-total"><td class="indent"><strong>流動資産 小計</strong></td><td class="td-bal">&yen;65,927 +&alpha;</td><td></td><td></td></tr>
+
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">固定資産</td></tr>
+            <tr class="row-unknown"><td class="indent">固定資産（備品・内装等）</td><td class="td-bal">未計上</td><td class="td-src">固定資産台帳</td><td><span class="tag tag-ng">未確認</span></td></tr>
+
+            <tr class="row-bs-total"><td><strong>資産合計</strong></td><td class="td-bal">&yen;65,927 +&alpha;</td><td></td><td></td></tr>
+
+            <tr class="row-bs-header"><td colspan="4">負債の部</td></tr>
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">流動負債</td></tr>
+            <tr class="row-unknown"><td class="indent">未払金（AMEX 5月引落予定）</td><td class="td-bal">未確定</td><td class="td-src">4月利用額 未取得</td><td><span class="tag tag-ng">未取得</span></td></tr>
+            <tr class="row-unknown"><td class="indent">未払金（楽天カード）</td><td class="td-bal">未計上</td><td class="td-src">-</td><td><span class="tag tag-ng">未確認</span></td></tr>
+
+            <tr style="background:#f4f6fa"><td colspan="4" style="font-size:.7rem;font-weight:700;color:#3a5a8a;padding-left:16px">固定負債</td></tr>
+            <tr class="row-unknown"><td class="indent">長期借入金（関西みらい LANS）</td><td class="td-bal">未計上</td><td class="td-src">借入契約書</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-bs-total"><td><strong>負債合計</strong></td><td class="td-bal">未確定</td><td></td><td></td></tr>
+
+            <tr class="row-bs-header"><td colspan="4">純資産の部</td></tr>
+            <tr class="row-unknown"><td class="indent">資本金</td><td class="td-bal">未計上</td><td class="td-src">登記簿</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-unknown"><td class="indent">繰越利益剰余金</td><td class="td-bal">未計上</td><td class="td-src">前期決算書</td><td><span class="tag tag-ng">未確認</span></td></tr>
+            <tr class="row-bs-total"><td><strong>純資産合計</strong></td><td class="td-bal">未確定</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 4月 銀行別収支 ===== -->
+    <div class="section">
+      <div class="section-title st-bank">銀行別収支サマリー ── 4月</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>銀行</th><th>月初残高</th><th>入金合計</th><th>出金合計</th><th>月末残高</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>関西みらい銀行</strong></td>
+              <td class="td-bal">&yen;666,835</td>
+              <td class="td-in">&yen;2,960,000</td>
+              <td class="td-out">&yen;3,585,636</td>
+              <td class="td-bal">&yen;41,199</td>
+            </tr>
+            <tr class="row-sub"><td colspan="5">入金: ATM瀬田¥730K + ATM草津南¥750K+¥450K+¥830K+¥200K。出金: 給与¥1,286K + 役員¥720K + 広告¥179K + 家賃¥615K + 外注¥784K + 手数料¥1.7K</td></tr>
+            <tr>
+              <td><strong>滋賀銀行</strong></td>
+              <td class="td-bal">&yen;27,069</td>
+              <td class="td-in">&yen;1,250,000</td>
+              <td class="td-out">&yen;1,252,341</td>
+              <td class="td-bal">&yen;24,728</td>
+            </tr>
+            <tr class="row-sub"><td colspan="5">出金: AMEX¥1,117,266(3月分引落)+PAYPAY¥63K+シガエステ¥34,586+楽天¥24K+KDDI¥11,489+県民共済¥2K</td></tr>
+            <tr class="row-unknown">
+              <td><strong>京都信用金庫</strong></td>
+              <td class="td-bal">-</td><td>-</td><td>-</td>
+              <td class="td-bal">未取得</td>
+            </tr>
+            <tr class="row-total">
+              <td><strong>2行合計</strong></td>
+              <td class="td-bal">&yen;693,904</td>
+              <td class="td-in">&yen;4,210,000</td>
+              <td class="td-out">&yen;4,837,977</td>
+              <td class="td-bal">&yen;65,927</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4月入金明細 -->
+    <div class="section">
+      <div class="section-title st-bank">4月 入金明細（関西みらい銀行 CSV確定）</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>日付</th><th>取引内容</th><th>金額</th><th>区分</th></tr></thead>
+          <tbody>
+            <tr><td>04/09</td><td>カード　瀬田駅前（ATM入金）</td><td class="td-in">&yen;730,000</td><td class="td-detail">資金移動</td></tr>
+            <tr><td>04/14</td><td>カード　草津南（ATM入金）</td><td class="td-in">&yen;750,000</td><td class="td-detail">資金移動</td></tr>
+            <tr><td>04/14</td><td>カード　草津南（ATM入金）</td><td class="td-in">&yen;450,000</td><td class="td-detail">資金移動</td></tr>
+            <tr><td>04/27</td><td>カード　草津南（ATM入金）</td><td class="td-in">&yen;830,000</td><td class="td-detail">資金移動</td></tr>
+            <tr><td>04/28</td><td>カード　草津南（ATM入金）</td><td class="td-in">&yen;200,000</td><td class="td-detail">資金移動</td></tr>
+            <tr class="row-total"><td></td><td><strong>入金合計</strong></td><td class="td-in">&yen;2,960,000</td><td class="td-detail">全額ATM現金入金</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /tab-apr -->
+
+  <!-- ===== 完成に必要なデータ ===== -->
+  <div class="section">
+    <div class="section-title st-note">財務諸表 完成に必要なデータ</div>
+    <div class="section-body" style="padding:20px">
+      <table>
+        <thead><tr><th>優先度</th><th>必要データ</th><th>入手先</th><th>影響範囲</th></tr></thead>
+        <tbody>
+          <tr><td style="color:#c04040;font-weight:900">最優先</td><td>京都信用金庫 通帳データ</td><td>通帳撮影 or ネットバンキング</td><td>家賃・光熱費がP/Lに未反映</td></tr>
+          <tr><td style="color:#c04040;font-weight:900">最優先</td><td>4月 売上高（行動計画書）</td><td>ホットペッパー等</td><td>4月P/L算出不可</td></tr>
+          <tr><td style="color:#c04040;font-weight:900">最優先</td><td>AMEX 3月・4月利用明細</td><td>AMEX Web</td><td>最大費用が未反映</td></tr>
+          <tr><td style="color:#e8a020;font-weight:900">高</td><td>借入返済スケジュール</td><td>関西みらい融資書類</td><td>借入返済がP/L・B/Sに未反映</td></tr>
+          <tr><td style="color:#e8a020;font-weight:900">高</td><td>資本金・前期繰越利益</td><td>前期決算書</td><td>B/S純資産が未確定</td></tr>
+          <tr><td style="color:#3a5a8a;font-weight:900">中</td><td>マイレア(カ ¥453,763の用途確認</td><td>きしさん確認</td><td>自社間送金 or 外注費の判定</td></tr>
+          <tr><td style="color:#888">低</td><td>売上原価（材料費等）</td><td>仕入帳</td><td>粗利率の算出</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <div class="note-title">作成方針・データソース</div>
+    - <strong>関西みらい銀行のデータはマイゲートCSV（2026/05/05ダウンロード）で全額確定済み</strong>。OCR読み取りエラーはゼロ。<br>
+    - 人名表記はCSVのカタカナ原文に基づく（ﾔﾏｸﾞﾁ ﾏﾋﾛ → ヤマグチ マヒロ 等）。<br>
+    - ATM入金（カード 草津南/瀬田駅前）は全て資金移動として扱い、売上には含めない。<br>
+    - キシ ユウキへの送金は役員報酬として計上。<br>
+    - 3月は全日程のデータあり（以前のOCR版は3/21以降のみだったが、CSV版で3/1〜完全取得済み）。<br>
+    - 京都信用金庫の通帳を取得すれば、家賃・光熱費が確定し、より正確なP/Lが完成します。
+  </div>
+
+  <div class="source-note">
+    データソース：関西みらい銀行マイゲートCSV（2026/05/05 16:14/16:15 DL） / 滋賀銀行通帳 / 行動計画書<br>
+    作成日：2026年5月5日｜財務部
+  </div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.querySelector('.tab[onclick*="'+id+'"]').classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+}
+</script>
+</body>
+</html>

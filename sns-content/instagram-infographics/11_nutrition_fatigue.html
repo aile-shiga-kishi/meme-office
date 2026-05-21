@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;min-height:1920px;font-family:'Helvetica Neue','Hiragino Sans','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;background:linear-gradient(180deg,#E8EAF6 0%,#F5F5FF 30%,#FFFEF8 100%);padding:40px 36px}
+.header{text-align:center;margin-bottom:24px}
+.header-badge{display:inline-block;background:linear-gradient(135deg,#3F51B5,#7986CB);color:#fff;font-size:28px;font-weight:700;padding:12px 36px;border-radius:40px;letter-spacing:2px;box-shadow:0 4px 15px rgba(63,81,181,0.25)}
+.main-title{font-size:64px;font-weight:900;color:#283593;margin:20px 0 8px;line-height:1.3}
+.main-title span{color:#FF6F00;font-size:76px}
+.subtitle{font-size:26px;color:#666;margin-bottom:10px}
+.card-grid{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border-radius:20px;padding:24px 28px;box-shadow:0 3px 12px rgba(0,0,0,0.05);display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:center;border:1.5px solid #C5CAE9}
+.card-num{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff}
+.card-body{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card h3{font-size:28px;color:#283593;margin-bottom:4px;grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.card .effect{font-size:22px;color:#5C6BC0;line-height:1.6;font-weight:600}
+.card .foods{font-size:22px;color:#666;line-height:1.6}
+.symptom-box{background:#fff;border-radius:20px;padding:28px;margin:20px 0;box-shadow:0 3px 12px rgba(0,0,0,0.04);border:2px solid #9FA8DA}
+.symptom-title{font-size:32px;font-weight:900;color:#283593;margin-bottom:14px;text-align:center}
+.symptom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.symptom-item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#E8EAF6;border-radius:12px;font-size:22px;color:#3949AB;font-weight:600}
+.symptom-icon{font-size:24px}
+.footer{text-align:center;margin-top:24px;padding:24px;background:linear-gradient(135deg,#E8EAF6,#C5CAE9);border-radius:20px}
+.footer p{font-size:26px;color:#283593;font-weight:700;line-height:1.8}
+.footer .brand{font-size:22px;color:#999;margin-top:8px;font-weight:400}
+</style></head><body>
+
+<div class="header">
+  <div class="header-badge">疲れが取れないあなたへ</div>
+  <div class="main-title">疲労回復に効く！<br>必須栄養素<span>7</span>選</div>
+  <div class="subtitle">「寝ても疲れが取れない…」は栄養不足かも</div>
+</div>
+
+<div class="symptom-box">
+  <div class="symptom-title">⚠️ こんな症状ありませんか？</div>
+  <div class="symptom-grid">
+    <div class="symptom-item"><div class="symptom-icon">😴</div>朝起きられない</div>
+    <div class="symptom-item"><div class="symptom-icon">🥱</div>午後に強い眠気</div>
+    <div class="symptom-item"><div class="symptom-icon">😰</div>やる気が出ない</div>
+    <div class="symptom-item"><div class="symptom-icon">🤕</div>頭痛・肩こり</div>
+    <div class="symptom-item"><div class="symptom-icon">😶‍🌫️</div>集中力が続かない</div>
+    <div class="symptom-item"><div class="symptom-icon">🤒</div>風邪をひきやすい</div>
+  </div>
+  <p style="text-align:center;margin-top:14px;font-size:23px;color:#283593;font-weight:600">→ これ、栄養不足のサインかもしれません！</p>
+</div>
+
+<div class="card-grid">
+  <div class="card"><div class="card-num" style="background:#3F51B5">1</div><div class="card-body"><h3>⚡ ビタミンB1</h3><div class="effect">糖質をエネルギーに<br>変換する必須ビタミン<br>不足すると倦怠感に</div><div class="foods">🐷 豚肉・玄米<br>豆類・ウナギ<br>にんにくと一緒に◎</div></div></div>
+
+  <div class="card"><div class="card-num" style="background:#5C6BC0">2</div><div class="card-body"><h3>🩸 鉄分</h3><div class="effect">酸素を全身に運ぶ<br>不足すると体が酸欠状態<br>女性は特に不足しがち</div><div class="foods">🥩 レバー・赤身肉<br>あさり・ほうれん草<br>ビタミンCと一緒に</div></div></div>
+
+  <div class="card"><div class="card-num" style="background:#3F51B5">3</div><div class="card-body"><h3>💛 ビタミンD</h3><div class="effect">免疫力UP＆<br>筋力維持に不可欠<br>日本人の8割が不足</div><div class="foods">🐟 鮭・しらす<br>きのこ類・卵黄<br>日光浴15分も効果的</div></div></div>
+
+  <div class="card"><div class="card-num" style="background:#5C6BC0">4</div><div class="card-body"><h3>💪 マグネシウム</h3><div class="effect">筋肉の緊張を緩和<br>睡眠の質を改善<br>ストレス軽減にも</div><div class="foods">🥜 アーモンド・豆腐<br>バナナ・海藻<br>入浴剤でも摂取可能</div></div></div>
+
+  <div class="card"><div class="card-num" style="background:#3F51B5">5</div><div class="card-body"><h3>🧡 コエンザイムQ10</h3><div class="effect">細胞のエネルギー<br>工場を活性化<br>30代から減少開始</div><div class="foods">🥩 イワシ・牛肉<br>ブロッコリー・大豆<br>サプリも有効</div></div></div>
+
+  <div class="card"><div class="card-num" style="background:#5C6BC0">6</div><div class="card-body"><h3>🍋 クエン酸</h3><div class="effect">乳酸を分解して<br>疲労物質を除去<br>運動後の回復に◎</div><div class="foods">🍋 レモン・梅干し<br>お酢・グレープフルーツ<br>朝イチの一杯に</div></div></div>
+
+  <div class="card"><div class="card-num" style="background:#3F51B5">7</div><div class="card-body"><h3>😴 GABA（ギャバ）</h3><div class="effect">リラックス効果で<br>睡眠の質を向上<br>ストレス軽減に有効</div><div class="foods">🍫 発芽玄米・トマト<br>みそ・チョコレート<br>就寝前がおすすめ</div></div></div>
+</div>
+
+<div class="footer">
+  <p>💙 疲れの原因は「栄養不足」かも♪<br>まずは食事を見直して、元気な毎日を取り戻そう！</p>
+  <div class="brand">AILE SHIGA｜小顔・姿勢・骨盤矯正専門整体</div>
+</div>
+</body></html>

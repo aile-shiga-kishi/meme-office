@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>move | 店舗経営支援事業 - SNSマーケティング × 集客導線設計</title>
+<meta name="description" content="moveは、実店舗経営者向けのSNSマーケティング支援事業です。再現性のある集客設計・導線構築・売上最適化を、仕組みとして提供します。">
+<meta name="keywords" content="SNSマーケティング,店舗集客,導線設計,Instagram運用,整体院集客,美容サロン集客,LINE構築,MEO対策">
+<meta property="og:title" content="move | 店舗経営支援事業">
+<meta property="og:description" content="バズるだけはいらない。選ばれ続ける専門家へ。実店舗経営 × SNSマーケティング × 集客導線設計">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #1a1a1a;
+  --dark: #2a2a2a;
+  --gray: #888888;
+  --light-gray: #f5f5f3;
+  --lighter-gray: #fafaf8;
+  --white: #ffffff;
+  --orange: #C85A1A;
+  --orange-light: #E8A878;
+  --font-en: 'Cormorant Garamond', serif;
+  --font-jp: 'Noto Sans JP', sans-serif;
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-jp);
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.8;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER / NAV ===== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0 48px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s ease;
+}
+
+.nav.scrolled { box-shadow: 0 1px 20px rgba(0,0,0,0.06); }
+
+.nav-logo {
+  font-family: var(--font-en);
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--black);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-logo span { color: var(--orange); }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.nav-cta {
+  padding: 10px 28px;
+  background: var(--black);
+  color: var(--white) !important;
+  border-radius: 2px;
+  font-size: 0.72rem !important;
+  transition: background 0.3s !important;
+}
+
+.nav-cta:hover { background: var(--orange) !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 1.5px;
+  background: var(--black);
+  transition: all 0.3s;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  background: var(--white);
+}
+
+.hero::after {
+  content: 'move';
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  font-family: var(--font-en);
+  font-size: 28vw;
+  font-weight: 600;
+  font-style: italic;
+  color: rgba(0,0,0,0.018);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.hero-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  margin-bottom: 32px;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--gray);
+  font-weight: 300;
+  line-height: 2;
+  max-width: 600px;
+  margin-bottom: 56px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 64px;
+  margin-top: 20px;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-family: var(--font-en);
+  font-size: 2.8rem;
+  font-weight: 500;
+  color: var(--black);
+  line-height: 1.2;
+}
+
+.hero-stat-num span { color: var(--orange); font-size: 1.2rem; }
+
+.hero-stat-label {
+  font-size: 0.7rem;
+  color: var(--gray);
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--black), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0% { opacity: 1; transform: scaleY(1); }
+  50% { opacity: 0.3; transform: scaleY(0.5); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ===== SECTIONS COMMON ===== */
+section { padding: 140px 0; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.section-label {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  margin-bottom: 24px;
+}
+
+.section-desc {
+  font-size: 0.92rem;
+  color: var(--gray);
+  line-height: 2;
+  max-width: 640px;
+}
+
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--orange);
+  margin: 32px 0;
+}
+
+/* ===== ABOUT / WHAT ===== */
+.about { background: var(--lighter-gray); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-top: 80px;
+}
+
+.about-card {
+  padding: 48px;
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.about-card-label {
+  font-family: var(--font-en);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 20px;
+}
+
+.about-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.about-card p {
+  font-size: 0.88rem;
+  color: #666;
+  line-height: 1.9;
+}
+
+/* ===== REPRESENTATIVE ===== */
+.representative {
+  background: var(--black);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.representative::before {
+  content: 'move';
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  font-family: var(--font-en);
+  font-size: 20vw;
+  font-weight: 600;
+  font-style: italic;
+  color: rgba(255,255,255,0.03);
+  pointer-events: none;
+}
+
+.representative .section-label { color: var(--orange-light); }
+
+.rep-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+  margin-top: 60px;
+}
+
+.rep-name {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.rep-name-en {
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.1em;
+  margin-bottom: 32px;
+}
+
+.rep-tagline {
+  font-size: 1.1rem;
+  color: var(--orange-light);
+  font-weight: 500;
+  margin-bottom: 24px;
+  line-height: 1.8;
+}
+
+.rep-text {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 2.1;
+}
+
+.rep-text p + p { margin-top: 20px; }
+
+.rep-achievements {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rep-achievement {
+  padding: 12px 24px;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.04em;
+}
+
+.rep-photo {
+  aspect-ratio: 3/4;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.2);
+  font-size: 0.8rem;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.rep-vision {
+  margin-top: 100px;
+  text-align: center;
+  padding-top: 80px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.rep-vision-text {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+}
+
+.rep-vision-text em {
+  font-style: normal;
+  color: var(--orange);
+}
+
+/* ===== SERVICE ===== */
+.service { background: var(--white); }
+
+.service-intro {
+  max-width: 700px;
+  margin-bottom: 80px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(0,0,0,0.06);
+  margin-bottom: 80px;
+}
+
+.service-item {
+  background: var(--white);
+  padding: 48px 36px;
+  transition: all 0.4s ease;
+}
+
+.service-item:hover {
+  background: var(--lighter-gray);
+}
+
+.service-item-num {
+  font-family: var(--font-en);
+  font-size: 0.72rem;
+  color: var(--orange);
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+}
+
+.service-item h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.service-item p {
+  font-size: 0.82rem;
+  color: #777;
+  line-height: 1.9;
+}
+
+.service-detail {
+  margin-top: 80px;
+}
+
+.service-detail-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.service-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: var(--lighter-gray);
+}
+
+.service-detail-item::before {
+  content: '';
+  flex-shrink: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--orange);
+  border-radius: 50%;
+  margin-top: 10px;
+}
+
+.service-detail-item-content h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.service-detail-item-content p {
+  font-size: 0.8rem;
+  color: #888;
+  line-height: 1.7;
+}
+
+/* ===== RESULT ===== */
+.result { background: var(--lighter-gray); }
+
+.result-cases {
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.result-case {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  padding-bottom: 80px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.result-case:last-child { border-bottom: none; padding-bottom: 0; }
+
+.result-case-meta {
+  font-family: var(--font-en);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.result-case-name {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.result-case-role {
+  font-size: 0.82rem;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+.result-case-text {
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 2;
+}
+
+.result-case-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.result-number-card {
+  padding: 32px;
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.result-number-label {
+  font-size: 0.72rem;
+  color: var(--gray);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+
+.result-number-value {
+  font-family: var(--font-en);
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.result-number-value span {
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin-left: 4px;
+}
+
+.result-number-sub {
+  font-size: 0.75rem;
+  color: var(--orange);
+  margin-top: 4px;
+}
+
+/* ===== FLOW ===== */
+.flow { background: var(--white); }
+
+.flow-steps {
+  margin-top: 80px;
+  position: relative;
+}
+
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  left: 32px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(0,0,0,0.08);
+}
+
+.flow-step {
+  display: flex;
+  gap: 48px;
+  padding: 40px 0;
+  position: relative;
+}
+
+.flow-step-num {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-en);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--orange);
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.08);
+  position: relative;
+  z-index: 1;
+}
+
+.flow-step-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.flow-step-content p {
+  font-size: 0.85rem;
+  color: #777;
+  line-height: 1.9;
+}
+
+/* ===== PRICE ===== */
+.price { background: var(--lighter-gray); }
+
+.price-cards {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.price-card {
+  padding: 56px 48px;
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.06);
+  position: relative;
+}
+
+.price-card.featured {
+  border-color: var(--orange);
+}
+
+.price-card.featured::before {
+  content: 'RECOMMENDED';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  padding: 8px;
+  background: var(--orange);
+  color: var(--white);
+  text-align: center;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+}
+
+.price-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.price-card-desc {
+  font-size: 0.8rem;
+  color: var(--gray);
+  margin-bottom: 32px;
+}
+
+.price-card-price {
+  font-family: var(--font-en);
+  font-size: 0.88rem;
+  color: var(--gray);
+  margin-bottom: 32px;
+  letter-spacing: 0.05em;
+}
+
+.price-card-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.price-card-features li {
+  font-size: 0.82rem;
+  color: #555;
+  padding-left: 20px;
+  position: relative;
+}
+
+.price-card-features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 1px;
+  background: var(--orange);
+}
+
+.price-note {
+  margin-top: 40px;
+  font-size: 0.78rem;
+  color: var(--gray);
+  text-align: center;
+}
+
+/* ===== FAQ ===== */
+.faq { background: var(--white); }
+
+.faq-list {
+  margin-top: 80px;
+  max-width: 800px;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.faq-question {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--black);
+  text-align: left;
+  line-height: 1.6;
+}
+
+.faq-question::after {
+  content: '+';
+  font-family: var(--font-en);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--gray);
+  flex-shrink: 0;
+  margin-left: 24px;
+  transition: transform 0.3s;
+}
+
+.faq-item.active .faq-question::after {
+  content: '-';
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 300px;
+  padding-bottom: 28px;
+}
+
+.faq-answer p {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 2;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 120px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: 'move';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-en);
+  font-size: 18vw;
+  font-weight: 600;
+  font-style: italic;
+  color: rgba(255,255,255,0.02);
+  pointer-events: none;
+}
+
+.cta-title {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+}
+
+.cta-sub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 48px;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 18px 56px;
+  background: var(--orange);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  background: #B54E12;
+  transform: translateY(-2px);
+}
+
+/* ===== CONTACT ===== */
+.contact { background: var(--lighter-gray); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  margin-top: 80px;
+}
+
+.contact-info h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.contact-info p {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 2;
+  margin-bottom: 32px;
+}
+
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-detail-item {
+  display: flex;
+  gap: 16px;
+  font-size: 0.82rem;
+}
+
+.contact-detail-label {
+  color: var(--gray);
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #555;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 14px 16px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: var(--white);
+  font-family: var(--font-jp);
+  font-size: 0.88rem;
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.3s;
+  -webkit-appearance: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--orange);
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.form-submit {
+  padding: 16px 48px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  font-family: var(--font-jp);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  align-self: flex-start;
+}
+
+.form-submit:hover { background: var(--orange); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--black);
+  color: rgba(255,255,255,0.4);
+  padding: 80px 48px 40px;
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 60px;
+}
+
+.footer-logo {
+  font-family: var(--font-en);
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.footer-desc {
+  font-size: 0.78rem;
+  line-height: 1.8;
+  max-width: 300px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 48px;
+}
+
+.footer-link-group h4 {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 16px;
+}
+
+.footer-link-group ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link-group a {
+  text-decoration: none;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.78rem;
+  transition: color 0.3s;
+}
+
+.footer-link-group a:hover { color: var(--orange-light); }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+}
+
+/* ===== ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .nav { padding: 0 24px; height: 60px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--white);
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    z-index: 1000;
+  }
+
+  .nav-links.open a {
+    font-size: 1rem;
+  }
+
+  .hero { padding: 100px 24px 80px; min-height: 90vh; }
+  .hero-stats { flex-direction: column; gap: 32px; }
+  section { padding: 80px 0; }
+  .container { padding: 0 24px; }
+
+  .about-grid,
+  .rep-content,
+  .service-grid,
+  .result-case,
+  .price-cards,
+  .contact-grid,
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .service-grid { gap: 1px; }
+  .rep-photo { max-height: 320px; aspect-ratio: auto; }
+  .flow-steps::before { left: 20px; }
+  .flow-step { gap: 24px; }
+  .flow-step-num { width: 40px; height: 40px; font-size: 0.85rem; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .footer-content { flex-direction: column; gap: 40px; }
+  .footer-links { flex-direction: column; gap: 24px; }
+  .footer-bottom { flex-direction: column; gap: 8px; }
+
+  .hero::after { font-size: 40vw; }
+}
+
+/* ===== INLINE CTA BAR ===== */
+.inline-cta {
+  text-align: center;
+  padding: 80px 48px;
+  background: var(--lighter-gray);
+}
+
+.inline-cta p {
+  font-size: 0.88rem;
+  color: var(--gray);
+  margin-bottom: 24px;
+}
+
+/* ===== REASONS ===== */
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: rgba(0,0,0,0.06);
+  margin-top: 80px;
+}
+
+.reason-item {
+  background: var(--white);
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.reason-num {
+  font-family: var(--font-en);
+  font-size: 2rem;
+  font-weight: 400;
+  color: rgba(0,0,0,0.08);
+  margin-bottom: 16px;
+}
+
+.reason-item h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.reason-item p {
+  font-size: 0.78rem;
+  color: #888;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .reasons { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .reasons { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">m<span>o</span>ve</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#service">Service</a></li>
+    <li><a href="#result">Result</a></li>
+    <li><a href="#flow">Flow</a></li>
+    <li><a href="#price">Price</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-label reveal">Store Growth Partner</p>
+  <h1 class="hero-title reveal reveal-delay-1">
+    バズるだけは、いらない。<br>
+    <em>選ばれ続ける専門家</em>へ。
+  </h1>
+  <p class="hero-sub reveal reveal-delay-2">
+    再生数は運ではない。継続は気合いではなく仕組み。<br>
+    発信を、売上導線へ。<br>
+    実店舗経営 × SNSマーケティング × 集客導線設計
+  </p>
+  <div class="hero-stats reveal reveal-delay-3">
+    <div class="hero-stat">
+      <div class="hero-stat-num">8.8<span>万+</span></div>
+      <div class="hero-stat-label">SNS総フォロワー実績</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">800<span>万円</span></div>
+      <div class="hero-stat-label">SNS経由売上実績</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2<span>ヶ月</span></div>
+      <div class="hero-stat-label">最短1万フォロワー達成</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <p class="section-label reveal">About</p>
+    <h2 class="section-title reveal">
+      伸ばし方は、完成している。<br>あとは、あなたが動くだけ。
+    </h2>
+    <div class="divider reveal"></div>
+    <p class="section-desc reveal">
+      moveは、店舗経営に必要な集客設計・導線設計・商品設計・価格設計をすべて体系化した"再現型経営プログラム"です。感覚はいらない。センスもいらない。設計通りに動けば、結果が出る。
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <p class="about-card-label">Industry Issue</p>
+        <h3>技術はあるのに、届け方を知らない</h3>
+        <p>
+          一瞬で広がって、一瞬で忘れられる。そんな集客に、疲れていませんか。技術があるのに届け方を知らないだけで埋もれていく先生たちを、数多く見てきました。必要なのは、最終的バズじゃない。「あなたにお願いしたい」と言われ続ける"信頼の設計"です。
+        </p>
+      </div>
+      <div class="about-card reveal reveal-delay-1">
+        <p class="about-card-label">Our Approach</p>
+        <h3>才能やセンスに左右されない集客</h3>
+        <p>
+          うまくいく人は、センスではなく「仕組み」で集客しています。成果が出る人と出ない人の差は、努力の量ではなく「何を、どの順番で、どうやるか」という設計図を持っているかどうかです。誰がやっても成果が出る方法だけを体系化し、具体的な手順としてお渡しします。
+        </p>
+      </div>
+    </div>
+
+    <!-- WHY MOVE -->
+    <div class="reasons reveal">
+      <div class="reason-item">
+        <div class="reason-num">01</div>
+        <h3>認知の構築</h3>
+        <p>お店の強み・世界観・専門性が一貫して伝わる状態を設計。「知っている」から「お願いしたい」へ認知を育てます。</p>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num">02</div>
+        <h3>安定集客の<br>仕組み化</h3>
+        <p>発信内容・プロフィール・導線を一貫して整え、波のある集客ではなく継続的に見込み客を集める仕組みを構築します。</p>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num">03</div>
+        <h3>広告依存からの<br>脱却</h3>
+        <p>認知・信頼・行動導線を自社で持てるようにすることで、短期的な広告施策に依存しない経営体質を実現します。</p>
+      </div>
+      <div class="reason-item">
+        <div class="reason-num">04</div>
+        <h3>売上導線の<br>最適化</h3>
+        <p>発信、信頼形成、提案、継続設計を一貫して見直し、高単価メニュー・継続契約へと自然につながる導線を構築します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPRESENTATIVE -->
+<section class="representative" id="representative">
+  <div class="container">
+    <p class="section-label reveal">Representative</p>
+    <h2 class="section-title reveal" style="color: #fff;">代表紹介</h2>
+    <div class="divider reveal"></div>
+
+    <div class="rep-content">
+      <div class="reveal">
+        <h3 class="rep-name">岬 寛道</h3>
+        <p class="rep-name-en">Hiromichi Misaki</p>
+        <p class="rep-tagline">
+          私は「成果を出した人」ではありません。<br>
+          「誰でも成果が出る方法を作った人」です。
+        </p>
+        <div class="rep-text">
+          <p>
+            実店舗経営者として、自ら店舗売上をSNSで伸ばしてきた経験をもとに、再現性のある集客メソッドを体系化。感覚論ではなく、誰が実践しても成果が出る「型」として、多くの店舗経営者・個人事業主の成長を支援してきました。
+          </p>
+          <p>
+            一瞬で惹きつける「15秒動画の勝ちパターン」、思わず見続けてしまう「バズ台本設計」、誰が作っても伝わる「編集テンプレート」、覚えられ選ばれる「キャラ設定の作り方」。これらを元に"誰でも成果がでる方法"を編み出しました。
+          </p>
+        </div>
+        <div class="rep-achievements">
+          <div class="rep-achievement">実店舗経営者</div>
+          <div class="rep-achievement">SNSマーケティング設計</div>
+          <div class="rep-achievement">集客導線構築</div>
+          <div class="rep-achievement">商品設計支援</div>
+        </div>
+      </div>
+      <div class="rep-photo reveal reveal-delay-1">
+        Representative Photo
+      </div>
+    </div>
+
+    <div class="rep-vision reveal">
+      <p class="rep-vision-text">
+        技術がある人が、正当に<em>選ばれ続ける</em>。<br>
+        そんな世界をつくるために、この事業を立ち上げました。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="service" id="service">
+  <div class="container">
+    <div class="service-intro">
+      <p class="section-label reveal">Service</p>
+      <h2 class="section-title reveal">
+        SNS運用代行ではない。<br>店舗売上を伸ばすための設計支援。
+      </h2>
+      <div class="divider reveal"></div>
+      <p class="section-desc reveal">
+        moveが提供するのは、フォロワーを増やすことではありません。発信から信頼構築、来店、継続、売上までを一貫して設計する「経営支援」です。
+      </p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-item reveal">
+        <p class="service-item-num">01</p>
+        <h3>SNSアカウント<br>設計サポート</h3>
+        <p>投稿ジャンル・世界観・キャラ設定まで一緒に設計。最初にズレない土台を作り、遠回りを防ぎます。最初の設計で9割決まる。</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1">
+        <p class="service-item-num">02</p>
+        <h3>投稿・リール制作<br>実践指導</h3>
+        <p>初日から投稿を開始し、撮り方・構成・冒頭3秒を指導。伸びる型を真似しながら改善を重ねます。センスではなく型で伸ばす。</p>
+      </div>
+      <div class="service-item reveal reveal-delay-2">
+        <p class="service-item-num">03</p>
+        <h3>投稿ルーティン<br>継続管理</h3>
+        <p>投稿カレンダーとチェックシートで行動を習慣化。挫折しやすい最初の期間を仕組みで支えます。習慣化が売上の安定化。</p>
+      </div>
+      <div class="service-item reveal">
+        <p class="service-item-num">04</p>
+        <h3>アルゴリズム<br>伸ばし方指導</h3>
+        <p>ジャンル認定・フォロー管理・リサーチ方法を解説。再生数を伸ばすための運用ルールを徹底します。再生数は運ではない。</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1">
+        <p class="service-item-num">05</p>
+        <h3>売上導線<br>マネタイズ設計</h3>
+        <p>SNS→LINE→予約導線設計、CTA設計、高単価メニュー構築。「伸びる」だけで終わらせず売上まで設計します。</p>
+      </div>
+      <div class="service-item reveal reveal-delay-2">
+        <p class="service-item-num">06</p>
+        <h3>グループコンサル<br>コミュニティ</h3>
+        <p>定期的なグループコンサルと専用コミュニティ。質問・共有・刺激が続く環境で、一人で挫折しない仕組みを提供します。</p>
+      </div>
+    </div>
+
+    <!-- Service Detail -->
+    <div class="service-detail reveal">
+      <h3 class="service-detail-title">プランに含まれるサポート内容</h3>
+      <div class="service-detail-grid">
+        <div class="service-detail-item">
+          <div class="service-detail-item-content">
+            <h4>個別コンサル</h4>
+            <p>1回1時間のマンツーマンコンサル。現状分析から具体的なアクション設計まで。</p>
+          </div>
+        </div>
+        <div class="service-detail-item">
+          <div class="service-detail-item-content">
+            <h4>動画コンテンツ</h4>
+            <p>ウェビナーや講義の録画データをいつでも視聴可能。基礎から応用まで体系的に学習。</p>
+          </div>
+        </div>
+        <div class="service-detail-item">
+          <div class="service-detail-item-content">
+            <h4>質問グループ</h4>
+            <p>日々の実践で生まれる疑問や不安に対し、グループ内で随時回答。リアルタイムで解決。</p>
+          </div>
+        </div>
+        <div class="service-detail-item">
+          <div class="service-detail-item-content">
+            <h4>収益化の導線設計</h4>
+            <p>SNS運用をフォロワー増加で終わらせず、実店舗への集客・マネタイズにつなげる設計。</p>
+          </div>
+        </div>
+        <div class="service-detail-item">
+          <div class="service-detail-item-content">
+            <h4>コンテンツの添削</h4>
+            <p>投稿内容やセールス文章を具体的に添削。構造や心理設計の観点から改善点を提示。</p>
+          </div>
+        </div>
+        <div class="service-detail-item">
+          <div class="service-detail-item-content">
+            <h4>合宿・交流会</h4>
+            <p>本気のメンバーが集まる少人数制の合宿・オフライン交流会への参加権利。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="result" id="result">
+  <div class="container">
+    <p class="section-label reveal">Result</p>
+    <h2 class="section-title reveal">
+      数字が、信頼の証明です。
+    </h2>
+    <div class="divider reveal"></div>
+    <p class="section-desc reveal">
+      moveを通じて成長した店舗経営者・個人事業主の実績をご紹介します。再現性のある仕組みだからこそ、業種を問わず成果が生まれています。
+    </p>
+
+    <div class="result-cases">
+      <!-- Case 1 -->
+      <div class="result-case reveal">
+        <div>
+          <p class="result-case-meta">Case 01</p>
+          <h3 class="result-case-name">マッサン 整体師</h3>
+          <p class="result-case-role">整体師 / 治療歴15年 / 延べ3万人以上の治療実績</p>
+          <p class="result-case-text">
+            「SNSで集客なんて無理だ」と思っていました。正直どのように運用すれば成果が出るのか全くわかりませんでした。それでもスクールでアカウント設計や投稿の型を一つずつ作り込むことで、ただの投稿が意味ある情報発信へと変わり、フォロワーと反応が日々増えていくのを実感できました。スクールで学んだ「発信 → 信頼 → 導線設計」の流れを丁寧に積み重ねた結果、全国から来院予約が入る整体院へと変わりました。
+          </p>
+        </div>
+        <div class="result-case-numbers">
+          <div class="result-number-card">
+            <p class="result-number-label">フォロワー達成</p>
+            <div class="result-number-value">10,000<span>人突破</span></div>
+            <p class="result-number-sub">開始からわずか2ヶ月</p>
+          </div>
+          <div class="result-number-card">
+            <p class="result-number-label">現在のフォロワー数</p>
+            <div class="result-number-value">22,800<span>人</span></div>
+          </div>
+          <div class="result-number-card">
+            <p class="result-number-label">リール最高再生数</p>
+            <div class="result-number-value">75.8<span>万回</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="result-case reveal">
+        <div>
+          <p class="result-case-meta">Case 02</p>
+          <h3 class="result-case-name">きし先生</h3>
+          <p class="result-case-role">美容整体 / 滋賀・京都で12店舗展開中</p>
+          <p class="result-case-text">
+            3月15日にスタートし、最初はなかなか伸ばし方が分からない状態でした。ですが、発信内容の考え方、投稿の組み立て方、導線設計を教えていただいたことで、数字が明らかに変わりました。実際に5月上旬で87フォロワーだったアカウントが、10月には4.3万人超まで成長。現在は8.8万人まで伸びています。何より大きかったのは、フォロワーが増えたこと以上に、Instagramからの集客につながる発信ができるようになったことです。
+          </p>
+        </div>
+        <div class="result-case-numbers">
+          <div class="result-number-card">
+            <p class="result-number-label">フォロワー推移</p>
+            <div class="result-number-value">87 → 88,000<span>人</span></div>
+            <p class="result-number-sub">約7ヶ月で1,000倍の成長</p>
+          </div>
+          <div class="result-number-card">
+            <p class="result-number-label">投稿数</p>
+            <div class="result-number-value">348<span>本</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="result-case reveal">
+        <div>
+          <p class="result-case-meta">Case 03</p>
+          <h3 class="result-case-name">増元 有佳子</h3>
+          <p class="result-case-role">腸内細菌解析士 / 水素ボトル正規代理店</p>
+          <p class="result-case-text">
+            SNSでの発信は初めてで、不安しかありませんでした。ビジネス経験はあるものの、「投稿しても意味があるのか？」という疑問しかありませんでした。しかしスクールでアカウント設計・発信設計・ターゲット導線を徹底的に学んだことで、ただ投稿するだけから「届けたい人に届く発信」へと変わりました。わずか3ヶ月で1万人以上のフォロワーを突破。さらに、半年で水素ボトルの販売額が800万円を超える成果につながりました。
+          </p>
+        </div>
+        <div class="result-case-numbers">
+          <div class="result-number-card">
+            <p class="result-number-label">フォロワー達成</p>
+            <div class="result-number-value">10,000<span>人突破</span></div>
+            <p class="result-number-sub">開始から3ヶ月</p>
+          </div>
+          <div class="result-number-card">
+            <p class="result-number-label">SNS経由売上</p>
+            <div class="result-number-value">800<span>万円超</span></div>
+            <p class="result-number-sub">半年間の販売実績</p>
+          </div>
+          <div class="result-number-card">
+            <p class="result-number-label">リール最高再生数</p>
+            <div class="result-number-value">642<span>万回</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow" id="flow">
+  <div class="container">
+    <p class="section-label reveal">Flow</p>
+    <h2 class="section-title reveal">
+      6ヶ月で、集客の仕組みを完成させる。
+    </h2>
+    <div class="divider reveal"></div>
+    <p class="section-desc reveal">
+      moveでは、6ヶ月間のオーダーメイドプログラムを通じて、SNS設計から売上導線の構築までを一貫してサポートします。
+    </p>
+
+    <div class="flow-steps">
+      <div class="flow-step reveal">
+        <div class="flow-step-num">01</div>
+        <div class="flow-step-content">
+          <h3>初回面談・現状分析</h3>
+          <p>現在の課題・目標・業種特性をヒアリング。あなたの強みと市場の機会を整理し、最適な戦略の方向性を策定します。</p>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step-num">02</div>
+        <div class="flow-step-content">
+          <h3>アカウント設計・プロフィール最適化</h3>
+          <p>投稿ジャンル・世界観・キャラ設定・プロフィールを設計。最初にズレない土台を作り、集客動線になる状態を構築します。</p>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step-num">03</div>
+        <div class="flow-step-content">
+          <h3>投稿・リール制作開始</h3>
+          <p>投稿スケジュールを決定し、リール投稿を開始。撮影ポジション・冒頭3秒のフック設計・編集テンプレートを提供します。</p>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step-num">04</div>
+        <div class="flow-step-content">
+          <h3>分析・改善サイクル</h3>
+          <p>投稿動画の分析とTTP（徹底的にパクる）。数値ベースで改善方針を決定し、PDCAサイクルを継続的に回します。</p>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step-num">05</div>
+        <div class="flow-step-content">
+          <h3>集客導線・売上設計</h3>
+          <p>SNS→LINE→予約の導線設計、高単価メニュー構築、モニター導入設計。フォロワー増加を売上に直結させる仕組みを構築します。</p>
+        </div>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step-num">06</div>
+        <div class="flow-step-content">
+          <h3>商品設計・販売・卒業</h3>
+          <p>商品設計から販売まで実行し、自走できる状態で卒業。卒業後もアフターサポートで継続的な成長を支援します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-label reveal" style="color: var(--orange-light);">Contact Us</p>
+  <h2 class="cta-title reveal">
+    発信を、売上導線へ。<br>
+    まずは無料相談から。
+  </h2>
+  <p class="cta-sub reveal">お気軽にお問い合わせください。事業内容に合わせた最適なプランをご提案します。</p>
+  <a href="#contact" class="cta-btn reveal">無料相談を申し込む</a>
+</section>
+
+<!-- PRICE -->
+<section class="price" id="price">
+  <div class="container">
+    <p class="section-label reveal">Price</p>
+    <h2 class="section-title reveal">支援プラン</h2>
+    <div class="divider reveal"></div>
+    <p class="section-desc reveal">
+      moveでは、事業規模や課題に合わせた支援プランをご用意しています。まずは無料相談にて、最適なプランをご提案いたします。
+    </p>
+
+    <div class="price-cards">
+      <div class="price-card reveal">
+        <h3 class="price-card-name">スタンダード支援プラン</h3>
+        <p class="price-card-desc">SNS運用の基盤構築と集客導線の設計を<br>6ヶ月間で実現するプラン</p>
+        <p class="price-card-price">料金は無料相談にてご案内</p>
+        <ul class="price-card-features">
+          <li>SNSアカウント設計サポート</li>
+          <li>投稿・リール制作の実践指導</li>
+          <li>投稿ルーティン・継続管理</li>
+          <li>アルゴリズム・伸ばし方指導</li>
+          <li>動画コンテンツ視聴</li>
+          <li>質問グループ参加</li>
+        </ul>
+      </div>
+      <div class="price-card featured reveal reveal-delay-1">
+        <h3 class="price-card-name">プレミアム支援プラン</h3>
+        <p class="price-card-desc">集客設計に加え、売上導線・商品設計・<br>マネタイズまで一貫支援するプラン</p>
+        <p class="price-card-price">料金は無料相談にてご案内</p>
+        <ul class="price-card-features">
+          <li>スタンダードプランの全内容</li>
+          <li>個別コンサル（月1回/1時間）</li>
+          <li>売上導線・マネタイズ設計</li>
+          <li>収益化の導線設計サポート</li>
+          <li>コンテンツ添削</li>
+          <li>合宿・オフライン交流会の参加権利</li>
+          <li>グループコンサル</li>
+        </ul>
+      </div>
+    </div>
+    <p class="price-note reveal">* 料金・プラン詳細は無料相談にてご説明いたします。事業内容や課題に合わせて最適なプランをご提案します。</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <p class="section-label reveal">FAQ</p>
+    <h2 class="section-title reveal">よくあるご質問</h2>
+    <div class="divider reveal"></div>
+
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question">SNS初心者ですが、成果は出ますか？</button>
+        <div class="faq-answer">
+          <p>はい。moveのメソッドはセンスや経験に依存しない、再現性のある仕組みです。初心者の方でも「型」に沿って実践すれば、確実に成長できるよう設計されています。実際に、SNS未経験からスタートした方が2ヶ月で1万フォロワーを達成した実績があります。</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">どんな業種が対象ですか？</button>
+        <div class="faq-answer">
+          <p>整体院・美容整体・整骨院・美容サロン・パーソナルジムなど、実店舗を持つ経営者・個人事業主の方が主な対象です。「技術はあるのにSNS集客が苦手」という方に特に最適なプログラムです。</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">SNS運用代行とは何が違いますか？</button>
+        <div class="faq-answer">
+          <p>SNS運用代行は「代わりにやってもらう」サービスですが、moveは「自分で集客できる力を身につける」支援です。アカウント設計・投稿・導線構築・売上設計まで、あなた自身が仕組みを理解し、自走できる状態をつくります。卒業後も継続的に成果を出し続けられることが最大の違いです。</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">忙しくて投稿を続けられるか不安です。</button>
+        <div class="faq-answer">
+          <p>moveでは投稿カレンダー・撮影ストック戦略・行動チェックシートなど、継続を仕組み化するツールを提供しています。「気合いで続ける」のではなく、「仕組みで続く」環境を整えます。挫折しやすい最初の期間も、グループコンサルと伴走サポートで支えます。</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">プログラムの期間はどのくらいですか？</button>
+        <div class="faq-answer">
+          <p>基本プログラムは6ヶ月間です。初回面談からアカウント設計、投稿開始、分析改善、集客導線構築、商品設計・販売、卒業までを一貫してサポートします。卒業後もアフターサポートをご用意しています。</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">フォロワーを増やすだけで売上につながりますか？</button>
+        <div class="faq-answer">
+          <p>フォロワー増加だけでは売上にはつながりません。だからこそmoveでは、SNS→LINE→予約までの導線設計、CTA設計、高単価メニュー構築、継続メニュー化まで一貫して設計します。「伸ばすだけで終わらせない」。売上までが設計範囲です。</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">入会に審査はありますか？</button>
+        <div class="faq-answer">
+          <p>はい。moveでは入会前に初回面談と入会審査を設けています。本気で成果を出したい方に集中してサポートするため、お互いのミスマッチを防ぐためのプロセスです。まずはお気軽に無料相談をお申し込みください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="section-title reveal">無料相談のお申し込み</h2>
+    <div class="divider reveal"></div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>まずはお気軽にご相談ください</h3>
+        <p>
+          事業の現状や課題をお聞きした上で、最適な支援プランをご提案いたします。無料相談は完全予約制・オンライン対応です。無理な勧誘は一切行いません。
+        </p>
+        <div class="contact-detail">
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">形式</span>
+            <span>オンライン（Zoom）</span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">所要時間</span>
+            <span>約60分</span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">費用</span>
+            <span>無料</span>
+          </div>
+          <div class="contact-detail-item">
+            <span class="contact-detail-label">対象</span>
+            <span>実店舗経営者・個人事業主</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal reveal-delay-1" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>お名前 *</label>
+            <input type="text" required placeholder="山田 太郎">
+          </div>
+          <div class="form-group">
+            <label>会社名・屋号</label>
+            <input type="text" placeholder="株式会社○○ / ○○整体院">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>メールアドレス *</label>
+            <input type="email" required placeholder="info@example.com">
+          </div>
+          <div class="form-group">
+            <label>電話番号</label>
+            <input type="tel" placeholder="090-0000-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>業種</label>
+          <select>
+            <option value="">選択してください</option>
+            <option>整体院</option>
+            <option>美容整体</option>
+            <option>整骨院</option>
+            <option>美容サロン</option>
+            <option>パーソナルジム</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>現在の課題・ご相談内容</label>
+          <textarea placeholder="SNS集客を始めたいが何から手をつければいいかわからない、フォロワーは増えたが来店につながらない、など"></textarea>
+        </div>
+        <button type="submit" class="form-submit">無料相談を申し込む</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div>
+      <div class="footer-logo">move</div>
+      <p class="footer-desc">
+        実店舗経営 × SNSマーケティング × 集客導線設計。<br>
+        バズるだけはいらない。選ばれ続ける専門家へ。
+      </p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-link-group">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#result">Result</a></li>
+          <li><a href="#flow">Flow</a></li>
+        </ul>
+      </div>
+      <div class="footer-link-group">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#price">Price</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 move. All rights reserved.</span>
+    <span>Store Growth Partner</span>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(el => observer.observe(el));
+
+// Nav scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// FAQ toggle
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  });
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  alert('お問い合わせありがとうございます。\n担当者より2営業日以内にご連絡いたします。');
+  e.target.reset();
+}
+</script>
+
+</body>
+</html>

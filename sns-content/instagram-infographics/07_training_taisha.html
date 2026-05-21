@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;min-height:1920px;font-family:'Helvetica Neue','Hiragino Sans','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;background:linear-gradient(180deg,#E0F7FA 0%,#F0FEFF 30%,#FFFEF8 100%);padding:40px 36px}
+.header{text-align:center;margin-bottom:24px}
+.header-badge{display:inline-block;background:linear-gradient(135deg,#00897B,#26A69A);color:#fff;font-size:28px;font-weight:700;padding:12px 36px;border-radius:40px;letter-spacing:2px;box-shadow:0 4px 15px rgba(0,137,123,0.3)}
+.main-title{font-size:64px;font-weight:900;color:#00695C;margin:20px 0 8px;line-height:1.3}
+.main-title span{color:#FF5722;font-size:78px}
+.subtitle{font-size:26px;color:#666;margin-bottom:10px}
+.table-wrap{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.06);border:2px solid #B2DFDB}
+.table-header{display:grid;grid-template-columns:200px 1fr 1fr 180px;background:linear-gradient(135deg,#00897B,#00796B);color:#fff;font-weight:700;font-size:26px;text-align:center;padding:20px 0}
+.table-header div{padding:10px 8px}
+.row{display:grid;grid-template-columns:200px 1fr 1fr 180px;align-items:center;border-bottom:1.5px solid #E0F2F1;padding:8px 0;min-height:132px}
+.row:nth-child(even){background:#F8FFFF}
+.row:last-child{border-bottom:none}
+.cell{padding:10px 14px;font-size:22px;line-height:1.65;color:#444}
+.cell-name{display:flex;align-items:center;gap:10px;padding-left:14px;font-weight:700;font-size:24px;color:#333}
+.num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:21px;flex-shrink:0}
+.cell-effect{color:#00695C;font-weight:600;font-size:22px}
+.cell-how{color:#555;font-size:22px}
+.cell-time{text-align:center;font-size:22px;font-weight:600;color:#E65100}
+.footer{text-align:center;margin-top:24px;padding:24px;background:linear-gradient(135deg,#E0F7FA,#B2DFDB);border-radius:20px}
+.footer p{font-size:26px;color:#00695C;font-weight:700;line-height:1.8}
+.footer .brand{font-size:22px;color:#999;margin-top:8px;font-weight:400}
+</style></head><body>
+
+<div class="header">
+  <div class="header-badge">30代から始める！</div>
+  <div class="main-title">無理なく続く<br>代謝UP習慣<span>10</span>選</div>
+  <div class="subtitle">「痩せにくくなった…」は代謝が原因かも！</div>
+  <svg width="200" height="80" viewBox="0 0 200 80" style="display:block;margin:10px auto">
+    <rect x="10" y="50" width="25" height="25" rx="4" fill="#B2DFDB"/><text x="22" y="46" text-anchor="middle" fill="#00897B" font-size="10" font-weight="700">20代</text>
+    <rect x="50" y="35" width="25" height="40" rx="4" fill="#80CBC4"/><text x="62" y="31" text-anchor="middle" fill="#00897B" font-size="10" font-weight="700">30代</text>
+    <rect x="90" y="20" width="25" height="55" rx="4" fill="#4DB6AC"/><text x="102" y="16" text-anchor="middle" fill="#00897B" font-size="10" font-weight="700">40代</text>
+    <rect x="130" y="10" width="25" height="65" rx="4" fill="#26A69A"/><text x="142" y="8" text-anchor="middle" fill="#00695C" font-size="10" font-weight="700">50代</text>
+    <text x="175" y="45" fill="#E65100" font-size="12" font-weight="700">代謝↓</text>
+    <line x1="30" y1="50" x2="155" y2="15" stroke="#FF5722" stroke-width="2" stroke-dasharray="4 3"/>
+    <polygon points="155,10 160,20 150,18" fill="#FF5722"/>
+  </svg>
+</div>
+
+<div class="table-wrap">
+  <div class="table-header"><div>習慣</div><div>なぜ効く？</div><div>やり方</div><div>タイミング</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#00897B">1</div>朝イチの<br>白湯</div><div class="cell cell-effect">内臓を温めて<br>代謝のスイッチON ☕</div><div class="cell cell-how">起床後すぐに<br>200mlの白湯を飲む</div><div class="cell cell-time">毎朝</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#26A69A">2</div>朝の<br>ストレッチ</div><div class="cell cell-effect">寝ている間に固まった<br>体をほぐし代謝UP 🌅</div><div class="cell cell-how">全身を伸ばす<br>簡単ストレッチ5分</div><div class="cell cell-time">起床後</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#00897B">3</div>たんぱく質<br>朝食</div><div class="cell cell-effect">筋肉を維持して<br>基礎代謝をキープ 🥚</div><div class="cell cell-how">卵・納豆・ヨーグルト<br>など手軽なものでOK</div><div class="cell cell-time">毎朝</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#26A69A">4</div>こまめな<br>水分補給</div><div class="cell cell-effect">水分不足は代謝低下<br>の大きな原因 💧</div><div class="cell cell-how">1日1.5〜2L<br>常温の水をこまめに</div><div class="cell cell-time">1日通して</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#00897B">5</div>階段を<br>使う</div><div class="cell cell-effect">日常動作を運動に！<br>下半身の筋力UP 🏢</div><div class="cell cell-how">エレベーター禁止<br>3階以下は必ず階段</div><div class="cell cell-time">外出時</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#26A69A">6</div>スクワット<br>10回</div><div class="cell cell-effect">全身の70%の筋肉が<br>集中する下半身を鍛える 🏋️</div><div class="cell cell-how">膝がつま先を<br>越えないように10回</div><div class="cell cell-time">朝or夜</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#00897B">7</div>湯船に<br>浸かる</div><div class="cell cell-effect">体温1℃UPで<br>代謝13%UP 🛁</div><div class="cell cell-how">38〜40℃に<br>15〜20分浸かる</div><div class="cell cell-time">毎晩</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#26A69A">8</div>食べる順番<br>を変える</div><div class="cell cell-effect">血糖値の急上昇を<br>防いで脂肪蓄積を抑制 🥗</div><div class="cell cell-how">野菜→たんぱく質<br>→炭水化物の順で</div><div class="cell cell-time">毎食</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#00897B">9</div>質の良い<br>睡眠</div><div class="cell cell-effect">成長ホルモンが<br>代謝を促進 😴</div><div class="cell cell-how">23時前就寝<br>7時間以上が理想</div><div class="cell cell-time">毎晩</div></div>
+
+  <div class="row"><div class="cell cell-name"><div class="num" style="background:#26A69A">10</div>姿勢を<br>正す</div><div class="cell cell-effect">正しい姿勢だけで<br>消費カロリー20%UP ✨</div><div class="cell cell-how">耳・肩・骨盤が<br>一直線を意識</div><div class="cell cell-time">常に意識</div></div>
+</div>
+
+<div class="footer">
+  <p>🌿 「無理なく続く」がいちばんの近道 ♪<br>小さな習慣の積み重ねが、代謝を変えます！</p>
+  <div class="brand">AILE SHIGA｜小顔・姿勢・骨盤矯正専門整体</div>
+</div>
+</body></html>

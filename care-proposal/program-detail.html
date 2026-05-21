@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>35歳からの体が変わる6ヶ月プログラム｜完全ガイド</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #fdf5f2; color: #1a0a18; line-height: 1.75; }
+
+    /* ===== ヘッダー ===== */
+    .top-header {
+      background: linear-gradient(135deg, #c45585 0%, #8b3878 100%);
+      padding: 28px 32px; color: #fff;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .top-header h1 { font-size: 1.2rem; font-weight: 900; }
+    .top-header p  { font-size: 0.75rem; opacity: 0.82; margin-top: 3px; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff; padding: 7px 16px; border-radius: 7px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 36px 20px 80px; }
+
+    /* ===== セクション共通 ===== */
+    .sec-block { margin-bottom: 52px; }
+    .sec-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 3px; color: #c45585; margin-bottom: 6px; }
+    .sec-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem; font-weight: 900; color: #2a0a18; margin-bottom: 20px; line-height: 1.4;
+    }
+    .sec-title span { color: #c45585; }
+    .divider {
+      height: 2px; background: linear-gradient(90deg, #c45585, transparent);
+      border-radius: 99px; margin-bottom: 24px;
+    }
+
+    /* ===== ポータル（講座モジュール） ===== */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .portal-card {
+      border-radius: 12px; overflow: hidden; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1); transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .portal-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.14); }
+    .portal-thumb {
+      height: 100px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; position: relative;
+    }
+    .portal-card-body { padding: 12px 14px; background: #fff; }
+    .portal-card-num  { font-size: 0.6rem; color: #b06080; font-weight: 700; letter-spacing: 1px; margin-bottom: 3px; }
+    .portal-card-name { font-size: 0.82rem; font-weight: 900; color: #2a0a18; line-height: 1.35; margin-bottom: 3px; }
+    .portal-card-desc { font-size: 0.65rem; color: #7a5068; }
+
+    .pc-intro    .portal-thumb { background: linear-gradient(135deg, #3d1428, #6a2048); }
+    .pc-habit    .portal-thumb { background: linear-gradient(135deg, #c45585, #e07898); }
+    .pc-food     .portal-thumb { background: linear-gradient(135deg, #3dab72, #2a8a5a); }
+    .pc-care     .portal-thumb { background: linear-gradient(135deg, #8b68c4, #5a3090); }
+    .pc-road180  .portal-thumb { background: linear-gradient(135deg, #d07030, #8a4010); }
+    .pc-zoom     .portal-thumb { background: linear-gradient(135deg, #4a78c4, #2a3888); }
+
+    /* ===== 6ヶ月ロードマップ ===== */
+    .roadmap-months {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .month-card {
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    }
+    .month-head {
+      padding: 14px 18px; color: #fff;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .month-num {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.55rem; font-weight: 700; flex-shrink: 0; line-height: 1.2;
+    }
+    .month-num span { font-size: 1.2rem; font-weight: 900; line-height: 1; }
+    .month-meta {}
+    .month-theme-label { font-size: 0.6rem; opacity: 0.8; margin-bottom: 2px; }
+    .month-theme { font-size: 0.9rem; font-weight: 900; }
+
+    .month-body { background: #fff; padding: 16px 18px; }
+    .month-focus {
+      font-size: 0.7rem; font-weight: 700; padding: 4px 10px;
+      border-radius: 6px; display: inline-block; margin-bottom: 10px;
+    }
+    .month-items { display: flex; flex-direction: column; gap: 6px; }
+    .month-item {
+      display: flex; gap: 8px; font-size: 0.75rem; align-items: flex-start;
+    }
+    .mi-ico { font-size: 0.75rem; flex-shrink: 0; margin-top: 1px; }
+    .month-kpi {
+      margin-top: 12px; padding: 8px 12px;
+      border-radius: 6px; font-size: 0.68rem; font-weight: 700;
+    }
+
+    .m1 .month-head { background: linear-gradient(135deg, #8b3878, #c45585); }
+    .m1 .month-focus { background: #fff0f5; color: #c43060; }
+    .m1 .month-kpi   { background: #fff0f5; color: #8a2050; }
+    .m2 .month-head { background: linear-gradient(135deg, #2a8a5a, #3dab72); }
+    .m2 .month-focus { background: #f0faf5; color: #1a6040; }
+    .m2 .month-kpi   { background: #f0faf5; color: #1a5030; }
+    .m3 .month-head { background: linear-gradient(135deg, #d07030, #e09050); }
+    .m3 .month-focus { background: #fff8f0; color: #8a4010; }
+    .m3 .month-kpi   { background: #fff8f0; color: #7a3808; }
+    .m4 .month-head { background: linear-gradient(135deg, #5a3090, #8b68c4); }
+    .m4 .month-focus { background: #f5f0ff; color: #4a2070; }
+    .m4 .month-kpi   { background: #f5f0ff; color: #3a1860; }
+    .m5 .month-head { background: linear-gradient(135deg, #4a78c4, #2a3888); }
+    .m5 .month-focus { background: #f0f4ff; color: #1a2878; }
+    .m5 .month-kpi   { background: #f0f4ff; color: #1a2060; }
+    .m6 .month-head { background: linear-gradient(135deg, #3d1428, #6a2048); }
+    .m6 .month-focus { background: #fff5f8; color: #5a1838; }
+    .m6 .month-kpi   { background: #fff5f8; color: #4a0828; }
+
+    /* ===== 180日スケジュール ===== */
+    .schedule-phase { margin-bottom: 28px; }
+    .sp-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 8px 8px 0 0;
+      color: #fff; font-size: 0.82rem; font-weight: 900;
+    }
+    .sp-table {
+      width: 100%; border-collapse: collapse; font-size: 0.7rem;
+      background: #fff;
+    }
+    .sp-table th {
+      padding: 7px 10px; text-align: center;
+      font-size: 0.62rem; font-weight: 700;
+    }
+    .sp-table td {
+      padding: 6px 10px; border: 1px solid #f0e0e8;
+      vertical-align: top; line-height: 1.5;
+    }
+    .sp-table td:first-child { font-weight: 700; white-space: nowrap; text-align: center; }
+    .sp-table .day-range { color: #8a4060; font-size: 0.65rem; }
+    .tag-habit { background: #fce4ee; color: #8a2050; padding: 1px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: 700; display: inline-block; margin: 1px; }
+    .tag-food  { background: #e2f5ea; color: #1a5030; padding: 1px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: 700; display: inline-block; margin: 1px; }
+    .tag-care  { background: #e8e0f8; color: #361880; padding: 1px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: 700; display: inline-block; margin: 1px; }
+    .tag-zoom  { background: #e0eaf8; color: #1a2878; padding: 1px 6px; border-radius: 4px; font-size: 0.6rem; font-weight: 700; display: inline-block; margin: 1px; }
+
+    /* ===== 食事ロードマップ（フローチャート） ===== */
+    .food-flow { display: flex; flex-direction: column; gap: 0; }
+    .food-stage {
+      display: flex; align-items: stretch; gap: 0;
+      margin-bottom: 0;
+    }
+    .food-stage-num {
+      width: 48px; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .stage-circle {
+      width: 36px; height: 36px; border-radius: 50%; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 900; flex-shrink: 0;
+    }
+    .stage-line { flex: 1; width: 2px; background: #f0c0d0; margin: 0 auto; }
+    .food-stage-body {
+      flex: 1; background: #fff; border: 1.5px solid;
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; margin-left: 8px;
+    }
+    .food-stage-title { font-size: 0.85rem; font-weight: 900; margin-bottom: 6px; }
+    .food-stage-desc  { font-size: 0.73rem; color: #4a2840; line-height: 1.7; }
+    .food-stage-tips  { font-size: 0.67rem; margin-top: 8px; padding: 6px 10px; border-radius: 6px; }
+    .food-check-arrow {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.68rem; color: #8a4060; margin: 4px 0 12px 56px;
+      font-weight: 700;
+    }
+
+    .fs1 .food-stage-body { border-color: #f0b0c8; }
+    .fs1 .food-stage-title { color: #5a1838; }
+    .fs1 .stage-circle { background: #c45585; }
+    .fs1 .food-stage-tips { background: #fff0f5; color: #7a2040; }
+
+    .fs2 .food-stage-body { border-color: #90deb4; }
+    .fs2 .food-stage-title { color: #1a4830; }
+    .fs2 .stage-circle { background: #3dab72; }
+    .fs2 .food-stage-tips { background: #f0faf5; color: #1a5030; }
+
+    .fs3 .food-stage-body { border-color: #f0c898; }
+    .fs3 .food-stage-title { color: #5a2808; }
+    .fs3 .stage-circle { background: #d07030; }
+    .fs3 .food-stage-tips { background: #fff8f0; color: #6a3008; }
+
+    .fs4 .food-stage-body { border-color: #c0a8f0; }
+    .fs4 .food-stage-title { color: #2a1060; }
+    .fs4 .stage-circle { background: #8b68c4; }
+    .fs4 .food-stage-tips { background: #f5f0ff; color: #3a1878; }
+
+    .fs5 .food-stage-body { border-color: #b0c8f0; }
+    .fs5 .food-stage-title { color: #1a2878; }
+    .fs5 .stage-circle { background: #4a78c4; }
+    .fs5 .food-stage-tips { background: #f0f4ff; color: #1a2878; }
+
+    /* ===== セルフケアメニュー ===== */
+    .care-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .care-card {
+      background: #fff; border-radius: 12px; border: 1.5px solid;
+      padding: 16px 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .care-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .care-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .care-num   { font-size: 0.6rem; color: #b06080; font-weight: 700; margin-bottom: 2px; }
+    .care-name  { font-size: 0.85rem; font-weight: 900; }
+    .care-body  { font-size: 0.72rem; color: #4a2840; line-height: 1.75; }
+    .care-point {
+      margin-top: 8px; padding: 6px 10px; border-radius: 6px;
+      font-size: 0.67rem; font-weight: 700;
+    }
+    .care-time { font-size: 0.62rem; color: #8a4060; margin-top: 4px; }
+
+    .cc1 { border-color: #f0b0c8; } .cc1 .care-icon { background: #fce4ee; } .cc1 .care-point { background: #fff0f5; color: #7a2040; }
+    .cc2 { border-color: #f0b0c8; } .cc2 .care-icon { background: #fce4ee; } .cc2 .care-point { background: #fff0f5; color: #7a2040; }
+    .cc3 { border-color: #90deb4; } .cc3 .care-icon { background: #e2f5ea; } .cc3 .care-point { background: #f0faf5; color: #1a5030; }
+    .cc4 { border-color: #90deb4; } .cc4 .care-icon { background: #e2f5ea; } .cc4 .care-point { background: #f0faf5; color: #1a5030; }
+    .cc5 { border-color: #c0a8f0; } .cc5 .care-icon { background: #e8e0f8; } .cc5 .care-point { background: #f5f0ff; color: #3a1878; }
+    .cc6 { border-color: #c0a8f0; } .cc6 .care-icon { background: #e8e0f8; } .cc6 .care-point { background: #f5f0ff; color: #3a1878; }
+    .cc7 { border-color: #f0c898; } .cc7 .care-icon { background: #fff0d8; } .cc7 .care-point { background: #fff8f0; color: #6a3008; }
+    .cc8 { border-color: #f0c898; } .cc8 .care-icon { background: #fff0d8; } .cc8 .care-point { background: #fff8f0; color: #6a3008; }
+
+    /* ===== 進捗管理シート ===== */
+    .track-sheet {
+      background: #fff; border-radius: 14px;
+      border: 1.5px solid #e8d0dc; overflow: hidden;
+    }
+    .track-head {
+      background: linear-gradient(135deg, #3d1428, #6a2048);
+      padding: 14px 20px; color: #fff;
+      font-size: 0.88rem; font-weight: 900;
+    }
+    .track-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; }
+    .track-table th {
+      padding: 9px 12px; background: #fdf0f5;
+      font-size: 0.65rem; font-weight: 700; color: #5a1838;
+      border-bottom: 1px solid #f0c8d8; text-align: center;
+    }
+    .track-table td {
+      padding: 9px 12px; border-bottom: 1px solid #f8e8f0;
+      text-align: center; color: #3a1828;
+    }
+    .track-table tr:last-child td { border-bottom: none; }
+    .track-table .row-label { text-align: left; font-weight: 700; color: #5a1838; }
+    .track-input {
+      width: 60px; border: 1px solid #f0b0c8; border-radius: 4px;
+      padding: 3px 6px; text-align: center; font-size: 0.7rem; color: #5a1838;
+      background: #fff5f8;
+    }
+    .track-note { font-size: 0.62rem; color: #a06080; font-style: italic; padding: 10px 16px; }
+
+    /* ===== Zoomコンサルフロー ===== */
+    .zoom-flow-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .zoom-session {
+      background: #fff; border-radius: 12px;
+      border: 1.5px solid #b0c8f0; padding: 16px 18px;
+    }
+    .zs-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .zs-num {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, #4a78c4, #2a3888);
+      color: #fff; font-size: 0.72rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .zs-title { font-size: 0.82rem; font-weight: 900; color: #1a2878; }
+    .zs-timing { font-size: 0.62rem; color: #5a6090; margin-bottom: 8px; }
+    .zs-items { font-size: 0.72rem; color: #2a3050; line-height: 1.7; }
+    .zs-items li { list-style: none; padding-left: 14px; position: relative; }
+    .zs-items li::before { content: "▸"; position: absolute; left: 0; color: #4a78c4; }
+
+    /* ===== 習慣ルーティン ===== */
+    .routine-timeline { display: flex; flex-direction: column; gap: 0; }
+    .rt-item {
+      display: flex; align-items: stretch; gap: 0;
+    }
+    .rt-time-col {
+      width: 80px; flex-shrink: 0; text-align: right; padding-right: 14px;
+      display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+    }
+    .rt-time { font-size: 0.75rem; font-weight: 900; color: #c45585; }
+    .rt-time-sub { font-size: 0.6rem; color: #a06080; }
+    .rt-connector { width: 20px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+    .rt-dot { width: 12px; height: 12px; border-radius: 50%; background: #c45585; flex-shrink: 0; margin-top: 16px; }
+    .rt-line { flex: 1; width: 2px; background: #f0c0d0; }
+    .rt-body {
+      flex: 1; background: #fff; border: 1px solid #f0d0dc;
+      border-radius: 0 10px 10px 0; padding: 12px 16px; margin-bottom: 8px; margin-left: 8px;
+    }
+    .rt-title  { font-size: 0.8rem; font-weight: 700; color: #3a0a20; margin-bottom: 4px; }
+    .rt-detail { font-size: 0.7rem; color: #6a3050; line-height: 1.65; }
+    .rt-badge {
+      display: inline-block; font-size: 0.55rem; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle;
+    }
+    .rb-habit { background: #fce4ee; color: #8a2050; }
+    .rb-food  { background: #e2f5ea; color: #1a5030; }
+    .rb-care  { background: #e8e0f8; color: #3a1878; }
+
+    /* ===== Q&A ===== */
+    .qa-list { display: flex; flex-direction: column; gap: 12px; }
+    .qa-item { background: #fff; border-radius: 12px; border: 1.5px solid #e8d0dc; overflow: hidden; }
+    .qa-q {
+      display: flex; gap: 12px; padding: 14px 18px;
+      background: #fdf5f8; border-bottom: 1px solid #f0d0dc;
+      font-size: 0.8rem; font-weight: 700; color: #2a0a18; align-items: flex-start;
+    }
+    .qa-q-ico { color: #c45585; font-weight: 900; font-size: 0.9rem; flex-shrink: 0; }
+    .qa-a {
+      display: flex; gap: 12px; padding: 14px 18px;
+      font-size: 0.77rem; color: #3a1828; align-items: flex-start; line-height: 1.75;
+    }
+    .qa-a-ico { color: #3dab72; font-weight: 900; font-size: 0.9rem; flex-shrink: 0; }
+
+    /* ===== 下部ナビ ===== */
+    .dept-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(135deg, #c45585 0%, #8b3878 100%);
+      display: flex; justify-content: center;
+      z-index: 50; border-top: 1.5px solid rgba(255,255,255,0.25);
+      box-shadow: 0 -4px 16px rgba(100,20,60,0.2);
+    }
+    .dept-nav-btn {
+      flex: 1; max-width: 240px; padding: 12px 8px;
+      text-align: center; color: rgba(255,255,255,0.72);
+      font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; border: none; background: none; transition: all 0.2s;
+      border-right: 1px solid rgba(255,255,255,0.18); text-decoration: none; display: block;
+    }
+    .dept-nav-btn:last-child { border-right: none; }
+    .dept-nav-btn.active { background: rgba(255,255,255,0.18); color: white; }
+    .dept-nav-btn:hover { background: rgba(255,255,255,0.13); color: white; }
+  </style>
+</head>
+<body>
+
+<header class="top-header">
+  <div>
+    <h1>💆 35歳からの体が変わる 6ヶ月プログラム｜完全ガイド</h1>
+    <p>習慣改善 × 食事マネジメント × 美容整体メソッド</p>
+  </div>
+  <a href="../b2c-consul/chat-b2c-consul-v2.html" class="back-btn">← 部門マップへ</a>
+</header>
+
+<div class="container">
+
+  <!-- ===== ① プログラムポータル ===== -->
+  <div class="sec-block">
+    <div class="sec-label">PORTAL</div>
+    <div class="sec-title">プログラム<span>コンテンツ一覧</span></div>
+    <div class="divider"></div>
+    <div class="portal-grid">
+      <a class="portal-card pc-intro" href="#overview">
+        <div class="portal-thumb">📖</div>
+        <div class="portal-card-body">
+          <div class="portal-card-num">はじめに</div>
+          <div class="portal-card-name">プログラムの歩み方</div>
+          <div class="portal-card-desc">6ヶ月の全体像と心構え</div>
+        </div>
+      </a>
+      <a class="portal-card pc-habit" href="#habit">
+        <div class="portal-thumb">🌿</div>
+        <div class="portal-card-body">
+          <div class="portal-card-num">柱①</div>
+          <div class="portal-card-name">習慣改善カリキュラム</div>
+          <div class="portal-card-desc">朝・昼・夜のルーティン全20種</div>
+        </div>
+      </a>
+      <a class="portal-card pc-food" href="#food">
+        <div class="portal-thumb">🍽️</div>
+        <div class="portal-card-body">
+          <div class="portal-card-num">柱②</div>
+          <div class="portal-card-name">食事マネジメント講座</div>
+          <div class="portal-card-desc">5ステージ食事ロードマップ</div>
+        </div>
+      </a>
+      <a class="portal-card pc-care" href="#care">
+        <div class="portal-thumb">💎</div>
+        <div class="portal-card-body">
+          <div class="portal-card-num">柱③</div>
+          <div class="portal-card-name">美容整体セルフケア</div>
+          <div class="portal-card-desc">整体師直伝セルフケア全8種</div>
+        </div>
+      </a>
+      <a class="portal-card pc-road180" href="#schedule">
+        <div class="portal-thumb">📅</div>
+        <div class="portal-card-body">
+          <div class="portal-card-num">実践</div>
+          <div class="portal-card-name">180日ロードマップ</div>
+          <div class="portal-card-desc">週別・日別 実践スケジュール</div>
+        </div>
+      </a>
+      <a class="portal-card pc-zoom" href="#zoom">
+        <div class="portal-thumb">🎥</div>
+        <div class="portal-card-body">
+          <div class="portal-card-num">サポート</div>
+          <div class="portal-card-name">Zoomコンサルスケジュール</div>
+          <div class="portal-card-desc">月2回 ／ 全12回の進行内容</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== ② 6ヶ月ロードマップ ===== -->
+  <div class="sec-block" id="overview">
+    <div class="sec-label">6-MONTH ROADMAP</div>
+    <div class="sec-title"><span>6ヶ月</span>でどう変わるか</div>
+    <div class="divider"></div>
+    <div class="roadmap-months">
+
+      <div class="month-card m1">
+        <div class="month-head">
+          <div class="month-num"><div class="month-num-label" style="font-size:0.5rem;">Month</div><span>1</span></div>
+          <div class="month-meta">
+            <div class="month-theme-label">テーマ</div>
+            <div class="month-theme">土台づくり・現状把握</div>
+          </div>
+        </div>
+        <div class="month-body">
+          <div class="month-focus">🎯 フォーカス: 「今の自分を知る」</div>
+          <div class="month-items">
+            <div class="month-item"><span class="mi-ico">🌿</span>朝の白湯習慣・睡眠リズムを整える</div>
+            <div class="month-item"><span class="mi-ico">🍽️</span>今の食事を記録・パターンを把握する</div>
+            <div class="month-item"><span class="mi-ico">💎</span>姿勢チェック・体の歪みを確認</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom①：現状ヒアリング＆目標設定</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom②：食事記録フィードバック</div>
+          </div>
+          <div class="month-kpi">📊 目標：毎日記録できた日 ≥ 20日</div>
+        </div>
+      </div>
+
+      <div class="month-card m2">
+        <div class="month-head">
+          <div class="month-num"><div style="font-size:0.5rem;">Month</div><span>2</span></div>
+          <div class="month-meta">
+            <div class="month-theme-label">テーマ</div>
+            <div class="month-theme">食事の質を変える</div>
+          </div>
+        </div>
+        <div class="month-body">
+          <div class="month-focus">🎯 フォーカス: 「何を食べるかを変える」</div>
+          <div class="month-items">
+            <div class="month-item"><span class="mi-ico">🍽️</span>タンパク質を毎食意識して摂る</div>
+            <div class="month-item"><span class="mi-ico">🍽️</span>夜食・間食のパターンを改善</div>
+            <div class="month-item"><span class="mi-ico">🌿</span>セルフケア①②の習慣化（10分/日）</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom③：食事改善の進捗確認</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom④：停滞サインを早期発見</div>
+          </div>
+          <div class="month-kpi">📊 目標：タンパク質意識できた日 ≥ 18日</div>
+        </div>
+      </div>
+
+      <div class="month-card m3">
+        <div class="month-head">
+          <div class="month-num"><div style="font-size:0.5rem;">Month</div><span>3</span></div>
+          <div class="month-meta">
+            <div class="month-theme-label">テーマ</div>
+            <div class="month-theme">体の変化を実感する</div>
+          </div>
+        </div>
+        <div class="month-body">
+          <div class="month-focus">🎯 フォーカス: 「鏡で変化を感じる」</div>
+          <div class="month-items">
+            <div class="month-item"><span class="mi-ico">💎</span>フェイスラインケア・首肩ほぐしを追加</div>
+            <div class="month-item"><span class="mi-ico">🍽️</span>食事ロードマップ Stage3へ進む</div>
+            <div class="month-item"><span class="mi-ico">🌿</span>むくみ対策ルーティンを実践</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑤：中間ビフォーアフター確認</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑥：セルフケア動画添削</div>
+          </div>
+          <div class="month-kpi">📊 目標：体重 −2〜3kg ／ 体の軽さを実感</div>
+        </div>
+      </div>
+
+      <div class="month-card m4">
+        <div class="month-head">
+          <div class="month-num"><div style="font-size:0.5rem;">Month</div><span>4</span></div>
+          <div class="month-meta">
+            <div class="month-theme-label">テーマ</div>
+            <div class="month-theme">停滞を突破する</div>
+          </div>
+        </div>
+        <div class="month-body">
+          <div class="month-focus">🎯 フォーカス: 「停滞期を乗り越える戦略」</div>
+          <div class="month-items">
+            <div class="month-item"><span class="mi-ico">🍽️</span>チートデイの正しい使い方を学ぶ</div>
+            <div class="month-item"><span class="mi-ico">💎</span>代謝を上げるセルフケア⑤⑥を追加</div>
+            <div class="month-item"><span class="mi-ico">🌿</span>ストレス管理・睡眠の質を改善</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑦：停滞期対策の個別プラン</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑧：PFCバランス個別添削</div>
+          </div>
+          <div class="month-kpi">📊 目標：停滞から抜け出し −1〜2kg追加</div>
+        </div>
+      </div>
+
+      <div class="month-card m5">
+        <div class="month-head">
+          <div class="month-num"><div style="font-size:0.5rem;">Month</div><span>5</span></div>
+          <div class="month-meta">
+            <div class="month-theme-label">テーマ</div>
+            <div class="month-theme">仕上げ・見た目を整える</div>
+          </div>
+        </div>
+        <div class="month-body">
+          <div class="month-focus">🎯 フォーカス: 「顔・姿勢・ラインを整える」</div>
+          <div class="month-items">
+            <div class="month-item"><span class="mi-ico">💎</span>小顔・デコルテ・ウエスト集中ケア</div>
+            <div class="month-item"><span class="mi-ico">🍽️</span>食事Stage4・5へ（維持フェーズ準備）</div>
+            <div class="month-item"><span class="mi-ico">🌿</span>ボディラインを意識した姿勢習慣</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑨：仕上げ個別プログラム</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑩：ライフスタイル最終調整</div>
+          </div>
+          <div class="month-kpi">📊 目標：合計 −5〜7kg ／ 顔・姿勢の変化</div>
+        </div>
+      </div>
+
+      <div class="month-card m6">
+        <div class="month-head">
+          <div class="month-num"><div style="font-size:0.5rem;">Month</div><span>6</span></div>
+          <div class="month-meta">
+            <div class="month-theme-label">テーマ</div>
+            <div class="month-theme">維持力を身につける</div>
+          </div>
+        </div>
+        <div class="month-body">
+          <div class="month-focus">🎯 フォーカス: 「リバウンドしない体を作る」</div>
+          <div class="month-items">
+            <div class="month-item"><span class="mi-ico">🌿</span>自分だけのルーティンを確立する</div>
+            <div class="month-item"><span class="mi-ico">🍽️</span>「一生続けられる食事」のパターン化</div>
+            <div class="month-item"><span class="mi-ico">💎</span>セルフケア全8種をマスター</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑪：6ヶ月振り返り ＆ 総評</div>
+            <div class="month-item"><span class="mi-ico">🎥</span>Zoom⑫：卒業後プラン・継続設計</div>
+          </div>
+          <div class="month-kpi">📊 目標：合計 −6〜10kg ／ 習慣が自動化</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== ③ 180日スケジュール ===== -->
+  <div class="sec-block" id="schedule">
+    <div class="sec-label">180-DAY SCHEDULE</div>
+    <div class="sec-title"><span>180日</span>実践スケジュール</div>
+    <div class="divider"></div>
+
+    <div class="schedule-phase">
+      <div class="sp-head" style="background: linear-gradient(135deg,#c45585,#8b3878);">Phase 1｜土台構築期（Day 1〜30）</div>
+      <table class="sp-table">
+        <thead><tr style="background:#fdf0f5;"><th>期間</th><th>習慣①<br>セルフケア</th><th>習慣②<br>食事</th><th>習慣③<br>整体ケア</th><th>サポート</th></tr></thead>
+        <tbody>
+          <tr><td>Day<br><span class="day-range">1〜7</span></td><td><span class="tag-habit">朝の白湯</span><br><span class="tag-habit">深呼吸3分</span></td><td><span class="tag-food">食事記録開始</span><br><span class="tag-food">水1.5L/日</span></td><td><span class="tag-care">姿勢チェック</span></td><td><span class="tag-zoom">Zoom①</span></td></tr>
+          <tr><td>Day<br><span class="day-range">8〜14</span></td><td><span class="tag-habit">朝のストレッチ5分</span><br><span class="tag-habit">就寝前ルーティン</span></td><td><span class="tag-food">タンパク質を意識</span><br><span class="tag-food">夜食を控える</span></td><td><span class="tag-care">首肩ほぐし①</span></td><td>LINE相談</td></tr>
+          <tr><td>Day<br><span class="day-range">15〜21</span></td><td><span class="tag-habit">体重・体調記録</span><br><span class="tag-habit">歩数意識</span></td><td><span class="tag-food">間食を見直す</span><br><span class="tag-food">外食のルール化</span></td><td><span class="tag-care">腸活マッサージ①</span></td><td><span class="tag-zoom">Zoom②</span></td></tr>
+          <tr><td>Day<br><span class="day-range">22〜30</span></td><td><span class="tag-habit">習慣①〜③を安定化</span></td><td><span class="tag-food">食事バランスを振り返り</span></td><td><span class="tag-care">フェイスマッサージ①</span></td><td>LINE相談</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="schedule-phase">
+      <div class="sp-head" style="background: linear-gradient(135deg,#2a8a5a,#3dab72);">Phase 2｜食事改善期（Day 31〜60）</div>
+      <table class="sp-table">
+        <thead><tr style="background:#f0faf5;"><th>期間</th><th>習慣①<br>セルフケア</th><th>習慣②<br>食事</th><th>習慣③<br>整体ケア</th><th>サポート</th></tr></thead>
+        <tbody>
+          <tr><td>Day<br><span class="day-range">31〜40</span></td><td><span class="tag-habit">朝ルーティン定着</span></td><td><span class="tag-food">PFCバランス入門</span><br><span class="tag-food">食材選びの基準</span></td><td><span class="tag-care">骨盤ストレッチ①</span></td><td><span class="tag-zoom">Zoom③</span></td></tr>
+          <tr><td>Day<br><span class="day-range">41〜50</span></td><td><span class="tag-habit">むくみ対策ルーティン</span></td><td><span class="tag-food">野菜ファースト定着</span><br><span class="tag-food">糖質の質を変える</span></td><td><span class="tag-care">リンパドレナージュ①</span></td><td>LINE相談</td></tr>
+          <tr><td>Day<br><span class="day-range">51〜60</span></td><td><span class="tag-habit">睡眠の質改善</span><br><span class="tag-habit">スマホ断ち時間</span></td><td><span class="tag-food">外食時のオーダー術</span><br><span class="tag-food">お酒との付き合い方</span></td><td><span class="tag-care">ウエストくびれケア①</span></td><td><span class="tag-zoom">Zoom④</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="schedule-phase">
+      <div class="sp-head" style="background: linear-gradient(135deg,#d07030,#e09050);">Phase 3｜変化実感期（Day 61〜90）</div>
+      <table class="sp-table">
+        <thead><tr style="background:#fff8f0;"><th>期間</th><th>習慣①<br>セルフケア</th><th>習慣②<br>食事</th><th>習慣③<br>整体ケア</th><th>サポート</th></tr></thead>
+        <tbody>
+          <tr><td>Day<br><span class="day-range">61〜70</span></td><td><span class="tag-habit">体の変化を記録・写真</span></td><td><span class="tag-food">チートデイの設計</span><br><span class="tag-food">停滞期の対処法</span></td><td><span class="tag-care">フェイスライン引き上げ</span></td><td><span class="tag-zoom">Zoom⑤</span></td></tr>
+          <tr><td>Day<br><span class="day-range">71〜80</span></td><td><span class="tag-habit">セルフケア動画を撮影</span></td><td><span class="tag-food">腸活食材を取り入れる</span></td><td><span class="tag-care">首肩ほぐし②（応用）</span></td><td>動画添削</td></tr>
+          <tr><td>Day<br><span class="day-range">81〜90</span></td><td><span class="tag-habit">3ヶ月振り返りシート記入</span></td><td><span class="tag-food">食事ロードマップSt.3確認</span></td><td><span class="tag-care">腸活マッサージ②</span></td><td><span class="tag-zoom">Zoom⑥</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="schedule-phase">
+      <div class="sp-head" style="background: linear-gradient(135deg,#5a3090,#8b68c4);">Phase 4〜6｜仕上げ・維持期（Day 91〜180）</div>
+      <table class="sp-table">
+        <thead><tr style="background:#f5f0ff;"><th>期間</th><th>習慣①<br>セルフケア</th><th>習慣②<br>食事</th><th>習慣③<br>整体ケア</th><th>サポート</th></tr></thead>
+        <tbody>
+          <tr><td>Day<br><span class="day-range">91〜120</span></td><td><span class="tag-habit">停滞突破ルーティン</span></td><td><span class="tag-food">PFC管理の深化</span><br><span class="tag-food">ストレス食いの対処</span></td><td><span class="tag-care">代謝UP整体ケア①②</span></td><td><span class="tag-zoom">Zoom⑦⑧</span></td></tr>
+          <tr><td>Day<br><span class="day-range">121〜150</span></td><td><span class="tag-habit">小顔・デコルテケア強化</span></td><td><span class="tag-food">維持フェーズ食事設計</span></td><td><span class="tag-care">ウエストくびれ②③</span></td><td><span class="tag-zoom">Zoom⑨⑩</span></td></tr>
+          <tr><td>Day<br><span class="day-range">151〜180</span></td><td><span class="tag-habit">自分ルーティン確立</span></td><td><span class="tag-food">一生続けられる食事パターン</span></td><td><span class="tag-care">セルフケア全8種マスター</span></td><td><span class="tag-zoom">Zoom⑪⑫</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== ④ 食事マネジメントロードマップ ===== -->
+  <div class="sec-block" id="food">
+    <div class="sec-label">FOOD ROADMAP</div>
+    <div class="sec-title">食事マネジメント<span>5ステージロードマップ</span></div>
+    <div class="divider"></div>
+
+    <div class="food-flow">
+
+      <div class="food-stage fs1">
+        <div class="food-stage-num">
+          <div class="stage-circle">St.1</div>
+          <div class="stage-line"></div>
+        </div>
+        <div class="food-stage-body">
+          <div class="food-stage-title">現状把握・記録スタート（Day 1〜14）</div>
+          <div class="food-stage-desc">
+            まず「今何を食べているか」を把握することから始めます。<br>
+            良し悪しの判断は一切せず、ただ記録する。これだけで食生活への意識が変わります。
+          </div>
+          <div class="food-stage-tips">📝 実践：スマホのメモで1日3食を記録 ／ 水の量を計測 ／ 空腹感・満腹感を◎〇△で記録</div>
+        </div>
+      </div>
+
+      <div class="food-check-arrow">✅ 7日間記録できたら → Stage 2へ進む</div>
+
+      <div class="food-stage fs2">
+        <div class="food-stage-num">
+          <div class="stage-circle">St.2</div>
+          <div class="stage-line"></div>
+        </div>
+        <div class="food-stage-body">
+          <div class="food-stage-title">食事の「質」を変える（Day 15〜45）</div>
+          <div class="food-stage-desc">
+            カロリーを減らすのではなく、「何を食べるか」を変えます。<br>
+            タンパク質（肉・魚・卵・大豆）を毎食1品以上取り入れる。野菜を先に食べる「野菜ファースト」を定着させる。
+          </div>
+          <div class="food-stage-tips">🥗 実践：毎食タンパク質1品 ／ 野菜ファースト ／ 夜食を22時までに終える ／ 白米→玄米・雑穀に変える</div>
+        </div>
+      </div>
+
+      <div class="food-check-arrow">✅ 2週間継続できたら → Stage 3へ進む</div>
+
+      <div class="food-stage fs3">
+        <div class="food-stage-num">
+          <div class="stage-circle">St.3</div>
+          <div class="stage-line"></div>
+        </div>
+        <div class="food-stage-body">
+          <div class="food-stage-title">代謝を上げる食べ方（Day 46〜90）</div>
+          <div class="food-stage-desc">
+            消化・吸収・代謝を高める食材と食べ方にシフトします。<br>
+            腸活（発酵食品・食物繊維）を意識し、体の内側から変わる環境を整えます。停滞期を突破するチートデイの使い方もここで学びます。
+          </div>
+          <div class="food-stage-tips">🌿 実践：発酵食品（ヨーグルト・味噌・納豆）を毎日 ／ 週1チートデイ（正しい方法で） ／ 空腹3〜4時間を作る</div>
+        </div>
+      </div>
+
+      <div class="food-check-arrow">✅ 体の変化を感じたら → Stage 4へ進む</div>
+
+      <div class="food-stage fs4">
+        <div class="food-stage-num">
+          <div class="stage-circle">St.4</div>
+          <div class="stage-line"></div>
+        </div>
+        <div class="food-stage-body">
+          <div class="food-stage-title">PFCバランスの最適化（Day 91〜150）</div>
+          <div class="food-stage-desc">
+            タンパク質（P）・脂質（F）・炭水化物（C）のバランスを自分の体に合わせて調整します。<br>
+            外食時のオーダー術・お酒との付き合い方・ストレス食いへの対処法も習得します。
+          </div>
+          <div class="food-stage-tips">📊 実践：PFC比率の目安（P:30% F:25% C:45%）を基準に ／ 外食は「タンパク質+野菜」を先に確保 ／ お酒は週2回まで</div>
+        </div>
+      </div>
+
+      <div class="food-check-arrow">✅ 食事が安定してきたら → Stage 5へ進む</div>
+
+      <div class="food-stage fs5">
+        <div class="food-stage-num">
+          <div class="stage-circle" style="background:#4a78c4;">St.5</div>
+          <div class="stage-line" style="display:none;"></div>
+        </div>
+        <div class="food-stage-body">
+          <div class="food-stage-title">一生続けられる「維持食」の確立（Day 151〜180）</div>
+          <div class="food-stage-desc">
+            「食べてもリバウンドしない」習慣を自分のライフスタイルに根付かせます。<br>
+            特別なことをしなくても、自然と体が整う「自分だけの食事パターン」を見つけることがゴールです。
+          </div>
+          <div class="food-stage-tips">🎯 ゴール：「気がついたら食べ方が変わっていた」という状態。制限ではなく「選択」で食事が管理できる</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== ⑤ セルフケアメニュー ===== -->
+  <div class="sec-block" id="care">
+    <div class="sec-label">SELF-CARE MENU</div>
+    <div class="sec-title">美容整体<span>セルフケア全8種</span></div>
+    <div class="divider"></div>
+    <div class="care-grid">
+
+      <div class="care-card cc1">
+        <div class="care-card-head">
+          <div class="care-icon">💧</div>
+          <div>
+            <div class="care-num">No.01 ｜ 朝のケア</div>
+            <div class="care-name">朝の白湯＋深呼吸</div>
+          </div>
+        </div>
+        <div class="care-body">起床後すぐに50〜60℃の白湯をコップ1杯。ゆっくり5回深呼吸しながら飲む。<br>内臓が温まり代謝が上がる。自律神経を整える効果もある。</div>
+        <div class="care-point">🎯 代謝UP ／ 腸活 ／ 自律神経</div>
+        <div class="care-time">⏱ 所要時間：5分 ／ タイミング：起床直後</div>
+      </div>
+
+      <div class="care-card cc2">
+        <div class="care-card-head">
+          <div class="care-icon">🤸</div>
+          <div>
+            <div class="care-num">No.02 ｜ 朝のケア</div>
+            <div class="care-name">骨盤リセットストレッチ</div>
+          </div>
+        </div>
+        <div class="care-body">布団の上でできる骨盤調整ストレッチ。<br>①仰向けで両膝を立て左右にゆっくり倒す（各10回）<br>②片膝を胸に引き寄せ30秒キープ（左右）<br>③四つん這いでキャット&カウ（10回）</div>
+        <div class="care-point">🎯 骨盤矯正 ／ ウエスト ／ 腰痛改善</div>
+        <div class="care-time">⏱ 所要時間：7分 ／ タイミング：起床後・白湯の後</div>
+      </div>
+
+      <div class="care-card cc3">
+        <div class="care-card-head">
+          <div class="care-icon">🌊</div>
+          <div>
+            <div class="care-num">No.03 ｜ むくみ対策</div>
+            <div class="care-name">リンパドレナージュ（脚）</div>
+          </div>
+        </div>
+        <div class="care-body">鼠径部（脚の付け根）から膝裏、ふくらはぎの順に、軽く圧をかけながら上から下へ流す。<br>整骨院で患者さんに伝えてきた「正しい流す方向」を意識することがポイント。</div>
+        <div class="care-point">🎯 むくみ解消 ／ 脚やせ ／ 血行促進</div>
+        <div class="care-time">⏱ 所要時間：5分 ／ タイミング：入浴後・就寝前</div>
+      </div>
+
+      <div class="care-card cc4">
+        <div class="care-card-head">
+          <div class="care-icon">🫧</div>
+          <div>
+            <div class="care-num">No.04 ｜ むくみ対策</div>
+            <div class="care-name">腸活マッサージ</div>
+          </div>
+        </div>
+        <div class="care-body">お腹の「の」の字マッサージ。右下腹→右上→左上→左下の順に、手のひらで優しく円を描くように3分。<br>朝の排便を促し、代謝を高める。腸の動きが活性化する。</div>
+        <div class="care-point">🎯 腸活 ／ 便秘解消 ／ 代謝UP</div>
+        <div class="care-time">⏱ 所要時間：3分 ／ タイミング：朝・白湯後</div>
+      </div>
+
+      <div class="care-card cc5">
+        <div class="care-card-head">
+          <div class="care-icon">✨</div>
+          <div>
+            <div class="care-num">No.05 ｜ 小顔ケア</div>
+            <div class="care-name">フェイスラインリフトアップ</div>
+          </div>
+        </div>
+        <div class="care-body">耳下腺（耳の下）→顎のライン→鎖骨の順にリンパを流す。<br>①耳下からあごにかけて4本指で優しくさする（各10回）<br>②鎖骨の上のくぼみを親指で3秒押しながら流す</div>
+        <div class="care-point">🎯 小顔 ／ フェイスライン ／ たるみ改善</div>
+        <div class="care-time">⏱ 所要時間：5分 ／ タイミング：洗顔後・スキンケア時</div>
+      </div>
+
+      <div class="care-card cc6">
+        <div class="care-card-head">
+          <div class="care-icon">💆</div>
+          <div>
+            <div class="care-num">No.06 ｜ 小顔ケア</div>
+            <div class="care-name">首肩ほぐし＋デコルテケア</div>
+          </div>
+        </div>
+        <div class="care-body">スマホ・パソコン姿勢で固まった首肩をほぐす。<br>①首を左右にゆっくり倒す（各30秒）<br>②肩をぐるぐる回す（前後各10回）<br>③鎖骨〜肩にかけて手のひらで圧をかけながら流す</div>
+        <div class="care-point">🎯 姿勢改善 ／ 首こり ／ デコルテ美化</div>
+        <div class="care-time">⏱ 所要時間：7分 ／ タイミング：昼休み・仕事の合間</div>
+      </div>
+
+      <div class="care-card cc7">
+        <div class="care-card-head">
+          <div class="care-icon">🔥</div>
+          <div>
+            <div class="care-num">No.07 ｜ 代謝UP</div>
+            <div class="care-name">ウエストくびれ作りケア</div>
+          </div>
+        </div>
+        <div class="care-body">肋骨〜骨盤にかけてのサイドを刺激するセルフケア。<br>①立った状態で脇腹を両手で挟み、ゆっくりひねる（各15回）<br>②座った状態で肋骨を持ち上げるように意識して深呼吸（5回）</div>
+        <div class="care-point">🎯 ウエスト ／ くびれ形成 ／ 体幹</div>
+        <div class="care-time">⏱ 所要時間：5分 ／ タイミング：入浴後・就寝前</div>
+      </div>
+
+      <div class="care-card cc8">
+        <div class="care-card-head">
+          <div class="care-icon">🌙</div>
+          <div>
+            <div class="care-num">No.08 ｜ 就寝前</div>
+            <div class="care-name">睡眠の質を上げる夜ルーティン</div>
+          </div>
+        </div>
+        <div class="care-body">質の良い睡眠が脂肪燃焼・肌再生を促す。<br>①就寝1時間前：スマホを手放す<br>②足湯または入浴（38〜40℃・10〜15分）<br>③仰向けでリンパ流し（No.03）→ 腹式呼吸10回で入眠</div>
+        <div class="care-point">🎯 脂肪燃焼 ／ 肌再生 ／ ホルモンバランス</div>
+        <div class="care-time">⏱ 所要時間：15〜20分 ／ タイミング：就寝1時間前〜</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== ⑥ 1日の習慣ルーティン ===== -->
+  <div class="sec-block" id="habit">
+    <div class="sec-label">DAILY ROUTINE</div>
+    <div class="sec-title">1日の<span>習慣ルーティン</span>（完全版）</div>
+    <div class="divider"></div>
+
+    <div class="routine-timeline">
+      <div class="rt-item">
+        <div class="rt-time-col"><div class="rt-time">6:00</div><div class="rt-time-sub">起床</div></div>
+        <div class="rt-connector"><div class="rt-dot"></div><div class="rt-line"></div></div>
+        <div class="rt-body">
+          <div class="rt-title">起床直後のルーティン <span class="rt-badge rb-habit">習慣①</span><span class="rt-badge rb-care">整体ケア</span></div>
+          <div class="rt-detail">白湯コップ1杯（5分）→ 骨盤リセットストレッチ（7分）→ 腸活マッサージ（3分）<br>合計15分。難しければ白湯だけでもOK。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-time-col"><div class="rt-time">7:00</div><div class="rt-time-sub">朝食</div></div>
+        <div class="rt-connector"><div class="rt-dot"></div><div class="rt-line"></div></div>
+        <div class="rt-body">
+          <div class="rt-title">朝食のルール <span class="rt-badge rb-food">食事②</span></div>
+          <div class="rt-detail">タンパク質1品（卵・ヨーグルト・豆腐など）＋ 野菜1品 ＋ 炭水化物（量は少なめ）<br>できれば30分以上かけてゆっくり食べる。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-time-col"><div class="rt-time">12:00</div><div class="rt-time-sub">昼食</div></div>
+        <div class="rt-connector"><div class="rt-dot"></div><div class="rt-line"></div></div>
+        <div class="rt-body">
+          <div class="rt-title">昼食＋仕事の合間ケア <span class="rt-badge rb-food">食事②</span><span class="rt-badge rb-care">整体ケア</span></div>
+          <div class="rt-detail">野菜ファースト → タンパク質 → 炭水化物の順番を意識。<br>食後：首肩ほぐし（No.06）を5分。デスクワークの方は必須。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-time-col"><div class="rt-time">15:00</div><div class="rt-time-sub">おやつ</div></div>
+        <div class="rt-connector"><div class="rt-dot"></div><div class="rt-line"></div></div>
+        <div class="rt-body">
+          <div class="rt-title">間食のルール <span class="rt-badge rb-food">食事②</span></div>
+          <div class="rt-detail">食べたい場合は「ナッツ・チーズ・ゆで卵・果物」のいずれか少量。<br>菓子パン・チョコ・スナックは代替品に変える（焦らなくてOK）。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-time-col"><div class="rt-time">19:00</div><div class="rt-time-sub">夕食</div></div>
+        <div class="rt-connector"><div class="rt-dot"></div><div class="rt-line"></div></div>
+        <div class="rt-body">
+          <div class="rt-title">夕食のルール <span class="rt-badge rb-food">食事②</span></div>
+          <div class="rt-detail">炭水化物は少なめ（または抜いてもOK）。タンパク質多め ＋ 野菜たっぷり。<br>発酵食品（味噌汁・ぬか漬けなど）を1品加えると腸活に効果的。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-time-col"><div class="rt-time">21:00</div><div class="rt-time-sub">入浴</div></div>
+        <div class="rt-connector"><div class="rt-dot"></div><div class="rt-line"></div></div>
+        <div class="rt-body">
+          <div class="rt-title">入浴＋夜のセルフケア <span class="rt-badge rb-care">整体ケア</span><span class="rt-badge rb-habit">習慣①</span></div>
+          <div class="rt-detail">38〜40℃のぬるめのお湯に10〜15分入浴。<br>入浴後：リンパドレナージュ（No.03）＋ ウエストくびれケア（No.07）を各5分。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-time-col"><div class="rt-time">22:00</div><div class="rt-time-sub">就寝前</div></div>
+        <div class="rt-connector"><div class="rt-dot"></div><div class="rt-line" style="display:none;"></div></div>
+        <div class="rt-body">
+          <div class="rt-title">就寝前ルーティン <span class="rt-badge rb-habit">習慣①</span><span class="rt-badge rb-care">整体ケア</span></div>
+          <div class="rt-detail">スマホを手放す → フェイスラインケア（No.05）5分 → 腹式呼吸10回 → 就寝。<br>22時〜6時の8時間睡眠が脂肪燃焼・肌再生のゴールデンタイム。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ⑦ Zoomコンサルスケジュール ===== -->
+  <div class="sec-block" id="zoom">
+    <div class="sec-label">ZOOM SCHEDULE</div>
+    <div class="sec-title">月2回 Zoomコンサル<span>全12回の内容</span></div>
+    <div class="divider"></div>
+    <div class="zoom-flow-grid">
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">①</div><div class="zs-title">現状把握＆目標設定</div></div><div class="zs-timing">📅 Month1 前半</div><ul class="zs-items"><li>体の現状・生活習慣のヒアリング</li><li>6ヶ月目標の明確化</li><li>進捗シートの使い方説明</li><li>最初の習慣（1つだけ）を決める</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">②</div><div class="zs-title">食事記録フィードバック</div></div><div class="zs-timing">📅 Month1 後半</div><ul class="zs-items"><li>1週間の食事記録を一緒に確認</li><li>改善ポイントを3つに絞る</li><li>次のステージへ進む準備</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">③</div><div class="zs-title">食事改善の進捗確認</div></div><div class="zs-timing">📅 Month2 前半</div><ul class="zs-items"><li>タンパク質摂取の定着確認</li><li>PFCバランスの基本解説</li><li>つまずきポイントの解消</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">④</div><div class="zs-title">停滞サイン早期発見</div></div><div class="zs-timing">📅 Month2 後半</div><ul class="zs-items"><li>体重の動きのパターンを分析</li><li>停滞のサインと対処法を先手で確認</li><li>セルフケア①〜③の添削</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑤</div><div class="zs-title">中間ビフォーアフター確認</div></div><div class="zs-timing">📅 Month3 前半</div><ul class="zs-items"><li>3ヶ月の変化を数値・体感で振り返り</li><li>次の3ヶ月のプランを再設計</li><li>停滞突破の個別戦略</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑥</div><div class="zs-title">セルフケア動画添削</div></div><div class="zs-timing">📅 Month3 後半</div><ul class="zs-items"><li>送付してもらった動画を一緒に確認</li><li>フォーム・手の圧・方向の修正</li><li>成果を最大化するポイント伝授</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑦</div><div class="zs-title">停滞期対策の個別プラン</div></div><div class="zs-timing">📅 Month4 前半</div><ul class="zs-items"><li>停滞の原因分析（食事・睡眠・ストレス）</li><li>チートデイの正しいタイミングと量</li><li>代謝UPセルフケアの追加</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑧</div><div class="zs-title">PFCバランス個別添削</div></div><div class="zs-timing">📅 Month4 後半</div><ul class="zs-items"><li>食事記録をもとにPFC比率を分析</li><li>外食・お酒との付き合い方</li><li>ストレス食いのパターン分析</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑨</div><div class="zs-title">仕上げ個別プログラム</div></div><div class="zs-timing">📅 Month5 前半</div><ul class="zs-items"><li>気になる部位（顔・ウエスト・脚）の集中対策</li><li>ラスト2ヶ月の重点ケアを決める</li><li>姿勢・ボディラインの最終調整</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑩</div><div class="zs-title">ライフスタイル最終調整</div></div><div class="zs-timing">📅 Month5 後半</div><ul class="zs-items"><li>5ヶ月の習慣を「自分のもの」にする</li><li>卒業後も続けられるルーティン設計</li><li>維持フェーズの食事パターン確認</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑪</div><div class="zs-title">6ヶ月振り返り＆総評</div></div><div class="zs-timing">📅 Month6 前半</div><ul class="zs-items"><li>最初の写真・数値との比較</li><li>「変わったこと」を言語化する</li><li>課題と強みを整理</li></ul></div>
+      <div class="zoom-session"><div class="zs-head"><div class="zs-num">⑫</div><div class="zs-title">卒業後プラン・継続設計</div></div><div class="zs-timing">📅 Month6 後半</div><ul class="zs-items"><li>卒業後の自己管理プランを作成</li><li>継続サポートの案内（希望者のみ）</li><li>「リバウンドしないための3ルール」伝授</li></ul></div>
+    </div>
+  </div>
+
+  <!-- ===== ⑧ 進捗管理シート ===== -->
+  <div class="sec-block">
+    <div class="sec-label">PROGRESS SHEET</div>
+    <div class="sec-title">週次<span>進捗管理シート</span>（記入例）</div>
+    <div class="divider"></div>
+    <div class="track-sheet">
+      <div class="track-head">📊 週次進捗記録シート ／ 第__週（Month__）</div>
+      <table class="track-table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th>
+            <th>週間評価</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">⚖️ 体重（kg）</td>
+            <td><input class="track-input" value="58.2"></td>
+            <td><input class="track-input" value="58.0"></td>
+            <td><input class="track-input" value="57.8"></td>
+            <td><input class="track-input" value="58.1"></td>
+            <td><input class="track-input" value="57.6"></td>
+            <td><input class="track-input" value="57.5"></td>
+            <td><input class="track-input" value="57.4"></td>
+            <td style="font-size:0.7rem; color:#c43060; font-weight:700;">−0.8kg ↓</td>
+          </tr>
+          <tr>
+            <td class="row-label">💧 白湯習慣</td>
+            <td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td>
+            <td style="font-size:0.7rem; color:#2a9a5a;">6/7日 ◎</td>
+          </tr>
+          <tr>
+            <td class="row-label">🥗 野菜ファースト</td>
+            <td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td>
+            <td style="font-size:0.7rem; color:#2a9a5a;">6/7日 ◎</td>
+          </tr>
+          <tr>
+            <td class="row-label">🍗 タンパク質摂取</td>
+            <td>◎</td><td>◎</td><td>○</td><td>◎</td><td>◎</td><td>○</td><td>◎</td>
+            <td style="font-size:0.7rem; color:#2a9a5a;">毎日 ◎</td>
+          </tr>
+          <tr>
+            <td class="row-label">💎 セルフケア</td>
+            <td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td>
+            <td style="font-size:0.7rem; color:#2a9a5a;">6/7日 ◎</td>
+          </tr>
+          <tr>
+            <td class="row-label">🌙 就寝時刻</td>
+            <td>23:00</td><td>22:30</td><td>24:00</td><td>23:00</td><td>22:30</td><td>23:30</td><td>22:00</td>
+            <td style="font-size:0.7rem; color:#d07030;">平均23:00 △</td>
+          </tr>
+          <tr>
+            <td class="row-label">💬 今週の一言</td>
+            <td colspan="7" style="font-size:0.72rem; color:#5a1838; font-style:italic;">水曜が忙しくて白湯を忘れたが、それ以外はほぼできた。体が少し軽くなってきた気がする！</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="track-note">※ ◎=完璧 ○=おおむねOK △=少し不足 ❌=できなかった ／ LINEで写真を送ると個別フィードバックします</div>
+    </div>
+  </div>
+
+  <!-- ===== ⑨ よくあるQ&A ===== -->
+  <div class="sec-block">
+    <div class="sec-label">FAQ</div>
+    <div class="sec-title">よくある<span>質問＆回答</span></div>
+    <div class="divider"></div>
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-q-ico">Q</span>毎日記録するのが続かない場合はどうすればいいですか？</div>
+        <div class="qa-a"><span class="qa-a-ico">A</span>できた日を褒めることから始めてください。毎日できなくても7割継続できればOKです。LINEで「今日できませんでした」と送ってくれれば、一緒に原因を考えます。完璧主義をやめることが一番の近道です。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-q-ico">Q</span>体重が全く動かない停滞期が続いています</div>
+        <div class="qa-a"><span class="qa-a-ico">A</span>体重の停滞は必ず起こります。重要なのは「体重以外の変化（体の軽さ・肌・服のサイズ）」を見ること。停滞が2週間以上続く場合はLINEで相談してください。食事・睡眠・ストレスの3つを確認して個別プランを調整します。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-q-ico">Q</span>外食が多い仕事ですが大丈夫ですか？</div>
+        <div class="qa-a"><span class="qa-a-ico">A</span>外食環境でも十分に結果が出ます。「野菜ファースト」「タンパク質を先に選ぶ」「汁物を活用する」の3ルールを守るだけで大きく変わります。外食の写真をLINEに送ってくれれば、オーダーのアドバイスをします。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-q-ico">Q</span>セルフケアは毎日全部やらないといけませんか？</div>
+        <div class="qa-a"><span class="qa-a-ico">A</span>全部やる必要はありません。「朝のケア（No.01+02）」と「夜のケア（No.03+08）」を基本として、週3〜4日から始めてください。慣れてきたら少しずつ種目を増やします。15分以内で終わる「あなただけのセットメニュー」をZoomで一緒に決めます。</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q"><span class="qa-q-ico">Q</span>6ヶ月後もサポートを続けることはできますか？</div>
+        <div class="qa-a"><span class="qa-a-ico">A</span>継続サポートは受講者限定の特別価格でご案内しています。6ヶ月プログラム卒業後のZoom⑫（最終回）でご説明します。多くの方が「習慣が定着した状態」で卒業されますが、「もっと先の目標に向かいたい」方はぜひご相談ください。</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<nav class="dept-nav">
+  <a class="dept-nav-btn" href="../b2c-consul/chat-b2c-consul-v2.html">← 部門マップ</a>
+  <a class="dept-nav-btn active" href="program-detail.html">📋 プログラム詳細</a>
+  <a class="dept-nav-btn" href="../company-pamphlet/sales-document.html">📊 営業資料</a>
+  <a class="dept-nav-btn" href="../b2c-consul/talk-script.html">📝 トークスクリプト</a>
+</nav>
+
+</body>
+</html>

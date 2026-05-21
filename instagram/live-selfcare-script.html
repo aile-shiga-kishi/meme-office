@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>インスタライブ台本｜春の美容セルフケア</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f7f6f3;
+      color: #1a1a1a;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── ヘッダー ── */
+    .page-header {
+      background: linear-gradient(135deg, #f8e8ee 0%, #e8e0f0 50%, #dce8f8 100%);
+      padding: 48px 24px 36px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      margin-bottom: 8px;
+    }
+    .page-header .subtitle {
+      font-size: 0.85rem;
+      color: #888;
+    }
+    .page-header .meta {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 16px;
+      font-size: 0.75rem;
+      color: #999;
+    }
+    .meta-item {
+      background: rgba(255,255,255,0.7);
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── コンテナ ── */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* ── タイムラインセクション ── */
+    .timeline-section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-time {
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .section-purpose {
+      font-size: 0.72rem;
+      color: #999;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* ── カード ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      border: 1px solid #f0eeeb;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+
+    .card-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      padding: 2px 10px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .label-face { background: #fce8ef; color: #d4508a; }
+    .label-body { background: #e8f0fe; color: #3b82f6; }
+    .label-talk { background: #fef3e2; color: #e8860c; }
+    .label-cta { background: #e8fce8; color: #059a45; }
+    .label-open { background: #f3f0ff; color: #7c3aed; }
+
+    .card h3 {
+      font-size: 0.95rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .num-face { background: linear-gradient(135deg, #f093a0, #d4508a); }
+    .num-body { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+
+    .card .season-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 10px;
+      margin-left: 4px;
+    }
+    .tag-apr { background: #fce8ef; color: #d4508a; }
+    .tag-may { background: #fef3e2; color: #e8860c; }
+    .tag-jun { background: #e0f2fe; color: #0284c7; }
+
+    .card .reason {
+      font-size: 0.78rem;
+      color: #666;
+      margin-bottom: 10px;
+      padding-left: 14px;
+      border-left: 3px solid #f0eeeb;
+    }
+
+    .card .care-steps {
+      list-style: none;
+      margin-bottom: 10px;
+    }
+
+    .care-steps li {
+      font-size: 0.82rem;
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .care-steps li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #ccc;
+    }
+
+    .card .talk-script {
+      background: #fafaf8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.8rem;
+      color: #444;
+      margin-top: 8px;
+      border-left: 3px solid;
+    }
+
+    .talk-script.face { border-color: #d4508a; }
+    .talk-script.body { border-color: #3b82f6; }
+    .talk-script.cta { border-color: #06c755; }
+    .talk-script.open { border-color: #7c3aed; }
+
+    .card .comment-prompt {
+      background: #fffde8;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.75rem;
+      color: #92860c;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .card .duration {
+      font-size: 0.65rem;
+      color: #bbb;
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    /* ── 区切り線 ── */
+    .divider {
+      text-align: center;
+      padding: 12px 0;
+      font-size: 0.7rem;
+      color: #ccc;
+      letter-spacing: 0.3em;
+    }
+
+    /* ── サマリーテーブル ── */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 12px;
+    }
+    .summary-table th {
+      background: #f7f6f3;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 2px solid #e8e6e3;
+    }
+    .summary-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f0eeeb;
+      vertical-align: top;
+    }
+    .summary-table tr:last-child td { border-bottom: none; }
+
+    /* ── 注意書き ── */
+    .notes {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-top: 24px;
+      border: 1px solid #f0eeeb;
+    }
+    .notes h3 {
+      font-size: 0.85rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .notes ul {
+      list-style: none;
+    }
+    .notes li {
+      font-size: 0.78rem;
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+      color: #555;
+    }
+    .notes li::before {
+      content: '!';
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 16px;
+      background: #fef3e2;
+      color: #e8860c;
+      border-radius: 50%;
+      font-size: 0.6rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: 6px;
+    }
+
+    /* ── イラスト ── */
+    .illust-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 14px 0 6px;
+    }
+    .illust-item {
+      background: #fafaf8;
+      border-radius: 12px;
+      padding: 12px 8px 8px;
+      text-align: center;
+      border: 1px solid #f0eeeb;
+    }
+    .illust-item svg {
+      display: block;
+      margin: 0 auto 6px;
+    }
+    .illust-item .illust-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #888;
+      line-height: 1.4;
+    }
+    .illust-item .illust-arrow {
+      font-size: 0.7rem;
+      color: #ccc;
+      margin: 0 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<div class="page-header">
+  <h1>春の美容セルフケアライブ</h1>
+  <div class="subtitle">インスタライブ台本｜@seitai_shiga</div>
+  <div class="meta">
+    <span class="meta-item">約60分</span>
+    <span class="meta-item">フェイス4項目 + 体4項目</span>
+    <span class="meta-item">4月〜6月の季節ケア</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ================================================ -->
+<!-- オープニング -->
+<!-- ================================================ -->
+<div class="timeline-section">
+  <div class="section-header">
+    <span class="section-time">0:00〜5:00</span>
+    <span class="section-title">オープニング</span>
+    <span class="section-purpose">目的：視聴者を定着させる</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-open">OPENING</span>
+    <h3>挨拶 & 今日のライブの趣旨</h3>
+    <div class="talk-script open">
+      「こんばんは！きし先生です。今日は<strong>"春に絶対やるべきセルフケア"</strong>をテーマにライブやります。」<br><br>
+      「4月・5月・6月って実は肌トラブルと体の不調が一番出やすい時期なんです。35歳以上の方は特に。今日は<strong>顔のケア4つ、体のケア4つ</strong>、合計8つのセルフケアを全部実演します。」<br><br>
+      「途中参加でも全然OK。コメントで"こんばんは"って書いてくれたら名前呼びます！体で気になるところがあったらコメントしてね。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「今日ライブ初めて見る人は "初めて" ってコメントして！」
+    </div>
+    <div class="duration">約5分</div>
+  </div>
+</div>
+
+<!-- ================================================ -->
+<!-- Part 1: フェイスケア -->
+<!-- ================================================ -->
+<div class="divider">── PART 1 ──</div>
+
+<div class="timeline-section">
+  <div class="section-header">
+    <span class="section-time">5:00〜30:00</span>
+    <span class="section-title">フェイスケア（4項目）</span>
+    <span class="section-purpose">目的：価値提供 + 季節知識</span>
+  </div>
+
+  <!-- Face 1 -->
+  <div class="card">
+    <span class="card-label label-face">FACE CARE</span>
+    <h3>
+      <span class="num num-face">1</span>
+      春の揺らぎ肌リセット〜顔の血流改善マッサージ
+      <span class="season-tag tag-apr">4月</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ春に起こる？</strong><br>
+      3月〜4月は寒暖差が10度以上になる日が増え、自律神経が乱れて肌のバリア機能が低下。花粉・黄砂も肌を直接刺激し、かゆみ・赤み・乾燥の「揺らぎ肌」が発生する。35歳以降はターンオーバーが遅くなっているため回復が遅く、ダメージが蓄積しやすい。
+    </div>
+    <ul class="care-steps">
+      <li><strong>鎖骨下リンパドレナージュ</strong>（30秒）：鎖骨の下を内→外に向かって5回さする。顔のリンパの出口を先に開ける</li>
+      <li><strong>耳回しほぐし</strong>（30秒）：耳を掴んで前回し5回・後ろ回し5回。側頭筋がほぐれて顔全体の血流UP</li>
+      <li><strong>頬骨下プレス</strong>（30秒）：頬骨の下に指を当て、斜め上に5秒押す×3回。むくみ・こわばりを解放</li>
+      <li><strong>こめかみ圧迫リリース</strong>（30秒）：こめかみに手のひらを当て、5秒圧迫→離す×3回。頭の緊張を抜く</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 鎖骨下リンパ -->
+          <circle cx="50" cy="20" r="14" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="17" r="1.2" fill="#d4508a"/><circle cx="54" cy="17" r="1.2" fill="#d4508a"/>
+          <path d="M46 23 Q50 26 54 23" fill="none" stroke="#d4508a" stroke-width="1"/>
+          <line x1="50" y1="34" x2="50" y2="55" stroke="#d4508a" stroke-width="1.5"/>
+          <line x1="50" y1="42" x2="30" y2="50" stroke="#d4508a" stroke-width="1.5"/>
+          <line x1="50" y1="42" x2="70" y2="50" stroke="#d4508a" stroke-width="1.5"/>
+          <!-- 鎖骨ライン -->
+          <path d="M30 48 Q50 52 70 48" fill="none" stroke="#d4508a" stroke-width="2" stroke-dasharray="3,2"/>
+          <!-- 矢印（内→外） -->
+          <path d="M42 50 L32 48" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <path d="M58 50 L68 48" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <defs><marker id="arrowF1" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#e8607a"/></marker></defs>
+        </svg>
+        <div class="illust-label">鎖骨下<br>内→外にさする</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 耳回し -->
+          <circle cx="50" cy="28" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="25" r="1.2" fill="#d4508a"/><circle cx="54" cy="25" r="1.2" fill="#d4508a"/>
+          <!-- 耳 -->
+          <ellipse cx="32" cy="28" rx="5" ry="8" fill="none" stroke="#e8607a" stroke-width="2"/>
+          <ellipse cx="68" cy="28" rx="5" ry="8" fill="none" stroke="#e8607a" stroke-width="2"/>
+          <!-- 回転矢印 -->
+          <path d="M27 20 A8,8 0 1,1 37 20" fill="none" stroke="#e8607a" stroke-width="1.5" marker-end="url(#arrowF1)"/>
+          <path d="M63 20 A8,8 0 1,1 73 20" fill="none" stroke="#e8607a" stroke-width="1.5" marker-end="url(#arrowF1)"/>
+          <text x="50" y="70" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">ぐるぐる</text>
+        </svg>
+        <div class="illust-label">耳を掴んで<br>前後に回す</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 頬骨下プレス -->
+          <circle cx="50" cy="28" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="25" r="1.2" fill="#d4508a"/><circle cx="54" cy="25" r="1.2" fill="#d4508a"/>
+          <path d="M46 32 Q50 35 54 32" fill="none" stroke="#d4508a" stroke-width="1"/>
+          <!-- 頬骨ライン -->
+          <path d="M36 28 Q50 24 64 28" fill="none" stroke="#f093a0" stroke-width="1" stroke-dasharray="2,2"/>
+          <!-- 指で押す -->
+          <line x1="38" y1="38" x2="38" y2="30" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <line x1="62" y1="38" x2="62" y2="30" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <circle cx="38" cy="40" r="3" fill="#fce8ef" stroke="#e8607a" stroke-width="1"/>
+          <circle cx="62" cy="40" r="3" fill="#fce8ef" stroke="#e8607a" stroke-width="1"/>
+          <text x="50" y="70" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">斜め上に押す</text>
+        </svg>
+        <div class="illust-label">頬骨の下を<br>5秒プレス</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- こめかみ圧迫 -->
+          <circle cx="50" cy="28" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="25" r="1.2" fill="#d4508a"/><circle cx="54" cy="25" r="1.2" fill="#d4508a"/>
+          <!-- 手のひらマーク -->
+          <ellipse cx="30" cy="22" rx="8" ry="10" fill="#fce8ef" stroke="#e8607a" stroke-width="1.5"/>
+          <ellipse cx="70" cy="22" rx="8" ry="10" fill="#fce8ef" stroke="#e8607a" stroke-width="1.5"/>
+          <!-- 矢印 -->
+          <path d="M36 22 L40 24" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <path d="M64 22 L60 24" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <text x="50" y="70" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">5秒圧迫→離す</text>
+        </svg>
+        <div class="illust-label">こめかみに<br>手のひら圧迫</div>
+      </div>
+    </div>
+    <div class="talk-script face">
+      「4月って花粉と寒暖差で肌がボロボロになりやすい時期なんです。特に35歳以降はターンオーバーが遅くなってるから、ダメージが残りやすい。でも<strong>顔を直接触る前に"鎖骨"からやるのがプロのやり方</strong>。排水口が詰まってるのに水を流しても意味ないですよね？一緒にやりましょう。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「花粉で肌荒れしてる人 "肌荒れ中" ってコメントして！」
+    </div>
+    <div class="duration">約6分</div>
+  </div>
+
+  <!-- Face 2 -->
+  <div class="card">
+    <span class="card-label label-face">FACE CARE</span>
+    <h3>
+      <span class="num num-face">2</span>
+      紫外線ダメージ予防〜首・デコルテのたるみケア
+      <span class="season-tag tag-may">5月</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ5月が危険？</strong><br>
+      5月の紫外線量は真夏とほぼ同じ（UVA量は7〜8月に匹敵）。しかし「まだ春だから」と油断して日焼け止めを塗らない人が多い。紫外線はコラーゲンを破壊し、首・デコルテのたるみ→フェイスラインの崩れに直結。首が前に出ている人（スマホ首）は首のシワが倍速で進行する。
+    </div>
+    <ul class="care-steps">
+      <li><strong>SCM（胸鎖乳突筋）ほぐし</strong>（40秒）：耳の下〜鎖骨に伸びる筋肉を親指と人差し指でつまんでほぐす。左右各5回</li>
+      <li><strong>首の後ろストレッチ</strong>（30秒）：両手を後頭部に当て、ゆっくり下を向く。首の後ろが伸びた状態で10秒キープ×2</li>
+      <li><strong>デコルテ開きストレッチ</strong>（30秒）：両手を後ろで組み、胸を開いて上を見る。10秒キープ×2</li>
+      <li><strong>あご下引き締めプレス</strong>（30秒）：あご下に両手の親指を当て、耳の下まで滑らせる×5回。二重あご予防</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- SCMほぐし：横向き頭＋首筋 -->
+          <circle cx="55" cy="22" r="14" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="52" cy="19" r="1.2" fill="#d4508a"/>
+          <!-- 首のライン（SCM） -->
+          <path d="M45 34 Q40 50 38 65" fill="none" stroke="#e8607a" stroke-width="3" stroke-linecap="round"/>
+          <!-- つまむ手 -->
+          <path d="M32 45 C28 42 28 48 32 48" fill="none" stroke="#e8607a" stroke-width="1.5"/>
+          <path d="M48 45 C52 42 52 48 48 48" fill="none" stroke="#e8607a" stroke-width="1.5"/>
+          <text x="50" y="82" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">つまんでほぐす</text>
+        </svg>
+        <div class="illust-label">胸鎖乳突筋を<br>つまみほぐし</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 首の後ろストレッチ -->
+          <circle cx="50" cy="30" r="14" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <!-- 両手を後頭部に -->
+          <path d="M30 25 Q35 15 42 20" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <path d="M70 25 Q65 15 58 20" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <!-- 下向き矢印 -->
+          <path d="M50 44 L50 60" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <text x="50" y="78" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">下を向く</text>
+        </svg>
+        <div class="illust-label">両手で後頭部<br>→下を向く</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- デコルテ開き -->
+          <circle cx="50" cy="18" r="12" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <line x1="50" y1="30" x2="50" y2="55" stroke="#d4508a" stroke-width="1.5"/>
+          <!-- 腕を後ろ -->
+          <path d="M50 38 L28 50" stroke="#d4508a" stroke-width="1.5"/>
+          <path d="M50 38 L72 50" stroke="#d4508a" stroke-width="1.5"/>
+          <!-- 後ろで手を組む -->
+          <path d="M28 50 Q50 58 72 50" fill="none" stroke="#d4508a" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <!-- 胸を開く矢印 -->
+          <path d="M42 40 L34 36" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <path d="M58 40 L66 36" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <text x="50" y="78" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">胸を開く</text>
+        </svg>
+        <div class="illust-label">後ろで手を組み<br>胸を開いて上を見る</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- あご下プレス -->
+          <circle cx="50" cy="24" r="14" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="21" r="1.2" fill="#d4508a"/><circle cx="54" cy="21" r="1.2" fill="#d4508a"/>
+          <!-- あご -->
+          <path d="M38 32 Q50 42 62 32" fill="none" stroke="#d4508a" stroke-width="1"/>
+          <!-- 指で流す矢印 -->
+          <path d="M44 40 Q38 38 36 32" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <path d="M56 40 Q62 38 64 32" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <circle cx="44" cy="42" r="2.5" fill="#fce8ef" stroke="#e8607a" stroke-width="1"/>
+          <circle cx="56" cy="42" r="2.5" fill="#fce8ef" stroke="#e8607a" stroke-width="1"/>
+          <text x="50" y="72" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">あご→耳下へ流す</text>
+        </svg>
+        <div class="illust-label">あご下から<br>耳下まで滑らせる</div>
+      </div>
+    </div>
+    <div class="talk-script face">
+      「5月の紫外線、実は真夏とほぼ同じ量って知ってました？特に首とデコルテは年齢が一番出るパーツ。顔に日焼け止め塗っても<strong>首を忘れてる人めちゃくちゃ多い</strong>。しかもスマホ首の人は首のシワが倍速で深くなる。今から一緒にケアしましょう。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「首のシワ気になる人は "気になる" って書いて！」
+    </div>
+    <div class="duration">約6分</div>
+  </div>
+
+  <!-- Face 3 -->
+  <div class="card">
+    <span class="card-label label-face">FACE CARE</span>
+    <h3>
+      <span class="num num-face">3</span>
+      梅雨のむくみ顔撃退〜フェイスライン引き締め
+      <span class="season-tag tag-jun">6月</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ梅雨にむくむ？</strong><br>
+      6月は湿度が急上昇し、体が水分をため込みやすくなる。さらに気圧の低下で血流・リンパの流れが悪化。朝起きたら顔がパンパン、フェイスラインがぼやけるという症状が出やすい。35歳以降は筋肉量の低下でリンパを押し流す力が弱まっているため、若い頃より戻りにくい。
+    </div>
+    <ul class="care-steps">
+      <li><strong>咬筋ほぐし</strong>（30秒）：エラの部分にこぶしを当て、グリグリ回す。歯を食いしばる癖がある人は特に硬い</li>
+      <li><strong>フェイスライン流し</strong>（30秒）：あご先から耳の下まで、指の第二関節で圧をかけながら滑らせる×5回</li>
+      <li><strong>耳下リンパプッシュ</strong>（20秒）：耳の下のくぼみを3秒押す→離す×5回。老廃物の出口を開ける</li>
+      <li><strong>側頭部グーほぐし</strong>（30秒）：こめかみの上にこぶしを当て、円を描くように10回。頭皮のコリ=顔のたるみ</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 咬筋ほぐし -->
+          <circle cx="50" cy="26" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="23" r="1.2" fill="#d4508a"/><circle cx="54" cy="23" r="1.2" fill="#d4508a"/>
+          <!-- エラ部分を強調 -->
+          <rect x="34" y="30" width="10" height="10" rx="3" fill="#fce8ef" stroke="#e8607a" stroke-width="1.5"/>
+          <rect x="56" y="30" width="10" height="10" rx="3" fill="#fce8ef" stroke="#e8607a" stroke-width="1.5"/>
+          <!-- グリグリ -->
+          <path d="M36 32 A3,3 0 1,1 42 32" fill="none" stroke="#e8607a" stroke-width="1.5"/>
+          <path d="M58 32 A3,3 0 1,1 64 32" fill="none" stroke="#e8607a" stroke-width="1.5"/>
+          <text x="50" y="68" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">こぶしでグリグリ</text>
+        </svg>
+        <div class="illust-label">エラにこぶし<br>咬筋ほぐし</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- フェイスライン流し -->
+          <circle cx="50" cy="26" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="23" r="1.2" fill="#d4508a"/><circle cx="54" cy="23" r="1.2" fill="#d4508a"/>
+          <path d="M42 38 Q50 44 58 38" fill="none" stroke="#d4508a" stroke-width="1"/>
+          <!-- 流す矢印 -->
+          <path d="M42 40 Q36 36 34 28" stroke="#e8607a" stroke-width="2.5" marker-end="url(#arrowF1)" stroke-linecap="round"/>
+          <path d="M58 40 Q64 36 66 28" stroke="#e8607a" stroke-width="2.5" marker-end="url(#arrowF1)" stroke-linecap="round"/>
+          <text x="50" y="68" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">あご→耳下</text>
+        </svg>
+        <div class="illust-label">フェイスライン<br>指関節で流す</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 耳下リンパ -->
+          <circle cx="50" cy="24" r="14" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="21" r="1.2" fill="#d4508a"/><circle cx="54" cy="21" r="1.2" fill="#d4508a"/>
+          <!-- 耳下のくぼみ -->
+          <circle cx="33" cy="30" r="5" fill="#fce8ef" stroke="#e8607a" stroke-width="2"/>
+          <circle cx="67" cy="30" r="5" fill="#fce8ef" stroke="#e8607a" stroke-width="2"/>
+          <!-- 押すマーク -->
+          <text x="33" y="33" text-anchor="middle" font-size="10" fill="#e8607a" font-weight="900">+</text>
+          <text x="67" y="33" text-anchor="middle" font-size="10" fill="#e8607a" font-weight="900">+</text>
+          <text x="50" y="68" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">3秒プッシュ</text>
+        </svg>
+        <div class="illust-label">耳下のくぼみ<br>リンパプッシュ</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 側頭部グー -->
+          <circle cx="50" cy="26" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="23" r="1.2" fill="#d4508a"/><circle cx="54" cy="23" r="1.2" fill="#d4508a"/>
+          <!-- こぶし -->
+          <circle cx="28" cy="20" r="7" fill="#fce8ef" stroke="#e8607a" stroke-width="1.5"/>
+          <circle cx="72" cy="20" r="7" fill="#fce8ef" stroke="#e8607a" stroke-width="1.5"/>
+          <!-- 回転 -->
+          <path d="M24 14 A6,6 0 1,1 32 14" fill="none" stroke="#e8607a" stroke-width="1.5" marker-end="url(#arrowF1)"/>
+          <path d="M68 14 A6,6 0 1,1 76 14" fill="none" stroke="#e8607a" stroke-width="1.5" marker-end="url(#arrowF1)"/>
+          <text x="50" y="68" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">円を描く</text>
+        </svg>
+        <div class="illust-label">こめかみ上に<br>こぶしで回す</div>
+      </div>
+    </div>
+    <div class="talk-script face">
+      「梅雨入りすると朝の顔のむくみがひどくなりません？これ、湿度と気圧のせい。体が水分をため込んじゃう。しかも<strong>35歳過ぎるとリンパを流す筋力自体が落ちてる</strong>から、若い頃みたいに放っておいても戻らない。これは毎朝やってほしい。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「朝のむくみに悩んでる人 "むくむ！" ってコメントして」
+    </div>
+    <div class="duration">約6分</div>
+  </div>
+
+  <!-- Face 4 -->
+  <div class="card">
+    <span class="card-label label-face">FACE CARE</span>
+    <h3>
+      <span class="num num-face">4</span>
+      ほうれい線・マリオネットライン予防〜表情筋トレーニング
+      <span class="season-tag tag-apr">通年</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ35歳から深くなる？</strong><br>
+      表情筋は30代後半から年1%ずつ衰える。マスク生活の名残で表情を動かす機会が減った人も多い。さらに春〜初夏の乾燥→紫外線コンボでコラーゲンが減少し、シワが定着しやすくなる。姿勢の悪さ（猫背・ストレートネック）も頬の肉を下に引っ張る原因。
+    </div>
+    <ul class="care-steps">
+      <li><strong>「い」「う」トレーニング</strong>（30秒）：大げさに「い〜」「う〜」を交互に10回。口周りの筋肉を動かす</li>
+      <li><strong>舌回し</strong>（30秒）：口を閉じたまま舌で歯茎の外側をなぞる。右回し10回・左回し10回</li>
+      <li><strong>頬のリフトアップ</strong>（30秒）：口角を思いっきり上げて5秒キープ→脱力×5回</li>
+      <li><strong>ほうれい線プレス</strong>（30秒）：ほうれい線の内側から舌で押し上げる。左右各5秒×3回</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- い・うトレ -->
+          <circle cx="30" cy="26" r="14" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="26" cy="23" r="1.2" fill="#d4508a"/><circle cx="34" cy="23" r="1.2" fill="#d4508a"/>
+          <!-- 大きく横に開いた口「い」 -->
+          <path d="M22 30 L38 30" stroke="#e8607a" stroke-width="2"/>
+          <text x="30" y="52" text-anchor="middle" font-size="11" fill="#e8607a" font-weight="900">い〜</text>
+          <!-- う -->
+          <circle cx="70" cy="26" r="14" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="66" cy="23" r="1.2" fill="#d4508a"/><circle cx="74" cy="23" r="1.2" fill="#d4508a"/>
+          <circle cx="70" cy="31" r="3" fill="none" stroke="#e8607a" stroke-width="2"/>
+          <text x="70" y="52" text-anchor="middle" font-size="11" fill="#e8607a" font-weight="900">う〜</text>
+          <!-- 矢印 -->
+          <text x="50" y="30" text-anchor="middle" font-size="14" fill="#ccc">⇄</text>
+        </svg>
+        <div class="illust-label">「い〜」「う〜」<br>交互に10回</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 舌回し -->
+          <circle cx="50" cy="26" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="23" r="1.2" fill="#d4508a"/><circle cx="54" cy="23" r="1.2" fill="#d4508a"/>
+          <!-- 口 -->
+          <path d="M44 31 Q50 34 56 31" fill="none" stroke="#d4508a" stroke-width="1"/>
+          <!-- 舌の軌道 -->
+          <circle cx="50" cy="31" r="8" fill="none" stroke="#e8607a" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="56" cy="25" r="2" fill="#e8607a"/>
+          <path d="M56 23 L58 20" stroke="#e8607a" stroke-width="1.5" marker-end="url(#arrowF1)"/>
+          <text x="50" y="68" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">口の中で回す</text>
+        </svg>
+        <div class="illust-label">舌で歯茎の外側<br>右10回・左10回</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 口角リフト -->
+          <circle cx="50" cy="26" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="44" cy="22" r="1.2" fill="#d4508a"/><circle cx="56" cy="22" r="1.2" fill="#d4508a"/>
+          <!-- にっこり口 -->
+          <path d="M40 30 Q50 40 60 30" fill="none" stroke="#e8607a" stroke-width="2.5"/>
+          <!-- 上向き矢印 -->
+          <path d="M38 32 L34 26" stroke="#e8607a" stroke-width="1.5" marker-end="url(#arrowF1)"/>
+          <path d="M62 32 L66 26" stroke="#e8607a" stroke-width="1.5" marker-end="url(#arrowF1)"/>
+          <text x="50" y="68" text-anchor="middle" font-size="9" fill="#e8607a" font-weight="700">5秒キープ</text>
+        </svg>
+        <div class="illust-label">口角を上げて<br>5秒キープ</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- ほうれい線プレス -->
+          <circle cx="50" cy="26" r="16" fill="none" stroke="#d4508a" stroke-width="1.5"/>
+          <circle cx="46" cy="22" r="1.2" fill="#d4508a"/><circle cx="54" cy="22" r="1.2" fill="#d4508a"/>
+          <!-- ほうれい線 -->
+          <path d="M40 26 Q38 34 40 40" fill="none" stroke="#f093a0" stroke-width="1.5" stroke-dasharray="2,2"/>
+          <!-- 舌で押す -->
+          <circle cx="40" cy="32" r="3.5" fill="#fce8ef" stroke="#e8607a" stroke-width="1.5"/>
+          <path d="M43 32 L46 32" stroke="#e8607a" stroke-width="2" marker-end="url(#arrowF1)"/>
+          <text x="50" y="68" text-anchor="middle" font-size="8" fill="#e8607a" font-weight="700">舌で内側から押す</text>
+        </svg>
+        <div class="illust-label">ほうれい線を<br>舌で押し上げ</div>
+      </div>
+    </div>
+    <div class="talk-script face">
+      「ほうれい線とかマリオネットライン、<strong>化粧品では消えません</strong>。なぜなら筋肉の問題だから。表情筋って30代後半から年1%ずつ衰えていくんです。でもトレーニングすれば戻せる。道具もお金もいらない。今から一緒にやりましょう。ちょっと変な顔になるけど笑」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「一緒にやってる人は "やってる！" ってコメントして」
+    </div>
+    <div class="duration">約6分</div>
+  </div>
+</div>
+
+<!-- ================================================ -->
+<!-- 中間トーク -->
+<!-- ================================================ -->
+<div class="divider">── 中間 ──</div>
+
+<div class="timeline-section">
+  <div class="section-header">
+    <span class="section-time">30:00〜35:00</span>
+    <span class="section-title">中間トーク & 質問拾い</span>
+    <span class="section-purpose">目的：滞在時間を伸ばす</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-talk">TALK</span>
+    <h3>コメント読み上げ & 質問回答</h3>
+    <div class="talk-script open">
+      「ここまでフェイスケア4つやりました！ここからは体のケアに入るんですけど、その前にコメントで来てる質問に答えていきますね。」<br><br>
+      「○○さん、ありがとうございます！」（名前を読み上げる）<br><br>
+      「途中から来た人もいると思うんで、もう一回言うと、今日は<strong>春〜初夏に絶対やるべきセルフケア</strong>を8つ紹介してます。後半は体のケアをやるので、このまま見ててください。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「後半の体のケアで特に知りたいこと何？"肩こり" "腰" "むくみ" とかコメントして！」
+    </div>
+    <div class="duration">約5分</div>
+  </div>
+</div>
+
+<!-- ================================================ -->
+<!-- Part 2: ボディケア -->
+<!-- ================================================ -->
+<div class="divider">── PART 2 ──</div>
+
+<div class="timeline-section">
+  <div class="section-header">
+    <span class="section-time">35:00〜55:00</span>
+    <span class="section-title">体のケア（4項目）</span>
+    <span class="section-purpose">目的：価値提供 + 実演</span>
+  </div>
+
+  <!-- Body 1 -->
+  <div class="card">
+    <span class="card-label label-body">BODY CARE</span>
+    <h3>
+      <span class="num num-body">1</span>
+      寒暖差疲労リセット〜自律神経を整える肩甲骨ケア
+      <span class="season-tag tag-apr">4月</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ春に自律神経が乱れる？</strong><br>
+      4月は日中20度超え→朝晩10度以下と気温差が激しく、自律神経が体温調節にフル稼働して疲弊する。交感神経が優位になり続け、肩がガチガチ、眠りが浅い、疲れが取れないという「寒暖差疲労」が発生。肩甲骨まわりの緊張が自律神経の乱れと直結している。
+    </div>
+    <ul class="care-steps">
+      <li><strong>肩甲骨回し</strong>（40秒）：両手を肩に置き、肘で大きな円を描く。前回し10回・後ろ回し10回</li>
+      <li><strong>肩甲骨寄せ</strong>（30秒）：両腕を横に広げ、肩甲骨を寄せて5秒キープ→脱力×5回</li>
+      <li><strong>背中猫伸びストレッチ</strong>（30秒）：四つん這い→背中を丸める→反らす を5回繰り返す（キャットカウ）</li>
+      <li><strong>深呼吸リセット</strong>（30秒）：4秒吸う→7秒止める→8秒吐く×3回。副交感神経のスイッチを入れる</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 肩甲骨回し：上半身＋肘で円 -->
+          <circle cx="50" cy="16" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="50" y1="26" x2="50" y2="52" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 両手を肩に -->
+          <circle cx="36" cy="34" r="2.5" fill="#e8f0fe" stroke="#3b82f6" stroke-width="1"/>
+          <circle cx="64" cy="34" r="2.5" fill="#e8f0fe" stroke="#3b82f6" stroke-width="1"/>
+          <!-- 肘の円軌道 -->
+          <circle cx="28" cy="34" r="12" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <circle cx="72" cy="34" r="12" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <!-- 矢印 -->
+          <path d="M22 24 L18 28" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <path d="M78 24 L82 28" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <defs><marker id="arrowB1" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#3b82f6"/></marker></defs>
+          <text x="50" y="78" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">肘で大きく回す</text>
+        </svg>
+        <div class="illust-label">両手を肩に<br>肘で円を描く</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 肩甲骨寄せ：後ろ姿 -->
+          <circle cx="50" cy="16" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="50" y1="26" x2="50" y2="58" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 背骨ライン -->
+          <line x1="50" y1="28" x2="50" y2="55" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,3"/>
+          <!-- 肩甲骨 -->
+          <path d="M36 30 Q34 40 38 48" fill="none" stroke="#3b82f6" stroke-width="2"/>
+          <path d="M64 30 Q66 40 62 48" fill="none" stroke="#3b82f6" stroke-width="2"/>
+          <!-- 寄せる矢印 -->
+          <path d="M34 40 L42 40" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowB1)"/>
+          <path d="M66 40 L58 40" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowB1)"/>
+          <text x="50" y="78" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">ギュッと寄せる</text>
+        </svg>
+        <div class="illust-label">肩甲骨を<br>寄せて5秒</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- キャットカウ -->
+          <!-- 丸める -->
+          <path d="M15 40 Q30 20 50 30 Q70 40 85 35" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="15" cy="40" r="5" fill="none" stroke="#3b82f6" stroke-width="1"/>
+          <line x1="20" y1="55" x2="25" y2="45" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="75" y1="55" x2="78" y2="42" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 反らす -->
+          <path d="M15 65 Q30 80 50 70 Q70 60 85 65" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-dasharray="4,2"/>
+          <text x="50" y="18" text-anchor="middle" font-size="8" fill="#3b82f6" font-weight="700">丸める</text>
+          <text x="50" y="88" text-anchor="middle" font-size="8" fill="#60a5fa" font-weight="700">反らす</text>
+          <text x="92" y="50" text-anchor="middle" font-size="12" fill="#ccc">⇅</text>
+        </svg>
+        <div class="illust-label">猫伸び<br>丸める⇄反らす</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 深呼吸 -->
+          <circle cx="50" cy="26" r="14" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="50" y1="40" x2="50" y2="62" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 肺の膨らみ -->
+          <ellipse cx="42" cy="48" rx="8" ry="10" fill="#e8f0fe" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <ellipse cx="58" cy="48" rx="8" ry="10" fill="#e8f0fe" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <!-- 数字 -->
+          <text x="20" y="35" font-size="8" fill="#3b82f6" font-weight="700">吸 4秒</text>
+          <text x="20" y="50" font-size="8" fill="#60a5fa" font-weight="700">止 7秒</text>
+          <text x="20" y="65" font-size="8" fill="#93c5fd" font-weight="700">吐 8秒</text>
+        </svg>
+        <div class="illust-label">4-7-8呼吸法<br>副交感神経ON</div>
+      </div>
+    </div>
+    <div class="talk-script body">
+      「4月って気温差が10度以上ある日が多いですよね。体は必死に体温調節してるんで、自律神経がバテてる状態。だるい、眠れない、肩がガチガチ。これ全部つながってます。<strong>肩甲骨を動かすと自律神経のリセットになる</strong>んで、一緒にやりましょう。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「最近だるいなって人 "だるい" ってコメントして」
+    </div>
+    <div class="duration">約5分</div>
+  </div>
+
+  <!-- Body 2 -->
+  <div class="card">
+    <span class="card-label label-body">BODY CARE</span>
+    <h3>
+      <span class="num num-body">2</span>
+      ガチガチ首肩こり解消〜スマホ首リセット
+      <span class="season-tag tag-may">5月</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ春〜初夏に悪化する？</strong><br>
+      GW明けの5月は、長期休暇中のスマホ・動画の見すぎで首肩こりが悪化する人が急増。加えて5月病的なストレスで無意識に肩に力が入る。ストレートネック（スマホ首）は頭の重さ5kgが首に直接かかり、肩こり・頭痛・眼精疲労の元凶。35歳以降は筋力低下で支えきれず症状が慢性化しやすい。
+    </div>
+    <ul class="care-steps">
+      <li><strong>首の横ストレッチ</strong>（30秒）：右手で左側頭部を押さえ、右に倒す。15秒キープ×左右</li>
+      <li><strong>僧帽筋つまみほぐし</strong>（30秒）：首と肩の間の筋肉をつまんで揺らす×左右10回</li>
+      <li><strong>チンタック（あご引き）</strong>（30秒）：壁に背中をつけ、あごを引いて後頭部を壁につける。5秒キープ×5回。ストレートネック矯正</li>
+      <li><strong>肩すくめリリース</strong>（30秒）：肩を思いっきり耳に近づけ3秒→一気に脱力。5回。筋緊張を抜く</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 首の横ストレッチ -->
+          <circle cx="55" cy="18" r="12" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="55" y1="30" x2="50" y2="55" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 頭を傾ける -->
+          <path d="M55 8 Q65 6 68 12" fill="none" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <!-- 手で押さえる -->
+          <path d="M72 10 Q68 8 62 12" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <circle cx="74" cy="10" r="3" fill="#e8f0fe" stroke="#3b82f6" stroke-width="1"/>
+          <!-- 伸びるライン -->
+          <path d="M42 14 L36 28" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+          <text x="50" y="78" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">15秒キープ</text>
+        </svg>
+        <div class="illust-label">首を横に倒し<br>手で軽く押さえる</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 僧帽筋つまみ -->
+          <circle cx="50" cy="16" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="50" y1="26" x2="50" y2="52" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 首肩の間の筋肉 -->
+          <path d="M40 28 Q32 30 26 34" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 28 Q68 30 74 34" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+          <!-- つまむ手 -->
+          <path d="M28 26 L34 32 L28 38" fill="none" stroke="#60a5fa" stroke-width="2"/>
+          <path d="M72 26 L66 32 L72 38" fill="none" stroke="#60a5fa" stroke-width="2"/>
+          <text x="50" y="78" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">つまんで揺らす</text>
+        </svg>
+        <div class="illust-label">首と肩の間<br>つまみほぐし</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- チンタック -->
+          <!-- 壁 -->
+          <rect x="78" y="5" width="4" height="75" fill="#e8f0fe" rx="1"/>
+          <!-- 体（壁に背中） -->
+          <circle cx="60" cy="18" r="10" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="65" y1="26" x2="72" y2="60" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- あご引き矢印 -->
+          <path d="M56 22 L60 24" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowB1)"/>
+          <!-- 後頭部→壁 -->
+          <path d="M68 14 L76 14" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="2,2"/>
+          <text x="40" y="50" font-size="8" fill="#3b82f6" font-weight="700">あご引き</text>
+          <text x="40" y="62" font-size="8" fill="#60a5fa" font-weight="700">二重あご</text>
+          <text x="40" y="74" font-size="8" fill="#60a5fa" font-weight="700">を作る</text>
+        </svg>
+        <div class="illust-label">壁に背中をつけ<br>チンタック</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 肩すくめリリース -->
+          <!-- 上げた状態 -->
+          <circle cx="30" cy="16" r="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="30" y1="24" x2="30" y2="48" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="30" y1="28" x2="18" y2="26" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="30" y1="28" x2="42" y2="26" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="30" y="60" text-anchor="middle" font-size="7" fill="#3b82f6" font-weight="700">ギュッ</text>
+          <!-- 矢印 -->
+          <text x="50" y="38" text-anchor="middle" font-size="14" fill="#ccc">→</text>
+          <!-- 下げた状態 -->
+          <circle cx="70" cy="16" r="8" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+          <line x1="70" y1="24" x2="70" y2="48" stroke="#60a5fa" stroke-width="1.5"/>
+          <line x1="70" y1="32" x2="56" y2="40" stroke="#60a5fa" stroke-width="1.5"/>
+          <line x1="70" y1="32" x2="84" y2="40" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="70" y="60" text-anchor="middle" font-size="7" fill="#60a5fa" font-weight="700">ストン</text>
+          <text x="50" y="80" text-anchor="middle" font-size="8" fill="#3b82f6" font-weight="700">3秒→一気に脱力</text>
+        </svg>
+        <div class="illust-label">肩すくめ<br>→脱力リリース</div>
+      </div>
+    </div>
+    <div class="talk-script body">
+      「GW明けの5月って肩こりで来院する人が一年で一番多いんです。休み中にスマホ見すぎて首が前に出ちゃう。<strong>頭って5kgあるんで、首が2cm前に出るだけで首の負担が2倍</strong>になる。壁を使ったチンタックは毎日やってほしい。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「肩こりがひどい人 "ガチガチ" ってコメントして！」
+    </div>
+    <div class="duration">約5分</div>
+  </div>
+
+  <!-- Body 3 -->
+  <div class="card">
+    <span class="card-label label-body">BODY CARE</span>
+    <h3>
+      <span class="num num-body">3</span>
+      梅雨のだるさ・むくみ撃退〜下半身リンパケア
+      <span class="season-tag tag-jun">6月</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ梅雨にむくみが悪化する？</strong><br>
+      6月は気圧の低下で血管が拡張し、血流が滞りやすくなる。湿度の上昇で汗をかきにくくなり、水分代謝が低下。特に下半身（ふくらはぎ・太もも）にむくみが集中する。35歳以降は筋力（特にふくらはぎのポンプ機能）が落ちているため、重力に負けてむくみが戻らなくなる。
+    </div>
+    <ul class="care-steps">
+      <li><strong>足首回し</strong>（30秒）：椅子に座り、足首を大きく回す。右回し10回・左回し10回。足首の可動域を広げる</li>
+      <li><strong>ふくらはぎポンプ</strong>（30秒）：立った状態でかかと上げ→下ろすを20回。第2の心臓を動かす</li>
+      <li><strong>膝裏リンパプッシュ</strong>（30秒）：膝裏のくぼみを両手の指で3秒押す→離す×5回。下半身リンパの中継点</li>
+      <li><strong>股関節開き</strong>（30秒）：座った状態で足の裏を合わせ（合蹠のポーズ）、膝を上下にゆする×20回。鼠蹊部のリンパを開放</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 足首回し -->
+          <line x1="50" y1="5" x2="50" y2="45" stroke="#3b82f6" stroke-width="2"/>
+          <!-- 足 -->
+          <path d="M50 45 L50 65 L60 70" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+          <!-- 回転矢印 -->
+          <circle cx="50" cy="65" r="10" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <path d="M55 56 L58 54" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <text x="50" y="88" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">大きく回す</text>
+        </svg>
+        <div class="illust-label">足首を<br>左右10回ずつ</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- かかと上げ（カーフレイズ） -->
+          <!-- 立ち姿 -->
+          <circle cx="30" cy="12" r="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="30" y1="20" x2="30" y2="48" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="30" y1="48" x2="30" y2="68" stroke="#3b82f6" stroke-width="1.5"/>
+          <path d="M25 70 L35 70" stroke="#3b82f6" stroke-width="2"/>
+          <!-- つま先立ち -->
+          <circle cx="70" cy="8" r="8" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+          <line x1="70" y1="16" x2="70" y2="44" stroke="#60a5fa" stroke-width="1.5"/>
+          <line x1="70" y1="44" x2="70" y2="62" stroke="#60a5fa" stroke-width="1.5"/>
+          <path d="M66 64 L74 64" stroke="#60a5fa" stroke-width="2"/>
+          <!-- 上矢印 -->
+          <path d="M70 62 L70 54" stroke="#60a5fa" stroke-width="1" marker-end="url(#arrowB1)"/>
+          <text x="50" y="85" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">かかと上げ×20</text>
+        </svg>
+        <div class="illust-label">ふくらはぎ<br>ポンプ運動</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 膝裏プッシュ -->
+          <!-- 脚 -->
+          <line x1="30" y1="10" x2="50" y2="40" stroke="#3b82f6" stroke-width="2"/>
+          <line x1="50" y1="40" x2="30" y2="75" stroke="#3b82f6" stroke-width="2"/>
+          <!-- 膝裏 -->
+          <circle cx="50" cy="40" r="8" fill="#e8f0fe" stroke="#60a5fa" stroke-width="2"/>
+          <text x="50" y="44" text-anchor="middle" font-size="10" fill="#3b82f6" font-weight="900">+</text>
+          <!-- 手の指 -->
+          <path d="M62 36 L56 38" stroke="#60a5fa" stroke-width="1.5"/>
+          <path d="M62 40 L56 40" stroke="#60a5fa" stroke-width="1.5"/>
+          <path d="M62 44 L56 42" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="50" y="88" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">3秒プッシュ</text>
+        </svg>
+        <div class="illust-label">膝裏のくぼみ<br>リンパプッシュ</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 合蹠ポーズ -->
+          <circle cx="50" cy="12" r="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="50" y1="20" x2="50" y2="42" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 足を合わせた形 -->
+          <path d="M50 42 L30 55 L50 65" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <path d="M50 42 L70 55 L50 65" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 膝の上下 -->
+          <path d="M30 52 L26 46" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <path d="M30 58 L26 64" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <path d="M70 52 L74 46" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <path d="M70 58 L74 64" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <text x="50" y="82" text-anchor="middle" font-size="8" fill="#3b82f6" font-weight="700">膝をパタパタ</text>
+        </svg>
+        <div class="illust-label">足裏を合わせ<br>膝を上下に揺する</div>
+      </div>
+    </div>
+    <div class="talk-script body">
+      「梅雨に入ると足がパンパンになるって人多くないですか？気圧が下がると血流が滞るんです。しかも湿度が高いと汗がかけなくて、水分が体に溜まる。<strong>ふくらはぎは"第2の心臓"</strong>って呼ばれてて、ここを動かさないと下半身のむくみは取れない。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「夕方になると足パンパンな人 "パンパン" ってコメントして！」
+    </div>
+    <div class="duration">約5分</div>
+  </div>
+
+  <!-- Body 4 -->
+  <div class="card">
+    <span class="card-label label-body">BODY CARE</span>
+    <h3>
+      <span class="num num-body">4</span>
+      ぽっこりお腹解消〜骨盤リセット＆インナーマッスル
+      <span class="season-tag tag-may">通年</span>
+    </h3>
+    <div class="reason">
+      <strong>なぜ35歳からお腹が出る？</strong><br>
+      35歳以降、女性ホルモン（エストロゲン）が減少し始め、内臓脂肪がつきやすくなる。骨盤が前傾（反り腰）すると内臓が前に押し出されてぽっこりお腹に。さらにインナーマッスル（腹横筋）が衰えると内臓を支えられなくなる。春〜夏にかけて薄着になる時期だからこそ、今のうちに整えておきたいパーツ。
+    </div>
+    <ul class="care-steps">
+      <li><strong>骨盤前後チルト</strong>（30秒）：仰向けに寝て、腰を床に押しつける（後傾）→反らす（前傾）を10回。骨盤のニュートラルポジションを覚える</li>
+      <li><strong>ドローイン</strong>（30秒）：仰向けで息を吐きながらお腹を限界までへこませる。10秒キープ×3回。腹横筋を目覚めさせる</li>
+      <li><strong>ヒップリフト</strong>（30秒）：仰向けで膝を立て、お尻を持ち上げて5秒キープ→下ろす×10回。骨盤底筋群を強化</li>
+      <li><strong>膝倒しストレッチ</strong>（30秒）：仰向けで膝を立て、両膝をゆっくり左右に倒す×5往復。骨盤まわりの柔軟性を出す</li>
+    </ul>
+    <div class="illust-row">
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 骨盤チルト（仰向け） -->
+          <!-- 床ライン -->
+          <line x1="5" y1="65" x2="95" y2="65" stroke="#e0e0e0" stroke-width="1"/>
+          <!-- 仰向けの体 -->
+          <circle cx="18" cy="55" r="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="26" y1="58" x2="58" y2="60" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 膝を立てた脚 -->
+          <path d="M58 60 L68 40 L78 60" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 骨盤の動き矢印 -->
+          <path d="M52 56 Q52 48 56 48" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowB1)"/>
+          <path d="M52 64 Q52 72 56 72" fill="none" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowB1)"/>
+          <text x="50" y="85" text-anchor="middle" font-size="8" fill="#3b82f6" font-weight="700">腰を床に押す⇄反らす</text>
+        </svg>
+        <div class="illust-label">骨盤チルト<br>前後に10回</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- ドローイン -->
+          <line x1="5" y1="65" x2="95" y2="65" stroke="#e0e0e0" stroke-width="1"/>
+          <circle cx="18" cy="55" r="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="26" y1="58" x2="58" y2="60" stroke="#3b82f6" stroke-width="1.5"/>
+          <path d="M58 60 L68 40 L78 60" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- お腹をへこませる -->
+          <ellipse cx="42" cy="55" rx="8" ry="4" fill="#e8f0fe" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <path d="M42 50 L42 54" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowB1)"/>
+          <text x="42" y="46" text-anchor="middle" font-size="7" fill="#60a5fa" font-weight="700">へこます</text>
+          <text x="50" y="85" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">10秒キープ×3</text>
+        </svg>
+        <div class="illust-label">息を吐きながら<br>お腹をへこます</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- ヒップリフト -->
+          <line x1="5" y1="68" x2="95" y2="68" stroke="#e0e0e0" stroke-width="1"/>
+          <circle cx="18" cy="58" r="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 体 -->
+          <path d="M26 58 L45 42 L58 42" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 脚 -->
+          <path d="M58 42 L72 62 L78 62" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- お尻上げ矢印 -->
+          <path d="M45 48 L45 38" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrowB1)"/>
+          <text x="50" y="85" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">お尻UP×10</text>
+        </svg>
+        <div class="illust-label">ヒップリフト<br>5秒キープ</div>
+      </div>
+      <div class="illust-item">
+        <svg width="100" height="90" viewBox="0 0 100 90">
+          <!-- 膝倒し -->
+          <line x1="5" y1="65" x2="95" y2="65" stroke="#e0e0e0" stroke-width="1"/>
+          <circle cx="18" cy="55" r="8" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="26" y1="58" x2="55" y2="60" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 膝を立てた脚 -->
+          <path d="M55 60 L62 40 L70 58" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <!-- 左右に倒す -->
+          <path d="M62 40 L52 32" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <path d="M62 40 L72 32" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <path d="M52 32 L48 30" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <path d="M72 32 L76 30" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrowB1)"/>
+          <text x="50" y="85" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="700">左右にゆっくり</text>
+        </svg>
+        <div class="illust-label">膝倒しストレッチ<br>5往復</div>
+      </div>
+    </div>
+    <div class="talk-script body">
+      「薄着の季節が来る前に、ぽっこりお腹なんとかしたいですよね。実はこれ、<strong>脂肪の問題じゃなくて"骨盤の角度"の問題</strong>の場合が多い。反り腰になってると内臓が前に出てお腹がぽっこり見える。骨盤の角度を整えるだけでお腹が引っ込む人、3万人中めちゃくちゃ多かったです。」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「お腹気になる人 "ぽっこり" って正直にコメントして笑」
+    </div>
+    <div class="duration">約5分</div>
+  </div>
+</div>
+
+<!-- ================================================ -->
+<!-- クロージング -->
+<!-- ================================================ -->
+<div class="divider">── CLOSING ──</div>
+
+<div class="timeline-section">
+  <div class="section-header">
+    <span class="section-time">55:00〜60:00</span>
+    <span class="section-title">まとめ & LINE誘導</span>
+    <span class="section-purpose">目的：LINE登録へ誘導</span>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-cta">LINE CTA</span>
+    <h3>特典告知 & クロージング</h3>
+    <div class="talk-script cta">
+      「今日は8つのセルフケア、一気にやりました。全部覚えるの大変ですよね。」<br><br>
+      「なので、<strong>今日やった内容をまとめた動画と、もっと詳しい7日間プログラム</strong>を用意してます。プロフィールのリンクから受け取れます。」<br><br>
+      「あと、<strong>あなたの太りグセがわかる体質診断</strong>もつけてるんで、まだの人は今のうちにやってみてください。10秒で終わります。」<br><br>
+      「"あとで"って思った人、経験上たぶんやらないんで、今やってください笑」
+    </div>
+    <div class="comment-prompt">
+      コメント促し：「受け取った人は "もらった" ってコメントしてくれたら嬉しい！」
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-open">ENDING</span>
+    <h3>エンディング</h3>
+    <div class="talk-script open">
+      「今日のライブ、参考になった人はハート押してくれたら嬉しいです。」<br><br>
+      「コメントくれた○○さん、○○さん、ありがとうございました！」（名前を読む）<br><br>
+      「また定期的にライブやるんで、通知オンにしておいてね。では、今日も見てくれてありがとうございました！おやすみなさい！」
+    </div>
+    <div class="duration">約5分</div>
+  </div>
+</div>
+
+<!-- ================================================ -->
+<!-- サマリー -->
+<!-- ================================================ -->
+<div class="divider">── SUMMARY ──</div>
+
+<div class="card">
+  <h3>全体タイムライン</h3>
+  <table class="summary-table">
+    <tr>
+      <th>時間</th><th>内容</th><th>季節</th>
+    </tr>
+    <tr>
+      <td>0:00〜5:00</td>
+      <td>オープニング・挨拶</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>5:00〜11:00</td>
+      <td>顔1：春の揺らぎ肌リセット（血流改善マッサージ）</td>
+      <td style="color:#d4508a">4月</td>
+    </tr>
+    <tr>
+      <td>11:00〜17:00</td>
+      <td>顔2：紫外線ダメージ予防（首・デコルテたるみケア）</td>
+      <td style="color:#e8860c">5月</td>
+    </tr>
+    <tr>
+      <td>17:00〜23:00</td>
+      <td>顔3：梅雨のむくみ顔撃退（フェイスライン引き締め）</td>
+      <td style="color:#0284c7">6月</td>
+    </tr>
+    <tr>
+      <td>23:00〜30:00</td>
+      <td>顔4：ほうれい線予防（表情筋トレーニング）</td>
+      <td>通年</td>
+    </tr>
+    <tr>
+      <td>30:00〜35:00</td>
+      <td>中間トーク・質問回答</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>35:00〜40:00</td>
+      <td>体1：寒暖差疲労リセット（肩甲骨ケア）</td>
+      <td style="color:#d4508a">4月</td>
+    </tr>
+    <tr>
+      <td>40:00〜45:00</td>
+      <td>体2：首肩こり解消（スマホ首リセット）</td>
+      <td style="color:#e8860c">5月</td>
+    </tr>
+    <tr>
+      <td>45:00〜50:00</td>
+      <td>体3：梅雨のむくみ撃退（下半身リンパケア）</td>
+      <td style="color:#0284c7">6月</td>
+    </tr>
+    <tr>
+      <td>50:00〜55:00</td>
+      <td>体4：ぽっこりお腹解消（骨盤リセット）</td>
+      <td>通年</td>
+    </tr>
+    <tr>
+      <td>55:00〜60:00</td>
+      <td>まとめ・特典告知・エンディング</td>
+      <td>-</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ================================================ -->
+<!-- 注意書き -->
+<!-- ================================================ -->
+<div class="notes">
+  <h3>ライブ中のポイント</h3>
+  <ul>
+    <li>セルフケア実演中はスマホを固定して両手を見せる</li>
+    <li>5分に1回はコメント促しを入れる（コメント・ハートが多いほど新規視聴者に表示される）</li>
+    <li>途中参加者には「○○さんこんばんは！」と名前を呼ぶ（滞在時間が伸びる）</li>
+    <li>特典告知は55分の1回だけ。何度も言うと売り込み感が出る</li>
+    <li>「LINE」とは言わない。「プロフィールのリンクから」で統一（Instagramの制限回避）</li>
+    <li>各セルフケアは「片側だけ先にやって、左右比べて」で変化を実感させる</li>
+    <li>質問が来なかったときは「よくある質問」として自分から話題を出す</li>
+  </ul>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1080px;font-family:'Helvetica Neue','Hiragino Sans','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;background:linear-gradient(160deg,#0D2137 0%,#1A3A5C 50%,#0D2137 100%);color:#fff;overflow:hidden}
+.container{padding:48px 44px;height:100%}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.badge{background:linear-gradient(135deg,#0288D1,#29B6F6);color:#fff;font-size:22px;font-weight:700;padding:10px 24px;border-radius:30px}
+.save-tag{font-size:20px;color:#4FC3F7;font-weight:600}
+.main-title{font-size:58px;font-weight:900;line-height:1.3;margin-bottom:8px;background:linear-gradient(135deg,#E1F5FE,#4FC3F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{font-size:24px;color:#81D4FA;margin-bottom:20px;font-weight:600}
+.check-box{background:rgba(255,82,82,0.06);border:1.5px solid rgba(255,82,82,0.2);border-radius:16px;padding:18px 22px;margin-bottom:20px}
+.check-title{font-size:22px;font-weight:800;color:#EF9A9A;margin-bottom:10px}
+.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.check-item{display:flex;align-items:center;gap:8px;font-size:19px;color:#FFCDD2;font-weight:600;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:8px}
+.check-item span{font-size:16px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.compare-col{border-radius:16px;padding:20px}
+.compare-col.good{background:rgba(2,136,209,0.1);border:1.5px solid rgba(2,136,209,0.25)}
+.compare-col.bad{background:rgba(255,82,82,0.06);border:1.5px solid rgba(255,82,82,0.15)}
+.compare-label{font-size:20px;font-weight:800;margin-bottom:12px;text-align:center}
+.compare-col.good .compare-label{color:#4FC3F7}
+.compare-col.bad .compare-label{color:#EF9A9A}
+.compare-item{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:20px;font-weight:600}
+.compare-col.good .compare-item{color:#B3E5FC}
+.compare-col.bad .compare-item{color:#FFCDD2}
+.compare-item .icon{font-size:28px}
+.habit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.habit{text-align:center;background:rgba(2,136,209,0.08);border:1px solid rgba(2,136,209,0.2);border-radius:14px;padding:14px 6px}
+.habit .h-icon{font-size:34px;margin-bottom:4px}
+.habit .h-text{font-size:17px;font-weight:700;color:#81D4FA;line-height:1.3}
+.footer{display:flex;justify-content:space-between;align-items:center}
+.footer .brand{font-size:18px;color:rgba(255,255,255,0.3)}
+.footer .handle{font-size:18px;color:#4FC3F7;font-weight:600}
+</style></head><body>
+<div class="container">
+  <div class="top-bar">
+    <div class="badge">🧘 なんか調子悪い…の正体</div>
+    <div class="save-tag">📌 保存</div>
+  </div>
+  <div class="main-title">自律神経を<br>整える7つの習慣</div>
+  <div class="subtitle">「なんとなく不調」は自律神経の乱れかも</div>
+
+  <div class="check-box">
+    <div class="check-title">⚠️ こんな症状ありませんか？</div>
+    <div class="check-grid">
+      <div class="check-item"><span>😰</span>なんとなくだるい</div>
+      <div class="check-item"><span>💤</span>寝ても疲れが取れない</div>
+      <div class="check-item"><span>🤕</span>頭痛・めまい</div>
+      <div class="check-item"><span>😤</span>イライラしやすい</div>
+      <div class="check-item"><span>🥶</span>手足が冷たい</div>
+      <div class="check-item"><span>💩</span>便秘・下痢</div>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="compare-col good">
+      <div class="compare-label">✅ 交感神経（アクティブ）</div>
+      <div class="compare-item"><div class="icon">☀️</div>日中に優位になる</div>
+      <div class="compare-item"><div class="icon">💪</div>心拍UP・血圧UP</div>
+      <div class="compare-item"><div class="icon">🧠</div>集中力・判断力UP</div>
+    </div>
+    <div class="compare-col bad">
+      <div class="compare-label">🌙 副交感神経（リラックス）</div>
+      <div class="compare-item"><div class="icon">🌙</div>夜に優位になる</div>
+      <div class="compare-item"><div class="icon">😌</div>心拍DOWN・リラックス</div>
+      <div class="compare-item"><div class="icon">🔄</div>修復・回復モード</div>
+    </div>
+  </div>
+
+  <div class="habit-grid">
+    <div class="habit"><div class="h-icon">☀️</div><div class="h-text">朝日を<br>浴びる</div></div>
+    <div class="habit"><div class="h-icon">💧</div><div class="h-text">白湯を<br>飲む</div></div>
+    <div class="habit"><div class="h-icon">🌬</div><div class="h-text">深呼吸<br>3回</div></div>
+    <div class="habit"><div class="h-icon">🚶</div><div class="h-text">15分の<br>散歩</div></div>
+    <div class="habit"><div class="h-icon">🛁</div><div class="h-text">ぬるめの<br>入浴</div></div>
+    <div class="habit"><div class="h-icon">📵</div><div class="h-text">寝る1h前<br>スマホOFF</div></div>
+    <div class="habit"><div class="h-icon">🧘</div><div class="h-text">寝る前<br>ストレッチ</div></div>
+    <div class="habit"><div class="h-icon">😴</div><div class="h-text">毎日同じ<br>時間に寝る</div></div>
+  </div>
+
+  <div class="footer">
+    <div class="brand">AILE SHIGA｜小顔・姿勢・骨盤矯正専門整体</div>
+    <div class="handle">@aile_shiga_seitai</div>
+  </div>
+</div>
+</body></html>

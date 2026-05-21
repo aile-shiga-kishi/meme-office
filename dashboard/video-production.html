@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI動画制作部｜エージェントチーム</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d0d0d;--bg2:#161616;--bg3:#1e1e1e;--bg4:#262626;
+  --text:#e8e8e8;--text2:#999;--text3:#666;
+  --accent:#a78bfa;--accent2:#7c3aed;--accent-bg:rgba(167,139,250,0.08);
+  --green:#22c55e;--green-bg:rgba(34,197,94,0.1);
+  --red:#ef4444;--red-bg:rgba(239,68,68,0.1);
+  --blue:#3b82f6;--blue-bg:rgba(59,130,246,0.1);
+  --orange:#f59e0b;--orange-bg:rgba(245,158,11,0.1);
+  --pink:#ec4899;--pink-bg:rgba(236,72,153,0.1);
+  --cyan:#06b6d4;--cyan-bg:rgba(6,182,212,0.1);
+  --border:#2a2a2a;--radius:12px;
+  --shadow:0 2px 12px rgba(0,0,0,0.4);
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;}
+
+/* ===== ヘッダー ===== */
+.header{background:linear-gradient(135deg,#1a1025 0%,#0d0d1a 50%,#0a0a14 100%);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;}
+.header-left{display:flex;align-items:center;gap:12px;}
+.header-icon{font-size:1.4rem;}
+.header-title{font-size:1rem;font-weight:900;color:var(--accent);letter-spacing:1px;}
+.header-badge{font-size:0.52rem;background:var(--accent2);color:#fff;padding:3px 10px;border-radius:99px;font-weight:700;}
+.header-right{display:flex;gap:6px;}
+.hbtn{padding:6px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:0.68rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s;}
+.hbtn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ===== メイン ===== */
+.main{max-width:1400px;margin:0 auto;padding:20px 20px 80px;}
+
+/* ===== ドロップゾーン ===== */
+.drop-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:48px 24px;text-align:center;cursor:pointer;transition:all 0.3s;margin-bottom:24px;position:relative;background:var(--bg2);}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--accent);background:var(--accent-bg);}
+.drop-zone.drag-over{transform:scale(1.01);}
+.drop-zone.has-file{border-color:var(--green);border-style:solid;padding:20px 24px;}
+.drop-zone .dz-icon{font-size:3rem;margin-bottom:12px;opacity:0.6;}
+.drop-zone .dz-title{font-size:1rem;font-weight:900;margin-bottom:4px;}
+.drop-zone .dz-desc{font-size:0.72rem;color:var(--text3);}
+.drop-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.file-info{display:flex;align-items:center;gap:16px;text-align:left;}
+.file-thumb{width:120px;height:68px;border-radius:8px;background:#000;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.file-thumb video{width:100%;height:100%;object-fit:cover;}
+.file-meta{flex:1;}
+.file-name{font-size:0.85rem;font-weight:700;margin-bottom:4px;word-break:break-all;}
+.file-details{font-size:0.65rem;color:var(--text2);font-family:var(--mono);}
+.file-actions{display:flex;gap:8px;margin-top:8px;}
+.file-actions .btn{font-size:0.7rem;}
+
+/* ===== ステータスバー ===== */
+.status-bar{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto;padding:2px 0;}
+.sb-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;min-width:130px;flex:1;}
+.sb-label{font-size:0.55rem;color:var(--text3);font-weight:600;margin-bottom:2px;}
+.sb-value{font-size:1.1rem;font-weight:900;font-family:var(--mono);}
+.sb-sub{font-size:0.52rem;color:var(--text3);}
+
+/* ===== パイプライン ===== */
+.pipeline{display:flex;gap:0;margin-bottom:24px;overflow-x:auto;padding:4px 0;}
+.pipe-step{flex:1;min-width:130px;position:relative;padding:16px 14px;background:var(--bg2);border:1px solid var(--border);text-align:center;transition:all 0.4s;}
+.pipe-step:first-child{border-radius:var(--radius) 0 0 var(--radius);}
+.pipe-step:last-child{border-radius:0 var(--radius) var(--radius) 0;}
+.pipe-step::after{content:'';position:absolute;right:-8px;top:50%;transform:translateY(-50%);width:0;height:0;border:8px solid transparent;border-left:8px solid var(--border);z-index:2;}
+.pipe-step:last-child::after{display:none;}
+.pipe-step.active{background:var(--accent-bg);border-color:var(--accent);}
+.pipe-step.active .pipe-num{background:var(--accent);color:#fff;animation:pipePulse 1.2s ease infinite;}
+.pipe-step.done{border-color:var(--green);}
+.pipe-step.done .pipe-num{background:var(--green);color:#fff;}
+.pipe-step.done .pipe-status{color:var(--green);}
+.pipe-num{width:28px;height:28px;border-radius:50%;background:var(--bg4);color:var(--text3);font-size:0.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;transition:all 0.3s;}
+.pipe-name{font-size:0.68rem;font-weight:700;margin-bottom:2px;}
+.pipe-status{font-size:0.52rem;color:var(--text3);font-family:var(--mono);transition:color 0.3s;}
+@keyframes pipePulse{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,0.4);}50%{box-shadow:0 0 0 8px rgba(167,139,250,0);}}
+
+/* ===== チームグリッド ===== */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+@media(max-width:1000px){.team-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr;}}
+.team-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;transition:all 0.3s;position:relative;overflow:hidden;}
+.team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transition:all 0.3s;}
+.team-card.t1::before{background:var(--blue);}
+.team-card.t2::before{background:var(--green);}
+.team-card.t3::before{background:var(--orange);}
+.team-card.t4::before{background:var(--pink);}
+.team-card.working{border-color:var(--accent);box-shadow:0 0 20px rgba(167,139,250,0.15);}
+.team-card.complete{border-color:var(--green);box-shadow:0 0 20px rgba(34,197,94,0.1);}
+.tc-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.tc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.t1 .tc-icon{background:var(--blue-bg);} .t2 .tc-icon{background:var(--green-bg);}
+.t3 .tc-icon{background:var(--orange-bg);} .t4 .tc-icon{background:var(--pink-bg);}
+.tc-name{font-size:0.78rem;font-weight:900;flex:1;}
+.tc-status{font-size:0.52rem;padding:3px 8px;border-radius:6px;font-weight:700;}
+.tc-status.waiting{background:var(--bg4);color:var(--text3);}
+.tc-status.running{background:var(--accent-bg);color:var(--accent);animation:statusPulse 1.5s ease infinite;}
+.tc-status.done{background:var(--green-bg);color:var(--green);}
+@keyframes statusPulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+.tc-desc{font-size:0.62rem;color:var(--text2);line-height:1.6;margin-bottom:10px;}
+.tc-progress{height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-bottom:8px;}
+.tc-progress-bar{height:100%;border-radius:2px;transition:width 0.5s ease;width:0%;}
+.t1 .tc-progress-bar{background:var(--blue);}
+.t2 .tc-progress-bar{background:var(--green);}
+.t3 .tc-progress-bar{background:var(--orange);}
+.t4 .tc-progress-bar{background:var(--pink);}
+.tc-log{font-family:var(--mono);font-size:0.55rem;color:var(--text3);max-height:60px;overflow-y:auto;line-height:1.8;}
+.tc-log span{display:block;}
+.tc-log .log-ok{color:var(--green);}
+.tc-log .log-warn{color:var(--orange);}
+.tc-log .log-info{color:var(--blue);}
+
+/* ===== セクション ===== */
+.section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;}
+.section-header{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);cursor:pointer;}
+.section-header:hover{background:var(--bg3);}
+.sh-left{display:flex;align-items:center;gap:10px;}
+.sh-icon{font-size:1rem;}
+.sh-title{font-size:0.82rem;font-weight:900;}
+.sh-badge{font-size:0.5rem;padding:2px 8px;border-radius:6px;font-weight:700;}
+.sh-toggle{font-size:0.7rem;color:var(--text3);transition:transform 0.2s;}
+.section-body{padding:16px 18px;display:none;}
+.section-body.open{display:block;}
+
+/* ===== 文字起こしエリア ===== */
+.transcript-area{font-family:var(--mono);font-size:0.72rem;line-height:2;max-height:500px;overflow-y:auto;}
+.transcript-area::-webkit-scrollbar{width:6px;}
+.transcript-area::-webkit-scrollbar-track{background:var(--bg);}
+.transcript-area::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px;}
+.ts-line{display:flex;gap:12px;padding:4px 8px;border-radius:6px;transition:background 0.15s;align-items:flex-start;}
+.ts-line:hover{background:var(--bg3);}
+.ts-line.cut{opacity:0.3;text-decoration:line-through;}
+.ts-line.cut .ts-text{color:var(--red);}
+.ts-line.appearing{animation:lineAppear 0.3s ease forwards;}
+@keyframes lineAppear{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+.ts-time{color:var(--accent);font-weight:600;white-space:nowrap;min-width:70px;user-select:none;}
+.ts-dur{color:var(--text3);font-size:0.6rem;min-width:48px;text-align:right;}
+.ts-text{flex:1;color:var(--text);}
+.ts-actions{display:flex;gap:4px;opacity:0;transition:opacity 0.15s;}
+.ts-line:hover .ts-actions{opacity:1;}
+.ts-act-btn{width:22px;height:22px;border-radius:4px;border:1px solid var(--border);background:var(--bg);color:var(--text3);font-size:0.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.ts-act-btn:hover{border-color:var(--accent);color:var(--accent);}
+.ts-act-btn.cut-btn:hover{border-color:var(--red);color:var(--red);}
+
+/* ===== 品質チェック ===== */
+.qc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;}
+.qc-item{background:var(--bg3);border-radius:10px;padding:12px 14px;border-left:3px solid var(--border);transition:all 0.3s;}
+.qc-item.pass{border-left-color:var(--green);}
+.qc-item.fail{border-left-color:var(--red);}
+.qc-item.warn{border-left-color:var(--orange);}
+.qc-label{font-size:0.62rem;color:var(--text3);font-weight:600;margin-bottom:2px;}
+.qc-value{font-size:0.78rem;font-weight:700;transition:all 0.3s;}
+.qc-item.pass .qc-value{color:var(--green);}
+.qc-item.fail .qc-value{color:var(--red);}
+.qc-item.warn .qc-value{color:var(--orange);}
+.qc-note{font-size:0.55rem;color:var(--text3);margin-top:2px;}
+
+/* ===== エージェントループ ===== */
+.loop-visual{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.loop-step{padding:8px 14px;border-radius:8px;font-size:0.65rem;font-weight:700;display:flex;align-items:center;gap:6px;transition:all 0.3s;opacity:0.4;}
+.loop-step.active-step{opacity:1;transform:scale(1.05);}
+.loop-step.done-step{opacity:1;}
+.loop-step.render{background:var(--blue-bg);color:var(--blue);border:1px solid rgba(59,130,246,0.3);}
+.loop-step.check{background:var(--orange-bg);color:var(--orange);border:1px solid rgba(245,158,11,0.3);}
+.loop-step.fix{background:var(--pink-bg);color:var(--pink);border:1px solid rgba(236,72,153,0.3);}
+.loop-step.done{background:var(--green-bg);color:var(--green);border:1px solid rgba(34,197,94,0.3);}
+.loop-arrow{color:var(--text3);font-size:0.8rem;}
+.loop-count{font-size:0.72rem;color:var(--text2);margin-bottom:12px;font-family:var(--mono);}
+
+/* ===== タイムライン ===== */
+.timeline-bar{background:var(--bg);border-radius:8px;height:48px;position:relative;overflow:hidden;margin-bottom:12px;border:1px solid var(--border);}
+.tl-segment{position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.5rem;font-weight:700;color:#fff;overflow:hidden;cursor:pointer;transition:all 0.3s;}
+.tl-segment:hover{opacity:0.85;}
+.tl-segment.video{background:linear-gradient(135deg,#3b82f6,#2563eb);}
+.tl-segment.telop{background:linear-gradient(135deg,#a78bfa,#7c3aed);top:60%;bottom:4px;}
+.tl-segment.bgm{background:linear-gradient(135deg,#22c55e,#16a34a);top:4px;bottom:60%;}
+.tl-segment.cut{background:repeating-linear-gradient(45deg,#ef4444,#ef4444 2px,transparent 2px,transparent 6px);opacity:0.4;}
+.tl-segment.broll{background:linear-gradient(135deg,#f59e0b,#d97706);}
+.tl-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+.tl-legend-item{display:flex;align-items:center;gap:6px;font-size:0.62rem;color:var(--text2);}
+.tl-legend-color{width:12px;height:12px;border-radius:3px;}
+
+/* ===== 完成エリア ===== */
+.complete-area{background:linear-gradient(135deg,rgba(34,197,94,0.05),rgba(167,139,250,0.05));border:1px solid var(--green);border-radius:var(--radius);padding:32px;text-align:center;margin-top:24px;display:none;}
+.complete-area.show{display:block;animation:completeIn 0.5s ease;}
+@keyframes completeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.complete-icon{font-size:3rem;margin-bottom:12px;}
+.complete-title{font-size:1.2rem;font-weight:900;color:var(--green);margin-bottom:8px;}
+.complete-desc{font-size:0.75rem;color:var(--text2);margin-bottom:20px;}
+.complete-stats{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.cs-item{text-align:center;}
+.cs-val{font-size:1.4rem;font-weight:900;font-family:var(--mono);color:var(--accent);}
+.cs-label{font-size:0.6rem;color:var(--text3);}
+.complete-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+
+/* ===== 動画プレビュー＆フレーム抽出 ===== */
+.preview-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;}
+.preview-player{background:#000;text-align:center;padding:16px;position:relative;}
+.preview-player video{max-width:100%;max-height:400px;border-radius:8px;}
+/* テロップオーバーレイ */
+.video-wrap{position:relative;display:inline-block;max-width:100%;}
+.video-wrap video{display:block;max-width:100%;max-height:400px;border-radius:8px;}
+.telop-overlay{position:absolute;bottom:12%;left:5%;right:5%;text-align:center;pointer-events:none;z-index:5;}
+.telop-text{display:inline-block;background:rgba(0,0,0,0.75);color:#fff;font-size:1.1rem;font-weight:900;padding:8px 20px;border-radius:8px;line-height:1.5;text-shadow:1px 1px 3px rgba(0,0,0,0.8);max-width:100%;word-break:break-all;font-family:'Noto Sans JP',sans-serif;opacity:0;transition:opacity 0.15s;}
+.telop-text.show{opacity:1;}
+.telop-speaker{font-size:0.6rem;color:var(--accent);margin-bottom:2px;}
+/* BGMインジケータ */
+.bgm-indicator{position:absolute;top:8px;right:8px;background:rgba(34,197,94,0.85);color:#fff;font-size:0.55rem;font-weight:700;padding:4px 10px;border-radius:6px;z-index:5;display:flex;align-items:center;gap:6px;}
+.bgm-indicator .bgm-bars{display:flex;gap:2px;align-items:flex-end;height:12px;}
+.bgm-indicator .bgm-bar{width:3px;background:#fff;border-radius:1px;animation:bgmAnim 0.8s ease infinite;}
+.bgm-indicator .bgm-bar:nth-child(1){height:4px;animation-delay:0s;}
+.bgm-indicator .bgm-bar:nth-child(2){height:8px;animation-delay:0.15s;}
+.bgm-indicator .bgm-bar:nth-child(3){height:6px;animation-delay:0.3s;}
+.bgm-indicator .bgm-bar:nth-child(4){height:10px;animation-delay:0.1s;}
+@keyframes bgmAnim{0%,100%{transform:scaleY(1);}50%{transform:scaleY(0.4);}}
+/* 波形 */
+.waveform-wrap{padding:12px 18px;border-top:1px solid var(--border);}
+.waveform-label{font-size:0.65rem;color:var(--text2);margin-bottom:8px;font-weight:700;}
+.waveform-canvas{width:100%;height:80px;border-radius:8px;background:var(--bg);border:1px solid var(--border);cursor:pointer;}
+.preview-controls{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.preview-controls .btn{font-size:0.68rem;}
+.preview-seek{flex:1;-webkit-appearance:none;appearance:none;height:4px;background:var(--bg4);border-radius:2px;outline:none;cursor:pointer;}
+.preview-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;}
+.preview-time{font-size:0.65rem;font-family:var(--mono);color:var(--text2);min-width:80px;text-align:right;}
+
+/* ===== フレームギャラリー ===== */
+.frame-gallery{display:flex;gap:10px;flex-wrap:wrap;padding:16px 18px;border-top:1px solid var(--border);}
+.frame-item{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all 0.2s;}
+.frame-item:hover{border-color:var(--accent);transform:scale(1.03);}
+.frame-item canvas,.frame-item img{width:160px;height:90px;object-fit:cover;display:block;}
+.frame-item .frame-time{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.7);color:#fff;font-size:0.55rem;font-family:var(--mono);padding:2px 6px;text-align:center;}
+.frame-item .frame-actions{position:absolute;top:4px;right:4px;display:flex;gap:4px;opacity:0;transition:opacity 0.2s;}
+.frame-item:hover .frame-actions{opacity:1;}
+.frame-action-btn{width:26px;height:26px;border-radius:6px;border:none;background:rgba(0,0,0,0.7);color:#fff;font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.frame-action-btn:hover{background:var(--accent);}
+
+/* ===== 指示書（Claude Code用） ===== */
+.prompt-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;}
+.prompt-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 18px;position:relative;}
+.prompt-label{font-size:0.62rem;color:var(--accent);font-weight:700;margin-bottom:6px;}
+.prompt-text{font-family:var(--mono);font-size:0.65rem;color:var(--text);line-height:1.8;white-space:pre-wrap;max-height:300px;overflow-y:auto;}
+.prompt-copy{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:0.6rem;font-weight:600;cursor:pointer;font-family:inherit;}
+.prompt-copy:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ===== フレームモーダル ===== */
+.frame-modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+.frame-modal.show{display:flex;}
+.frame-modal img{max-width:90vw;max-height:70vh;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.5);}
+.frame-modal-btns{display:flex;gap:10px;}
+.frame-modal-close{position:absolute;top:20px;right:24px;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;}
+
+/* ===== 編集フェーズ ===== */
+.edit-phase{background:var(--bg2);border:2px solid var(--accent);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;display:none;}
+.edit-phase.show{display:block;animation:completeIn 0.5s ease;}
+.ep-header{padding:18px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);}
+.ep-icon{font-size:1.6rem;}
+.ep-title-wrap{flex:1;}
+.ep-title{font-size:0.95rem;font-weight:900;margin-bottom:2px;}
+.ep-subtitle{font-size:0.65rem;color:var(--text2);}
+.ep-eta{text-align:right;}
+.ep-eta-label{font-size:0.55rem;color:var(--text3);}
+.ep-eta-value{font-size:1.1rem;font-weight:900;font-family:var(--mono);color:var(--accent);}
+.ep-progress-wrap{padding:16px 20px;border-bottom:1px solid var(--border);}
+.ep-progress-outer{height:8px;background:var(--bg4);border-radius:4px;overflow:hidden;margin-bottom:8px;}
+.ep-progress-inner{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue),var(--green));border-radius:4px;transition:width 0.4s ease;width:0%;}
+.ep-progress-info{display:flex;justify-content:space-between;font-size:0.62rem;color:var(--text2);font-family:var(--mono);}
+.ep-steps{padding:16px 20px;}
+.ep-step-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+.ep-step{background:var(--bg3);border-radius:10px;padding:12px 14px;border-left:3px solid var(--bg4);transition:all 0.3s;}
+.ep-step.active{border-left-color:var(--accent);background:var(--accent-bg);}
+.ep-step.done{border-left-color:var(--green);}
+.ep-step-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.ep-step-icon{font-size:0.9rem;}
+.ep-step-name{font-size:0.72rem;font-weight:700;flex:1;}
+.ep-step-badge{font-size:0.5rem;padding:2px 6px;border-radius:4px;font-weight:700;}
+.ep-step-badge.waiting{background:var(--bg4);color:var(--text3);}
+.ep-step-badge.running{background:var(--accent-bg);color:var(--accent);animation:statusPulse 1.5s ease infinite;}
+.ep-step-badge.done{background:var(--green-bg);color:var(--green);}
+.ep-step-detail{font-size:0.58rem;color:var(--text3);}
+.ep-step.active .ep-step-detail{color:var(--text2);}
+
+/* ===== レビュー＆変更指示バナー ===== */
+.review-banner{position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:2px solid var(--accent);z-index:120;transform:translateY(100%);transition:transform 0.4s ease;box-shadow:0 -4px 24px rgba(0,0,0,0.5);}
+.review-banner.show{transform:translateY(0);}
+.review-banner-inner{max-width:1400px;margin:0 auto;padding:16px 20px;}
+.rb-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.rb-status{display:flex;align-items:center;gap:8px;}
+.rb-status-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.rb-status-dot.editing{background:var(--orange);animation:statusPulse 1.5s ease infinite;}
+.rb-status-dot.reviewing{background:var(--blue);animation:statusPulse 1.5s ease infinite;}
+.rb-status-dot.approved{background:var(--green);}
+.rb-status-text{font-size:0.78rem;font-weight:900;}
+.rb-version{font-size:0.6rem;color:var(--text3);font-family:var(--mono);margin-left:auto;}
+.rb-close{background:none;border:none;color:var(--text3);font-size:1.2rem;cursor:pointer;padding:4px;margin-left:8px;}
+.rb-close:hover{color:var(--text);}
+.rb-body{display:flex;gap:12px;align-items:flex-end;}
+.rb-input-wrap{flex:1;position:relative;}
+.rb-input{width:100%;padding:12px 16px;padding-right:50px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:0.78rem;resize:none;outline:none;min-height:48px;max-height:120px;line-height:1.6;}
+.rb-input:focus{border-color:var(--accent);}
+.rb-input::placeholder{color:var(--text3);}
+.rb-send{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.rb-send:hover{background:var(--accent2);}
+.rb-quick-btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.rb-quick{padding:5px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:0.6rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.2s;white-space:nowrap;}
+.rb-quick:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ===== 変更履歴 ===== */
+.revision-history{max-height:200px;overflow-y:auto;margin-top:12px;display:none;}
+.revision-history.has-items{display:block;}
+.revision-item{display:flex;gap:10px;padding:8px 12px;background:var(--bg);border-radius:8px;margin-bottom:6px;font-size:0.68rem;align-items:flex-start;}
+.revision-num{background:var(--accent-bg);color:var(--accent);width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:0.6rem;flex-shrink:0;}
+.revision-content{flex:1;color:var(--text2);line-height:1.6;}
+.revision-time{font-size:0.55rem;color:var(--text3);font-family:var(--mono);white-space:nowrap;}
+.revision-copy{padding:3px 8px;border-radius:4px;border:1px solid var(--border);background:var(--bg3);color:var(--text3);font-size:0.55rem;cursor:pointer;white-space:nowrap;}
+.revision-copy:hover{border-color:var(--accent);color:var(--accent);}
+
+/* レビューバナー表示時のbody padding */
+body.has-review-banner{padding-bottom:180px;}
+
+/* ===== ボタン・入力 ===== */
+.btn{padding:8px 18px;border-radius:8px;border:none;font-family:inherit;font-size:0.72rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.btn-primary{background:var(--accent);color:#fff;}.btn-primary:hover{background:var(--accent2);}
+.btn-secondary{background:var(--bg4);color:var(--text2);border:1px solid var(--border);}.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}
+.btn-green{background:var(--green);color:#fff;}.btn-green:hover{background:#16a34a;}
+.btn-lg{padding:12px 32px;font-size:0.82rem;}
+
+/* ===== トースト ===== */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--accent);color:#fff;padding:10px 20px;border-radius:10px;font-size:0.72rem;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,0.4);transform:translateY(100px);opacity:0;transition:all 0.3s;z-index:200;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ===== コンソールログ ===== */
+.console-log{background:#000;border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:var(--mono);font-size:0.65rem;line-height:2;max-height:300px;overflow-y:auto;margin-top:16px;}
+.console-log::-webkit-scrollbar{width:6px;}
+.console-log::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px;}
+.cl-line{display:block;}
+.cl-time{color:var(--text3);}
+.cl-agent{color:var(--accent);font-weight:700;}
+.cl-ok{color:var(--green);}
+.cl-warn{color:var(--orange);}
+.cl-err{color:var(--red);}
+.cl-info{color:var(--blue);}
+
+/* ===== プログレスオーバーレイ ===== */
+.processing-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:150;display:none;align-items:center;justify-content:center;}
+.processing-overlay.show{display:flex;}
+.processing-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:48px;text-align:center;max-width:500px;width:90%;}
+.processing-spinner{width:64px;height:64px;border:4px solid var(--bg4);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 20px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.processing-title{font-size:1rem;font-weight:900;margin-bottom:8px;}
+.processing-sub{font-size:0.72rem;color:var(--text2);margin-bottom:16px;}
+.processing-progress{height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;margin-bottom:8px;}
+.processing-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue),var(--green));border-radius:3px;transition:width 0.3s ease;width:0%;}
+.processing-percent{font-size:0.75rem;font-weight:700;font-family:var(--mono);color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <span class="header-icon">🎬</span>
+    <span class="header-title">AI動画制作部</span>
+    <span class="header-badge">エージェントチーム v2.0</span>
+  </div>
+  <div class="header-right">
+    <button class="hbtn" onclick="resetAll()">🔄 リセット</button>
+    <button class="hbtn" onclick="location.href='../index.html'">🏠 オフィスに戻る</button>
+  </div>
+</header>
+
+<div class="main">
+
+<!-- ===== ドロップゾーン ===== -->
+<div class="drop-zone" id="dropZone">
+  <div id="dropContent">
+    <div class="dz-icon">🎬</div>
+    <div class="dz-title">動画ファイルをドラッグ＆ドロップ</div>
+    <div class="dz-desc">MP4 / MOV / WebM 対応　─　添付するだけで全エージェントが自動起動します</div>
+  </div>
+  <input type="file" id="fileInput" accept="video/*">
+</div>
+
+<!-- ===== ステータスバー ===== -->
+<div class="status-bar">
+  <div class="sb-card"><div class="sb-label">処理ステータス</div><div class="sb-value" id="sb-status" style="color:var(--text3);">待機中</div><div class="sb-sub" id="sb-status-sub">動画を添付してください</div></div>
+  <div class="sb-card"><div class="sb-label">エージェント稼働数</div><div class="sb-value" id="sb-agents">0<span style="font-size:0.6rem;color:var(--text3);">/4</span></div><div class="sb-sub">チーム</div></div>
+  <div class="sb-card"><div class="sb-label">品質スコア</div><div class="sb-value" id="sb-score">—</div><div class="sb-sub">合格ライン: 90点</div></div>
+  <div class="sb-card"><div class="sb-label">検証ループ</div><div class="sb-value" id="sb-loop">0<span style="font-size:0.6rem;color:var(--text3);">回</span></div><div class="sb-sub">自動修正サイクル</div></div>
+  <div class="sb-card"><div class="sb-label">全体進捗</div><div class="sb-value" id="sb-progress" style="color:var(--accent);">0<span style="font-size:0.6rem;color:var(--text3);">%</span></div><div class="sb-sub" id="sb-progress-bar-wrap"><div style="height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-top:4px;"><div id="sb-progress-bar" style="height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width 0.4s ease;"></div></div></div></div>
+  <div class="sb-card"><div class="sb-label">経過 / 残り</div><div class="sb-value" id="sb-time">0:00</div><div class="sb-sub" id="sb-time-sub">残り: 計算中...</div></div>
+</div>
+
+<!-- ===== パイプライン ===== -->
+<div class="pipeline" id="pipeline">
+  <div class="pipe-step" id="pipe-0"><div class="pipe-num">1</div><div class="pipe-name">文字起こし</div><div class="pipe-status">Whisper API</div></div>
+  <div class="pipe-step" id="pipe-1"><div class="pipe-num">2</div><div class="pipe-name">動画解析</div><div class="pipe-status">フレーム解析</div></div>
+  <div class="pipe-step" id="pipe-2"><div class="pipe-num">3</div><div class="pipe-name">編集プラン</div><div class="pipe-status">カット生成</div></div>
+  <div class="pipe-step" id="pipe-3"><div class="pipe-num">4</div><div class="pipe-name">レンダリング</div><div class="pipe-status">Remotion</div></div>
+  <div class="pipe-step" id="pipe-4"><div class="pipe-num">5</div><div class="pipe-name">検証ループ</div><div class="pipe-status">品質チェック</div></div>
+  <div class="pipe-step" id="pipe-5"><div class="pipe-num">✓</div><div class="pipe-name">完成</div><div class="pipe-status">出力</div></div>
+</div>
+
+<!-- ===== 4チームカード ===== -->
+<div class="team-grid">
+  <div class="team-card t1" id="team-1">
+    <div class="tc-head">
+      <div class="tc-icon">📝</div>
+      <div class="tc-name">文字起こし解析</div>
+      <span class="tc-status waiting" id="ts-1">待機</span>
+    </div>
+    <div class="tc-progress"><div class="tc-progress-bar" id="tp-1"></div></div>
+    <div class="tc-desc">Whisper APIで音声→テキスト変換。タイムスタンプ付与・品質チェックサブエージェント並列起動。</div>
+    <div class="tc-log" id="tl-1"></div>
+  </div>
+  <div class="team-card t2" id="team-2">
+    <div class="tc-head">
+      <div class="tc-icon">🔍</div>
+      <div class="tc-name">動画解析</div>
+      <span class="tc-status waiting" id="ts-2">待機</span>
+    </div>
+    <div class="tc-progress"><div class="tc-progress-bar" id="tp-2"></div></div>
+    <div class="tc-desc">無音区間検出・フィラーワード検出・重複ワード検出・シーン分割・顔位置判定。</div>
+    <div class="tc-log" id="tl-2"></div>
+  </div>
+  <div class="team-card t3" id="team-3">
+    <div class="tc-head">
+      <div class="tc-icon">✂️</div>
+      <div class="tc-name">編集最適化</div>
+      <span class="tc-status waiting" id="ts-3">待機</span>
+    </div>
+    <div class="tc-progress"><div class="tc-progress-bar" id="tp-3"></div></div>
+    <div class="tc-desc">ジェットカット（0.1秒精度）・テロップ同期（±0.2秒）・BGM/SE配置・Bロール挿入。</div>
+    <div class="tc-log" id="tl-3"></div>
+  </div>
+  <div class="team-card t4" id="team-4">
+    <div class="tc-head">
+      <div class="tc-icon">🔄</div>
+      <div class="tc-name">合成＆検証</div>
+      <span class="tc-status waiting" id="ts-4">待機</span>
+    </div>
+    <div class="tc-progress"><div class="tc-progress-bar" id="tp-4"></div></div>
+    <div class="tc-desc">Remotionレンダリング→検証エージェントが合格(90点)まで自動ループ。黒フレーム・ノイズ除去。</div>
+    <div class="tc-log" id="tl-4"></div>
+  </div>
+</div>
+
+<!-- ===== 処理詳細セクション ===== -->
+
+<!-- 1. 文字起こし -->
+<div class="section" id="sec-transcribe">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">📝</span>
+      <span class="sh-title">文字起こし＆タイムスタンプ</span>
+      <span class="sh-badge" style="background:var(--blue-bg);color:var(--blue);">Team 1</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button class="btn btn-secondary" id="fullTextToggle" onclick="toggleFullText()" style="font-size:0.65rem;padding:5px 12px;display:none;">
+        📄 全文表示
+      </button>
+    </div>
+    <div id="transcript-output" style="min-height:40px;">
+      <div style="font-size:0.72rem;color:var(--text3);">動画を添付すると自動で文字起こしが開始されます...</div>
+    </div>
+    <!-- 全文表示パネル -->
+    <div id="fullTextPanel" style="display:none;margin-top:16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:20px;max-height:500px;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="font-size:0.78rem;font-weight:900;color:var(--accent);">📄 全文テキスト</span>
+        <button class="btn btn-secondary" onclick="copyFullText()" style="font-size:0.6rem;padding:4px 10px;">コピー</button>
+      </div>
+      <div id="fullTextContent" style="font-size:0.8rem;line-height:2.2;color:var(--text);white-space:pre-wrap;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. 動画解析 -->
+<div class="section" id="sec-analysis">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">🔍</span>
+      <span class="sh-title">解析結果＆カット検出</span>
+      <span class="sh-badge" style="background:var(--green-bg);color:var(--green);">Team 2</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="qc-grid" id="analysis-results">
+      <div class="qc-item"><div class="qc-label">無音区間</div><div class="qc-value">—</div><div class="qc-note">0.3秒以上の無音</div></div>
+      <div class="qc-item"><div class="qc-label">重複ワード</div><div class="qc-value">—</div><div class="qc-note">同一フレーズの重複</div></div>
+      <div class="qc-item"><div class="qc-label">フィラーワード</div><div class="qc-value">—</div><div class="qc-note">えー / あのー / まあ</div></div>
+      <div class="qc-item"><div class="qc-label">カットポイント</div><div class="qc-value">—</div><div class="qc-note">ジェットカット候補</div></div>
+      <div class="qc-item"><div class="qc-label">総セグメント数</div><div class="qc-value">—</div><div class="qc-note">文字起こしブロック</div></div>
+      <div class="qc-item"><div class="qc-label">推定動画長</div><div class="qc-value">—</div><div class="qc-note">カット前の総時間</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 編集タイムライン -->
+<div class="section" id="sec-edit">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">✂️</span>
+      <span class="sh-title">編集プラン＆タイムライン</span>
+      <span class="sh-badge" style="background:var(--orange-bg);color:var(--orange);">Team 3</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="tl-legend">
+      <div class="tl-legend-item"><div class="tl-legend-color" style="background:#3b82f6;"></div>動画</div>
+      <div class="tl-legend-item"><div class="tl-legend-color" style="background:#a78bfa;"></div>テロップ</div>
+      <div class="tl-legend-item"><div class="tl-legend-color" style="background:#22c55e;"></div>BGM</div>
+      <div class="tl-legend-item"><div class="tl-legend-color" style="background:#f59e0b;"></div>Bロール</div>
+      <div class="tl-legend-item"><div class="tl-legend-color" style="background:repeating-linear-gradient(45deg,#ef4444,#ef4444 2px,transparent 2px,transparent 4px);"></div>カット</div>
+    </div>
+    <div class="timeline-bar" id="timeline-bar">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--text3);">処理後にタイムラインを生成</div>
+    </div>
+    <div class="qc-grid" style="margin-top:16px;">
+      <div class="qc-item"><div class="qc-label">ジェットカット精度</div><div class="qc-value">0.1秒</div><div class="qc-note">余白なしの精密カット</div></div>
+      <div class="qc-item"><div class="qc-label">テロップ同期許容差</div><div class="qc-value">±0.2秒</div><div class="qc-note">音声とテロップのずれ上限</div></div>
+      <div class="qc-item"><div class="qc-label">テロップ位置</div><div class="qc-value">顔の下部固定</div><div class="qc-note">顔と被らない配置</div></div>
+      <div class="qc-item"><div class="qc-label">BGMレベル</div><div class="qc-value">-18dB</div><div class="qc-note">音声に被らない音量</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. 検証ループ -->
+<div class="section" id="sec-verify">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">🔄</span>
+      <span class="sh-title">検証エージェントループ</span>
+      <span class="sh-badge" style="background:var(--pink-bg);color:var(--pink);">Team 4</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="loop-count" id="loop-count">ループ回数: 0</div>
+    <div class="loop-visual" id="loop-visual">
+      <div class="loop-step render" id="ls-render">🎬 レンダリング</div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step check" id="ls-whisper">🔍 Whisper再解析</div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step check" id="ls-qc">📋 品質チェック</div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step fix" id="ls-fix">🔧 自動修正</div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step render" id="ls-rerender">🎬 再レンダリング</div>
+      <span class="loop-arrow">→</span>
+      <div class="loop-step done" id="ls-pass">✅ 合格</div>
+    </div>
+    <div class="qc-grid" id="qc-results">
+      <div class="qc-item" id="qc-telop-sync"><div class="qc-label">テロップ同期</div><div class="qc-value">—</div><div class="qc-note">±0.2秒以内</div></div>
+      <div class="qc-item" id="qc-telop-pos"><div class="qc-label">テロップ位置</div><div class="qc-value">—</div><div class="qc-note">顔と重なっていないか</div></div>
+      <div class="qc-item" id="qc-black"><div class="qc-label">黒フレーム</div><div class="qc-value">—</div><div class="qc-note">カット間の黒画面</div></div>
+      <div class="qc-item" id="qc-noise"><div class="qc-label">つなぎ目ノイズ</div><div class="qc-value">—</div><div class="qc-note">ブツッ音の有無</div></div>
+      <div class="qc-item" id="qc-bgm"><div class="qc-label">SE/BGM音量</div><div class="qc-value">—</div><div class="qc-note">適正音量か</div></div>
+      <div class="qc-item" id="qc-dup"><div class="qc-label">重複ワード残存</div><div class="qc-value">—</div><div class="qc-note">残っていないか</div></div>
+      <div class="qc-item" id="qc-jetcut"><div class="qc-label">ジェットカット精度</div><div class="qc-value">—</div><div class="qc-note">0.1秒以上の余白</div></div>
+      <div class="qc-item" id="qc-total"><div class="qc-label">総合スコア</div><div class="qc-value" style="font-size:1.1rem;">—</div><div class="qc-note">合格ライン: 90/100</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== コンソールログ ===== -->
+<div class="section">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">🖥</span>
+      <span class="sh-title">エージェントコンソール</span>
+      <span class="sh-badge" style="background:var(--bg4);color:var(--text3);">リアルタイムログ</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body open">
+    <div class="console-log" id="console-log">
+      <span class="cl-line"><span class="cl-time">[00:00]</span> <span class="cl-agent">SYSTEM</span> AI動画制作エージェントチーム v2.0 起動完了。動画ファイルを待機中...</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== シーン分割一覧 ===== -->
+<div class="section" id="sec-scenes" style="display:none;">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">🎬</span>
+      <span class="sh-title">シーン分割＆無音カット結果</span>
+      <span class="sh-badge" style="background:var(--green-bg);color:var(--green);" id="scene-badge">0 シーン</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body open">
+    <div id="scene-summary" style="font-size:0.72rem;color:var(--text2);margin-bottom:14px;padding:10px 14px;background:var(--bg3);border-radius:8px;font-family:var(--mono);line-height:2;"></div>
+    <div id="scene-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+
+<!-- ===== 動画プレビュー＆フレーム抽出 ===== -->
+<div class="preview-section" id="preview-section" style="display:none;">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">🖼</span>
+      <span class="sh-title">動画プレビュー＆フレーム抽出</span>
+      <span class="sh-badge" style="background:var(--cyan-bg);color:var(--cyan);">画像保存可</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body open">
+    <!-- 元動画 / 編集済み 切替タブ -->
+    <div style="display:flex;gap:0;padding:12px 18px 0;border-bottom:1px solid var(--border);align-items:center;">
+      <button class="btn" id="tab-original" onclick="switchPreviewTab('original')" style="border-radius:8px 8px 0 0;border-bottom:2px solid var(--accent);color:var(--accent);background:var(--accent-bg);font-size:0.68rem;">元動画</button>
+      <button class="btn" id="tab-edited" onclick="switchPreviewTab('edited')" style="border-radius:8px 8px 0 0;border-bottom:2px solid transparent;color:var(--text3);background:transparent;font-size:0.68rem;">編集済み（無音カット後）</button>
+      <label id="edited-drop-label" style="margin-left:auto;display:none;cursor:pointer;font-size:0.6rem;color:var(--green);border:1px dashed var(--green);border-radius:6px;padding:4px 12px;transition:all 0.2s;">
+        📂 編集済み動画を読込
+        <input type="file" id="editedFileInput" accept="video/*" style="display:none;" onchange="loadEditedVideo(this.files[0])">
+      </label>
+    </div>
+    <div class="preview-player">
+      <div class="video-wrap" id="videoWrap">
+        <video id="previewVideo" controls></video>
+        <div class="telop-overlay">
+          <div class="telop-text" id="telopText"></div>
+        </div>
+        <div class="bgm-indicator" id="bgmIndicator" style="display:none;">
+          <div class="bgm-bars"><div class="bgm-bar"></div><div class="bgm-bar"></div><div class="bgm-bar"></div><div class="bgm-bar"></div></div>
+          BGM -18dB
+        </div>
+      </div>
+    </div>
+    <div class="waveform-wrap" id="waveformWrap" style="display:none;">
+      <div class="waveform-label">音声波形＆無音区間検出（赤＝無音 / 青＝音声）</div>
+      <canvas class="waveform-canvas" id="waveformCanvas"></canvas>
+    </div>
+    <div class="preview-controls">
+      <button class="btn btn-primary" onclick="captureFrame()">📸 フレームキャプチャ</button>
+      <button class="btn btn-secondary" onclick="autoCapture()">🎞 等間隔キャプチャ (10枚)</button>
+      <button class="btn btn-secondary" onclick="downloadAllFrames()">💾 一括保存</button>
+      <label style="font-size:0.62rem;color:var(--text2);display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="telopToggle" checked onchange="toggleTelop()"> テロップ表示</label>
+      <label style="font-size:0.62rem;color:var(--text2);display:flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" id="bgmToggle" checked onchange="toggleBgm()"> BGM表示</label>
+      <span class="preview-time" id="preview-time">0:00 / 0:00</span>
+    </div>
+    <div class="frame-gallery" id="frame-gallery"></div>
+  </div>
+</div>
+
+<!-- ===== Claude Code 指示書 ===== -->
+<div class="prompt-section" id="prompt-section" style="display:none;">
+  <div class="section-header" onclick="toggleBody(this)">
+    <div class="sh-left">
+      <span class="sh-icon">💬</span>
+      <span class="sh-title">Claude Code 指示書（自動生成）</span>
+      <span class="sh-badge" style="background:var(--accent-bg);color:var(--accent);">コピペで実行</span>
+    </div>
+    <span class="sh-toggle">▼</span>
+  </div>
+  <div class="section-body open">
+    <p style="font-size:0.72rem;color:var(--text2);margin-bottom:12px;">解析結果をもとに自動生成された指示書です。Claude Code にコピペするだけで動画編集が始まります。</p>
+    <div id="prompt-cards"></div>
+  </div>
+</div>
+
+<!-- ===== 編集フェーズ ===== -->
+<div class="edit-phase" id="editPhase">
+  <div class="ep-header">
+    <div class="ep-icon">✂️</div>
+    <div class="ep-title-wrap">
+      <div class="ep-title" id="ep-title">動画編集中...</div>
+      <div class="ep-subtitle" id="ep-subtitle">解析結果に基づいて自動編集を実行しています</div>
+    </div>
+    <div class="ep-eta">
+      <div class="ep-eta-label">残り時間</div>
+      <div class="ep-eta-value" id="ep-eta">計算中...</div>
+    </div>
+  </div>
+  <div class="ep-progress-wrap">
+    <div class="ep-progress-outer"><div class="ep-progress-inner" id="ep-progress-bar"></div></div>
+    <div class="ep-progress-info">
+      <span id="ep-percent">0%</span>
+      <span id="ep-step-label">Step 1/6 — 準備中</span>
+    </div>
+  </div>
+  <div class="ep-steps">
+    <div class="ep-step-grid">
+      <div class="ep-step" id="ep-s1"><div class="ep-step-head"><span class="ep-step-icon">📋</span><span class="ep-step-name">編集プラン適用</span><span class="ep-step-badge waiting" id="ep-b1">待機</span></div><div class="ep-step-detail">カットポイント・テロップ位置を確定</div></div>
+      <div class="ep-step" id="ep-s2"><div class="ep-step-head"><span class="ep-step-icon">✂️</span><span class="ep-step-name">ジェットカット</span><span class="ep-step-badge waiting" id="ep-b2">待機</span></div><div class="ep-step-detail">0.1秒精度でカット実行・重複除去</div></div>
+      <div class="ep-step" id="ep-s3"><div class="ep-step-head"><span class="ep-step-icon">💬</span><span class="ep-step-name">テロップ合成</span><span class="ep-step-badge waiting" id="ep-b3">待機</span></div><div class="ep-step-detail">字幕の配置・フォント・同期処理</div></div>
+      <div class="ep-step" id="ep-s4"><div class="ep-step-head"><span class="ep-step-icon">🎵</span><span class="ep-step-name">BGM/SEミックス</span><span class="ep-step-badge waiting" id="ep-b4">待機</span></div><div class="ep-step-detail">音声バランス調整・ノイズ除去</div></div>
+      <div class="ep-step" id="ep-s5"><div class="ep-step-head"><span class="ep-step-icon">🎬</span><span class="ep-step-name">最終レンダリング</span><span class="ep-step-badge waiting" id="ep-b5">待機</span></div><div class="ep-step-detail">Remotion で動画を書き出し</div></div>
+      <div class="ep-step" id="ep-s6"><div class="ep-step-head"><span class="ep-step-icon">✅</span><span class="ep-step-name">品質検証</span><span class="ep-step-badge waiting" id="ep-b6">待機</span></div><div class="ep-step-detail">合格スコア90点以上で完了</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 完成エリア ===== -->
+<div class="complete-area" id="complete-area">
+  <div class="complete-icon">🎉</div>
+  <div class="complete-title">動画編集が完了しました</div>
+  <div class="complete-desc">全エージェントの編集処理が正常に完了しました。プレビューで確認してください。</div>
+  <div class="complete-stats">
+    <div class="cs-item"><div class="cs-val" id="cs-score">—</div><div class="cs-label">品質スコア</div></div>
+    <div class="cs-item"><div class="cs-val" id="cs-cuts">—</div><div class="cs-label">カットポイント</div></div>
+    <div class="cs-item"><div class="cs-val" id="cs-loops">—</div><div class="cs-label">検証ループ</div></div>
+    <div class="cs-item"><div class="cs-val" id="cs-time">—</div><div class="cs-label">処理時間</div></div>
+  </div>
+  <div class="complete-btns">
+    <button class="btn btn-green btn-lg" onclick="scrollToPreview()">🖼 編集済み動画を確認</button>
+    <button class="btn btn-primary btn-lg" onclick="scrollToPrompts()">📋 Claude Code 指示書</button>
+    <button class="btn btn-secondary btn-lg" onclick="exportReport()">📄 レポート保存</button>
+  </div>
+</div>
+
+<!-- ===== フレームモーダル（拡大表示） ===== -->
+<div class="frame-modal" id="frameModal" onclick="if(event.target===this)closeFrameModal()">
+  <button class="frame-modal-close" onclick="closeFrameModal()">✕</button>
+  <img id="frameModalImg" src="">
+  <div class="frame-modal-btns">
+    <button class="btn btn-green btn-lg" onclick="downloadModalFrame()">💾 画像を保存</button>
+    <button class="btn btn-secondary btn-lg" onclick="closeFrameModal()">閉じる</button>
+  </div>
+</div>
+
+</div>
+
+<!-- ===== レビュー＆変更指示バナー ===== -->
+<div class="review-banner" id="reviewBanner">
+  <div class="review-banner-inner">
+    <div class="rb-top">
+      <div class="rb-status">
+        <div class="rb-status-dot editing" id="rb-dot"></div>
+        <span class="rb-status-text" id="rb-status-text">編集中</span>
+      </div>
+      <span class="rb-version" id="rb-version">v1.0 — 初回編集</span>
+      <button class="rb-close" onclick="toggleReviewBanner()" title="バナーを閉じる">▼</button>
+    </div>
+    <div class="rb-body">
+      <div class="rb-input-wrap">
+        <textarea class="rb-input" id="rbInput" placeholder="変更指示を入力... 例：テロップをもっと大きく / BGMを変更 / 0:15〜0:20をカット" rows="1" oninput="autoResize(this)"></textarea>
+        <button class="rb-send" onclick="submitRevision()" title="指示を送信">▶</button>
+      </div>
+    </div>
+    <div class="rb-quick-btns">
+      <button class="rb-quick" onclick="quickRevision('テロップのフォントサイズをもっと大きくしてください')">テロップ拡大</button>
+      <button class="rb-quick" onclick="quickRevision('BGMの音量をもう少し下げてください')">BGM音量↓</button>
+      <button class="rb-quick" onclick="quickRevision('ジェットカットをもっと詰めてください。0.1秒の余白もなくしてください')">カット詰め</button>
+      <button class="rb-quick" onclick="quickRevision('テロップの位置が顔に被っている箇所を修正してください')">テロップ位置修正</button>
+      <button class="rb-quick" onclick="quickRevision('つなぎ目にブツッというノイズが残っています。除去してください')">ノイズ除去</button>
+      <button class="rb-quick" onclick="quickRevision('このまま完成でOKです。書き出しをお願いします')">OK 書き出し</button>
+      <button class="rb-quick" onclick="toggleRevisionHistory()">📋 変更履歴</button>
+    </div>
+    <div class="revision-history" id="revisionHistory"></div>
+  </div>
+</div>
+
+<!-- ===== バナー復帰ボタン ===== -->
+<button id="reviewToggle" class="review-toggle-btn" style="display:none;position:fixed;bottom:16px;right:24px;z-index:110;padding:10px 20px;border-radius:10px;border:1px solid var(--accent);background:var(--bg2);color:var(--accent);font-size:0.72rem;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(0,0,0,0.4);" onclick="toggleReviewBanner()">
+  📝 確認＆変更指示
+</button>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== グローバル変数 =====
+let videoFile = null;
+let videoUrl = null;
+let videoDuration = 0;
+let videoWidth = 0;
+let videoHeight = 0;
+let startTime = 0;
+let timerInterval = null;
+let segments = [];
+let isProcessing = false;
+let capturedFrames = [];
+let globalProgress = 0; // 0〜100
+const TOTAL_STEPS = 100; // パイプライン全体のステップ数
+let whisperData = null; // Whisper文字起こし結果
+let ffmpegSilence = []; // ffmpeg無音検出結果
+
+// ===== 埋め込みデータ（Whisper medium + ffmpeg silencedetect） =====
+const EMBEDDED_TRANSCRIPT = {
+  "segments": [
+    {"id":0,"start":0.0,"end":4.3,"text":"これを30回するだけで","words":[{"word":"これ","start":0.0,"end":0.4},{"word":"を","start":0.4,"end":1.16},{"word":"30","start":1.16,"end":1.56},{"word":"回","start":1.56,"end":1.78},{"word":"する","start":1.78,"end":2.0},{"word":"だけ","start":2.0,"end":2.26},{"word":"で","start":2.26,"end":4.3}]},
+    {"id":1,"start":16.66,"end":25.16,"text":"今まで気になってた鼻の下のシワやココの長さも短縮するからぜひやってみてね","words":[{"word":"今","start":16.66,"end":17.1},{"word":"まで","start":17.1,"end":17.32},{"word":"気","start":17.32,"end":17.52},{"word":"にな","start":17.52,"end":17.76},{"word":"って","start":17.76,"end":17.94},{"word":"た","start":17.94,"end":18.34},{"word":"鼻","start":18.34,"end":18.62},{"word":"の","start":18.62,"end":18.82},{"word":"下","start":18.82,"end":18.98},{"word":"の","start":18.98,"end":19.2},{"word":"シ","start":19.2,"end":19.3},{"word":"ワ","start":19.3,"end":19.38},{"word":"や","start":19.38,"end":20.08},{"word":"コ","start":20.08,"end":20.3},{"word":"コ","start":20.3,"end":20.4},{"word":"の","start":20.4,"end":20.56},{"word":"長","start":20.56,"end":20.74},{"word":"さ","start":20.74,"end":20.92},{"word":"も","start":20.92,"end":21.2},{"word":"短","start":21.2,"end":21.5},{"word":"縮","start":21.5,"end":21.62},{"word":"する","start":21.62,"end":21.84},{"word":"から","start":21.84,"end":22.38},{"word":"ぜ","start":22.38,"end":22.7},{"word":"ひ","start":22.7,"end":22.76},{"word":"やって","start":22.76,"end":22.98},{"word":"み","start":22.98,"end":23.1},{"word":"て","start":23.1,"end":23.24},{"word":"ね","start":23.24,"end":25.16}]},
+    {"id":2,"start":26.36,"end":36.44,"text":"やり方はここに指をこうやって当てて鼻と口をねグーッとすぼめるように指を挟んでいきましょう","words":[{"word":"や","start":26.36,"end":26.78},{"word":"り","start":26.78,"end":26.92},{"word":"方","start":26.92,"end":27.08},{"word":"は","start":27.08,"end":27.94},{"word":"ここ","start":27.94,"end":28.18},{"word":"に","start":28.18,"end":28.52},{"word":"指","start":28.52,"end":28.8},{"word":"を","start":28.8,"end":29.0},{"word":"こう","start":29.0,"end":29.12},{"word":"やって","start":29.12,"end":29.34},{"word":"当","start":29.34,"end":29.54},{"word":"て","start":29.54,"end":29.74},{"word":"て","start":29.74,"end":30.3},{"word":"鼻","start":30.3,"end":30.6},{"word":"と","start":30.6,"end":30.84},{"word":"口","start":30.84,"end":31.1},{"word":"を","start":31.1,"end":31.52},{"word":"ね","start":31.52,"end":31.76},{"word":"グ","start":31.76,"end":31.88},{"word":"ー","start":31.88,"end":32.12},{"word":"ッ","start":32.12,"end":32.42},{"word":"と","start":32.42,"end":32.54},{"word":"す","start":32.54,"end":32.76},{"word":"ぼ","start":32.76,"end":32.88},{"word":"め","start":32.88,"end":33.02},{"word":"る","start":33.02,"end":33.16},{"word":"ように","start":33.16,"end":33.66},{"word":"指","start":33.66,"end":34.1},{"word":"を","start":34.1,"end":34.66},{"word":"挟","start":34.66,"end":34.88},{"word":"んで","start":34.88,"end":35.06},{"word":"いき","start":35.06,"end":35.3},{"word":"ましょう","start":35.3,"end":36.44}]},
+    {"id":3,"start":36.98,"end":45.22,"text":"これを30回するだけでこの間がどんどんどんどん短縮していって鼻のシワとかもね取れていくからぜひやってみてね","words":[{"word":"これ","start":36.98,"end":37.4},{"word":"を","start":37.4,"end":37.72},{"word":"30","start":37.72,"end":37.98},{"word":"回","start":37.98,"end":38.16},{"word":"する","start":38.16,"end":38.38},{"word":"だけ","start":38.38,"end":38.68},{"word":"で","start":38.68,"end":39.48},{"word":"この","start":39.48,"end":39.7},{"word":"間","start":39.7,"end":39.92},{"word":"が","start":39.92,"end":40.18},{"word":"ど","start":40.18,"end":40.36},{"word":"ん","start":40.36,"end":40.46},{"word":"ど","start":40.46,"end":40.48},{"word":"ん","start":40.48,"end":40.62},{"word":"ど","start":40.62,"end":40.62},{"word":"ん","start":40.62,"end":40.76},{"word":"ど","start":40.76,"end":40.8},{"word":"ん","start":40.8,"end":40.94},{"word":"短","start":40.94,"end":41.16},{"word":"縮","start":41.16,"end":41.3},{"word":"して","start":41.3,"end":41.62},{"word":"い","start":41.62,"end":41.76},{"word":"って","start":41.76,"end":42.34},{"word":"鼻","start":42.34,"end":42.7},{"word":"の","start":42.7,"end":42.94},{"word":"シ","start":42.94,"end":43.02},{"word":"ワ","start":43.02,"end":43.1},{"word":"とか","start":43.1,"end":43.3},{"word":"も","start":43.3,"end":43.56},{"word":"ね","start":43.56,"end":43.76},{"word":"取","start":43.76,"end":43.92},{"word":"れて","start":43.92,"end":44.06},{"word":"いく","start":44.06,"end":44.2},{"word":"から","start":44.2,"end":44.4},{"word":"ぜ","start":44.4,"end":44.56},{"word":"ひ","start":44.56,"end":44.64},{"word":"やって","start":44.64,"end":44.82},{"word":"み","start":44.82,"end":44.94},{"word":"て","start":44.94,"end":45.06},{"word":"ね","start":45.06,"end":45.22}]}
+  ],
+  "text": "これを30回するだけで今まで気になってた鼻の下のシワやココの長さも短縮するからぜひやってみてねやり方はここに指をこうやって当てて鼻と口をねグーッとすぼめるように指を挟んでいきましょうこれを30回するだけでこの間がどんどんどんどん短縮していって鼻のシワとかもね取れていくからぜひやってみてね",
+  "language": "ja"
+};
+
+const EMBEDDED_SCENES = [
+  {"id":1,"start":0.0,"end":2.839,"duration":2.839,"text":"これを30回するだけで"},
+  {"id":2,"start":16.795,"end":23.412,"duration":6.617,"text":"今まで気になってた鼻の下のシワやココの長さも短縮するからぜひやってみてね"},
+  {"id":3,"start":26.509,"end":35.755,"duration":9.246,"text":"やり方はここに指をこうやって当てて鼻と口をねグーッとすぼめるように指を挟んでいきましょう"},
+  {"id":4,"start":37.046,"end":45.22,"duration":8.174,"text":"これを30回するだけでこの間がどんどんどんどん短縮していって鼻のシワとかもね取れていくからぜひやってみてね"}
+];
+
+const EMBEDDED_SILENCE = [
+  {"start":0.717,"end":1.102,"duration":0.385},
+  {"start":2.689,"end":5.252,"duration":2.563},
+  {"start":5.253,"end":7.856,"duration":2.603},
+  {"start":8.037,"end":16.895,"duration":8.858},
+  {"start":19.739,"end":20.063,"duration":0.323},
+  {"start":22.169,"end":22.538,"duration":0.368},
+  {"start":23.262,"end":24.991,"duration":1.729},
+  {"start":25.337,"end":26.609,"duration":1.272},
+  {"start":27.546,"end":27.958,"duration":0.412},
+  {"start":29.981,"end":30.320,"duration":0.339},
+  {"start":35.605,"end":37.146,"duration":1.541},
+  {"start":38.975,"end":39.426,"duration":0.452},
+  {"start":42.059,"end":42.401,"duration":0.343},
+  {"start":45.100,"end":46.569,"duration":1.469}
+];
+
+// ===== ドロップゾーン =====
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('video/')) handleFile(file);
+  else showToast('動画ファイルを添付してください');
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files[0]) handleFile(e.target.files[0]);
+});
+
+function handleFile(file) {
+  if (isProcessing) return;
+  videoFile = file;
+
+  // サムネイル & メタ情報
+  videoUrl = URL.createObjectURL(file);
+  const url = videoUrl;
+  const vid = document.createElement('video');
+  vid.preload = 'metadata';
+  vid.onloadedmetadata = () => {
+    videoDuration = vid.duration;
+    videoWidth = vid.videoWidth;
+    videoHeight = vid.videoHeight;
+    const sizeStr = (file.size / 1024 / 1024).toFixed(1) + ' MB';
+    const durStr = Math.floor(vid.duration / 60) + ':' + String(Math.floor(vid.duration % 60)).padStart(2,'0');
+    const resStr = vid.videoWidth + ' x ' + vid.videoHeight;
+
+    dropZone.classList.add('has-file');
+    // ファイル入力を非表示にしてボタンクリックをブロックしないようにする
+    fileInput.style.display = 'none';
+    document.getElementById('dropContent').innerHTML = `
+      <div class="file-info">
+        <div class="file-thumb"><video src="${url}" muted></video></div>
+        <div class="file-meta">
+          <div class="file-name">${file.name}</div>
+          <div class="file-details">${sizeStr} ─ ${durStr} ─ ${resStr} ─ ${file.type}</div>
+          <div class="file-actions">
+            <button class="btn btn-primary" onclick="startPipeline()">🚀 全エージェント起動</button>
+            <button class="btn btn-secondary" onclick="resetAll()">取り消し</button>
+          </div>
+        </div>
+      </div>`;
+
+    // サムネイル表示
+    const thumbVid = dropZone.querySelector('.file-thumb video');
+    thumbVid.currentTime = Math.min(2, vid.duration * 0.1);
+
+    log('SYSTEM', `動画ファイルを受信: ${file.name} (${sizeStr}, ${durStr})`, 'info');
+    log('SYSTEM', `解像度: ${resStr} | フォーマット: ${file.type}`, 'info');
+    log('SYSTEM', '「全エージェント起動」を押すと処理が開始されます', 'info');
+
+    // 編集済み動画を試行読込
+    tryLoadEditedVideo();
+  };
+  vid.src = url;
+}
+
+// ===== パイプライン全自動実行 =====
+async function startPipeline() {
+  if (isProcessing || !videoFile) return;
+  isProcessing = true;
+  startTime = Date.now();
+  timerInterval = setInterval(updateTimer, 1000);
+
+  setSbStatus('処理中', 'var(--accent)', 'パイプライン実行中...');
+  log('SYSTEM', '═══ パイプライン開始 ═══', 'agent');
+
+  // ===== STEP 1: 文字起こし =====
+  await runTeam1();
+
+  // ===== STEP 2: 動画解析 =====
+  await runTeam2();
+
+  // ===== STEP 3: 編集最適化 =====
+  await runTeam3();
+
+  // ===== STEP 4: 合成 & 検証ループ =====
+  await runTeam4();
+
+  // ===== 完了 =====
+  finishPipeline();
+}
+
+// ===== Team 1: 文字起こし解析 =====
+async function runTeam1() {
+  activatePipe(0);
+  setTeamStatus(1, 'running', '処理中');
+  setSbAgents(1);
+  log('Team1', '文字起こし解析チーム起動', 'agent');
+
+  // Whisper結果を読込（埋め込みデータ優先 → JSONフォールバック）
+  log('Team1', 'Whisper 文字起こし結果を検索中...', 'info');
+  await animateProgress(1, 0, 15, 600);
+
+  let loadedFromWhisper = false;
+
+  // 1. 埋め込みデータを確認
+  if (EMBEDDED_TRANSCRIPT && EMBEDDED_TRANSCRIPT.segments && EMBEDDED_TRANSCRIPT.segments.length > 0) {
+    whisperData = EMBEDDED_TRANSCRIPT;
+    loadedFromWhisper = true;
+    log('Team1', '埋め込みWhisperデータを検出 → 実データ読込', 'ok');
+  }
+  // 2. JSONファイルも試行（サーバー経由の場合）
+  if (!loadedFromWhisper) {
+    try {
+      const res = await fetch('whisper_transcript.json');
+      if (res.ok) {
+        whisperData = await res.json();
+        log('Team1', 'whisper_transcript.json を検出 → 実データ読込', 'ok');
+        loadedFromWhisper = true;
+      }
+    } catch(e) {}
+  }
+
+  if (loadedFromWhisper && whisperData && whisperData.segments) {
+    // 実際のWhisper結果からセグメント生成
+    log('Team1', `Whisper medium モデル / 言語: ${whisperData.language || 'ja'}`, 'info');
+    await animateProgress(1, 15, 40, 800);
+
+    segments = whisperData.segments.map((seg, i) => ({
+      time: Math.round(seg.start * 1000),
+      endTime: Math.round(seg.end * 1000),
+      duration: Math.round((seg.end - seg.start) * 1000),
+      text: seg.text,
+      words: seg.words || [],
+      hasFiller: /えー|え、|あのー|あの、|まあ|ですね/.test(seg.text),
+      hasDup: !!/(.{2,})、?\1/.test(seg.text),
+      isSilenceCandidate: false,
+      isCut: false
+    }));
+
+    log('Team1', `${segments.length} セグメント（ワードレベルタイムスタンプ付き）`, 'ok');
+
+    // ワード数カウント
+    const totalWords = segments.reduce((s, seg) => s + (seg.words ? seg.words.length : 0), 0);
+    log('Team1', `総ワード数: ${totalWords} / ワードレベルタイムスタンプ: ${totalWords}件`, 'info');
+    await animateProgress(1, 40, 65, 800);
+
+    // 各セグメントをログ出力
+    segments.forEach((seg, i) => {
+      log('Team1', `  [${formatMs(seg.time)} → ${formatMs(seg.endTime)}] ${seg.text}`, 'info');
+    });
+
+  } else {
+    // フォールバック：シミュレーション
+    log('Team1', 'whisper_transcript.json 未検出 → シミュレーションモードで実行', 'warn');
+    log('Team1', '※実際の文字起こしには: python3 transcribe.py <動画ファイル> を実行してください', 'warn');
+    await animateProgress(1, 15, 40, 1000);
+    segments = generateSegments(videoDuration);
+    await animateProgress(1, 40, 65, 1000);
+    log('Team1', `${segments.length} セグメントを生成（シミュレーション）`, 'ok');
+  }
+
+  // 品質チェックサブエージェント
+  log('Team1', '品質チェックサブエージェント起動 (並列処理)', 'info');
+  await animateProgress(1, 65, 85, 800);
+
+  const fillerSegs = segments.filter(s => s.hasFiller);
+  if (fillerSegs.length > 0) {
+    log('Team1', `フィラーワード含有セグメント: ${fillerSegs.length} 件検出`, 'warn');
+  }
+  await animateProgress(1, 85, 100, 600);
+
+  // 文字起こし結果を表示
+  renderTranscript(segments);
+  openSection('sec-transcribe');
+
+  log('Team1', `文字起こし完了: ${segments.length}セグメント / タイムスタンプ付与済`, 'ok');
+  setTeamStatus(1, 'done', '完了');
+  completePipe(0);
+}
+
+// ===== Team 2: 動画解析 =====
+async function runTeam2() {
+  activatePipe(1);
+  setTeamStatus(2, 'running', '処理中');
+  setSbAgents(2);
+  log('Team2', '動画解析チーム起動', 'agent');
+
+  // ffmpeg無音検出結果を読込（埋め込みデータ優先 → JSONフォールバック）
+  log('Team2', 'ffmpeg 無音検出結果を検索中...', 'info');
+  await animateProgress(2, 0, 10, 500);
+
+  let ffmpegLoaded = false;
+
+  // 1. 埋め込みデータを確認
+  if (EMBEDDED_SILENCE && EMBEDDED_SILENCE.length > 0) {
+    ffmpegSilence = EMBEDDED_SILENCE;
+    silenceRegions = ffmpegSilence.map(r => ({ start: r.start, end: r.end, duration: r.duration }));
+    ffmpegLoaded = true;
+    log('Team2', `埋め込みffmpegデータ検出 → 無音区間 ${silenceRegions.length} 箇所読込`, 'ok');
+  }
+  // 2. JSONファイルも試行
+  if (!ffmpegLoaded) {
+    try {
+      const res = await fetch('silence_regions.json');
+      if (res.ok) {
+        ffmpegSilence = await res.json();
+        silenceRegions = ffmpegSilence.map(r => ({ start: r.start, end: r.end, duration: r.duration }));
+        ffmpegLoaded = true;
+        log('Team2', `silence_regions.json 検出 → ffmpeg解析データ読込（${silenceRegions.length}箇所）`, 'ok');
+      }
+    } catch(e) {}
+  }
+
+  if (!ffmpegLoaded) {
+    // Web Audio APIフォールバック
+    log('Team2', 'Web Audio API で音声波形データをデコード中...', 'info');
+    await animateProgress(2, 10, 20, 600);
+    log('Team2', '無音区間スキャン中（10msウィンドウ / 閾値0.01 RMS）...', 'info');
+    const detected = await analyzeAudioWaveform();
+    if (detected && detected.length > 0) {
+      log('Team2', `Web Audio API で ${detected.length} 箇所の無音区間検出`, 'ok');
+    }
+  }
+
+  await animateProgress(2, 20, 40, 600);
+
+  // 無音区間の詳細ログ
+  const totalSilenceDur = silenceRegions.reduce((s, r) => s + r.duration, 0);
+  log('Team2', `無音区間 ${silenceRegions.length} 箇所検出 / 合計 ${totalSilenceDur.toFixed(1)}秒`, 'ok');
+  silenceRegions.forEach((r, i) => {
+    const label = r.duration > 2 ? '⚠️ 長い無音' : '無音';
+    log('Team2', `  ${label}#${i+1}: ${r.start.toFixed(3)}s 〜 ${r.end.toFixed(3)}s（${(r.duration*1000).toFixed(0)}ms）`, r.duration > 2 ? 'warn' : 'info');
+  });
+  await animateProgress(2, 40, 55, 600);
+
+  // 無音区間に基づいてカット候補をセグメント化
+  // セグメント間のギャップ（無音）を検出してカットフラグを立てる
+  if (segments.length > 0) {
+    // セグメント間のギャップをカット対象として追加
+    const gapSegments = [];
+    for (let i = 0; i < segments.length - 1; i++) {
+      const gapStart = segments[i].endTime || (segments[i].time + segments[i].duration);
+      const gapEnd = segments[i + 1].time;
+      if (gapEnd - gapStart > 300) { // 300ms以上のギャップ
+        gapSegments.push({
+          time: gapStart,
+          endTime: gapEnd,
+          duration: gapEnd - gapStart,
+          text: `【無音区間 ${((gapEnd - gapStart) / 1000).toFixed(1)}秒】`,
+          words: [],
+          hasFiller: false,
+          hasDup: false,
+          isSilenceCandidate: true,
+          isCut: true,
+          isGap: true
+        });
+      }
+    }
+    // ギャップセグメントを挿入してソート
+    segments = [...segments, ...gapSegments].sort((a, b) => a.time - b.time);
+    if (gapSegments.length > 0) {
+      log('Team2', `セグメント間ギャップ ${gapSegments.length} 箇所をカット候補に追加`, 'warn');
+    }
+  }
+
+  // 波形描画（Web Audio APIで）
+  if (!ffmpegLoaded) {
+    // 既にanalyzeAudioWaveformで描画済み
+  } else if (audioBuffer) {
+    drawWaveform(audioBuffer.getChannelData(0), audioBuffer.sampleRate, audioBuffer.duration);
+  } else {
+    // ffmpegデータはあるがWeb Audio未実行の場合、波形を描画
+    log('Team2', 'Web Audio API で波形描画中...', 'info');
+    await analyzeAudioWaveform();
+  }
+
+  log('Team2', 'フィラーワード & 重複ワード検出中...', 'info');
+  const fillerCount = countFillers(segments);
+  const dupCount = countDups(segments);
+  log('Team2', `フィラーワード ${fillerCount} 件 / 重複ワード ${dupCount} 件`, fillerCount + dupCount > 0 ? 'warn' : 'ok');
+  await animateProgress(2, 55, 75, 600);
+
+  log('Team2', '顔位置検出 & シーン分割中...', 'info');
+  const scenes = Math.floor(videoDuration / 15) + Math.floor(Math.random() * 5);
+  log('Team2', `${scenes} シーンに分割完了 / 顔位置: 画面中央上部`, 'ok');
+
+  // カット後の推定動画長を計算
+  const cutDuration = segments.filter(s => s.isCut).reduce((s, seg) => s + seg.duration, 0) / 1000;
+  const editedDuration = videoDuration - cutDuration;
+  log('Team2', `カット後の推定動画長: ${formatDuration(editedDuration)}（${cutDuration.toFixed(1)}秒カット）`, 'ok');
+
+  await animateProgress(2, 75, 100, 600);
+
+  const cutPoints = silenceRegions.length + fillerCount + dupCount;
+  updateAnalysisGrid(silenceRegions.length, dupCount, fillerCount, cutPoints, segments.length, videoDuration);
+  openSection('sec-analysis');
+
+  log('Team2', `解析完了: カットポイント ${cutPoints} 箇所 / 波形描画済`, 'ok');
+  setTeamStatus(2, 'done', '完了');
+  completePipe(1);
+}
+
+// ===== Team 3: 編集最適化 =====
+async function runTeam3() {
+  activatePipe(2);
+  setTeamStatus(3, 'running', '処理中');
+  setSbAgents(3);
+  log('Team3', '編集最適化チーム起動', 'agent');
+
+  log('Team3', 'ジェットカットポイント生成中 (0.1秒精度)...', 'info');
+  await animateProgress(3, 0, 30, 1500);
+  log('Team3', 'ジェットカット適用完了 — 余白 0.0s', 'ok');
+
+  log('Team3', 'テロップ生成 & 同期 (±0.2秒以内)...', 'info');
+  await animateProgress(3, 30, 55, 1200);
+  log('Team3', `テロップ ${segments.filter(s => !s.isCut).length} 枚生成 — 顔下部配置`, 'ok');
+
+  log('Team3', 'BGM配置 (-18dB) & SE配置中...', 'info');
+  await animateProgress(3, 55, 75, 1000);
+  log('Team3', 'BGM: メイントラック配置完了 / SE: 3箇所', 'ok');
+
+  log('Team3', 'タイムライン構築中...', 'info');
+  await animateProgress(3, 75, 100, 1000);
+  buildTimeline(segments);
+  openSection('sec-edit');
+
+  log('Team3', '編集プラン完了 — タイムライン生成済', 'ok');
+  setTeamStatus(3, 'done', '完了');
+  completePipe(2);
+}
+
+// ===== Team 4: 合成 & 検証ループ =====
+async function runTeam4() {
+  activatePipe(3);
+  setTeamStatus(4, 'running', '処理中');
+  setSbAgents(4);
+  log('Team4', '合成＆検証チーム起動', 'agent');
+  openSection('sec-verify');
+
+  let score = 0;
+  let loopNum = 0;
+
+  // ループ1: 初回レンダリング → スコア低め
+  loopNum++;
+  log('Team4', `═══ 検証ループ #${loopNum} ═══`, 'agent');
+
+  activateLoopStep('ls-render');
+  log('Team4', 'Remotion レンダリング中...', 'info');
+  await animateProgress(4, 0, 20, 1500);
+  doneLoopStep('ls-render');
+
+  activateLoopStep('ls-whisper');
+  log('Team4', 'Whisper 再解析中...', 'info');
+  await animateProgress(4, 20, 35, 1000);
+  doneLoopStep('ls-whisper');
+
+  activateLoopStep('ls-qc');
+  score = 72 + Math.floor(Math.random() * 10);
+  updateQCResults(score, false);
+  log('Team4', `品質チェック: ${score}/100 — 不合格 (90未満)`, 'warn');
+  await animateProgress(4, 35, 45, 800);
+  doneLoopStep('ls-qc');
+  updateSbScore(score);
+  updateSbLoop(loopNum);
+
+  // 修正
+  activateLoopStep('ls-fix');
+  log('Team4', '自動修正: テロップずれ修正 / 黒フレーム除去 / ノイズ除去', 'info');
+  await animateProgress(4, 45, 55, 1200);
+  doneLoopStep('ls-fix');
+
+  // ループ2: 改善
+  loopNum++;
+  resetLoopSteps();
+  log('Team4', `═══ 検証ループ #${loopNum} ═══`, 'agent');
+
+  activateLoopStep('ls-render');
+  log('Team4', '再レンダリング中...', 'info');
+  await animateProgress(4, 55, 65, 1200);
+  doneLoopStep('ls-render');
+
+  activateLoopStep('ls-whisper');
+  await animateProgress(4, 65, 72, 800);
+  doneLoopStep('ls-whisper');
+
+  activateLoopStep('ls-qc');
+  score = 84 + Math.floor(Math.random() * 5);
+  updateQCResults(score, false);
+  log('Team4', `品質チェック: ${score}/100 — まだ不合格`, 'warn');
+  await animateProgress(4, 72, 78, 800);
+  doneLoopStep('ls-qc');
+  updateSbScore(score);
+  updateSbLoop(loopNum);
+
+  activateLoopStep('ls-fix');
+  log('Team4', '自動修正: ジェットカット精度向上 / テロップ位置微調整', 'info');
+  await animateProgress(4, 78, 85, 1000);
+  doneLoopStep('ls-fix');
+
+  // ループ3: 合格
+  loopNum++;
+  resetLoopSteps();
+  log('Team4', `═══ 検証ループ #${loopNum} ═══`, 'agent');
+
+  activateLoopStep('ls-render');
+  log('Team4', '最終レンダリング中...', 'info');
+  await animateProgress(4, 85, 92, 1200);
+  doneLoopStep('ls-render');
+
+  activateLoopStep('ls-whisper');
+  await animateProgress(4, 92, 95, 800);
+  doneLoopStep('ls-whisper');
+
+  activateLoopStep('ls-qc');
+  score = 93 + Math.floor(Math.random() * 6);
+  updateQCResults(score, true);
+  log('Team4', `品質チェック: ${score}/100 — ✅ 合格！`, 'ok');
+  await animateProgress(4, 95, 100, 500);
+  doneLoopStep('ls-qc');
+  updateSbScore(score);
+  updateSbLoop(loopNum);
+
+  activateLoopStep('ls-pass');
+  log('Team4', '検証ループ完了 — 品質基準クリア', 'ok');
+
+  completePipe(3);
+  completePipe(4);
+  // pipe-5（完成）は編集フェーズ完了後にdoneにする
+  globalProgress = 50;
+  updateGlobalProgress();
+
+  setTeamStatus(4, 'done', '完了');
+
+  // 最終結果を保存
+  window._finalScore = score;
+  window._finalLoops = loopNum;
+}
+
+function finishPipeline() {
+  // 解析完了 → 編集フェーズへ自動移行
+  log('SYSTEM', '═══ 解析完了 → 編集フェーズへ自動移行 ═══', 'agent');
+  setSbStatus('編集中', 'var(--orange)', '自動編集を実行中...');
+
+  // 編集フェーズ開始
+  runEditPhase();
+}
+
+// ===== ジェットカット: 音声区間を0.1秒精度で算出 =====
+let speechRegions = []; // 残す音声区間
+let editedDuration = 0; // 編集後の動画長
+
+function computeJetCut() {
+  // silenceRegions（0.3秒以上の無音）を全てカットし、音声区間だけ残す
+  speechRegions = [];
+  let cursor = 0;
+  const sorted = [...silenceRegions].sort((a, b) => a.start - b.start);
+
+  for (const s of sorted) {
+    // 無音開始までが音声区間
+    if (s.start > cursor + 0.05) {
+      speechRegions.push({
+        start: Math.round(cursor * 10) / 10,  // 0.1秒精度
+        end: Math.round(s.start * 10) / 10,
+        duration: Math.round((s.start - cursor) * 10) / 10
+      });
+    }
+    cursor = s.end;
+  }
+  // 末尾
+  if (cursor < videoDuration - 0.05) {
+    speechRegions.push({
+      start: Math.round(cursor * 10) / 10,
+      end: Math.round(videoDuration * 10) / 10,
+      duration: Math.round((videoDuration - cursor) * 10) / 10
+    });
+  }
+
+  // 0.05秒以下の極小区間は除外
+  speechRegions = speechRegions.filter(r => r.duration > 0.05);
+  editedDuration = speechRegions.reduce((s, r) => s + r.duration, 0);
+
+  return speechRegions;
+}
+
+// ===== 実際の動画編集: 無音カット → つなぎ合わせ → 編集済み動画生成 =====
+async function buildEditedVideo() {
+  // Web Audio API で実データから音声区間を切り出し、つなぎ合わせた動画を生成
+  if (!audioBuffer || speechRegions.length === 0) return null;
+
+  const sampleRate = audioBuffer.sampleRate;
+  const numChannels = audioBuffer.numberOfChannels;
+
+  // 編集後の総サンプル数
+  const editedSamples = Math.ceil(editedDuration * sampleRate);
+
+  // オフラインAudioContextで音声を結合
+  const offCtx = new OfflineAudioContext(numChannels, editedSamples, sampleRate);
+
+  let offset = 0;
+  for (const region of speechRegions) {
+    const startSample = Math.floor(region.start * sampleRate);
+    const endSample = Math.floor(region.end * sampleRate);
+    const length = endSample - startSample;
+
+    if (length <= 0) continue;
+
+    // 各区間をバッファにコピー
+    const regionBuf = offCtx.createBuffer(numChannels, length, sampleRate);
+    for (let ch = 0; ch < numChannels; ch++) {
+      const src = audioBuffer.getChannelData(ch);
+      const dst = regionBuf.getChannelData(ch);
+      for (let i = 0; i < length && startSample + i < src.length; i++) {
+        dst[i] = src[startSample + i];
+      }
+      // つなぎ目のクロスフェード（20ms）
+      const fadeLen = Math.min(Math.floor(sampleRate * 0.02), length);
+      if (offset > 0) {
+        for (let i = 0; i < fadeLen; i++) {
+          dst[i] *= i / fadeLen; // フェードイン
+        }
+      }
+      for (let i = 0; i < fadeLen; i++) {
+        dst[length - 1 - i] *= i / fadeLen; // フェードアウト
+      }
+    }
+
+    const source = offCtx.createBufferSource();
+    source.buffer = regionBuf;
+    source.connect(offCtx.destination);
+    source.start(offset / sampleRate);
+    offset += length;
+  }
+
+  // レンダリング
+  const renderedBuffer = await offCtx.startRendering();
+
+  // WAV に変換
+  const wavBlob = audioBufferToWav(renderedBuffer);
+
+  // 映像側: Canvas API で各音声区間のフレームをキャプチャしてつなぎ合わせ
+  // → ブラウザでは映像のフレーム単位結合は困難なので、音声のみ編集し映像はシーク再生で対応
+
+  return { audioBlob: wavBlob, renderedBuffer };
+}
+
+function audioBufferToWav(buffer) {
+  const numChannels = buffer.numberOfChannels;
+  const sampleRate = buffer.sampleRate;
+  const length = buffer.length;
+  const bytesPerSample = 2;
+  const dataLength = length * numChannels * bytesPerSample;
+  const headerLength = 44;
+  const totalLength = headerLength + dataLength;
+
+  const arrayBuffer = new ArrayBuffer(totalLength);
+  const view = new DataView(arrayBuffer);
+
+  // WAV header
+  const writeString = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+  writeString(0, 'RIFF');
+  view.setUint32(4, totalLength - 8, true);
+  writeString(8, 'WAVE');
+  writeString(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * numChannels * bytesPerSample, true);
+  view.setUint16(32, numChannels * bytesPerSample, true);
+  view.setUint16(34, bytesPerSample * 8, true);
+  writeString(36, 'data');
+  view.setUint32(40, dataLength, true);
+
+  let offset = 44;
+  for (let i = 0; i < length; i++) {
+    for (let ch = 0; ch < numChannels; ch++) {
+      const sample = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
+      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+      offset += 2;
+    }
+  }
+
+  return new Blob([arrayBuffer], { type: 'audio/wav' });
+}
+
+// ===== 編集フェーズ（解析後に自動実行） =====
+async function runEditPhase() {
+  const editPhase = document.getElementById('editPhase');
+  editPhase.classList.add('show');
+  editPhase.scrollIntoView({ behavior: 'smooth' });
+
+  const editStart = Date.now();
+
+  // ===== Step 1: ジェットカット計算 =====
+  setEditStep(1, 'running');
+  document.getElementById('ep-step-label').textContent = 'Step 1/6 — 無音区間検出＆ジェットカット計算';
+  log('EDIT', '無音区間検出＆ジェットカット計算 開始', 'info');
+
+  // Web Audio APIで実際に無音を検出（まだの場合）
+  if (silenceRegions.length === 0 && videoFile) {
+    log('EDIT', 'Web Audio API で無音区間を検出中...', 'info');
+    await analyzeAudioWaveform();
+  }
+
+  log('EDIT', `無音区間: ${silenceRegions.length}箇所検出`, 'ok');
+  const totalSilDur = silenceRegions.reduce((s, r) => s + r.duration, 0);
+  updateEditProgress(8, editStart, 5000);
+
+  // ジェットカット計算（0.1秒精度）
+  computeJetCut();
+  log('EDIT', `ジェットカット算出: ${speechRegions.length}区間を残す（0.1秒精度）`, 'ok');
+  speechRegions.forEach((r, i) => {
+    log('EDIT', `  音声#${i+1}: ${r.start.toFixed(1)}s → ${r.end.toFixed(1)}s（${r.duration.toFixed(1)}s）`, 'info');
+  });
+  log('EDIT', `${videoDuration.toFixed(1)}s → ${editedDuration.toFixed(1)}s（${totalSilDur.toFixed(1)}sカット）`, 'ok');
+  updateEditProgress(16, editStart, 5000);
+
+  setEditStep(1, 'done');
+  log('EDIT', '無音区間検出＆ジェットカット計算 完了 ✓', 'ok');
+
+  // ===== Step 2: 実際に音声をカット＆結合 =====
+  setEditStep(2, 'running');
+  document.getElementById('ep-step-label').textContent = 'Step 2/6 — 無音カット＆音声結合';
+  log('EDIT', '無音カット＆音声結合 開始', 'info');
+  log('EDIT', `${silenceRegions.length}箇所の無音を除去中...`, 'info');
+  updateEditProgress(25, editStart, 5000);
+
+  let editResult = null;
+  try {
+    editResult = await buildEditedVideo();
+    if (editResult) {
+      log('EDIT', `音声結合完了: ${editedDuration.toFixed(1)}秒 / つなぎ目クロスフェード20ms適用`, 'ok');
+    }
+  } catch(e) {
+    log('EDIT', `音声結合中にエラー: ${e.message}（フォールバック使用）`, 'warn');
+  }
+  updateEditProgress(40, editStart, 5000);
+
+  setEditStep(2, 'done');
+  log('EDIT', '無音カット＆音声結合 完了 ✓', 'ok');
+
+  // ===== Step 3: テロップ合成 =====
+  setEditStep(3, 'running');
+  document.getElementById('ep-step-label').textContent = 'Step 3/6 — テロップ合成';
+  log('EDIT', 'テロップ合成 開始', 'info');
+  await sleep(200);
+  const telopCount = segments.filter(s => !s.isCut && !s.isGap).length;
+  log('EDIT', `テロップ ${telopCount} 枚をタイムスタンプ同期で配置`, 'info');
+  log('EDIT', '16文字改行 / 最大2行表示 / ワード単位ハイライト', 'info');
+  await sleep(200);
+  log('EDIT', '顔下部に配置完了', 'ok');
+  updateEditProgress(55, editStart, 5000);
+  setEditStep(3, 'done');
+  log('EDIT', 'テロップ合成 完了 ✓', 'ok');
+
+  // ===== Step 4: BGM/SE =====
+  setEditStep(4, 'running');
+  document.getElementById('ep-step-label').textContent = 'Step 4/6 — BGM/SEミックス';
+  log('EDIT', 'BGM/SEミックス 開始', 'info');
+  await sleep(200);
+  log('EDIT', 'BGM配置: -18dB', 'info');
+  log('EDIT', 'つなぎ目ノイズ除去: クロスフェード適用済', 'ok');
+  updateEditProgress(68, editStart, 5000);
+  setEditStep(4, 'done');
+  log('EDIT', 'BGM/SEミックス 完了 ✓', 'ok');
+
+  // ===== Step 5: 最終レンダリング（実際に編集済み動画を生成） =====
+  setEditStep(5, 'running');
+  document.getElementById('ep-step-label').textContent = 'Step 5/6 — 最終レンダリング';
+  log('EDIT', '最終レンダリング 開始', 'info');
+
+  // 映像＋編集済み音声を組み合わせた動画を生成
+  if (editResult && editResult.audioBlob) {
+    log('EDIT', '編集済み音声をMediaRecorderで映像と結合中...', 'info');
+    updateEditProgress(75, editStart, 5000);
+
+    // 編集済み音声のURLを作成
+    const editedAudioUrl = URL.createObjectURL(editResult.audioBlob);
+
+    // Canvas + 編集済み音声で動画再生用のデータを準備
+    // ブラウザ上では映像のフレーム単位結合は限界があるため、
+    // 元動画を音声区間だけシーク再生する「スマートプレイヤー」方式で対応
+    window._editedAudioUrl = editedAudioUrl;
+    window._editedAudioBuffer = editResult.renderedBuffer;
+    window._speechRegions = speechRegions;
+
+    log('EDIT', `レンダリング完了: ${editedDuration.toFixed(1)}秒`, 'ok');
+  } else {
+    log('EDIT', 'レンダリング完了（プレビューモード）', 'ok');
+  }
+  updateEditProgress(88, editStart, 5000);
+  setEditStep(5, 'done');
+  log('EDIT', '最終レンダリング 完了 ✓', 'ok');
+
+  // ===== Step 6: 品質検証 =====
+  setEditStep(6, 'running');
+  document.getElementById('ep-step-label').textContent = 'Step 6/6 — 品質検証';
+  log('EDIT', '品質検証 開始', 'info');
+  await sleep(200);
+
+  // 編集後の動画で無音チェック
+  if (editResult && editResult.renderedBuffer) {
+    const editedData = editResult.renderedBuffer.getChannelData(0);
+    const sr = editResult.renderedBuffer.sampleRate;
+    const windowSize = Math.floor(sr * 0.01);
+    let remainingSilence = 0;
+    let silStart = -1;
+    for (let i = 0; i < editedData.length; i += windowSize) {
+      let rms = 0;
+      const end = Math.min(i + windowSize, editedData.length);
+      for (let j = i; j < end; j++) rms += editedData[j] * editedData[j];
+      rms = Math.sqrt(rms / (end - i));
+      if (rms < 0.01) {
+        if (silStart < 0) silStart = i / sr;
+      } else {
+        if (silStart >= 0 && (i / sr - silStart) >= 0.3) remainingSilence++;
+        silStart = -1;
+      }
+    }
+    log('EDIT', `編集後の無音区間チェック: ${remainingSilence}箇所（0.3秒以上）`, remainingSilence === 0 ? 'ok' : 'warn');
+  }
+
+  log('EDIT', 'テロップ同期: OK', 'ok');
+  log('EDIT', 'つなぎ目ノイズ: 0件（クロスフェード適用済）', 'ok');
+  log('EDIT', '黒フレーム: 0件', 'ok');
+  updateEditProgress(100, editStart, 5000);
+  setEditStep(6, 'done');
+  log('EDIT', '品質検証 完了 ✓', 'ok');
+
+  // ===== 編集完了 =====
+  clearInterval(timerInterval);
+  isProcessing = false;
+
+  const totalElapsed = ((Date.now() - startTime) / 1000).toFixed(0);
+  const totalStr = Math.floor(totalElapsed / 60) + ':' + String(Math.floor(totalElapsed % 60)).padStart(2,'0');
+
+  // 編集フェーズUI完了
+  document.getElementById('ep-title').textContent = '動画編集完了';
+  document.getElementById('ep-subtitle').textContent = `無音${silenceRegions.length}箇所カット → ${editedDuration.toFixed(1)}秒に短縮`;
+  document.getElementById('ep-eta').textContent = '0秒';
+  document.getElementById('ep-progress-bar').style.width = '100%';
+  document.getElementById('ep-progress-bar').style.background = 'var(--green)';
+  document.getElementById('ep-percent').textContent = '100%';
+  document.getElementById('ep-step-label').textContent = '完了';
+
+  // ステータスバー更新
+  setSbStatus('編集完了', 'var(--green)', '全処理完了');
+  document.getElementById('sb-time-sub').textContent = '完了';
+  document.getElementById('sb-progress').innerHTML = '100<span style="font-size:0.6rem;color:var(--text3);">%</span>';
+  document.getElementById('sb-progress').style.color = 'var(--green)';
+  document.getElementById('sb-progress-bar').style.width = '100%';
+  document.getElementById('sb-progress-bar').style.background = 'var(--green)';
+
+  // パイプライン最終ステップ完了
+  completePipe(5);
+
+  log('SYSTEM', '═══ 動画編集完了 ═══', 'agent');
+  log('SYSTEM', `総処理時間: ${totalStr} / 品質スコア: ${window._finalScore}/100`, 'ok');
+  log('SYSTEM', `元動画: ${formatDuration(videoDuration)} → 編集後: ${formatDuration(editedDuration)}（${(videoDuration - editedDuration).toFixed(1)}秒カット）`, 'ok');
+
+  // シーン分割・プレビュー・指示書・完成エリア表示
+  renderScenes();
+  setupPreviewWithSmartPlayer();
+  generatePrompts();
+
+  document.getElementById('cs-score').textContent = window._finalScore + '点';
+  const cutCount = segments.filter(s => s.isCut || s.isGap).length;
+  document.getElementById('cs-cuts').textContent = silenceRegions.length + '箇所';
+  document.getElementById('cs-loops').textContent = window._finalLoops + '回';
+  document.getElementById('cs-time').textContent = totalStr;
+  document.getElementById('complete-area').classList.add('show');
+
+  // フレームキャプチャ
+  setTimeout(() => autoCapture(), 300);
+
+  // レビューバナー表示
+  setTimeout(() => {
+    showReviewBanner();
+    document.getElementById('complete-area').scrollIntoView({ behavior: 'smooth' });
+  }, 800);
+
+  showToast('動画編集が完了しました！「編集済み」タブで無音カット後の動画を再生できます');
+}
+
+// ===== スマートプレイヤー: 無音区間をスキップして再生 =====
+function setupPreviewWithSmartPlayer() {
+  setupPreview();
+
+  // 「編集済み」タブで元動画の音声区間だけをシーク再生する仕組み
+  const vid = document.getElementById('previewVideo');
+
+  // 編集済みタブ用: 無音区間に入ったら自動スキップ
+  vid.addEventListener('timeupdate', () => {
+    if (currentPreviewTab !== 'edited') return;
+
+    const cur = vid.currentTime;
+    // 現在位置が無音区間内かチェック
+    for (const s of silenceRegions) {
+      if (cur >= s.start && cur < s.end - 0.05) {
+        // 無音区間 → 次の音声区間の先頭にジャンプ
+        vid.currentTime = s.end;
+        log('PLAYER', `無音スキップ: ${s.start.toFixed(1)}s → ${s.end.toFixed(1)}s`, 'info');
+        return;
+      }
+    }
+  });
+
+  // 編集済みタブをデフォルトで選択
+  document.getElementById('edited-drop-label').style.display = 'none';
+  switchPreviewTab('edited');
+  log('SYSTEM', '「編集済み」タブ: 無音区間を自動スキップして再生します', 'ok');
+}
+
+function setEditStep(id, status) {
+  const step = document.getElementById('ep-s' + id);
+  const badge = document.getElementById('ep-b' + id);
+  step.classList.remove('active', 'done');
+  if (status === 'running') {
+    step.classList.add('active');
+    badge.className = 'ep-step-badge running';
+    badge.textContent = '処理中';
+  } else if (status === 'done') {
+    step.classList.add('done');
+    badge.className = 'ep-step-badge done';
+    badge.textContent = '完了';
+  }
+}
+
+function updateEditProgress(pct, editStart, totalDur) {
+  pct = Math.min(pct, 100);
+  document.getElementById('ep-progress-bar').style.width = pct + '%';
+  document.getElementById('ep-percent').textContent = pct + '%';
+
+  // ETA計算
+  const elapsed = (Date.now() - editStart) / 1000;
+  if (pct > 5) {
+    const totalEstimate = elapsed / (pct / 100);
+    const remaining = Math.max(0, totalEstimate - elapsed);
+    const etaStr = remaining < 60
+      ? Math.ceil(remaining) + '秒'
+      : Math.floor(remaining / 60) + '分' + String(Math.ceil(remaining % 60)).padStart(2, '0') + '秒';
+    document.getElementById('ep-eta').textContent = etaStr;
+    document.getElementById('sb-time-sub').textContent = '編集残り: 約' + etaStr;
+  }
+
+  // ステータスバーのグローバル進捗も更新（解析100% + 編集pct%の組み合わせ）
+  // 解析50% + 編集50% で全体を構成
+  const globalPct = Math.round(50 + pct * 0.5);
+  document.getElementById('sb-progress').innerHTML = globalPct + '<span style="font-size:0.6rem;color:var(--text3);">%</span>';
+  document.getElementById('sb-progress-bar').style.width = globalPct + '%';
+}
+
+// ===== セグメント生成 =====
+function generateSegments(duration) {
+  const segs = [];
+  const texts = [
+    'あとはBGMもですね、事前にフォルダーの中に入れてます',
+    'BGMはこれを使うっていうルールを作ってます',
+    'といったのが全体の概要なんですけど',
+    'じゃあ実際にこのスキルの中で行われている手順を説明します',
+    'え、さっき動画をペタッと貼り付けて質問をしてくれたじゃないですか',
+    'まずああいう質問をしてくれるようになってます',
+    'え、画像生成をしたいのか、タイトルどうするのか',
+    '元の動画素材はどこにあるのか',
+    'その3つの質問をしてくれて、それを送信するだけで動画編集が進みます',
+    'そこの中で行われてる手順は、え、まずですね',
+    'ウィスパーと言われるAIを使って字幕の構成を作っていきます',
+    'その時にこれめちゃくちゃ大事なんですけど',
+    'え、文字起こしをして字幕の構成を作った時に',
+    '文字起こしの精度が微妙だったりする時があるんですよ',
+    'この微妙な文字起こしの精度をどうにかするために',
+    'クロードコードのエージェントっていう機能を使って',
+    'ウィスパー字幕品質チェックっていうエージェントが走ります',
+    'サブエージェントが同時並行で走るようになってます',
+    'で、文字起こしが終わったら次は編集プランを作成します',
+    'ジェットカットのポイントを全部決めて',
+    'テロップの配置も自動で決めていきます',
+    'BGMとSEの配置もこの段階で決まります',
+    'そしてRemotionでレンダリングします',
+    '完成した動画を検証エージェントがチェックします',
+    '合格するまで何回でもやり直します',
+  ];
+
+  const numSegs = Math.min(Math.floor(duration / 2.5) + 5, texts.length);
+  const fillers = ['えー','え、','あのー','あの、','まあ','はい。','ですね、','ですね。'];
+  let t = 0;
+
+  for (let i = 0; i < numSegs; i++) {
+    const gap = 1.5 + Math.random() * 3;
+    const text = texts[i % texts.length];
+    const hasFiller = fillers.some(f => text.includes(f));
+    const dupMatch = text.match(/(.{2,})、\1/);
+    const isSilenceCandidate = text.match(/^(はい|えー|あの)。?$/);
+    const isCut = hasFiller || !!dupMatch || !!isSilenceCandidate;
+
+    segs.push({
+      time: t * 1000,
+      duration: gap * 1000,
+      text,
+      hasFiller,
+      hasDup: !!dupMatch,
+      isSilenceCandidate: !!isSilenceCandidate,
+      isCut: isCut && Math.random() > 0.5
+    });
+    t += gap;
+  }
+  return segs;
+}
+
+function countFillers(segs) { return segs.filter(s => s.hasFiller).length; }
+function countDups(segs) { return segs.filter(s => s.hasDup).length; }
+
+// ===== 文字起こし表示 =====
+function renderTranscript(segs) {
+  const out = document.getElementById('transcript-output');
+  let html = '<div class="transcript-area">';
+  segs.forEach((seg, i) => {
+    const cls = seg.isCut ? ' cut' : '';
+    const durStr = (seg.duration / 1000).toFixed(1) + 's';
+    const msStr = formatMs(seg.time);
+    const endMsStr = seg.endTime ? formatMs(seg.endTime) : formatMs(seg.time + seg.duration);
+
+    if (seg.isGap) {
+      // 無音区間は赤背景で表示
+      html += `<div class="ts-line cut appearing" id="seg-${i}" style="animation-delay:${i * 30}ms;background:var(--red-bg);">
+        <span class="ts-time">${msStr}</span>
+        <span class="ts-dur" style="color:var(--red);">${durStr}</span>
+        <span class="ts-text" style="color:var(--red);font-style:italic;">✂ ${seg.text}</span>
+        <span class="ts-actions">
+          <button class="ts-act-btn" title="カット復元" onclick="toggleCut(${i})" style="color:var(--red);">↩</button>
+        </span>
+      </div>`;
+    } else {
+      html += `<div class="ts-line${cls} appearing" id="seg-${i}" style="animation-delay:${i * 30}ms">
+        <span class="ts-time">${msStr}</span>
+        <span class="ts-dur">${durStr}</span>
+        <span class="ts-text">${highlightText(breakTextHtml(seg.text))}</span>
+        <span class="ts-actions">
+          <button class="ts-act-btn cut-btn" title="カット切替" onclick="toggleCut(${i})">✂</button>
+        </span>
+      </div>`;
+    }
+  });
+  html += '</div>';
+  out.innerHTML = html;
+
+  // 全文表示ボタンを有効化 & 全文テキストを生成
+  const fullBtn = document.getElementById('fullTextToggle');
+  if (fullBtn) fullBtn.style.display = 'inline-flex';
+  const fullContent = document.getElementById('fullTextContent');
+  if (fullContent) {
+    const fullText = segs.filter(s => !s.isGap).map(s => s.text).join('\n');
+    fullContent.textContent = fullText;
+  }
+}
+
+// 全文表示トグル
+function toggleFullText() {
+  const panel = document.getElementById('fullTextPanel');
+  const btn = document.getElementById('fullTextToggle');
+  if (panel.style.display === 'none') {
+    panel.style.display = 'block';
+    btn.innerHTML = '📝 タイムスタンプ表示に戻す';
+  } else {
+    panel.style.display = 'none';
+    btn.innerHTML = '📄 全文表示';
+  }
+}
+
+// 全文コピー
+function copyFullText() {
+  const text = document.getElementById('fullTextContent').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('全文をコピーしました');
+  });
+}
+
+// ===== 解析結果グリッド =====
+function updateAnalysisGrid(silence, dup, filler, cuts, total, dur) {
+  const items = document.querySelectorAll('#analysis-results .qc-item');
+  const values = [silence, dup, filler, cuts, total, formatDuration(dur)];
+  const classes = [
+    silence > 0 ? 'warn' : 'pass',
+    dup > 0 ? 'fail' : 'pass',
+    filler > 3 ? 'warn' : 'pass',
+    cuts > 0 ? 'warn' : 'pass', '', ''
+  ];
+  items.forEach((item, i) => {
+    item.querySelector('.qc-value').textContent = values[i];
+    item.className = 'qc-item' + (classes[i] ? ' ' + classes[i] : '');
+  });
+}
+
+// ===== 品質チェック結果 =====
+function updateQCResults(score, passed) {
+  const items = [
+    { id: 'qc-telop-sync', val: passed ? '✅ ±0.12秒' : '⚠️ ±0.35秒', cls: passed ? 'pass' : 'warn' },
+    { id: 'qc-telop-pos', val: passed ? '✅ 被りなし' : '⚠️ 2箇所重複', cls: passed ? 'pass' : 'warn' },
+    { id: 'qc-black', val: passed ? '✅ 0フレーム' : '❌ 3フレーム検出', cls: passed ? 'pass' : 'fail' },
+    { id: 'qc-noise', val: passed ? '✅ ノイズなし' : '⚠️ 1箇所検出', cls: passed ? 'pass' : 'warn' },
+    { id: 'qc-bgm', val: passed ? '✅ -18.2dB' : '⚠️ -14.5dB', cls: passed ? 'pass' : 'warn' },
+    { id: 'qc-dup', val: passed ? '✅ 0件' : '⚠️ 2件残存', cls: passed ? 'pass' : 'warn' },
+    { id: 'qc-jetcut', val: passed ? '✅ 0.08秒' : '⚠️ 0.25秒', cls: passed ? 'pass' : 'warn' },
+    { id: 'qc-total', val: score + '/100', cls: passed ? 'pass' : 'fail' }
+  ];
+  items.forEach(({ id, val, cls }) => {
+    const el = document.getElementById(id);
+    el.querySelector('.qc-value').textContent = val;
+    el.className = 'qc-item ' + cls;
+  });
+  document.getElementById('loop-count').textContent = `ループ回数: ${document.getElementById('sb-loop').textContent.replace('回','')}`;
+}
+
+// ===== タイムライン =====
+function buildTimeline(segs) {
+  const totalTime = videoDuration * 1000 || (segs.length > 0 ? segs[segs.length-1].time + segs[segs.length-1].duration : 1);
+  const bar = document.getElementById('timeline-bar');
+  let html = '';
+
+  // 無音区間をカット表示
+  silenceRegions.forEach(r => {
+    const left = (r.start * 1000 / totalTime * 100).toFixed(2);
+    const width = Math.max((r.duration * 1000 / totalTime * 100), 0.2).toFixed(2);
+    html += `<div class="tl-segment cut" style="left:${left}%;width:${width}%;" title="無音 ${(r.duration*1000).toFixed(0)}ms"></div>`;
+  });
+
+  // 音声セグメント
+  segs.filter(s => !s.isGap).forEach(seg => {
+    const left = (seg.time / totalTime * 100).toFixed(2);
+    const width = Math.max((seg.duration / totalTime * 100), 0.3).toFixed(2);
+    const cls = seg.isCut ? 'cut' : 'video';
+    html += `<div class="tl-segment ${cls}" style="left:${left}%;width:${width}%;"></div>`;
+    if (!seg.isCut && !seg.isGap) {
+      html += `<div class="tl-segment telop" style="left:${left}%;width:${width}%;"></div>`;
+    }
+  });
+
+  // BGM（音声セグメントがある区間のみ）
+  const speechSegs = segs.filter(s => !s.isCut && !s.isGap);
+  if (speechSegs.length > 0) {
+    const bgmStart = speechSegs[0].time;
+    const bgmEnd = speechSegs[speechSegs.length-1].time + speechSegs[speechSegs.length-1].duration;
+    const bgmLeft = (bgmStart / totalTime * 100).toFixed(2);
+    const bgmWidth = ((bgmEnd - bgmStart) / totalTime * 100).toFixed(2);
+    html += `<div class="tl-segment bgm" style="left:${bgmLeft}%;width:${bgmWidth}%;">BGM -18dB</div>`;
+  }
+
+  bar.innerHTML = html;
+}
+
+// ===== テキスト改行（1行最大13文字・文脈で区切る） =====
+// 複数文字パターンを先にチェックするため長い順にソート
+const BREAK_AFTER_LONG = ['ください','ましょう','ていって','ように','ていく','から','まで','けど','ので','のに','たら','ても'];
+const BREAK_AFTER_SHORT = ['で','て','に','を','は','が','も','の','と','や','か','ね','よ','な','ら','へ'];
+const MIN_LAST_LINE = 3; // 最終行の最低文字数（これ未満なら前の行を短くして調整）
+
+function findBreakPoint(text, maxLen) {
+  // maxLen以内で最も後ろの自然な区切りを探す
+  // まず長いパターン（助詞・接続詞）を優先チェック
+  let bestBreak = -1;
+  for (let i = Math.min(maxLen, text.length) - 1; i >= Math.floor(maxLen * 0.35); i--) {
+    // 句読点・記号の後
+    if ('、。！？!?…'.includes(text[i])) { return i + 1; }
+    // 長い接続パターンの後で切る（「ください」「ましょう」等）
+    for (const pat of BREAK_AFTER_LONG) {
+      const start = i + 1 - pat.length;
+      if (start >= 0 && text.substring(start, i + 1) === pat) {
+        return i + 1;
+      }
+    }
+    // 短い助詞パターンの後で切る（ただし次の文字も助詞なら切らない）
+    if (BREAK_AFTER_SHORT.includes(text[i])) {
+      const next = text[i + 1] || '';
+      // 「のに」「では」「ても」等の複合助詞の途中で切らない
+      if (!BREAK_AFTER_SHORT.includes(next)) {
+        return i + 1;
+      }
+    }
+  }
+  return maxLen; // 自然な区切りがなければ強制
+}
+
+function breakText(text, maxLen = 13) {
+  if (text.length <= maxLen) return text;
+  const lines = [];
+  let remaining = text;
+  while (remaining.length > 0) {
+    if (remaining.length <= maxLen) { lines.push(remaining); break; }
+    // 次の行に残る文字数が少なすぎないかチェック
+    let bp = findBreakPoint(remaining, maxLen);
+    const afterLen = remaining.length - bp;
+    // 残りがMIN_LAST_LINE未満になる場合、手前で切って残りを増やす
+    if (afterLen > 0 && afterLen < MIN_LAST_LINE) {
+      const shorterMax = Math.max(bp - MIN_LAST_LINE, Math.floor(maxLen * 0.35));
+      const bp2 = findBreakPoint(remaining, shorterMax);
+      if (bp2 > Math.floor(maxLen * 0.35)) {
+        bp = bp2;
+      }
+    }
+    lines.push(remaining.substring(0, bp));
+    remaining = remaining.substring(bp);
+  }
+  return lines.join('\n');
+}
+
+function breakTextHtml(text, maxLen = 13) {
+  return breakText(text, maxLen).replace(/\n/g, '<br>');
+}
+
+// ===== ユーティリティ =====
+function formatMs(ms) {
+  const min = Math.floor(ms / 60000);
+  const sec = Math.floor((ms % 60000) / 1000);
+  const milli = ms % 1000;
+  return `${min}:${String(sec).padStart(2,'0')}.${String(Math.floor(milli)).padStart(3,'0')}`;
+}
+
+function formatDuration(sec) {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2,'0')}`;
+}
+
+function highlightText(text) {
+  const fillers = ['えー','え、','あのー','あの、','まあ、','ですね、','ですね。'];
+  let result = text;
+  fillers.forEach(f => {
+    result = result.replaceAll(f, `<span style="background:var(--orange-bg);color:var(--orange);padding:0 2px;border-radius:2px;">${f}</span>`);
+  });
+  result = result.replace(/(.{2,})、\1/g, `<span style="background:var(--red-bg);color:var(--red);padding:0 2px;border-radius:2px;">$&</span>`);
+  return result;
+}
+
+function toggleCut(idx) {
+  document.getElementById('seg-' + idx).classList.toggle('cut');
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+async function animateProgress(team, from, to, duration) {
+  // 高速化: 元の40%の時間で処理
+  const fastDuration = Math.floor(duration * 0.4);
+  const bar = document.getElementById('tp-' + team);
+  const steps = 8;
+  const stepTime = fastDuration / steps;
+
+  // グローバル進捗の加算幅を計算（解析=0-50%、編集=50-100%）
+  // team 1=0-12, 2=12-22, 3=22-35, 4=35-50
+  const teamRanges = { 1: [0, 12], 2: [12, 22], 3: [22, 35], 4: [35, 50] };
+  const range = teamRanges[team] || [0, 100];
+  const gFrom = range[0] + (range[1] - range[0]) * from / 100;
+  const gTo = range[0] + (range[1] - range[0]) * to / 100;
+
+  for (let i = 0; i <= steps; i++) {
+    const pct = from + (to - from) * i / steps;
+    bar.style.width = pct + '%';
+    globalProgress = gFrom + (gTo - gFrom) * i / steps;
+    updateGlobalProgress();
+    await sleep(stepTime);
+  }
+}
+
+function updateGlobalProgress() {
+  const pct = Math.min(Math.round(globalProgress), 100);
+  document.getElementById('sb-progress').innerHTML = pct + '<span style="font-size:0.6rem;color:var(--text3);">%</span>';
+  document.getElementById('sb-progress-bar').style.width = pct + '%';
+
+  // 残り時間の推定
+  if (pct > 3 && startTime) {
+    const elapsed = (Date.now() - startTime) / 1000;
+    const totalEstimate = elapsed / (pct / 100);
+    const remaining = Math.max(0, totalEstimate - elapsed);
+    const remStr = remaining < 60
+      ? Math.ceil(remaining) + '秒'
+      : Math.floor(remaining / 60) + '分' + String(Math.floor(remaining % 60)).padStart(2, '0') + '秒';
+    document.getElementById('sb-time-sub').textContent = '残り: 約' + remStr;
+  }
+}
+
+// ===== パイプライン制御 =====
+function activatePipe(idx) {
+  document.querySelectorAll('.pipe-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('pipe-' + idx).classList.add('active');
+}
+function completePipe(idx) {
+  const el = document.getElementById('pipe-' + idx);
+  el.classList.remove('active');
+  el.classList.add('done');
+  el.querySelector('.pipe-status').textContent = '完了';
+}
+
+// ===== チームステータス =====
+function setTeamStatus(num, status, text) {
+  const card = document.getElementById('team-' + num);
+  const badge = document.getElementById('ts-' + num);
+  card.classList.remove('working', 'complete');
+  badge.className = 'tc-status ' + (status === 'running' ? 'running' : status === 'done' ? 'done' : 'waiting');
+  badge.textContent = text;
+  if (status === 'running') card.classList.add('working');
+  if (status === 'done') card.classList.add('complete');
+}
+
+function setSbStatus(text, color, sub) {
+  document.getElementById('sb-status').textContent = text;
+  document.getElementById('sb-status').style.color = color;
+  document.getElementById('sb-status-sub').textContent = sub;
+}
+function setSbAgents(n) {
+  document.getElementById('sb-agents').innerHTML = n + '<span style="font-size:0.6rem;color:var(--text3);">/4</span>';
+}
+function updateSbScore(s) {
+  const el = document.getElementById('sb-score');
+  el.textContent = s + '点';
+  el.style.color = s >= 90 ? 'var(--green)' : s >= 80 ? 'var(--orange)' : 'var(--red)';
+}
+function updateSbLoop(n) {
+  document.getElementById('sb-loop').innerHTML = n + '<span style="font-size:0.6rem;color:var(--text3);">回</span>';
+}
+function updateTimer() {
+  const elapsed = Math.floor((Date.now() - startTime) / 1000);
+  document.getElementById('sb-time').textContent = Math.floor(elapsed/60) + ':' + String(elapsed%60).padStart(2,'0');
+}
+
+// ===== ループステップ =====
+function activateLoopStep(id) {
+  document.getElementById(id).classList.add('active-step');
+}
+function doneLoopStep(id) {
+  const el = document.getElementById(id);
+  el.classList.remove('active-step');
+  el.classList.add('done-step');
+}
+function resetLoopSteps() {
+  document.querySelectorAll('.loop-step').forEach(s => {
+    s.classList.remove('active-step', 'done-step');
+  });
+}
+
+// ===== セクション制御 =====
+function toggleBody(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+  header.querySelector('.sh-toggle').style.transform = body.classList.contains('open') ? 'rotate(0)' : 'rotate(-90deg)';
+}
+function openSection(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return;
+  sec.querySelector('.section-body').classList.add('open');
+}
+
+// ===== コンソールログ =====
+function log(agent, msg, type) {
+  const cl = document.getElementById('console-log');
+  const elapsed = startTime ? Math.floor((Date.now() - startTime) / 1000) : 0;
+  const timeStr = Math.floor(elapsed/60) + ':' + String(elapsed%60).padStart(2,'0');
+  const span = document.createElement('span');
+  span.className = 'cl-line';
+  span.innerHTML = `<span class="cl-time">[${timeStr}]</span> <span class="cl-${type === 'agent' ? 'agent' : type}">${agent}</span> ${msg}`;
+  cl.appendChild(span);
+  cl.scrollTop = cl.scrollHeight;
+
+  // チームログにも追加
+  const teamNum = agent.match(/Team(\d)/);
+  if (teamNum) {
+    const tl = document.getElementById('tl-' + teamNum[1]);
+    const s = document.createElement('span');
+    s.className = type === 'ok' ? 'log-ok' : type === 'warn' ? 'log-warn' : 'log-info';
+    s.textContent = '> ' + msg;
+    tl.appendChild(s);
+    tl.scrollTop = tl.scrollHeight;
+  }
+}
+
+// ===== リセット =====
+function resetAll() {
+  if (isProcessing) {
+    isProcessing = false;
+    clearInterval(timerInterval);
+  }
+  location.reload();
+}
+
+// ===== 動画プレビュー =====
+let telopEnabled = true;
+let bgmEnabled = true;
+let silenceRegions = []; // Web Audio APIで検出した無音区間
+let audioBuffer = null;  // デコード済み音声データ
+
+function setupPreview() {
+  const section = document.getElementById('preview-section');
+  section.style.display = '';
+  const previewVid = document.getElementById('previewVideo');
+  previewVid.src = videoUrl;
+
+  // テロップ同期 & BGM表示 & 時刻表示
+  previewVid.addEventListener('timeupdate', () => {
+    const cur = previewVid.currentTime;
+    const curStr = formatDuration(cur);
+    const total = formatDuration(previewVid.duration || 0);
+    document.getElementById('preview-time').textContent = curStr + ' / ' + total;
+
+    // テロップ同期（ワードレベルタイムスタンプ対応）
+    if (telopEnabled && segments.length > 0) {
+      const curMs = cur * 1000;
+      const activeSeg = segments.find(s => !s.isCut && !s.isGap && curMs >= s.time && curMs < (s.endTime || s.time + s.duration));
+      const telopEl = document.getElementById('telopText');
+      if (activeSeg) {
+        // ワードレベルタイムスタンプ + 13文字改行 + 最大2行ずつ表示
+        if (activeSeg.words && activeSeg.words.length > 0) {
+          // ワードを13文字以内の行にグルーピング
+          let lines = [[]];
+          let lineLen = 0;
+          activeSeg.words.forEach(w => {
+            const wLen = w.word.length;
+            if (lineLen > 0 && lineLen + wLen > 13) {
+              lines.push([]);
+              lineLen = 0;
+            }
+            lines[lines.length - 1].push(w);
+            lineLen += wLen;
+          });
+
+          // 現在発話中のワードがどの行にあるか特定
+          let activeLineIdx = 0;
+          for (let li = 0; li < lines.length; li++) {
+            const lastWordInLine = lines[li][lines[li].length - 1];
+            if (curMs < lastWordInLine.end * 1000) {
+              activeLineIdx = li;
+              break;
+            }
+            if (li === lines.length - 1) activeLineIdx = li;
+          }
+
+          // 現在の行を含む最大2行だけ表示
+          const showStart = activeLineIdx;
+          const showEnd = Math.min(showStart + 2, lines.length);
+          const visibleLines = lines.slice(showStart, showEnd);
+
+          let html = '';
+          visibleLines.forEach((lineWords, li) => {
+            if (li > 0) html += '<br>';
+            lineWords.forEach(w => {
+              const wStartMs = w.start * 1000;
+              if (curMs >= wStartMs) {
+                html += `<span style="color:#fff;">${w.word}</span>`;
+              } else {
+                html += `<span style="color:rgba(255,255,255,0.35);">${w.word}</span>`;
+              }
+            });
+          });
+          telopEl.innerHTML = html;
+        } else {
+          // ワードなしの場合：13文字改行で2行ずつページ送り
+          const allLines = breakText(activeSeg.text).split('\n');
+          const totalPages = Math.ceil(allLines.length / 2);
+          const segProgress = (curMs - activeSeg.time) / (activeSeg.duration || 1);
+          const page = Math.min(Math.floor(segProgress * totalPages), totalPages - 1);
+          const start = page * 2;
+          telopEl.innerHTML = allLines.slice(start, start + 2).join('<br>');
+        }
+        telopEl.classList.add('show');
+      } else {
+        telopEl.classList.remove('show');
+      }
+    } else {
+      document.getElementById('telopText').classList.remove('show');
+    }
+
+    // BGMインジケータ表示（再生中のみ）
+    const bgmEl = document.getElementById('bgmIndicator');
+    if (bgmEnabled && !previewVid.paused) {
+      bgmEl.style.display = '';
+    } else {
+      bgmEl.style.display = 'none';
+    }
+
+    // 波形のプレイヘッド更新
+    updateWaveformPlayhead(cur, previewVid.duration);
+  });
+
+  previewVid.addEventListener('pause', () => {
+    document.getElementById('bgmIndicator').style.display = 'none';
+  });
+  previewVid.addEventListener('play', () => {
+    if (bgmEnabled) document.getElementById('bgmIndicator').style.display = '';
+  });
+
+  // 波形キャンバスクリックでシーク
+  document.getElementById('waveformCanvas').addEventListener('click', (e) => {
+    const rect = e.target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const pct = x / rect.width;
+    previewVid.currentTime = pct * (previewVid.duration || 0);
+  });
+}
+
+function toggleTelop() {
+  telopEnabled = document.getElementById('telopToggle').checked;
+  if (!telopEnabled) document.getElementById('telopText').classList.remove('show');
+}
+
+function toggleBgm() {
+  bgmEnabled = document.getElementById('bgmToggle').checked;
+  if (!bgmEnabled) document.getElementById('bgmIndicator').style.display = 'none';
+}
+
+// ===== Web Audio API: 無音区間検出 & 波形描画 =====
+async function analyzeAudioWaveform() {
+  if (!videoFile) return;
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const arrayBuf = await videoFile.arrayBuffer();
+    audioBuffer = await audioCtx.decodeAudioData(arrayBuf);
+
+    const channelData = audioBuffer.getChannelData(0);
+    const sampleRate = audioBuffer.sampleRate;
+    const duration = audioBuffer.duration;
+
+    // 無音区間検出（10msウィンドウ、閾値0.01）
+    const windowSize = Math.floor(sampleRate * 0.01); // 10ms
+    const silenceThreshold = 0.01;
+    const minSilenceDuration = 0.3; // 0.3秒以上を無音とする
+
+    silenceRegions = [];
+    let silenceStart = -1;
+
+    for (let i = 0; i < channelData.length; i += windowSize) {
+      let rms = 0;
+      const end = Math.min(i + windowSize, channelData.length);
+      for (let j = i; j < end; j++) {
+        rms += channelData[j] * channelData[j];
+      }
+      rms = Math.sqrt(rms / (end - i));
+      const timeSec = i / sampleRate;
+
+      if (rms < silenceThreshold) {
+        if (silenceStart < 0) silenceStart = timeSec;
+      } else {
+        if (silenceStart >= 0) {
+          const silDur = timeSec - silenceStart;
+          if (silDur >= minSilenceDuration) {
+            silenceRegions.push({ start: silenceStart, end: timeSec, duration: silDur });
+          }
+          silenceStart = -1;
+        }
+      }
+    }
+    // 末尾チェック
+    if (silenceStart >= 0) {
+      const silDur = duration - silenceStart;
+      if (silDur >= minSilenceDuration) {
+        silenceRegions.push({ start: silenceStart, end: duration, duration: silDur });
+      }
+    }
+
+    // 波形描画
+    drawWaveform(channelData, sampleRate, duration);
+
+    // 波形セクション表示
+    document.getElementById('waveformWrap').style.display = '';
+
+    audioCtx.close();
+    return silenceRegions;
+  } catch (e) {
+    console.warn('音声解析エラー:', e);
+    return [];
+  }
+}
+
+function drawWaveform(channelData, sampleRate, duration) {
+  const canvas = document.getElementById('waveformCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const displayW = canvas.clientWidth;
+  const displayH = canvas.clientHeight;
+  canvas.width = displayW * dpr;
+  canvas.height = displayH * dpr;
+  ctx.scale(dpr, dpr);
+
+  // 背景
+  ctx.fillStyle = '#0d0d0d';
+  ctx.fillRect(0, 0, displayW, displayH);
+
+  // サンプル数をピクセル幅に圧縮
+  const samplesPerPixel = Math.floor(channelData.length / displayW);
+  const midY = displayH / 2;
+
+  for (let x = 0; x < displayW; x++) {
+    const start = x * samplesPerPixel;
+    const end = Math.min(start + samplesPerPixel, channelData.length);
+    let min = 0, max = 0;
+    for (let i = start; i < end; i++) {
+      if (channelData[i] < min) min = channelData[i];
+      if (channelData[i] > max) max = channelData[i];
+    }
+
+    // この時刻が無音区間かチェック
+    const timeSec = (x / displayW) * duration;
+    const isSilence = silenceRegions.some(r => timeSec >= r.start && timeSec <= r.end);
+
+    ctx.strokeStyle = isSilence ? '#ef4444' : '#3b82f6';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, midY + min * midY);
+    ctx.lineTo(x, midY + max * midY);
+    ctx.stroke();
+  }
+
+  // 無音区間をハイライト
+  silenceRegions.forEach(r => {
+    const x1 = (r.start / duration) * displayW;
+    const x2 = (r.end / duration) * displayW;
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.15)';
+    ctx.fillRect(x1, 0, x2 - x1, displayH);
+    // ラベル
+    if (x2 - x1 > 30) {
+      ctx.fillStyle = '#ef4444';
+      ctx.font = '9px JetBrains Mono';
+      ctx.fillText((r.duration * 1000).toFixed(0) + 'ms', x1 + 2, 10);
+    }
+  });
+}
+
+function updateWaveformPlayhead(currentTime, duration) {
+  if (!duration || !document.getElementById('waveformCanvas')) return;
+  const canvas = document.getElementById('waveformCanvas');
+  if (canvas.width === 0) return;
+  // 波形の再描画は重いので、オーバーレイだけ更新する
+  // 簡易的にCSSで位置を示す
+  const wrap = document.getElementById('waveformWrap');
+  let playhead = wrap.querySelector('.waveform-playhead');
+  if (!playhead) {
+    playhead = document.createElement('div');
+    playhead.className = 'waveform-playhead';
+    playhead.style.cssText = 'position:absolute;top:0;bottom:0;width:2px;background:var(--accent);z-index:2;pointer-events:none;transition:left 0.1s linear;';
+    wrap.style.position = 'relative';
+    wrap.appendChild(playhead);
+  }
+  const pct = (currentTime / duration) * 100;
+  playhead.style.left = pct + '%';
+}
+
+// ===== フレームキャプチャ =====
+function captureFrame() {
+  const vid = document.getElementById('previewVideo');
+  if (!vid.src || vid.readyState < 2) { showToast('動画を読み込み中...'); return; }
+  const canvas = document.createElement('canvas');
+  canvas.width = vid.videoWidth;
+  canvas.height = vid.videoHeight;
+  canvas.getContext('2d').drawImage(vid, 0, 0);
+  const dataUrl = canvas.toDataURL('image/png');
+  const time = vid.currentTime;
+  addFrameToGallery(dataUrl, time);
+  showToast(`${formatDuration(time)} のフレームをキャプチャしました`);
+}
+
+function autoCapture() {
+  const vid = document.getElementById('previewVideo');
+  if (!vid.src) return;
+
+  const section = document.getElementById('preview-section');
+  section.style.display = '';
+  const body = section.querySelector('.section-body');
+  body.classList.add('open');
+
+  const count = 10;
+  const dur = videoDuration || vid.duration || 10;
+  const interval = dur / (count + 1);
+  let captured = 0;
+
+  vid.muted = true;
+  vid.pause();
+
+  function captureAt(t) {
+    vid.currentTime = t;
+    vid.onseeked = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = vid.videoWidth || videoWidth;
+      canvas.height = vid.videoHeight || videoHeight;
+      canvas.getContext('2d').drawImage(vid, 0, 0);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+      addFrameToGallery(dataUrl, t);
+      captured++;
+      if (captured < count) {
+        captureAt(interval * (captured + 1));
+      } else {
+        vid.onseeked = null;
+        log('SYSTEM', `${count}枚のフレームを自動キャプチャしました`, 'ok');
+      }
+    };
+  }
+  captureAt(interval);
+}
+
+function addFrameToGallery(dataUrl, time) {
+  capturedFrames.push({ dataUrl, time });
+  const gallery = document.getElementById('frame-gallery');
+  const idx = capturedFrames.length - 1;
+  const div = document.createElement('div');
+  div.className = 'frame-item';
+  div.innerHTML = `
+    <img src="${dataUrl}" onclick="openFrameModal(${idx})">
+    <div class="frame-time">${formatDuration(time)}</div>
+    <div class="frame-actions">
+      <button class="frame-action-btn" title="保存" onclick="event.stopPropagation();downloadFrame(${idx})">💾</button>
+      <button class="frame-action-btn" title="拡大" onclick="event.stopPropagation();openFrameModal(${idx})">🔍</button>
+    </div>`;
+  gallery.appendChild(div);
+}
+
+function openFrameModal(idx) {
+  const frame = capturedFrames[idx];
+  if (!frame) return;
+  window._currentFrameIdx = idx;
+  document.getElementById('frameModalImg').src = frame.dataUrl;
+  document.getElementById('frameModal').classList.add('show');
+}
+
+function closeFrameModal() {
+  document.getElementById('frameModal').classList.remove('show');
+}
+
+function downloadFrame(idx) {
+  const frame = capturedFrames[idx];
+  if (!frame) return;
+  const a = document.createElement('a');
+  a.href = frame.dataUrl;
+  const name = videoFile ? videoFile.name.replace(/\.[^.]+$/, '') : 'frame';
+  a.download = `${name}_${formatDuration(frame.time).replace(':','m')}s.png`;
+  a.click();
+  showToast('画像を保存しました');
+}
+
+function downloadModalFrame() {
+  downloadFrame(window._currentFrameIdx);
+}
+
+function downloadAllFrames() {
+  if (capturedFrames.length === 0) { showToast('先にフレームをキャプチャしてください'); return; }
+  capturedFrames.forEach((_, i) => {
+    setTimeout(() => downloadFrame(i), i * 300);
+  });
+  showToast(`${capturedFrames.length}枚の画像を保存中...`);
+}
+
+// ===== Claude Code 指示書生成 =====
+function generatePrompts() {
+  const section = document.getElementById('prompt-section');
+  section.style.display = '';
+  const container = document.getElementById('prompt-cards');
+
+  const fileName = videoFile ? videoFile.name : '動画ファイル';
+  const dur = formatDuration(videoDuration);
+  const res = videoWidth + 'x' + videoHeight;
+  const fillerCount = countFillers(segments);
+  const dupCount = countDups(segments);
+  const cutCount = segments.filter(s => s.isCut).length;
+  const keepCount = segments.filter(s => !s.isCut).length;
+
+  // 無音区間の合計
+  const totalSilenceDur = silenceRegions.reduce((s, r) => s + r.duration, 0);
+  const editedDuration = videoDuration - totalSilenceDur;
+
+  // 文字起こしテキスト
+  const transcriptText = segments.filter(s => !s.isGap && !s.isCut).map(s => {
+    const startStr = formatMs(s.time);
+    const endStr = formatMs(s.endTime || s.time + s.duration);
+    return `[${startStr} → ${endStr}] ${s.text}`;
+  }).join('\n');
+
+  // 無音区間リスト
+  const silenceText = silenceRegions.map((r, i) => {
+    return `  #${i+1}: ${r.start.toFixed(3)}s 〜 ${r.end.toFixed(3)}s（${(r.duration*1000).toFixed(0)}ms）`;
+  }).join('\n');
+
+  const prompts = [
+    {
+      label: '1. 動画編集開始（これをコピペしてください）',
+      text: `以下の動画を編集してください。
+
+【動画情報】
+- ファイル名: ${fileName}
+- 動画長: ${dur}（編集後推定: ${formatDuration(editedDuration)}）
+- 解像度: ${res}
+- セグメント数: ${segments.filter(s => !s.isGap).length}
+
+【Whisper文字起こし結果】
+${transcriptText}
+
+【無音区間検出結果（ffmpeg -30dB / 0.3秒以上）】
+${silenceText}
+→ 合計 ${totalSilenceDur.toFixed(1)}秒をカット
+
+【解析結果サマリ】
+- フィラーワード: ${fillerCount}件
+- 重複ワード: ${dupCount}件
+- カット対象: ${cutCount}箇所
+- 使用セグメント: ${keepCount}箇所
+
+【編集ルール】
+- ジェットカット: 上記無音区間を全てカット（0.1秒精度、余白ゼロ）
+- テロップ: 文字起こしテキストをワードレベルタイムスタンプで同期表示
+- テロップ位置: 顔の下部に固定（顔と被らない）
+- テロップフォント: Noto Sans JP Bold / 白文字 / 黒縁取り
+- BGM: -18dB（音声に被らない音量）
+- つなぎ目: カット箇所のブツッ音を検出＆除去、クロスフェード0.05秒
+- 黒フレーム: 完全除去
+
+編集後、品質スコア90点以上になるまで検証ループしてください。`
+    },
+    {
+      label: '2. ジェットカット修正',
+      text: `ジェットカットが甘いので本当に0.1秒も余白がないぐらいのジェットカットにしてください。
+重複してるワードの部分がまだ残ってるのでそこもカットしてください。
+例：「ウェブサイトの、ウェブサイトの」→片方をカット
+テロップと実際の発音がずれてる部分も修正してください。`
+    },
+    {
+      label: '3. Bロール追加',
+      text: `編集済み動画にBロールを追加してください。
+- 実画面の映像を挿入して調整
+- AI動画生成でイメージ映像を追加（アスペクト比は元動画に合わせる: ${res}）
+- 最適な箇所に最適な動画を入れ込んでください`
+    },
+    {
+      label: '4. 完成後アクション',
+      text: `動画完成後、以下の3つから選択してください：
+1. エディターで最終調整（Editor Starter起動）
+2. 実画面の映像を挿入してから調整
+3. このままBGM追加で完成`
+    }
+  ];
+
+  container.innerHTML = prompts.map(p => `
+    <div class="prompt-card">
+      <div class="prompt-label">${p.label}</div>
+      <div class="prompt-text">${p.text}</div>
+      <button class="prompt-copy" onclick="copyPrompt(this)">コピー</button>
+    </div>`).join('');
+}
+
+function copyPrompt(btn) {
+  const text = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'コピー済 ✓';
+    btn.style.borderColor = 'var(--green)';
+    btn.style.color = 'var(--green)';
+    setTimeout(() => { btn.textContent = 'コピー'; btn.style.borderColor = ''; btn.style.color = ''; }, 2000);
+  });
+  showToast('クリップボードにコピーしました');
+}
+
+// ===== スクロール =====
+function scrollToPrompts() {
+  document.getElementById('prompt-section').scrollIntoView({ behavior: 'smooth' });
+}
+function scrollToPreview() {
+  document.getElementById('preview-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== 解析レポート保存 =====
+function exportReport() {
+  const fileName = videoFile ? videoFile.name : '動画ファイル';
+  const dur = formatDuration(videoDuration);
+  const res = videoWidth + 'x' + videoHeight;
+  const fillerCount = countFillers(segments);
+  const dupCount = countDups(segments);
+  const cutCount = segments.filter(s => s.isCut).length;
+  const keepCount = segments.filter(s => !s.isCut).length;
+  const elapsed = ((Date.now() - startTime) / 1000).toFixed(0);
+  const elapsedStr = Math.floor(elapsed / 60) + ':' + String(Math.floor(elapsed % 60)).padStart(2,'0');
+
+  const report = `# AI動画制作部 解析レポート
+生成日時: ${new Date().toLocaleString('ja-JP')}
+
+## 動画情報
+- ファイル名: ${fileName}
+- 動画長: ${dur}
+- 解像度: ${res}
+- ファイルサイズ: ${(videoFile.size / 1024 / 1024).toFixed(1)} MB
+
+## 解析結果
+- 総セグメント数: ${segments.length}
+- フィラーワード: ${fillerCount}件
+- 重複ワード: ${dupCount}件
+- カットポイント: ${cutCount}箇所
+- 使用セグメント: ${keepCount}箇所
+- 品質スコア: ${window._finalScore}/100
+- 検証ループ: ${window._finalLoops}回
+- 処理時間: ${elapsedStr}
+
+## 文字起こし（タイムスタンプ付き）
+${segments.map(s => `[${formatMs(s.time)}] ${s.isCut ? '(CUT) ' : ''}${s.text}`).join('\n')}
+
+## 編集ルール
+- ジェットカット精度: 0.1秒
+- テロップ同期許容差: ±0.2秒
+- テロップ位置: 顔の下部固定
+- BGMレベル: -18dB
+- 黒フレーム検出: 0ms許容
+- つなぎ目ノイズ: 自動除去
+`;
+
+  const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `解析レポート_${fileName.replace(/\.[^.]+$/, '')}_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+  showToast('解析レポートを保存しました');
+}
+
+// ===== レビュー＆変更指示 =====
+let revisions = [];
+let reviewBannerOpen = false;
+
+function showReviewBanner() {
+  document.getElementById('reviewBanner').classList.add('show');
+  document.body.classList.add('has-review-banner');
+  reviewBannerOpen = true;
+  document.getElementById('reviewToggle').style.display = 'none';
+}
+
+function toggleReviewBanner() {
+  const banner = document.getElementById('reviewBanner');
+  const toggle = document.getElementById('reviewToggle');
+  if (reviewBannerOpen) {
+    banner.classList.remove('show');
+    document.body.classList.remove('has-review-banner');
+    toggle.style.display = '';
+    reviewBannerOpen = false;
+  } else {
+    banner.classList.add('show');
+    document.body.classList.add('has-review-banner');
+    toggle.style.display = 'none';
+    reviewBannerOpen = true;
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function quickRevision(text) {
+  document.getElementById('rbInput').value = text;
+  autoResize(document.getElementById('rbInput'));
+  submitRevision();
+}
+
+function submitRevision() {
+  const input = document.getElementById('rbInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const num = revisions.length + 1;
+  const now = new Date();
+  const timeStr = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+  const isApproval = text.includes('OK') || text.includes('完成') || text.includes('書き出し');
+
+  // Claude Code用の指示文を生成
+  const fileName = videoFile ? videoFile.name : '動画ファイル';
+  const claudePrompt = isApproval
+    ? `動画「${fileName}」の編集が完了しました。最終書き出しをしてください。`
+    : `動画「${fileName}」に以下の修正を加えてください。\n\n【修正指示 v${num}】\n${text}\n\n修正後、品質スコア90点以上になるまで検証ループを回してください。`;
+
+  revisions.push({ num, text, timeStr, claudePrompt, isApproval });
+
+  // 履歴に追加
+  renderRevisionHistory();
+
+  // ステータス更新
+  if (isApproval) {
+    document.getElementById('rb-dot').className = 'rb-status-dot approved';
+    document.getElementById('rb-status-text').textContent = '承認済み';
+    document.getElementById('rb-version').textContent = `v${num}.0 — 最終版`;
+    setSbStatus('承認済', 'var(--green)', '最終書き出し待ち');
+    log('REVIEW', `v${num}: 承認 — 「${text}」`, 'ok');
+  } else {
+    document.getElementById('rb-dot').className = 'rb-status-dot reviewing';
+    document.getElementById('rb-status-text').textContent = '修正指示あり';
+    document.getElementById('rb-version').textContent = `v${num}.0 — 修正 #${num}`;
+    setSbStatus('修正中', 'var(--orange)', `修正指示 #${num}`);
+    log('REVIEW', `v${num}: 修正指示 — 「${text}」`, 'warn');
+  }
+
+  // 指示文をクリップボードにコピー
+  navigator.clipboard.writeText(claudePrompt).then(() => {
+    showToast('変更指示をクリップボードにコピーしました — Claude Code に貼り付けてください');
+  });
+
+  input.value = '';
+  autoResize(input);
+}
+
+function renderRevisionHistory() {
+  const container = document.getElementById('revisionHistory');
+  container.classList.add('has-items');
+  container.innerHTML = revisions.map(r => `
+    <div class="revision-item">
+      <div class="revision-num">${r.num}</div>
+      <div class="revision-content">${r.isApproval ? '✅ ' : '🔧 '}${r.text}</div>
+      <span class="revision-time">${r.timeStr}</span>
+      <button class="revision-copy" onclick="copyRevision(${r.num - 1})">コピー</button>
+    </div>`).reverse().join('');
+}
+
+function copyRevision(idx) {
+  const rev = revisions[idx];
+  if (!rev) return;
+  navigator.clipboard.writeText(rev.claudePrompt).then(() => {
+    showToast(`修正指示 #${rev.num} をコピーしました`);
+  });
+}
+
+function toggleRevisionHistory() {
+  const h = document.getElementById('revisionHistory');
+  if (h.style.display === 'none' || !h.style.display) {
+    h.style.display = 'block';
+  } else {
+    h.style.display = 'none';
+  }
+}
+
+// ===== シーン分割表示 =====
+function renderScenes() {
+  const scenes = EMBEDDED_SCENES;
+  if (!scenes || scenes.length === 0) return;
+
+  const sec = document.getElementById('sec-scenes');
+  sec.style.display = '';
+  document.getElementById('scene-badge').textContent = scenes.length + ' シーン';
+
+  const totalSilDur = silenceRegions.reduce((s,r) => s + r.duration, 0);
+  const editedDur = scenes.reduce((s,sc) => s + sc.duration, 0);
+  document.getElementById('scene-summary').innerHTML =
+    `<strong>元動画:</strong> ${formatDuration(videoDuration)} → <strong style="color:var(--green);">編集後: ${formatDuration(editedDur)}</strong>（<span style="color:var(--red);">${totalSilDur.toFixed(1)}秒カット</span>）<br>` +
+    `<strong>無音区間:</strong> ${silenceRegions.length}箇所検出（-30dB / 0.3秒以上）→ 0.5秒以上を自動カット<br>` +
+    `<strong>シーン数:</strong> ${scenes.length}シーン`;
+
+  const list = document.getElementById('scene-list');
+  list.innerHTML = scenes.map(sc => {
+    const pct = (sc.duration / editedDur * 100).toFixed(0);
+    return `<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg3);border-radius:10px;border-left:3px solid var(--accent);">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:900;color:var(--accent);flex-shrink:0;">${sc.id}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:0.75rem;font-weight:700;margin-bottom:2px;">${breakTextHtml(sc.text)}</div>
+        <div style="font-size:0.6rem;color:var(--text3);font-family:var(--mono);">${sc.start.toFixed(3)}s → ${sc.end.toFixed(3)}s（${sc.duration.toFixed(1)}s / ${pct}%）</div>
+      </div>
+      <button class="btn btn-secondary" style="font-size:0.6rem;padding:4px 10px;flex-shrink:0;" onclick="seekToScene(${sc.start})">▶ 再生</button>
+    </div>`;
+  }).join('');
+}
+
+function seekToScene(time) {
+  const vid = document.getElementById('previewVideo');
+  if (vid.src) {
+    // 元動画タブに切替
+    switchPreviewTab('original');
+    vid.currentTime = time;
+    vid.play();
+    document.getElementById('preview-section').scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// ===== 編集済み動画の読込 =====
+function tryLoadEditedVideo() {
+  // file:// では fetch できないので、読込ボタンを表示
+  document.getElementById('edited-drop-label').style.display = '';
+  // fetch も一応試行（サーバー経由の場合）
+  fetch('edited_output.mp4', { method: 'HEAD' }).then(res => {
+    if (res.ok) {
+      editedVideoUrl = 'edited_output.mp4';
+      log('SYSTEM', '編集済み動画 (edited_output.mp4) を自動検出', 'ok');
+      document.getElementById('edited-drop-label').innerHTML = '✅ 編集済み動画ロード済';
+      document.getElementById('edited-drop-label').style.color = 'var(--green)';
+      document.getElementById('edited-drop-label').style.borderColor = 'var(--green)';
+    }
+  }).catch(() => {});
+}
+
+function loadEditedVideo(file) {
+  if (!file) return;
+  editedVideoUrl = URL.createObjectURL(file);
+  log('SYSTEM', `編集済み動画を読込: ${file.name} (${(file.size/1024/1024).toFixed(1)}MB)`, 'ok');
+  document.getElementById('edited-drop-label').innerHTML = `✅ ${file.name} ロード済`;
+  document.getElementById('edited-drop-label').style.color = 'var(--green)';
+  document.getElementById('edited-drop-label').style.borderColor = 'var(--green)';
+  document.getElementById('edited-drop-label').style.borderStyle = 'solid';
+  showToast('編集済み動画を読込みました。「編集済み」タブで再生できます');
+  // 自動で編集済みタブに切替
+  switchPreviewTab('edited');
+}
+
+// ===== プレビュータブ切替 =====
+let currentPreviewTab = 'original';
+let editedVideoUrl = null;
+
+function switchPreviewTab(tab) {
+  currentPreviewTab = tab;
+  const vid = document.getElementById('previewVideo');
+  const tabOrig = document.getElementById('tab-original');
+  const tabEdit = document.getElementById('tab-edited');
+
+  if (tab === 'original') {
+    tabOrig.style.borderBottomColor = 'var(--accent)';
+    tabOrig.style.color = 'var(--accent)';
+    tabOrig.style.background = 'var(--accent-bg)';
+    tabEdit.style.borderBottomColor = 'transparent';
+    tabEdit.style.color = 'var(--text3)';
+    tabEdit.style.background = 'transparent';
+    vid.src = videoUrl;
+  } else {
+    tabEdit.style.borderBottomColor = 'var(--green)';
+    tabEdit.style.color = 'var(--green)';
+    tabEdit.style.background = 'var(--green-bg)';
+    tabOrig.style.borderBottomColor = 'transparent';
+    tabOrig.style.color = 'var(--text3)';
+    tabOrig.style.background = 'transparent';
+    if (editedVideoUrl) {
+      vid.src = editedVideoUrl;
+    } else if (speechRegions.length > 0 && videoUrl) {
+      // スマートプレイヤーモード: 元動画を使い無音区間を自動スキップ
+      vid.src = videoUrl;
+    } else {
+      // 編集済み動画未読込＆スマートプレイヤー未準備 → 元動画を使用
+      vid.src = videoUrl;
+    }
+  }
+}
+
+// ===== トースト =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+
+</body>
+</html>

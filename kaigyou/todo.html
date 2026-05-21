@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プレオープン やることリスト＋LINE動線設計</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#faf9f7;color:#2a2a2a;min-height:100vh;padding-bottom:80px}
+
+/* ===== Header ===== */
+.header{background:linear-gradient(135deg,#c0392b 0%,#e74c3c 100%);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 4px 20px rgba(192,57,43,0.25)}
+.header-left{display:flex;align-items:center;gap:16px}
+.header-icon{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;border:2.5px solid rgba(255,255,255,0.4)}
+.header-icon svg{width:28px;height:28px}
+.header-left h1{font-size:1.1rem;font-weight:900;color:white;letter-spacing:0.5px}
+.header-left p{font-size:0.72rem;color:rgba(255,255,255,0.8);margin-top:3px}
+.back-btn{background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.4);color:white;padding:8px 18px;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.back-btn:hover{background:rgba(255,255,255,0.3)}
+
+.container{max-width:940px;margin:0 auto;padding:28px 20px}
+
+/* ===== Progress Strip ===== */
+.progress-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.pg-card{background:#fff;border:1.5px solid #f0ebe3;border-radius:12px;padding:14px 12px;text-align:center}
+.pg-label{font-size:0.62rem;font-weight:700;color:#a09080;margin-bottom:4px}
+.pg-bar{height:6px;background:#f0ebe3;border-radius:99px;overflow:hidden;margin:0 auto;max-width:120px}
+.pg-fill{height:100%;border-radius:99px;transition:width 0.5s}
+.pg-val{font-size:1.1rem;font-weight:900;margin-top:5px}
+.pg-val.v-line{color:#06c755}
+.pg-val.v-pay{color:#e67e22}
+.pg-val.v-flyer{color:#c0392b}
+.pg-val.v-total{color:#2a2a2a}
+
+/* ===== Priority Banner ===== */
+.priority-banner{border-radius:14px;padding:18px 22px;margin-bottom:16px;position:relative;overflow:hidden}
+.priority-banner::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:14px 0 0 14px}
+.pb-now{background:linear-gradient(135deg,#fff5f5,#fff);border:1.5px solid #f0c0c0}
+.pb-now::before{background:#c0392b}
+.pb-week{background:linear-gradient(135deg,#fff8ee,#fff);border:1.5px solid #f0dbb0}
+.pb-week::before{background:#e67e22}
+.pb-later{background:linear-gradient(135deg,#f0f8ff,#fff);border:1.5px solid #b8d8f0}
+.pb-later::before{background:#3498db}
+.pb-done-banner{background:linear-gradient(135deg,#eafcf0,#fff);border:1.5px solid #a8e0b8}
+.pb-done-banner::before{background:#27ae60}
+
+.pb-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pb-rank{font-size:0.58rem;font-weight:900;padding:4px 10px;border-radius:6px;color:#fff;flex-shrink:0;letter-spacing:0.05em}
+.pb-rank.r-now{background:#c0392b}
+.pb-rank.r-week{background:#e67e22}
+.pb-rank.r-later{background:#3498db}
+.pb-rank.r-done{background:#27ae60}
+.pb-title{font-size:0.92rem;font-weight:900;color:#2a2a2a}
+.pb-sub{font-size:0.68rem;color:#8a7a6a;margin-left:auto;font-weight:700}
+
+/* ===== LINE Flow Diagram ===== */
+.flow-section{background:#fff;border:1.5px solid #e0f0e0;border-radius:16px;padding:24px;margin-bottom:24px;position:relative}
+.flow-section::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#06c755,#4ecf8a);border-radius:16px 16px 0 0}
+.flow-title{font-size:0.95rem;font-weight:900;color:#06c755;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.flow-title svg{width:20px;height:20px;flex-shrink:0}
+.flow-subtitle{font-size:0.7rem;color:#8a8a8a;margin-bottom:18px}
+
+.funnel{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 0 12px}
+.funnel-step{flex:1;min-width:110px;text-align:center;padding:14px 8px;position:relative;background:#fff;border:1.5px solid #e8e8e8;transition:all 0.2s}
+.funnel-step:first-child{border-radius:12px 0 0 12px}
+.funnel-step:last-child{border-radius:0 12px 12px 0}
+.funnel-step.active{border-color:#06c755;background:#f0faf5}
+.funnel-step.building{border-color:#e67e22;background:#fffaf0;border-style:dashed}
+.funnel-step .fs-num{font-size:0.55rem;font-weight:800;color:#aaa;margin-bottom:3px}
+.funnel-step.active .fs-num{color:#06c755}
+.funnel-step.building .fs-num{color:#e67e22}
+.funnel-step .fs-icon{font-size:1.3rem;margin-bottom:4px}
+.funnel-step .fs-label{font-size:0.72rem;font-weight:800;color:#2a2a2a}
+.funnel-step .fs-detail{font-size:0.58rem;color:#999;margin-top:3px;line-height:1.3}
+.funnel-step .fs-status{font-size:0.55rem;font-weight:800;margin-top:6px;padding:2px 8px;border-radius:4px;display:inline-block}
+.fs-status.s-done{background:#e8f5ee;color:#2a8a5a}
+.fs-status.s-build{background:#fff4e0;color:#c08a20}
+.fs-status.s-todo{background:#f5f0e8;color:#b0a060}
+.funnel-arrow{flex-shrink:0;display:flex;align-items:center;font-size:0.9rem;color:#ccc;font-weight:800;padding:0 2px}
+
+/* ===== Task Group ===== */
+.task-group{margin-bottom:8px}
+.tg-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#faf8f5;border-radius:8px;cursor:pointer;user-select:none;margin-bottom:6px;transition:all 0.15s}
+.tg-header:hover{background:#f0ede8}
+.tg-icon{font-size:1rem;flex-shrink:0}
+.tg-name{font-size:0.8rem;font-weight:800;color:#2a2a2a;flex:1}
+.tg-count{font-size:0.65rem;font-weight:700;color:#a09080;padding:2px 8px;background:#fff;border-radius:4px;border:1px solid #ebe6dc}
+.tg-arrow{font-size:0.7rem;color:#ccc;transition:transform 0.2s}
+.task-group.open .tg-arrow{transform:rotate(180deg)}
+.tg-body{display:none;padding-left:8px}
+.task-group.open .tg-body{display:block}
+
+/* ===== Task Item ===== */
+.task-item{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;margin-bottom:4px;background:#fff;border:1.5px solid #f0ebe3;border-radius:8px;transition:all 0.15s;cursor:pointer}
+.task-item:hover{border-color:#d4a76a;box-shadow:0 1px 4px rgba(180,140,60,0.05)}
+.task-item.done{opacity:0.45}
+.task-item.done .t-name{text-decoration:line-through;color:#b0a090}
+
+.t-check{width:20px;height:20px;border-radius:5px;border:2px solid #d0c8b8;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all 0.15s}
+.task-item.done .t-check{background:#27ae60;border-color:#27ae60}
+.task-item.done .t-check::after{content:'';display:block;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-2px}
+
+.t-body{flex:1;min-width:0}
+.t-name{font-size:0.78rem;font-weight:700;color:#2a2a2a;line-height:1.4}
+.t-desc{font-size:0.66rem;color:#8a7a6a;margin-top:2px;line-height:1.5}
+.t-tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.tag{font-size:0.55rem;font-weight:700;padding:2px 7px;border-radius:3px}
+.tag-must{background:#fff0f0;color:#c0392b}
+.tag-rec{background:#e8f0fe;color:#1a73e8}
+.tag-done{background:#e8f5ee;color:#2a8a5a}
+.tag-line{background:#e0f8e8;color:#06a040}
+.tag-pay{background:#fff4e0;color:#c08a20}
+.tag-flyer{background:#fce8e8;color:#c0392b}
+.tag-deadline{background:#f8f4e8;color:#9a8a50}
+
+/* ===== Section Sep ===== */
+.section-sep{display:flex;align-items:center;gap:12px;margin:28px 0 16px}
+.sep-line{flex:1;height:1px;background:#e8dcc8}
+.sep-label{font-size:0.68rem;font-weight:800;color:#c0392b;letter-spacing:0.1em}
+
+/* ===== Note Card ===== */
+.note-card{background:#fffcf0;border:1.5px solid #f0e8c0;border-radius:10px;padding:14px 18px;margin:12px 0;font-size:0.7rem;line-height:1.6;color:#6a5a20}
+.note-card strong{color:#a08020}
+
+footer{text-align:center;padding:24px;font-size:0.65rem;color:#bbb}
+
+@media(max-width:600px){
+  .progress-strip{grid-template-columns:repeat(2,1fr)}
+  .funnel{flex-wrap:nowrap;overflow-x:auto}
+  .funnel-step{min-width:90px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="#fff" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h1>プレオープン やることリスト</h1>
+      <p>6/10-14 プレオープン ── 優先順位順 全タスク管理</p>
+    </div>
+  </div>
+  <a href="kaigyou-plan.html" class="back-btn">&larr; 開業プランへ</a>
+</div>
+
+<div class="container">
+
+<!-- ===== Progress ===== -->
+<div class="progress-strip">
+  <div class="pg-card">
+    <div class="pg-label">LINE構築</div>
+    <div class="pg-bar"><div class="pg-fill" style="width:0%;background:#06c755" data-cat="line"></div></div>
+    <div class="pg-val v-line" data-counter="line">0 / 9</div>
+  </div>
+  <div class="pg-card">
+    <div class="pg-label">決済（UniperPay）</div>
+    <div class="pg-bar"><div class="pg-fill" style="width:0%;background:#e67e22" data-cat="pay"></div></div>
+    <div class="pg-val v-pay" data-counter="pay">0 / 4</div>
+  </div>
+  <div class="pg-card">
+    <div class="pg-label">チラシ・集客</div>
+    <div class="pg-bar"><div class="pg-fill" style="width:0%;background:#c0392b" data-cat="flyer"></div></div>
+    <div class="pg-val v-flyer" data-counter="flyer">0 / 8</div>
+  </div>
+  <div class="pg-card">
+    <div class="pg-label">全体</div>
+    <div class="pg-bar"><div class="pg-fill" style="width:0%;background:#2a2a2a" data-cat="total"></div></div>
+    <div class="pg-val v-total" data-counter="total">0 / 38</div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- LINE FLOW DIAGRAM -->
+<!-- ============================================================ -->
+<div class="flow-section">
+  <div class="flow-title">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 5.8 2 10.4c0 2.9 1.9 5.4 4.7 6.9L5.5 22l4.2-2.3c.7.1 1.5.2 2.3.2 5.52 0 10-3.8 10-8.4S17.52 2 12 2z" stroke="#06c755" stroke-width="2"/></svg>
+    LINE予約動線マップ（構築すべきフロー全体像）
+  </div>
+  <div class="flow-subtitle">チラシQR → LINE登録 → コース選択 → 日時選択 → UniperPay決済 → 予約確定 → リマインド → フォロー</div>
+
+  <div class="funnel">
+    <div class="funnel-step building">
+      <div class="fs-num">STEP 1</div>
+      <div class="fs-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 5.8 2 10.4c0 2.9 1.9 5.4 4.7 6.9L5.5 22l4.2-2.3c.7.1 1.5.2 2.3.2 5.52 0 10-3.8 10-8.4S17.52 2 12 2z" stroke="#06c755" stroke-width="2"/></svg>
+      </div>
+      <div class="fs-label">友だち追加</div>
+      <div class="fs-detail">QR読取で<br>自動追加</div>
+      <div class="fs-status s-build">構築中</div>
+    </div>
+    <div class="funnel-arrow">&rarr;</div>
+    <div class="funnel-step building">
+      <div class="fs-num">STEP 2</div>
+      <div class="fs-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="#e67e22" stroke-width="2"/><path d="M7 10h4M7 14h10" stroke="#e67e22" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="fs-label">あいさつ<br>+コース選択</div>
+      <div class="fs-detail">カルーセル<br>A or B</div>
+      <div class="fs-status s-build">構築中</div>
+    </div>
+    <div class="funnel-arrow">&rarr;</div>
+    <div class="funnel-step building">
+      <div class="fs-num">STEP 3</div>
+      <div class="fs-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#3498db" stroke-width="2"/><path d="M4 9h16" stroke="#3498db" stroke-width="1.5"/></svg>
+      </div>
+      <div class="fs-label">日時選択</div>
+      <div class="fs-detail">クイック<br>リプライ</div>
+      <div class="fs-status s-build">構築中</div>
+    </div>
+    <div class="funnel-arrow">&rarr;</div>
+    <div class="funnel-step building">
+      <div class="fs-num">STEP 4</div>
+      <div class="fs-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="#27ae60" stroke-width="2"/><path d="M3 10h18" stroke="#27ae60" stroke-width="1.5"/><circle cx="7" cy="14" r="1.5" fill="#27ae60"/></svg>
+      </div>
+      <div class="fs-label">事前決済</div>
+      <div class="fs-detail">UniperPay<br>リンク送信</div>
+      <div class="fs-status s-build">構築中</div>
+    </div>
+    <div class="funnel-arrow">&rarr;</div>
+    <div class="funnel-step">
+      <div class="fs-num">STEP 5</div>
+      <div class="fs-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#27ae60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#27ae60" stroke-width="2"/></svg>
+      </div>
+      <div class="fs-label">予約確定</div>
+      <div class="fs-detail">確認MSG<br>自動送信</div>
+      <div class="fs-status s-todo">未着手</div>
+    </div>
+    <div class="funnel-arrow">&rarr;</div>
+    <div class="funnel-step">
+      <div class="fs-num">STEP 6-7</div>
+      <div class="fs-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3" stroke="#9b59b6" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#9b59b6" stroke-width="2"/></svg>
+      </div>
+      <div class="fs-label">リマインド<br>+フォロー</div>
+      <div class="fs-detail">前日18:00<br>当日20:00</div>
+      <div class="fs-status s-todo">未着手</div>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <strong>動線設計の最重要ポイント：</strong>友だち追加からコース選択まで「1タップ」、日時選択で「1タップ」、決済リンクで「1タップ」＝ 合計3タップで決済画面到達。メッセージ数を最小限にし、離脱を防ぐ。
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PRIORITY 1: 今すぐ着手（5/13-18） -->
+<!-- ============================================================ -->
+<div class="priority-banner pb-now">
+  <div class="pb-head">
+    <span class="pb-rank r-now">PRIORITY 1</span>
+    <span class="pb-title">今すぐ着手（5/13〜18）</span>
+    <span class="pb-sub">残り5日</span>
+  </div>
+
+  <!-- LINE構築 -->
+  <div class="task-group open" data-group="line-build">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 5.8 2 10.4c0 2.9 1.9 5.4 4.7 6.9L5.5 22l4.2-2.3c.7.1 1.5.2 2.3.2 5.52 0 10-3.8 10-8.4S17.52 2 12 2z" stroke="#06c755" stroke-width="2"/></svg>
+      </div>
+      <div class="tg-name">LINE公式アカウント構築（9タスク）</div>
+      <div class="tg-count" data-gcount="line-build">0/9</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">1. LINE公式アカウント基本設定</div>
+          <div class="t-desc">プロフィール画像・アカウント名・説明文・ステータスメッセージの設定。プレオープン用の専用アカウント or 既存アカウントの切替判断</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/15まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">2. あいさつメッセージ作成</div>
+          <div class="t-desc">友だち追加直後に自動送信。「プレオープン特別ご招待」テキスト＋コースA/Bのカルーセルカードをセットで配信。3タップで決済到達の起点</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/16まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">3. カルーセルメッセージ作成（コースA/B）</div>
+          <div class="t-desc">コースA（小顔矯正or整体 5,980円）とコースB（小顔+整体セット 7,980円）の2枚カード。各カードに「予約する」ボタン。タップでコース選択完了→日時選択へ遷移</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/16まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">4. 日付選択の自動応答（クイックリプライ）</div>
+          <div class="t-desc">コース選択後に自動送信。6/10(水)〜6/14(日)の5つのクイックリプライボタン。タップで日付確定→時間帯選択へ</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/17まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">5. 時間帯選択の自動応答（クイックリプライ）</div>
+          <div class="t-desc">日付選択後に自動送信。10:00/11:00/13:00/14:00/15:00/16:00の6枠。空き状況に応じてボタンを出し分け</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/17まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">6. 決済リンク送信メッセージ（確認+決済ボタン）</div>
+          <div class="t-desc">時間帯選択後に自動送信。「コース名・日時・料金」の確認テキスト＋UniperPay決済ページへのリンクカード。ここが予約完了の最終関門</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-pay">決済</span><span class="tag tag-deadline">5/17まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">7. 予約確定メッセージテンプレート</div>
+          <div class="t-desc">決済完了後に送信。コース・日時・料金（決済済み）・住所・駐車場・当日の注意事項。キャンセルポリシーも明記</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/18まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">8. リマインドメッセージテンプレート</div>
+          <div class="t-desc">来院前日18:00送信。日時・コースの再確認＋「お気をつけてお越しください」。変更・キャンセルの連絡方法も記載</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/18まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">9. リッチメニュー設計・設定</div>
+          <div class="t-desc">LINE画面下部の固定メニュー。「予約する」「アクセス」「お問い合わせ」の3エリア構成。予約ボタンは最も目立つ位置に配置</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/18まで</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UniperPay -->
+  <div class="task-group open" data-group="pay-setup">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="#e67e22" stroke-width="2"/><path d="M3 10h18" stroke="#e67e22" stroke-width="1.5"/></svg>
+      </div>
+      <div class="tg-name">UniperPay決済設定（4タスク）</div>
+      <div class="tg-count" data-gcount="pay-setup">0/4</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="pay" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">1. UniperPayアカウント開設</div>
+          <div class="t-desc">アカウント作成・本人確認・銀行口座登録。審査が必要な場合があるため最優先で着手</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-pay">決済</span><span class="tag tag-deadline">5/14まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="pay" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">2. コースA決済リンク作成（5,980円）</div>
+          <div class="t-desc">商品名「【プレオープン】小顔矯正or整体」/ 5,980円(税込) / 説明文「通常8,800円 6/10-14限定」/ 決済後リダイレクトURL設定</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-pay">決済</span><span class="tag tag-deadline">5/16まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="pay" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">3. コースB決済リンク作成（7,980円）</div>
+          <div class="t-desc">商品名「【プレオープン】小顔矯正+整体セット」/ 7,980円(税込) / 説明文「通常12,000円 6/10-14限定」/ 決済後リダイレクトURL設定</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-pay">決済</span><span class="tag tag-deadline">5/16まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="pay" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">4. 決済完了通知の設定</div>
+          <div class="t-desc">決済完了時のメール通知 or Webhook設定。通知が来たらLINEで予約確定メッセージを手動送信するオペレーションフロー確定</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-pay">決済</span><span class="tag tag-line">LINE連携</span><span class="tag tag-deadline">5/17まで</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- チラシ入稿 -->
+  <div class="task-group" data-group="flyer-design">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#c0392b" stroke-width="2"/><path d="M7 8h10M7 12h7M7 16h10" stroke="#c0392b" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tg-name">チラシデザイン＋入稿（3タスク）</div>
+      <div class="tg-count" data-gcount="flyer-design">0/3</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">1. チラシA面デザイン確定</div>
+          <div class="t-desc">キャッチコピー+コース価格(5,980円/7,980円)+QRコード(25mm以上)+「LINE登録で簡単予約」の案内。視認性最優先</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-flyer">チラシ</span><span class="tag tag-deadline">5/16まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">2. チラシB面デザイン確定</div>
+          <div class="t-desc">院紹介・住所・アクセス地図・駐車場情報・スタッフ写真・予約方法フロー図解・キャンセルポリシー</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-flyer">チラシ</span><span class="tag tag-deadline">5/17まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">3. 印刷会社へ入稿（5万枚）</div>
+          <div class="t-desc">入稿データ最終チェック→印刷発注。納期逆算：5/25納品目標→5/18入稿がデッドライン</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-flyer">チラシ</span><span class="tag tag-deadline">5/18まで</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- その他P1 -->
+  <div class="task-group" data-group="other-p1">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#8a7a6a" stroke-width="2"/><path d="M4 10h16M10 4v16" stroke="#8a7a6a" stroke-width="1.5"/></svg>
+      </div>
+      <div class="tg-name">その他 今週やること（1タスク）</div>
+      <div class="tg-count" data-gcount="other-p1">0/1</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">予約管理スプレッドシート作成</div>
+          <div class="t-desc">Googleスプレッドシートで「日付×時間×枠1/枠2×予約者名×コース×決済状況」の管理表を作成</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-deadline">5/18まで</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- PRIORITY 2: 今週〜来週（5/19-25） -->
+<!-- ============================================================ -->
+<div class="priority-banner pb-week">
+  <div class="pb-head">
+    <span class="pb-rank r-week">PRIORITY 2</span>
+    <span class="pb-title">来週：テスト＋検証（5/19〜25）</span>
+    <span class="pb-sub">P1完了後</span>
+  </div>
+
+  <div class="task-group" data-group="test">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#e67e22" stroke-width="2"/></svg>
+      </div>
+      <div class="tg-name">全フローテスト＋印刷確認（4タスク）</div>
+      <div class="tg-count" data-gcount="test">0/4</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">LINE導線フルテスト</div>
+          <div class="t-desc">実際にQR読取→友だち追加→あいさつMSG受信→カルーセルタップ→日付選択→時間選択→決済リンク受信まで、一連の流れを通しテスト。複数端末で確認</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/22まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="pay" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">UniperPayテスト決済（実購入テスト）</div>
+          <div class="t-desc">コースA/Bの決済リンクで実際にテスト購入。決済完了通知が届くか・返金処理が正常に動くか確認</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-pay">決済</span><span class="tag tag-deadline">5/22まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">チラシ印刷完了・納品確認（5万枚）</div>
+          <div class="t-desc">印刷会社からの納品。QRコードが正しく読み取れるかも実チラシでテスト</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-flyer">チラシ</span><span class="tag tag-deadline">5/25まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">スタッフ全員でリハーサル</div>
+          <div class="t-desc">LINE操作+予約確認+決済通知の確認+予約確定MSG送信の一連オペレーションをスタッフ全員で通しリハーサル</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-deadline">5/25まで</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PRIORITY 3: 再来週以降（5/26〜6/9） -->
+<!-- ============================================================ -->
+<div class="priority-banner pb-later">
+  <div class="pb-head">
+    <span class="pb-rank r-later">PRIORITY 3</span>
+    <span class="pb-title">配布＋集客フェーズ（5/26〜6/9）</span>
+    <span class="pb-sub">テスト完了後</span>
+  </div>
+
+  <div class="task-group" data-group="distribute">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="#3498db" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tg-name">チラシ配布＋集客（5タスク）</div>
+      <div class="tg-count" data-gcount="distribute">0/5</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">チラシ配布 第1弾：30,000枚（5/26〜6/1）</div>
+          <div class="t-desc">近隣エリア集中ポスティング＋駅前手配り</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-flyer">チラシ</span><span class="tag tag-deadline">6/1まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">チラシ配布 第2弾：20,000枚（6/2〜8）</div>
+          <div class="t-desc">第1弾で反応が良いエリアに追加投下＋既存患者への手渡し</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-flyer">チラシ</span><span class="tag tag-deadline">6/8まで</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">SNS告知開始（Instagram）</div>
+          <div class="t-desc">ストーリー・リール・フィード投稿でプレオープン告知</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-deadline">5/26〜</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">LINE登録数の日次モニタリング</div>
+          <div class="t-desc">毎日の登録数を記録→配布エリアごとの反応分析→第2弾の配布エリア最適化</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">5/26〜</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">空き枠の緊急訴求LINE配信（「残り○枠」）</div>
+          <div class="t-desc">予約が集まってきたら「残り枠」の一斉配信で転換率UP。予約者への前日リマインドMSG送信も開始</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">6/2〜</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="task-group" data-group="eve">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3498db" stroke-width="2"/><path d="M12 8v4l3 3" stroke="#3498db" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tg-name">前日最終確認 6/9（3タスク）</div>
+      <div class="tg-count" data-gcount="eve">0/3</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">予約リスト最終確認＋スタッフシフト確認</div>
+          <div class="t-desc">予約者名・コース・時間帯を全スタッフに共有</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-deadline">6/9</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">6/10来院者へリマインドLINE送信</div>
+          <div class="t-desc">前日18:00にリマインドメッセージ送信</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">6/9 18:00</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">院内清掃＋備品最終チェック</div>
+          <div class="t-desc">タオル・シーツ・アメニティ・受付備品・案内表示の最終確認</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-deadline">6/9</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- PRIORITY 4: 本番 -->
+<!-- ============================================================ -->
+<div class="priority-banner pb-later" style="border-color:#d0b0f0;">
+  <div class="pb-head">
+    <span class="pb-rank" style="background:#9b59b6;">本番</span>
+    <span class="pb-title">プレオープン当日（6/10〜14）</span>
+    <span class="pb-sub">5日間</span>
+  </div>
+
+  <div class="task-group" data-group="live">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.27 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z" stroke="#9b59b6" stroke-width="2" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="tg-name">当日オペレーション（5タスク）</div>
+      <div class="tg-count" data-gcount="live">0/5</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">来院対応（施術＋カウンセリング）</div>
+          <div class="t-desc">予約時間5分前のお迎え→施術→カウンセリング。毎日のルーティン</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-deadline">6/10〜14 毎日</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">次回予約の提案</div>
+          <div class="t-desc">施術後にグランドオープン後の次回予約を提案。リピート確保が最重要KPI</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-deadline">6/10〜14 毎日</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="line" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">来院後お礼LINE送信</div>
+          <div class="t-desc">来院当日20:00にフォローメッセージ送信。グランドオープン特典の案内を含む</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-line">LINE</span><span class="tag tag-deadline">毎日 20:00</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer" data-priority="must">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">口コミ依頼（Googleマップ）</div>
+          <div class="t-desc">施術後にGoogleマップ口コミ投稿を依頼。MEO対策の初期蓄積</div>
+          <div class="t-tags"><span class="tag tag-must">必須</span><span class="tag tag-deadline">6/10〜14 毎日</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)" data-cat="flyer">
+        <div class="t-check"></div>
+        <div class="t-body">
+          <div class="t-name">施術写真の撮影→SNS素材蓄積</div>
+          <div class="t-desc">許可取得済みの方のみビフォーアフター撮影。Instagram投稿素材として蓄積</div>
+          <div class="t-tags"><span class="tag tag-rec">推奨</span><span class="tag tag-deadline">毎日</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 開業プロジェクト（参考） -->
+<!-- ============================================================ -->
+<div class="section-sep">
+  <div class="sep-line"></div>
+  <div class="sep-label">KISHI BEAUTY SALON 開業プロジェクト（参考）</div>
+  <div class="sep-line"></div>
+</div>
+
+<div class="priority-banner pb-done-banner">
+  <div class="pb-head">
+    <span class="pb-rank r-done">完了</span>
+    <span class="pb-title">完了済みフェーズ</span>
+    <span class="pb-sub">10/15</span>
+  </div>
+
+  <div class="task-group" data-group="kaigyou-done">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#27ae60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#27ae60" stroke-width="2"/></svg>
+      </div>
+      <div class="tg-name">P1 コンセプト(4/4) + P2 収支(3/3) + P4 集客(2/2) + P5 営業時間(1)</div>
+      <div class="tg-count" data-gcount="kaigyou-done">10/10</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">サロンコンセプト決定</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">ターゲット設定（20〜40代女性）</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">価格設計（通常11,000円 / 初回5,980円）</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">施術メニュー確定（全6種）</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">売上シミュレーション作成</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">月間固定費の算出（約30万/月）</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">損益分岐ライン確定（1日3人で黒字化）</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">集客チャネル決定</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">オープニング施策・ロードマップ策定</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+      <div class="task-item done" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">営業時間・予約枠の決定（10:00〜19:00）</div><div class="t-tags"><span class="tag tag-done">完了</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="task-group" data-group="kaigyou-remain">
+    <div class="tg-header" onclick="toggleGroup(this)">
+      <div class="tg-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e67e22" stroke-width="2"/><path d="M12 8v5M12 16h.01" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="tg-name">未着手フェーズ：P3 物件・設備 + P5 残り</div>
+      <div class="tg-count" data-gcount="kaigyou-remain">0/5</div>
+      <div class="tg-arrow">&#9660;</div>
+    </div>
+    <div class="tg-body">
+      <div class="task-item" onclick="toggleTask(this)" data-cat="other" data-priority="must"><div class="t-check"></div><div class="t-body"><div class="t-name">物件選定</div><div class="t-desc">エリア・広さ・家賃・駅距離・競合状況の調査と選定</div><div class="t-tags"><span class="tag tag-must">必須</span></div></div></div>
+      <div class="task-item" onclick="toggleTask(this)" data-cat="other" data-priority="must"><div class="t-check"></div><div class="t-body"><div class="t-name">内装・設備の準備</div><div class="t-desc">施術ベッド・受付・内装デザイン・必要機材</div><div class="t-tags"><span class="tag tag-must">必須</span></div></div></div>
+      <div class="task-item" onclick="toggleTask(this)" data-cat="other" data-priority="must"><div class="t-check"></div><div class="t-body"><div class="t-name">準備物チェックリスト作成</div><div class="t-desc">備品・書類・届出の全リスト</div><div class="t-tags"><span class="tag tag-must">必須</span></div></div></div>
+      <div class="task-item" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">人員計画</div><div class="t-desc">一人開業 or スタッフ採用のタイミング決定</div><div class="t-tags"><span class="tag tag-must">必須</span></div></div></div>
+      <div class="task-item" onclick="toggleTask(this)" data-cat="other"><div class="t-check"></div><div class="t-body"><div class="t-name">リピート設計</div><div class="t-desc">次回予約の取り方・通院頻度提案・離脱防止策</div><div class="t-tags"><span class="tag tag-must">必須</span></div></div></div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<footer>KISHI BEAUTY SALON プレオープン やることリスト | 最終更新：2026年5月13日</footer>
+
+<script>
+function toggleGroup(header) {
+  header.closest('.task-group').classList.toggle('open');
+}
+
+function toggleTask(item) {
+  item.classList.toggle('done');
+  updateAll();
+  saveState();
+}
+
+function updateAll() {
+  // Category counters
+  const cats = {line:0, pay:0, flyer:0, other:0};
+  const catsDone = {line:0, pay:0, flyer:0, other:0};
+  let totalAll = 0, totalDone = 0;
+
+  document.querySelectorAll('.task-item').forEach(item => {
+    const c = item.dataset.cat || 'other';
+    if (cats[c] !== undefined) cats[c]++;
+    else cats[c] = 1;
+    totalAll++;
+    if (item.classList.contains('done')) {
+      if (catsDone[c] !== undefined) catsDone[c]++;
+      else catsDone[c] = 1;
+      totalDone++;
+    }
+  });
+
+  // Update top counters
+  const counters = {
+    line: [catsDone.line || 0, cats.line || 0],
+    pay: [catsDone.pay || 0, cats.pay || 0],
+    flyer: [catsDone.flyer || 0, cats.flyer || 0],
+    total: [totalDone, totalAll]
+  };
+  for (const [k, [d, t]] of Object.entries(counters)) {
+    const el = document.querySelector(`[data-counter="${k}"]`);
+    if (el) el.textContent = d + ' / ' + t;
+    const bar = document.querySelector(`[data-cat="${k}"]`);
+    if (bar) bar.style.width = (t ? (d/t*100) : 0) + '%';
+  }
+
+  // Update group counts
+  document.querySelectorAll('.task-group').forEach(g => {
+    const items = g.querySelectorAll('.task-item');
+    const done = g.querySelectorAll('.task-item.done').length;
+    const countEl = g.querySelector('.tg-count');
+    if (countEl) countEl.textContent = done + '/' + items.length;
+  });
+}
+
+function saveState() {
+  const s = [];
+  document.querySelectorAll('.task-item').forEach(i => s.push(i.classList.contains('done') ? 1 : 0));
+  localStorage.setItem('kishi-preopen-todo-v2', JSON.stringify(s));
+}
+
+function loadState() {
+  const raw = localStorage.getItem('kishi-preopen-todo-v2');
+  if (!raw) return;
+  try {
+    const s = JSON.parse(raw);
+    document.querySelectorAll('.task-item').forEach((item, i) => {
+      if (s[i] === 1) item.classList.add('done');
+      else item.classList.remove('done');
+    });
+  } catch(e) {}
+}
+
+loadState();
+updateAll();
+</script>
+
+</body>
+</html>

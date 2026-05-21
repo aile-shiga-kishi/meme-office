@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KISHI BEAUTY SALON 開業プロジェクト</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #faf9f7;
+      color: #2a2a2a;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #d4a76a 0%, #c4944a 100%);
+      padding: 20px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 4px 20px rgba(180,140,60,0.25);
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .header-icon {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      border: 2.5px solid rgba(255,255,255,0.5);
+    }
+    .header-left h1 { font-size: 1.2rem; font-weight: 900; color: white; letter-spacing: 1px; }
+    .header-left p { font-size: 0.75rem; color: rgba(255,255,255,0.85); margin-top: 3px; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: white; padding: 8px 18px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.35); }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 32px 20px; }
+
+    /* KPI ストリップ */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .kpi-item {
+      background: #fff;
+      border: 1.5px solid #ebe6dc;
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 0.68rem; color: #a09080; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.15rem; font-weight: 900; color: #d4a76a; }
+    .kpi-note { font-size: 0.65rem; color: #b0a090; margin-top: 2px; }
+
+    /* フェーズナビ */
+    .phase-nav {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .phase-nav-btn {
+      flex-shrink: 0;
+      background: #fff;
+      border: 1.5px solid #ebe6dc;
+      border-radius: 10px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      min-width: 120px;
+    }
+    .phase-nav-btn:hover { border-color: #d4a76a; }
+    .phase-nav-btn.active { border-color: #d4a76a; background: #fff8ee; }
+    .phase-nav-num { font-size: 0.6rem; font-weight: 700; color: #d4a76a; }
+    .phase-nav-label { font-size: 0.78rem; font-weight: 700; color: #2a2a2a; margin-top: 2px; }
+    .phase-nav-status { font-size: 0.6rem; color: #b0a090; margin-top: 2px; }
+    .phase-nav-status.done { color: #2a8a5a; }
+    .phase-nav-status.partial { color: #c08a20; }
+
+    /* アコーディオンセクション */
+    .accordion-section {
+      background: #fff;
+      border: 1.5px solid #ebe6dc;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .accordion-section:hover { box-shadow: 0 2px 12px rgba(180,140,60,0.08); }
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      cursor: pointer;
+      user-select: none;
+      gap: 12px;
+    }
+    .accordion-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+    .accordion-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .accordion-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #2a2a2a;
+    }
+    .accordion-summary {
+      font-size: 0.72rem;
+      color: #8a7a6a;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .accordion-badges {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .badge-done { background: #e8f5ee; color: #2a8a5a; }
+    .badge-wip { background: #fff4e0; color: #c08a20; }
+    .badge-todo { background: #f5f0e8; color: #b09060; }
+    .accordion-arrow {
+      font-size: 0.9rem;
+      color: #ccc;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+    .accordion-section.open .accordion-arrow { transform: rotate(180deg); }
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .accordion-section.open .accordion-body {
+      max-height: 2000px;
+    }
+    .accordion-inner {
+      padding: 0 22px 22px;
+      border-top: 1px solid #f0ebe3;
+    }
+
+    /* カード内の項目リスト */
+    .item-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .item-card {
+      background: #faf7f2;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .item-title { font-size: 0.82rem; font-weight: 700; color: #2a2a2a; margin-bottom: 4px; }
+    .item-desc { font-size: 0.72rem; color: #8a7a6a; line-height: 1.5; }
+
+    /* テーブル（シミュレーション用） */
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.78rem;
+    }
+    .sim-table th {
+      background: #faf7f2;
+      padding: 10px 10px;
+      text-align: center;
+      font-weight: 700;
+      color: #8a7a6a;
+      border-bottom: 2px solid #ebe6dc;
+      font-size: 0.7rem;
+    }
+    .sim-table td {
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid #f0ebe3;
+      color: #2a2a2a;
+    }
+    .sim-table tr:last-child td { border-bottom: none; }
+    .sim-highlight { background: linear-gradient(135deg, #fff8ee, #fff4e0); font-weight: 700; }
+    .sim-note { font-size: 0.68rem; color: #b0a090; margin-top: 8px; text-align: right; }
+
+    .bep-box {
+      background: linear-gradient(135deg, #fff8ee, #fff4e0);
+      border: 1.5px solid #e8d8b8;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .bep-label { font-size: 0.72rem; color: #a09080; margin-bottom: 4px; }
+    .bep-value { font-size: 1.3rem; font-weight: 900; color: #c08a20; }
+    .bep-note { font-size: 0.68rem; color: #b0a090; margin-top: 4px; }
+
+    .sub-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #6a5a3a;
+      margin: 18px 0 6px;
+      padding-left: 10px;
+      border-left: 3px solid #e8d8b8;
+    }
+
+    /* ロードマップ */
+    .roadmap-timeline {
+      position: relative;
+      padding-left: 28px;
+      margin-top: 14px;
+    }
+    .roadmap-timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 0; bottom: 0;
+      width: 2px;
+      background: #e8d8b8;
+    }
+    .roadmap-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .roadmap-item::before {
+      content: '';
+      position: absolute;
+      left: -24px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #d4a76a;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #e8d8b8;
+    }
+    .roadmap-period { font-size: 0.68rem; font-weight: 700; color: #d4a76a; margin-bottom: 3px; }
+    .roadmap-title { font-size: 0.82rem; font-weight: 700; color: #2a2a2a; margin-bottom: 3px; }
+    .roadmap-desc { font-size: 0.72rem; color: #8a7a6a; line-height: 1.6; }
+
+    /* HP プレビュー */
+    .hp-preview-card {
+      display: block;
+      background: #fff;
+      border: 1.5px solid #ebe6dc;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      margin-top: 16px;
+      transition: all 0.2s;
+    }
+    .hp-preview-card:hover {
+      border-color: #d4a76a;
+      box-shadow: 0 6px 24px rgba(180,140,60,0.15);
+      transform: translateY(-2px);
+    }
+    .hp-preview-iframe-wrap {
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      position: relative;
+      background: #fdfbf7;
+      border-bottom: 1.5px solid #ebe6dc;
+    }
+    .hp-preview-iframe-wrap iframe {
+      width: 200%;
+      height: 200%;
+      border: none;
+      transform: scale(0.5);
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .hp-preview-iframe-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(transparent, rgba(253,251,247,0.9));
+    }
+    .hp-preview-info {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hp-preview-badge {
+      background: #e8f5ee;
+      color: #2a8a5a;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-right: 10px;
+    }
+    .hp-preview-title { font-size: 0.85rem; font-weight: 700; color: #2a2a2a; }
+    .hp-preview-open { font-size: 0.72rem; font-weight: 700; color: #d4a76a; }
+
+    /* メニューグリッド */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .menu-chip {
+      background: #faf7f2;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .menu-chip-name { font-size: 0.78rem; font-weight: 700; color: #2a2a2a; }
+    .menu-chip-price { font-size: 0.65rem; color: #b0a090; margin-top: 2px; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.7rem;
+      color: #bbb;
+    }
+
+    /* ===== タスクバナー ===== */
+    .task-banner-area { margin-bottom: 28px; }
+    .task-banner-area .tb-section-label {
+      font-size: 0.65rem; font-weight: 800; color: #b0a090;
+      letter-spacing: 0.15em; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .task-banner-area .tb-section-label::after {
+      content: ''; flex: 1; height: 1px; background: #e8e0d4;
+    }
+
+    .tb-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1.5px solid #ebe6dc;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .tb-card:hover { box-shadow: 0 3px 16px rgba(180,140,60,0.1); }
+    .tb-card-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 18px;
+      cursor: pointer; user-select: none;
+    }
+    .tb-priority {
+      font-size: 0.52rem; font-weight: 900; color: #fff;
+      padding: 3px 8px; border-radius: 4px;
+      letter-spacing: 0.06em; flex-shrink: 0;
+      line-height: 1.3;
+    }
+    .tb-p-now { background: #c0392b; }
+    .tb-p-week { background: #e67e22; }
+    .tb-p-later { background: #3498db; }
+    .tb-p-done { background: #27ae60; }
+    .tb-card-info { flex: 1; min-width: 0; }
+    .tb-card-title { font-size: 0.82rem; font-weight: 800; color: #2a2a2a; }
+    .tb-card-sub { font-size: 0.65rem; color: #a09080; margin-top: 1px; }
+    .tb-card-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tb-progress-ring { position: relative; width: 36px; height: 36px; flex-shrink: 0; }
+    .tb-progress-ring svg { transform: rotate(-90deg); }
+    .tb-progress-ring .ring-bg { fill: none; stroke: #f0ebe3; stroke-width: 3; }
+    .tb-progress-ring .ring-fill { fill: none; stroke-width: 3; stroke-linecap: round; transition: stroke-dasharray 0.5s; }
+    .tb-progress-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-size: 0.52rem; font-weight: 900; color: #2a2a2a;
+    }
+    .tb-count { font-size: 0.62rem; font-weight: 700; color: #a09080; }
+    .tb-arrow { font-size: 0.7rem; color: #ccc; transition: transform 0.2s; }
+    .tb-card.open .tb-arrow { transform: rotate(180deg); }
+
+    .tb-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .tb-card.open .tb-body { max-height: 2000px; }
+    .tb-body-inner { padding: 0 18px 16px; border-top: 1px solid #f0ebe3; }
+
+    .tb-task {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 9px 12px; margin-top: 6px;
+      background: #faf8f5; border-radius: 8px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tb-task:hover { background: #f5f0e8; }
+    .tb-task.done { opacity: 0.45; }
+    .tb-task.done .tb-task-name { text-decoration: line-through; color: #b0a090; }
+
+    .tb-chk {
+      width: 18px; height: 18px; border-radius: 5px;
+      border: 2px solid #d0c8b8; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px; transition: all 0.15s;
+    }
+    .tb-task.done .tb-chk { background: #27ae60; border-color: #27ae60; }
+    .tb-task.done .tb-chk::after {
+      content: ''; display: block; width: 4px; height: 8px;
+      border: solid #fff; border-width: 0 2px 2px 0;
+      transform: rotate(45deg); margin-top: -2px;
+    }
+    .tb-task-info { flex: 1; min-width: 0; }
+    .tb-task-name { font-size: 0.72rem; font-weight: 700; color: #2a2a2a; }
+    .tb-task-desc { font-size: 0.6rem; color: #a09080; margin-top: 1px; line-height: 1.4; }
+    .tb-task-tags { display: flex; gap: 3px; margin-top: 4px; flex-wrap: wrap; }
+    .tb-tag {
+      font-size: 0.5rem; font-weight: 700; padding: 1px 6px; border-radius: 3px;
+    }
+    .tb-tag-must { background: #fff0f0; color: #c0392b; }
+    .tb-tag-rec { background: #e8f0fe; color: #1a73e8; }
+    .tb-tag-line { background: #e0f8e8; color: #06a040; }
+    .tb-tag-pay { background: #fff4e0; color: #c08a20; }
+    .tb-tag-flyer { background: #fce8e8; color: #c0392b; }
+    .tb-tag-dl { background: #f8f4e8; color: #9a8a50; }
+    .tb-tag-done { background: #e8f5ee; color: #2a8a5a; }
+
+    /* 確定済みマニュアルリンク */
+    .tb-manual-link {
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #06c755, #05a648);
+      color: #fff; font-size: 0.72rem; font-weight: 800;
+      padding: 10px 16px; border-radius: 8px;
+      text-decoration: none; margin-top: 10px;
+      transition: all 0.2s; box-shadow: 0 2px 8px rgba(6,199,85,0.2);
+      letter-spacing: 0.03em;
+    }
+    .tb-manual-link:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(6,199,85,0.3); }
+    .tb-manual-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .tb-manual-link .ml-badge {
+      font-size: 0.5rem; font-weight: 900; background: rgba(255,255,255,0.25);
+      padding: 2px 6px; border-radius: 3px; margin-left: auto; flex-shrink: 0;
+    }
+
+    /* 確定済みバナーカード */
+    .tb-confirmed-area { margin-bottom: 20px; }
+    .tb-confirmed-label {
+      font-size: 0.65rem; font-weight: 800; color: #27ae60;
+      letter-spacing: 0.15em; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tb-confirmed-label::after {
+      content: ''; flex: 1; height: 1px; background: #c8e6d0;
+    }
+    .tb-confirmed-card {
+      display: flex; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, #f0faf4 0%, #e8f5ee 100%);
+      border: 1.5px solid #c8e6d0;
+      border-radius: 14px; padding: 16px 20px;
+      margin-bottom: 10px; cursor: pointer;
+      text-decoration: none; color: inherit;
+      transition: all 0.2s;
+    }
+    .tb-confirmed-card:hover {
+      box-shadow: 0 4px 16px rgba(39,174,96,0.15);
+      transform: translateY(-1px);
+      border-color: #27ae60;
+    }
+    .tb-confirmed-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .tb-confirmed-icon.line-icon { background: #06c755; color: #fff; }
+    .tb-confirmed-info { flex: 1; min-width: 0; }
+    .tb-confirmed-title { font-size: 0.82rem; font-weight: 800; color: #2a2a2a; }
+    .tb-confirmed-sub { font-size: 0.62rem; color: #6aad7a; margin-top: 2px; }
+    .tb-confirmed-badge {
+      font-size: 0.55rem; font-weight: 900; color: #fff;
+      background: #27ae60; padding: 4px 10px; border-radius: 6px;
+      flex-shrink: 0; letter-spacing: 0.06em;
+    }
+
+    /* todo link btn */
+    .todo-link {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #d4a76a, #c4944a);
+      color: #fff; font-size: 0.78rem; font-weight: 800;
+      padding: 12px 20px; border-radius: 10px;
+      text-decoration: none; margin-top: 12px;
+      transition: all 0.2s; box-shadow: 0 2px 10px rgba(180,140,60,0.2);
+    }
+    .todo-link:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(180,140,60,0.3); }
+    .todo-link svg { width: 16px; height: 16px; }
+
+    @media (max-width: 600px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .item-list { grid-template-columns: 1fr; }
+      .sim-table { font-size: 0.7rem; }
+      .sim-table th, .sim-table td { padding: 8px 6px; }
+      .tb-card-header { padding: 12px 14px; }
+      .tb-task { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">&#x1F3E5;</div>
+    <div>
+      <h1>KISHI BEAUTY SALON 開業プロジェクト</h1>
+      <p>きし先生の個人サロン ── 開業準備ダッシュボード</p>
+    </div>
+  </div>
+  <a href="../index.html" class="back-btn">&#8592; 本部に戻る</a>
+</div>
+
+<div class="container">
+
+  <!-- KPI ストリップ -->
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="kpi-label">施術単価</div>
+      <div class="kpi-value">&yen;11,000</div>
+      <div class="kpi-note">初回 &yen;5,980</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-label">損益分岐</div>
+      <div class="kpi-value">1日3人</div>
+      <div class="kpi-note">月75人で黒字化</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-label">安定期利益</div>
+      <div class="kpi-value">&yen;95万/月</div>
+      <div class="kpi-note">1日5人 = 年間&yen;1,140万</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-label">目標開業日</div>
+      <div class="kpi-value">未定</div>
+      <div class="kpi-note">検討中</div>
+    </div>
+  </div>
+
+  <!-- フェーズナビ -->
+  <div class="phase-nav">
+    <div class="phase-nav-btn active" onclick="jumpTo('phase1')">
+      <div class="phase-nav-num">PHASE 1</div>
+      <div class="phase-nav-label">コンセプト設計</div>
+      <div class="phase-nav-status done">4/4 完了</div>
+    </div>
+    <div class="phase-nav-btn" onclick="jumpTo('phase2')">
+      <div class="phase-nav-num">PHASE 2</div>
+      <div class="phase-nav-label">収支計画</div>
+      <div class="phase-nav-status done">3/3 完了</div>
+    </div>
+    <div class="phase-nav-btn" onclick="jumpTo('phase3')">
+      <div class="phase-nav-num">PHASE 3</div>
+      <div class="phase-nav-label">物件・設備</div>
+      <div class="phase-nav-status">0/3 未着手</div>
+    </div>
+    <div class="phase-nav-btn" onclick="jumpTo('phase4')">
+      <div class="phase-nav-num">PHASE 4</div>
+      <div class="phase-nav-label">集客設計</div>
+      <div class="phase-nav-status partial">2/2 完了</div>
+    </div>
+    <div class="phase-nav-btn" onclick="jumpTo('phase5')">
+      <div class="phase-nav-num">PHASE 5</div>
+      <div class="phase-nav-label">運営体制</div>
+      <div class="phase-nav-status">1/3 一部完了</div>
+    </div>
+  </div>
+
+  <!-- ===== 確定済みマニュアル ===== -->
+  <div class="tb-confirmed-area">
+    <div class="tb-confirmed-label">CONFIRMED ── 確定済みマニュアル</div>
+
+    <a class="tb-confirmed-card" href="/Users/kishiyuuki/Desktop/AILE資料/社内資料/整体事業部/①整体事業/プレオープン/line-construction.html" target="_blank">
+      <div class="tb-confirmed-icon line-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22"><path d="M12 2C6.48 2 2 5.82 2 10.5c0 2.65 1.56 5.01 4 6.56V22l3.83-2.1c.7.13 1.43.1 2.17.1 5.52 0 10-3.82 10-8.5S17.52 2 12 2z" fill="#fff"/></svg>
+      </div>
+      <div class="tb-confirmed-info">
+        <div class="tb-confirmed-title">LINE公式アカウント構築マニュアル</div>
+        <div class="tb-confirmed-sub">全9タスク完全確定 ─ コピペ用テキスト・設定手順・フロー図・チャットプレビュー付き</div>
+      </div>
+      <div class="tb-confirmed-badge">95+ CONFIRMED</div>
+    </a>
+  </div>
+
+  <!-- ===== タスクバナー（優先順位順） ===== -->
+  <div class="task-banner-area">
+    <div class="tb-section-label">NEXT ACTION ── やることリスト（優先順位順）</div>
+
+    <!-- P1: 今すぐ ─ LINE構築 -->
+    <div class="tb-card open" id="tb-line">
+      <div class="tb-card-header" onclick="toggleTB(this)">
+        <span class="tb-priority tb-p-now">P1 今すぐ</span>
+        <div class="tb-card-info">
+          <div class="tb-card-title">LINE公式アカウント構築</div>
+          <div class="tb-card-sub">あいさつMSG・カルーセル・自動応答・決済リンク送信・予約確定MSG</div>
+        </div>
+        <div class="tb-card-right">
+          <div class="tb-progress-ring">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle class="ring-bg" cx="18" cy="18" r="15"/>
+              <circle class="ring-fill" cx="18" cy="18" r="15" stroke="#06c755" stroke-dasharray="0 94.2"/>
+            </svg>
+            <div class="tb-progress-text" data-ring="line">0%</div>
+          </div>
+          <span class="tb-count" data-cnt="line">0/9</span>
+          <span class="tb-arrow">&#9660;</span>
+        </div>
+      </div>
+      <div class="tb-body">
+        <div class="tb-body-inner">
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">LINE公式アカウント基本設定</div>
+              <div class="tb-task-desc">プロフィール画像・アカウント名・説明文・ステータスメッセージ</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/15</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">あいさつメッセージ作成</div>
+              <div class="tb-task-desc">友だち追加直後に自動送信。「プレオープン特別ご招待」+コースカルーセル</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/16</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">カルーセルメッセージ（コースA/B）</div>
+              <div class="tb-task-desc">A: 小顔or整体 5,980円 / B: セット 7,980円。各「予約する」ボタン付き</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/16</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">日付選択の自動応答（クイックリプライ）</div>
+              <div class="tb-task-desc">6/10〜14 の5つのクイックリプライボタン</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/17</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">時間帯選択の自動応答（クイックリプライ）</div>
+              <div class="tb-task-desc">10:00/11:00/13:00/14:00/15:00/16:00 の6枠</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/17</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">決済リンク送信メッセージ</div>
+              <div class="tb-task-desc">確認テキスト+UniperPay決済カード。予約完了の最終関門</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-pay">決済</span><span class="tb-tag tb-tag-dl">5/17</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">予約確定メッセージテンプレート</div>
+              <div class="tb-task-desc">コース・日時・料金（決済済み）・住所・駐車場・キャンセルポリシー</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/18</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">リマインド＋フォローMSGテンプレート</div>
+              <div class="tb-task-desc">前日18:00リマインド / 当日20:00お礼+グランドオープン特典案内</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-rec">推奨</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/18</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="line">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">リッチメニュー設計・設定</div>
+              <div class="tb-task-desc">「予約する」「アクセス」「お問い合わせ」の3エリア構成</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-rec">推奨</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/18</span></div>
+            </div>
+          </div>
+          <a class="tb-manual-link" href="/Users/kishiyuuki/Desktop/AILE資料/社内資料/整体事業部/①整体事業/プレオープン/line-construction.html" target="_blank" onclick="event.stopPropagation()">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            確定済みマニュアルを開く（全9タスク詳細）
+            <span class="ml-badge">CONFIRMED</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- P1: 今すぐ ─ UniperPay -->
+    <div class="tb-card" id="tb-pay">
+      <div class="tb-card-header" onclick="toggleTB(this)">
+        <span class="tb-priority tb-p-now">P1 今すぐ</span>
+        <div class="tb-card-info">
+          <div class="tb-card-title">UniperPay 決済設定</div>
+          <div class="tb-card-sub">アカウント開設 → コースA/Bリンク作成 → 通知設定</div>
+        </div>
+        <div class="tb-card-right">
+          <div class="tb-progress-ring">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle class="ring-bg" cx="18" cy="18" r="15"/>
+              <circle class="ring-fill" cx="18" cy="18" r="15" stroke="#e67e22" stroke-dasharray="0 94.2"/>
+            </svg>
+            <div class="tb-progress-text" data-ring="pay">0%</div>
+          </div>
+          <span class="tb-count" data-cnt="pay">0/4</span>
+          <span class="tb-arrow">&#9660;</span>
+        </div>
+      </div>
+      <div class="tb-body">
+        <div class="tb-body-inner">
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="pay">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">UniperPayアカウント開設</div>
+              <div class="tb-task-desc">アカウント作成・本人確認・銀行口座登録（審査あり→最優先）</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-pay">決済</span><span class="tb-tag tb-tag-dl">5/14</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="pay">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">コースA 決済リンク作成（5,980円）</div>
+              <div class="tb-task-desc">商品名「【プレオープン】小顔矯正or整体」/ 通常8,800円の表記</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-pay">決済</span><span class="tb-tag tb-tag-dl">5/16</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="pay">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">コースB 決済リンク作成（7,980円）</div>
+              <div class="tb-task-desc">商品名「【プレオープン】小顔+整体セット」/ 通常12,000円の表記</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-pay">決済</span><span class="tb-tag tb-tag-dl">5/16</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="pay">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">決済完了通知の設定</div>
+              <div class="tb-task-desc">メール通知 or Webhook → LINEで予約確定MSGを送信するフロー確定</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-pay">決済</span><span class="tb-tag tb-tag-line">LINE連携</span><span class="tb-tag tb-tag-dl">5/17</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P1: 今すぐ ─ チラシ -->
+    <div class="tb-card" id="tb-flyer">
+      <div class="tb-card-header" onclick="toggleTB(this)">
+        <span class="tb-priority tb-p-now">P1 今すぐ</span>
+        <div class="tb-card-info">
+          <div class="tb-card-title">チラシデザイン＋入稿</div>
+          <div class="tb-card-sub">A面/B面デザイン確定 → 印刷発注5万枚（5/18入稿デッドライン）</div>
+        </div>
+        <div class="tb-card-right">
+          <div class="tb-progress-ring">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle class="ring-bg" cx="18" cy="18" r="15"/>
+              <circle class="ring-fill" cx="18" cy="18" r="15" stroke="#c0392b" stroke-dasharray="0 94.2"/>
+            </svg>
+            <div class="tb-progress-text" data-ring="flyer">0%</div>
+          </div>
+          <span class="tb-count" data-cnt="flyer">0/3</span>
+          <span class="tb-arrow">&#9660;</span>
+        </div>
+      </div>
+      <div class="tb-body">
+        <div class="tb-body-inner">
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="flyer">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">A面デザイン確定</div>
+              <div class="tb-task-desc">キャッチコピー+コース価格+QR(25mm以上)+「LINE登録で簡単予約」</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-flyer">チラシ</span><span class="tb-tag tb-tag-dl">5/16</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="flyer">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">B面デザイン確定</div>
+              <div class="tb-task-desc">院紹介・住所・地図・スタッフ写真・予約フロー図解・キャンセルポリシー</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-flyer">チラシ</span><span class="tb-tag tb-tag-dl">5/17</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="flyer">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">印刷会社へ入稿（5万枚）</div>
+              <div class="tb-task-desc">5/25納品目標 → 5/18入稿がデッドライン</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-flyer">チラシ</span><span class="tb-tag tb-tag-dl">5/18</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2: 来週 ─ テスト -->
+    <div class="tb-card" id="tb-test">
+      <div class="tb-card-header" onclick="toggleTB(this)">
+        <span class="tb-priority tb-p-week">P2 来週</span>
+        <div class="tb-card-info">
+          <div class="tb-card-title">全フローテスト＋検証</div>
+          <div class="tb-card-sub">LINE導線テスト・テスト決済・チラシ納品確認・スタッフリハーサル</div>
+        </div>
+        <div class="tb-card-right">
+          <div class="tb-progress-ring">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle class="ring-bg" cx="18" cy="18" r="15"/>
+              <circle class="ring-fill" cx="18" cy="18" r="15" stroke="#e67e22" stroke-dasharray="0 94.2"/>
+            </svg>
+            <div class="tb-progress-text" data-ring="test">0%</div>
+          </div>
+          <span class="tb-count" data-cnt="test">0/4</span>
+          <span class="tb-arrow">&#9660;</span>
+        </div>
+      </div>
+      <div class="tb-body">
+        <div class="tb-body-inner">
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="test">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">LINE導線フルテスト</div>
+              <div class="tb-task-desc">QR→追加→あいさつ→カルーセル→日時→決済リンクの一連フローを複数端末で確認</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/22</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="test">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">UniperPayテスト決済</div>
+              <div class="tb-task-desc">コースA/Bを実購入テスト。決済通知・返金処理の動作確認</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-pay">決済</span><span class="tb-tag tb-tag-dl">5/22</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="test">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">チラシ印刷完了・QR読取テスト</div>
+              <div class="tb-task-desc">納品物でQRが正しく読み取れるか実チラシで確認</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-flyer">チラシ</span><span class="tb-tag tb-tag-dl">5/25</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="test">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">スタッフ全員リハーサル</div>
+              <div class="tb-task-desc">LINE操作+予約確認+決済通知+確定MSG送信の通しオペレーション</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-rec">推奨</span><span class="tb-tag tb-tag-dl">5/25</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P3: チラシ配布＋集客 -->
+    <div class="tb-card" id="tb-dist">
+      <div class="tb-card-header" onclick="toggleTB(this)">
+        <span class="tb-priority tb-p-later">P3 5/21〜</span>
+        <div class="tb-card-info">
+          <div class="tb-card-title">チラシ配布＋集客＋本番運営</div>
+          <div class="tb-card-sub">50,000枚3波配布（南草津集中戦略）/ SNS告知 / 前日確認 / 当日オペレーション</div>
+        </div>
+        <div class="tb-card-right">
+          <div class="tb-progress-ring">
+            <svg width="36" height="36" viewBox="0 0 36 36">
+              <circle class="ring-bg" cx="18" cy="18" r="15"/>
+              <circle class="ring-fill" cx="18" cy="18" r="15" stroke="#3498db" stroke-dasharray="0 94.2"/>
+            </svg>
+            <div class="tb-progress-text" data-ring="dist">0%</div>
+          </div>
+          <span class="tb-count" data-cnt="dist">0/10</span>
+          <span class="tb-arrow">&#9660;</span>
+        </div>
+      </div>
+      <div class="tb-body">
+        <div class="tb-body-inner">
+          <!-- 配布マスタープランへのリンク -->
+          <a href="flyer-schedule.html" style="display:block;margin-bottom:14px;padding:14px 18px;background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;border-radius:10px;text-decoration:none;font-weight:800;font-size:0.82rem;text-align:center;box-shadow:0 3px 12px rgba(192,57,43,0.25);transition:all 0.2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+            📋 チラシ配布マスタープラン（マップ・物件・スケジュール）を開く →
+          </a>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">第1波：南草津集中 14,960枚（5/21〜27）</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-flyer">チラシ</span><span class="tb-tag tb-tag-dl">5/21〜27</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">第2波：エリア拡大+リマインド 21,929枚（5/28〜6/4）</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-flyer">チラシ</span><span class="tb-tag tb-tag-dl">5/28〜6/4</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">第3波：追い込み 13,105枚（6/5〜9）</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-flyer">チラシ</span><span class="tb-tag tb-tag-dl">6/5〜9</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">SNS告知開始（Instagram）</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-rec">推奨</span><span class="tb-tag tb-tag-dl">5/26〜</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">LINE登録数の日次モニタリング</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-rec">推奨</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">5/26〜</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">空き枠の緊急訴求LINE配信（「残り○枠」）</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">6/2〜</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">前日：予約リスト最終確認</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-dl">6/9</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">前日：リマインドLINE送信</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">6/9 18:00</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">本番：来院対応＋次回予約提案</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-dl">6/10〜14</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">本番：お礼LINE＋口コミ依頼</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-must">必須</span><span class="tb-tag tb-tag-line">LINE</span><span class="tb-tag tb-tag-dl">毎日20:00</span></div>
+            </div>
+          </div>
+          <div class="tb-task" onclick="toggleTBTask(this)" data-g="dist">
+            <div class="tb-chk"></div>
+            <div class="tb-task-info">
+              <div class="tb-task-name">本番：施術写真→SNS素材蓄積</div>
+              <div class="tb-task-tags"><span class="tb-tag tb-tag-rec">推奨</span><span class="tb-tag tb-tag-dl">毎日</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="todo-link" href="todo.html">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="#fff" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      やることリスト詳細版を開く
+    </a>
+  </div>
+
+  <!-- ===== Phase 1: コンセプト設計 ===== -->
+  <div class="accordion-section open" id="phase1">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <div class="accordion-header-left">
+        <div class="accordion-icon">&#x1F3AF;</div>
+        <div>
+          <div class="accordion-title">Phase 1｜コンセプト設計</div>
+          <div class="accordion-summary">サロン名・ターゲット・メニュー・価格すべて決定済み</div>
+        </div>
+      </div>
+      <div class="accordion-badges">
+        <span class="badge badge-done">4/4 完了</span>
+      </div>
+      <div class="accordion-arrow">&#9660;</div>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-title">サロンコンセプト</div>
+            <div class="item-desc">完全予約制プライベート美容整体サロン。高単価×個人ブランド路線</div>
+          </div>
+          <div class="item-card">
+            <div class="item-title">ターゲット</div>
+            <div class="item-desc">20〜40代女性｜美意識が高く自己投資に積極的な層</div>
+          </div>
+          <div class="item-card">
+            <div class="item-title">価格設計</div>
+            <div class="item-desc">通常&yen;11,000 / 初回&yen;5,980 / 回数券10回+1回無料(&yen;110,000) / 60分枠</div>
+          </div>
+        </div>
+        <div class="sub-heading">施術メニュー（全6種・全て同一価格）</div>
+        <div class="menu-grid">
+          <div class="menu-chip">
+            <div class="menu-chip-name">小顔矯正</div>
+            <div class="menu-chip-price">&yen;11,000 / 初回&yen;5,980</div>
+          </div>
+          <div class="menu-chip">
+            <div class="menu-chip-name">O脚矯正</div>
+            <div class="menu-chip-price">&yen;11,000 / 初回&yen;5,980</div>
+          </div>
+          <div class="menu-chip">
+            <div class="menu-chip-name">猫背矯正</div>
+            <div class="menu-chip-price">&yen;11,000 / 初回&yen;5,980</div>
+          </div>
+          <div class="menu-chip">
+            <div class="menu-chip-name">肩甲骨矯正</div>
+            <div class="menu-chip-price">&yen;11,000 / 初回&yen;5,980</div>
+          </div>
+          <div class="menu-chip">
+            <div class="menu-chip-name">産後骨盤矯正</div>
+            <div class="menu-chip-price">&yen;11,000 / 初回&yen;5,980</div>
+          </div>
+          <div class="menu-chip">
+            <div class="menu-chip-name">ダイエット整体</div>
+            <div class="menu-chip-price">&yen;11,000 / 初回&yen;5,980</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 2: 収支計画 ===== -->
+  <div class="accordion-section" id="phase2">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <div class="accordion-header-left">
+        <div class="accordion-icon">&#x1F4CA;</div>
+        <div>
+          <div class="accordion-title">Phase 2｜収支計画</div>
+          <div class="accordion-summary">売上シミュレーション・固定費・損益分岐を算出済み</div>
+        </div>
+      </div>
+      <div class="accordion-badges">
+        <span class="badge badge-done">3/3 完了</span>
+      </div>
+      <div class="accordion-arrow">&#9660;</div>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="sub-heading">売上シミュレーション</div>
+        <div style="font-size:0.7rem;color:#b0a090;margin:4px 0 8px;">月25日営業 / 60分枠 / 新規20%(&yen;5,980)・リピート80%(&yen;11,000)</div>
+        <table class="sim-table">
+          <thead>
+            <tr>
+              <th>フェーズ</th><th>1日</th><th>月間人数</th><th>月間売上</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>立ち上げ期</td><td>3人</td><td>75人</td><td><strong>&yen;749,700</strong></td></tr>
+            <tr class="sim-highlight"><td>安定期</td><td>5人</td><td>125人</td><td><strong>&yen;1,249,500</strong></td></tr>
+            <tr><td>繁忙期</td><td>7人</td><td>175人</td><td><strong>&yen;1,749,300</strong></td></tr>
+            <tr><td>フル稼働</td><td>10人</td><td>250人</td><td><strong>&yen;2,499,000</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="sim-note">※回数券利用者(実質&yen;10,000/回)は含まず</div>
+
+        <div class="sub-heading">月間固定費（一人開業の場合）</div>
+        <table class="sim-table">
+          <thead>
+            <tr><th>項目</th><th>月額（税込）</th><th>備考</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>家賃</td><td><strong>&yen;170,000</strong></td><td>駐車場1台込み</td></tr>
+            <tr><td>水道光熱費</td><td><strong>&yen;20,000〜25,000</strong></td><td>電気・水道・ガス</td></tr>
+            <tr><td>通信費</td><td><strong>&yen;5,000〜8,000</strong></td><td>Wi-Fi・電話</td></tr>
+            <tr><td>消耗品</td><td><strong>&yen;15,000〜20,000</strong></td><td>タオル・シーツ・オイル等</td></tr>
+            <tr><td>広告費</td><td><strong>&yen;50,000〜80,000</strong></td><td>HP・Instagram広告</td></tr>
+            <tr><td>予約システム</td><td><strong>&yen;5,000〜10,000</strong></td><td>LINE公式・予約管理</td></tr>
+            <tr><td>保険・雑費</td><td><strong>&yen;10,000〜15,000</strong></td><td>賠償責任保険等</td></tr>
+            <tr class="sim-highlight"><td><strong>合計</strong></td><td><strong>&yen;275,000〜328,000</strong></td><td>約&yen;30〜35万/月</td></tr>
+          </tbody>
+        </table>
+
+        <div class="bep-box">
+          <div class="bep-label">損益分岐ライン</div>
+          <div class="bep-value">1日3人 × 月25日 = 75人/月 &#8594; 黒字化</div>
+          <div class="bep-note">安定期(1日5人): 売上&yen;1,249,500 - 固定費&yen;300,000 = 利益 約&yen;950,000/月</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 3: 物件・設備 ===== -->
+  <div class="accordion-section" id="phase3">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <div class="accordion-header-left">
+        <div class="accordion-icon">&#x1F3E0;</div>
+        <div>
+          <div class="accordion-title">Phase 3｜物件・設備</div>
+          <div class="accordion-summary">物件選定・内装・準備物チェックリスト</div>
+        </div>
+      </div>
+      <div class="accordion-badges">
+        <span class="badge badge-todo">未着手</span>
+      </div>
+      <div class="accordion-arrow">&#9660;</div>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-title">物件選定</div>
+            <div class="item-desc">エリア、広さ、家賃、駅距離、競合状況の調査と選定</div>
+          </div>
+          <div class="item-card">
+            <div class="item-title">内装・設備</div>
+            <div class="item-desc">施術ベッド、受付、内装デザイン、必要機材のリストアップ</div>
+          </div>
+          <div class="item-card">
+            <div class="item-title">準備物チェックリスト</div>
+            <div class="item-desc">開業に必要な備品・書類・届出の全リスト</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 4: 集客設計 ===== -->
+  <div class="accordion-section" id="phase4">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <div class="accordion-header-left">
+        <div class="accordion-icon">&#x1F4F1;</div>
+        <div>
+          <div class="accordion-title">Phase 4｜集客設計</div>
+          <div class="accordion-summary">集客チャネル決定・オープニング施策・ロードマップ策定済み</div>
+        </div>
+      </div>
+      <div class="accordion-badges">
+        <span class="badge badge-done">完了</span>
+      </div>
+      <div class="accordion-arrow">&#9660;</div>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="item-list">
+          <div class="item-card">
+            <div class="item-title">集客チャネル</div>
+            <div class="item-desc">ホットペッパー(メイン)・SNS(Instagram/Voicy)・紹介・チラシ(オープン時のみ)</div>
+          </div>
+          <div class="item-card">
+            <div class="item-title">オープニング施策</div>
+            <div class="item-desc">チラシ配布+初回&yen;5,980で体験者を集め、口コミ・ビフォーアフターを蓄積</div>
+          </div>
+        </div>
+
+        <!-- HP プレビュー -->
+        <a class="hp-preview-card" href="kishi-beauty-salon/index.html" target="_blank">
+          <div class="hp-preview-iframe-wrap">
+            <iframe src="kishi-beauty-salon/index.html" loading="lazy" tabindex="-1" title="KISHI BEAUTY SALON HP Preview"></iframe>
+          </div>
+          <div class="hp-preview-info">
+            <div style="display:flex;align-items:center;">
+              <span class="hp-preview-badge">HP 作成済み</span>
+              <span class="hp-preview-title">KISHI BEAUTY SALON HP</span>
+            </div>
+            <div class="hp-preview-open">開く &#8594;</div>
+          </div>
+        </a>
+
+        <div class="sub-heading">初期集客ロードマップ</div>
+        <div class="roadmap-timeline">
+          <div class="roadmap-item">
+            <div class="roadmap-period">開業3ヶ月前〜</div>
+            <div class="roadmap-title">SNS種まき期</div>
+            <div class="roadmap-desc">Instagram新アカウント開設・ビフォーアフター投稿開始、Voicyで告知、LINE公式に導線追加</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-period">開業1ヶ月前〜</div>
+            <div class="roadmap-title">予約受付開始・先行集客</div>
+            <div class="roadmap-desc">ホットペッパー掲載開始、Instagram広告で認知拡大、LINE登録者に先行予約案内</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-period">開業〜1ヶ月目</div>
+            <div class="roadmap-title">オープン集中施策</div>
+            <div class="roadmap-desc">チラシ配布、初回&yen;5,980で体験者増、Googleマップ口コミ投稿依頼(MEO対策)</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-period">2〜3ヶ月目</div>
+            <div class="roadmap-title">リピート定着期</div>
+            <div class="roadmap-desc">2回目予約率を最重要KPIに、回数券提案開始、紹介キャンペーンで口コミ集客</div>
+          </div>
+        </div>
+        <div class="bep-box">
+          <div class="bep-label">初月の集客目標</div>
+          <div class="bep-value">新規30人 &#8594; 2回目予約率60%</div>
+          <div class="bep-note">初月は新規比率高め。2ヶ月目以降リピーターが積み上がり安定期(1日5人)を目指す</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 5: 運営体制 ===== -->
+  <div class="accordion-section" id="phase5">
+    <div class="accordion-header" onclick="toggleAccordion(this)">
+      <div class="accordion-header-left">
+        <div class="accordion-icon">&#x1F5D3;</div>
+        <div>
+          <div class="accordion-title">Phase 5｜運営体制</div>
+          <div class="accordion-summary">営業時間決定済み・人員計画・リピート設計は未着手</div>
+        </div>
+      </div>
+      <div class="accordion-badges">
+        <span class="badge badge-wip">1/3</span>
+      </div>
+      <div class="accordion-arrow">&#9660;</div>
+    </div>
+    <div class="accordion-body">
+      <div class="accordion-inner">
+        <div class="item-list">
+          <div class="item-card" style="border-left:3px solid #2a8a5a;">
+            <div class="item-title">営業時間・予約枠</div>
+            <div class="item-desc">10:00〜19:00(最大9枠/日) / 不定休 / 60分枠 ── 決定済み</div>
+          </div>
+          <div class="item-card" style="border-left:3px solid #e8d8b8;">
+            <div class="item-title">人員計画</div>
+            <div class="item-desc">一人開業 or スタッフ採用、必要人数とタイミング ── 未着手</div>
+          </div>
+          <div class="item-card" style="border-left:3px solid #e8d8b8;">
+            <div class="item-title">リピート設計</div>
+            <div class="item-desc">次回予約の取り方、通院頻度の提案、離脱防止策 ── 未着手</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>KISHI BEAUTY SALON 開業プロジェクト</footer>
+
+<script>
+function toggleAccordion(header) {
+  const section = header.closest('.accordion-section');
+  section.classList.toggle('open');
+}
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('open');
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.phase-nav-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', btn.getAttribute('onclick').includes(id));
+  });
+}
+
+// Task banner logic
+function toggleTB(header) {
+  header.closest('.tb-card').classList.toggle('open');
+}
+function toggleTBTask(task) {
+  task.classList.toggle('done');
+  updateTBProgress();
+  saveTBState();
+}
+function updateTBProgress() {
+  const groups = {};
+  document.querySelectorAll('.tb-task').forEach(t => {
+    const g = t.dataset.g;
+    if (!groups[g]) groups[g] = {total:0, done:0};
+    groups[g].total++;
+    if (t.classList.contains('done')) groups[g].done++;
+  });
+  for (const [g, {total, done}] of Object.entries(groups)) {
+    const pct = total ? Math.round(done/total*100) : 0;
+    const circ = 94.2;
+    // ring
+    const ringEl = document.querySelector(`[data-ring="${g}"]`);
+    if (ringEl) {
+      ringEl.textContent = pct + '%';
+      const ring = ringEl.closest('.tb-progress-ring').querySelector('.ring-fill');
+      if (ring) ring.setAttribute('stroke-dasharray', (circ*pct/100)+' '+circ);
+    }
+    // count
+    const cntEl = document.querySelector(`[data-cnt="${g}"]`);
+    if (cntEl) cntEl.textContent = done+'/'+total;
+  }
+}
+function saveTBState() {
+  const s = [];
+  document.querySelectorAll('.tb-task').forEach(t => s.push(t.classList.contains('done')?1:0));
+  localStorage.setItem('kishi-kaigyou-tb-v1', JSON.stringify(s));
+}
+function loadTBState() {
+  const raw = localStorage.getItem('kishi-kaigyou-tb-v1');
+  if (!raw) return;
+  try {
+    const s = JSON.parse(raw);
+    document.querySelectorAll('.tb-task').forEach((t,i) => {
+      if (s[i]===1) t.classList.add('done'); else t.classList.remove('done');
+    });
+  } catch(e){}
+}
+loadTBState();
+updateTBProgress();
+</script>
+
+</body>
+</html>

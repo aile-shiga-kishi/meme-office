@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>チラシ配布スケジュール | KISHI BEAUTY SALON</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#faf9f7;color:#2a2a2a;min-height:100vh;padding-bottom:60px}
+
+.header{background:linear-gradient(135deg,#c0392b 0%,#e74c3c 60%,#d4a76a 100%);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:0 4px 20px rgba(192,57,43,0.25)}
+.header-left{display:flex;align-items:center;gap:14px}
+.header-icon{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid rgba(255,255,255,0.4)}
+.header-left h1{font-size:1.1rem;font-weight:900;color:#fff}
+.header-left p{font-size:0.7rem;color:rgba(255,255,255,0.85);margin-top:2px}
+.back-btn{background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.4);color:#fff;padding:8px 16px;border-radius:8px;font-size:0.75rem;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.back-btn:hover{background:rgba(255,255,255,0.3)}
+
+.container{max-width:1100px;margin:0 auto;padding:28px 16px}
+
+.tab-nav{display:flex;gap:4px;margin-bottom:24px;background:#fff;border:1.5px solid #ebe6dc;border-radius:12px;padding:4px;overflow-x:auto}
+.tab-btn{flex:1;min-width:100px;padding:12px 8px;border:none;border-radius:10px;background:transparent;font-size:0.78rem;font-weight:800;cursor:pointer;transition:all 0.2s;color:#999;text-align:center}
+.tab-btn:hover{background:#f8f5f0;color:#666}
+.tab-btn.active{background:#c0392b;color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.section-title{font-size:1rem;font-weight:900;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #c0392b;display:flex;align-items:center;gap:8px}
+
+/* Strategy */
+.strategy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:24px}
+.strategy-card{background:#fff;border:2px solid #ebe6dc;border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.strategy-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+.strategy-card.sc-s::before{background:#c0392b}
+.strategy-card.sc-a::before{background:#e91e63}
+.strategy-card.sc-a2::before{background:#e67e22}
+.strategy-card.sc-b::before{background:#27ae60}
+.strategy-card.sc-c::before{background:#2980b9}
+.strategy-rank{font-family:'Poppins',sans-serif;font-size:1.4rem;font-weight:900;line-height:1}
+.strategy-rank.r-s{color:#c0392b}
+.strategy-rank.r-a{color:#e91e63}
+.strategy-rank.r-a2{color:#e67e22}
+.strategy-rank.r-b{color:#27ae60}
+.strategy-rank.r-c{color:#2980b9}
+.strategy-area{font-size:0.82rem;font-weight:900;margin:4px 0 2px}
+.strategy-detail{font-size:0.62rem;color:#888;line-height:1.6}
+.strategy-count{font-family:'Poppins',sans-serif;font-size:1rem;font-weight:900;color:#c0392b;margin-top:6px}
+.strategy-repeat{display:inline-block;background:#fff3e0;color:#e67e22;font-size:0.58rem;font-weight:800;padding:2px 8px;border-radius:4px;margin-top:4px}
+.strategy-distance{font-size:0.58rem;color:#aaa;margin-top:4px}
+
+.insight-box{background:linear-gradient(135deg,#fff8e1,#fff3e0);border:2px solid #f9a825;border-radius:14px;padding:18px 20px;margin-bottom:24px}
+.insight-title{font-size:0.82rem;font-weight:900;color:#e65100;margin-bottom:8px}
+.insight-list{font-size:0.72rem;line-height:2;color:#555}
+.insight-list strong{color:#c0392b}
+
+/* Map */
+.map-container{background:#fff;border:1.5px solid #ebe6dc;border-radius:14px;overflow:hidden;margin-bottom:24px}
+.map-header{padding:14px 18px;border-bottom:1px solid #f0ebe3;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.map-header h3{font-size:0.85rem;font-weight:900}
+.map-legend{display:flex;gap:8px;flex-wrap:wrap}
+.map-legend-item{display:flex;align-items:center;gap:4px;font-size:0.6rem;font-weight:700}
+.map-legend-dot{width:10px;height:10px;border-radius:50%}
+#distribution-map{height:500px;width:100%}
+
+/* Mansion */
+.mansion-area-title{font-size:0.85rem;font-weight:900;margin:20px 0 10px;padding:8px 14px;border-radius:8px;color:#fff}
+.mat-s{background:linear-gradient(90deg,#c0392b,#e74c3c)}
+.mat-a{background:linear-gradient(90deg,#e91e63,#f06292)}
+.mat-a2{background:linear-gradient(90deg,#e67e22,#f39c12)}
+.mat-b{background:linear-gradient(90deg,#27ae60,#2ecc71)}
+.mat-c{background:linear-gradient(90deg,#2980b9,#3498db)}
+
+.mansion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-bottom:20px}
+.mansion-card{background:#fff;border:1.5px solid #ebe6dc;border-radius:12px;overflow:hidden;transition:all 0.2s}
+.mansion-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08);transform:translateY(-2px)}
+.mansion-img{width:100%;height:160px;background:#f0ebe3;overflow:hidden}
+.mansion-img iframe{width:100%;height:100%;border:0}
+.mansion-body{padding:14px}
+.mansion-name{font-size:0.8rem;font-weight:900;margin-bottom:4px}
+.mansion-address{font-size:0.62rem;color:#999;margin-bottom:6px}
+.mansion-specs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mansion-spec{font-size:0.58rem;font-weight:700;padding:2px 8px;border-radius:4px;background:#f8f5f0;color:#666}
+.mansion-spec.ms-highlight{background:#ffeaa7;color:#d35400}
+.mansion-links{display:flex;gap:6px}
+.mansion-link{font-size:0.6rem;font-weight:700;padding:4px 10px;border-radius:6px;text-decoration:none;transition:all 0.2s}
+.mansion-link.ml-map{background:#4285f4;color:#fff}
+.mansion-link.ml-sv{background:#34a853;color:#fff}
+
+/* KPI */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px}
+.kpi-card{background:#fff;border:1.5px solid #ebe6dc;border-radius:12px;padding:14px 10px;text-align:center}
+.kpi-label{font-size:0.6rem;font-weight:700;color:#a09080;margin-bottom:4px}
+.kpi-value{font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:900}
+.kpi-sub{font-size:0.58rem;color:#b0a090;margin-top:2px}
+.kpi-value.v-total{color:#c0392b}.kpi-value.v-done{color:#27ae60}.kpi-value.v-remain{color:#e67e22}.kpi-value.v-days{color:#2980b9}.kpi-value.v-open{color:#d4a76a}
+
+/* Wave */
+.wave-nav{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.wave-btn{padding:10px 20px;border:2px solid #e0d8c8;border-radius:10px;background:#fff;font-size:0.78rem;font-weight:800;cursor:pointer;transition:all 0.2s;color:#666}
+.wave-btn:hover{border-color:#c0392b}
+.wave-btn.active{background:#c0392b;color:#fff;border-color:#c0392b}
+.wave-btn .wb-sub{font-size:0.6rem;font-weight:500;display:block;margin-top:2px}
+
+/* Legends */
+.area-legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;padding:12px 16px;background:#fff;border:1.5px solid #ebe6dc;border-radius:10px}
+.area-tag{display:flex;align-items:center;gap:5px;font-size:0.68rem;font-weight:700}
+.area-dot{width:12px;height:12px;border-radius:3px}
+
+.member-legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:10px 16px;background:#fff;border:1.5px solid #ebe6dc;border-radius:10px}
+.ml-item{display:flex;align-items:center;gap:6px;font-size:0.7rem;font-weight:700}
+.ml-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:900;color:#fff}
+
+/* Schedule Card */
+.schedule-card{background:#fff;border:1.5px solid #ebe6dc;border-radius:14px;margin-bottom:10px;overflow:hidden;transition:all 0.2s}
+.schedule-card:hover{box-shadow:0 2px 12px rgba(0,0,0,0.05)}
+.schedule-card.today{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,0.15)}
+.schedule-card.rest{opacity:0.4}
+.schedule-card.past{opacity:0.5}
+.schedule-card.past .sc-header{background:#f8f6f2}
+.schedule-card.fri-highlight{border-left:4px solid #f39c12}
+.schedule-card.sat-highlight{border-left:4px solid #e74c3c}
+
+.sc-header{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;user-select:none}
+.sc-date{min-width:70px;text-align:center}
+.sc-date-day{font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:900;line-height:1}
+.sc-date-dow{font-size:0.62rem;font-weight:700;color:#999;margin-top:2px}
+.sc-date-dow.dow-sat{color:#2980b9}.sc-date-dow.dow-sun{color:#c0392b}.sc-date-dow.dow-fri{color:#e67e22}
+.sc-day-badge{font-size:0.5rem;font-weight:900;padding:1px 5px;border-radius:3px;margin-top:3px;display:inline-block}
+.sc-day-badge.db-fri{background:#fff3e0;color:#e67e22}
+.sc-day-badge.db-sat{background:#fde8e8;color:#c0392b}
+
+.sc-area-bar{flex:1;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.sc-area-chip{font-size:0.63rem;font-weight:800;padding:4px 9px;border-radius:6px;color:#fff}
+.sc-repeat-badge{font-size:0.53rem;font-weight:900;padding:2px 5px;border-radius:4px;background:#fff3e0;color:#e67e22;margin-left:2px}
+
+.sc-meta{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.sc-members{display:flex}
+.sc-member{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:900;color:#fff;border:2px solid #fff;margin-left:-6px}
+.sc-member:first-child{margin-left:0}
+.sc-member.m-k{background:#c0392b}.sc-member.m-n{background:#2980b9}.sc-member.m-o{background:#27ae60}.sc-member.m-i{background:#e67e22}.sc-member.m-off{background:#ddd;color:#aaa}
+
+.sc-count{font-family:'Poppins',sans-serif;font-size:0.85rem;font-weight:900;color:#c0392b;min-width:55px;text-align:right}
+.sc-arrow{font-size:0.7rem;color:#ccc;transition:transform 0.2s}
+
+.sc-body{display:none;padding:0 18px 16px;border-top:1px solid #f0ebe3}
+.schedule-card.open .sc-body{display:block}
+.schedule-card.open .sc-arrow{transform:rotate(180deg)}
+
+.sc-detail-title{font-size:0.72rem;font-weight:800;color:#c0392b;margin:14px 0 8px}
+.sc-spot{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;margin-bottom:6px;background:#faf8f5;border-radius:8px;border-left:3px solid #ddd}
+.sc-spot-name{font-size:0.75rem;font-weight:800}
+.sc-spot-desc{font-size:0.65rem;color:#888;margin-top:2px;line-height:1.5}
+.sc-spot-count{font-family:'Poppins',sans-serif;font-size:0.7rem;font-weight:800;color:#c0392b;margin-left:auto;flex-shrink:0;white-space:nowrap}
+.sc-strategy-note{font-size:0.65rem;color:#e67e22;font-weight:700;margin-top:8px;padding:8px 12px;background:#fff8e1;border-radius:8px}
+
+/* Cumulative */
+.cumulative-section{background:#fff;border:1.5px solid #ebe6dc;border-radius:14px;padding:20px;margin-top:24px}
+.cumulative-title{font-size:0.85rem;font-weight:900;margin-bottom:14px}
+.cum-bar-wrap{margin-bottom:8px}
+.cum-bar-label{display:flex;justify-content:space-between;font-size:0.68rem;font-weight:700;margin-bottom:4px}
+.cum-bar{height:20px;background:#f0ebe3;border-radius:10px;overflow:hidden}
+.cum-fill{height:100%;border-radius:10px;transition:width 0.6s}
+
+/* Repeat Tracker */
+.repeat-tracker{background:#fff;border:1.5px solid #ebe6dc;border-radius:14px;padding:20px;margin-top:16px}
+.repeat-title{font-size:0.85rem;font-weight:900;margin-bottom:14px}
+.repeat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.repeat-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#faf8f5;border-radius:10px;border-left:3px solid #c0392b}
+.repeat-name{font-size:0.72rem;font-weight:800;flex:1}
+.repeat-dots{display:flex;gap:4px}
+.repeat-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.5rem;font-weight:900;border:2px solid #e0d8c8;color:#ccc;background:#fff}
+.repeat-dot.rd-1{background:#c0392b;color:#fff;border-color:#c0392b}
+.repeat-dot.rd-2{background:#e67e22;color:#fff;border-color:#e67e22}
+.repeat-dot.rd-3{background:#27ae60;color:#fff;border-color:#27ae60}
+
+.today-badge{display:inline-block;background:#c0392b;color:#fff;font-size:0.55rem;font-weight:900;padding:2px 8px;border-radius:4px;margin-left:6px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+
+footer{text-align:center;padding:20px;font-size:0.6rem;color:#bbb}
+
+@media(max-width:700px){
+  .kpi-strip{grid-template-columns:repeat(3,1fr)}
+  .sc-header{flex-wrap:wrap;gap:8px}
+  .sc-meta{width:100%;justify-content:space-between}
+  .strategy-grid{grid-template-columns:1fr 1fr}
+  #distribution-map{height:350px}
+  .mansion-grid{grid-template-columns:1fr}
+  .tab-nav{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab-btn{min-width:80px;font-size:0.7rem;padding:10px 6px}
+}
+@media(max-width:480px){
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .strategy-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-icon">📋</div>
+    <div>
+      <h1>チラシ配布マスタープラン</h1>
+      <p>5/21〜6/9 | 50,000枚 | 南草津集中 x 6エリア戦略</p>
+    </div>
+  </div>
+  <a href="todo.html" class="back-btn">← やることリストへ</a>
+</div>
+
+<div class="container">
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('strategy',this)">戦略概要</button>
+  <button class="tab-btn" onclick="switchTab('map',this)">マップ・物件</button>
+  <button class="tab-btn" onclick="switchTab('schedule',this)">配布スケジュール</button>
+  <button class="tab-btn" onclick="switchTab('repeat',this)">重複トラッカー</button>
+</div>
+
+<!-- ====== TAB 1: STRATEGY ====== -->
+<div class="tab-panel active" id="panel-strategy">
+
+<div class="section-title">配布戦略：南草津集中 x 6エリア展開</div>
+
+<div class="insight-box">
+  <div class="insight-title">リサーチに基づく5つの鉄則</div>
+  <ul class="insight-list">
+    <li><strong>1. 距離 = 反応率</strong>：整体院の有効商圏は半径3〜5km。近いほど来院・リピート率が高い</li>
+    <li><strong>2. 金曜・土曜に重要エリア</strong>：週末に予約行動を取りやすい</li>
+    <li><strong>3. 同じ家に2〜3回で反応率2〜3倍</strong>：ザイアンス効果で認知→信頼→行動</li>
+    <li><strong>4. オープン直前が最大のトリガー</strong>：「あと○日！残り枠わずか」で緊急性MAX</li>
+    <li><strong>5. JR沿線の導線を活かす</strong>：南草津→瀬田→石山→膳所はJR1本。通院ハードルが低い</li>
+  </ul>
+</div>
+
+<div class="strategy-grid">
+  <div class="strategy-card sc-s">
+    <div class="strategy-rank r-s">S</div>
+    <div class="strategy-area">南草津</div>
+    <div class="strategy-detail">サロン所在地。ブランズシティ(400戸超)・シャリエ(319戸)など大型マンション密集</div>
+    <div class="strategy-count">21,000枚（42%）</div>
+    <div class="strategy-repeat">3回配布</div>
+    <div class="strategy-distance">0〜1km</div>
+  </div>
+  <div class="strategy-card sc-a">
+    <div class="strategy-rank r-a">A</div>
+    <div class="strategy-area">瀬田（隣駅）</div>
+    <div class="strategy-detail">プラネスーペリア(252戸・新築)。南草津の隣駅でJR1駅2分</div>
+    <div class="strategy-count">6,000枚（12%）</div>
+    <div class="strategy-repeat">2回配布</div>
+    <div class="strategy-distance">約2km</div>
+  </div>
+  <div class="strategy-card sc-a2">
+    <div class="strategy-rank r-a2">A</div>
+    <div class="strategy-area">草津駅</div>
+    <div class="strategy-detail">アトラスタワー(265戸)・リーデンスタワー(267戸)の2大タワマン</div>
+    <div class="strategy-count">8,000枚（16%）</div>
+    <div class="strategy-repeat">2回配布</div>
+    <div class="strategy-distance">約3km</div>
+  </div>
+  <div class="strategy-card sc-b">
+    <div class="strategy-rank r-b">B</div>
+    <div class="strategy-area">栗東</div>
+    <div class="strategy-detail">地価上昇率4%の新興住宅地。30〜40代ファミリー</div>
+    <div class="strategy-count">5,000枚（10%）</div>
+    <div class="strategy-repeat">1〜2回配布</div>
+    <div class="strategy-distance">約5km</div>
+  </div>
+  <div class="strategy-card sc-c">
+    <div class="strategy-rank r-c">C</div>
+    <div class="strategy-area">大津沿線（石山・膳所・におの浜）</div>
+    <div class="strategy-detail">シエリアシティ(708戸)・エクストラマークシティ石山・シャリエ膳所。JR沿線で通院可能</div>
+    <div class="strategy-count">10,000枚（20%）</div>
+    <div class="strategy-repeat">1回配布</div>
+    <div class="strategy-distance">4〜8km（JR1本）</div>
+  </div>
+</div>
+
+<div style="background:#fff;border:2px dashed #e0d8c8;border-radius:12px;padding:16px;margin-bottom:24px">
+  <div style="font-size:0.78rem;font-weight:900;color:#2980b9;margin-bottom:6px">JR琵琶湖線を活用した沿線戦略</div>
+  <div style="font-size:0.68rem;color:#888;line-height:1.7">
+    南草津 → 瀬田 → 石山 → 膳所（におの浜）まで<strong>JR1本・最短15分</strong>。<br>
+    車がなくても電車で通える導線を活かし、JR沿線の高級マンションを網羅。<br>
+    守山（JR逆方向・約7km）はカットし、<strong>大津方面の沿線に集中</strong>。
+  </div>
+</div>
+
+</div>
+
+<!-- ====== TAB 2: MAP & PROPERTIES ====== -->
+<div class="tab-panel" id="panel-map">
+
+<div class="section-title">配布エリアマップ & 物件一覧</div>
+
+<div class="map-container">
+  <div class="map-header">
+    <h3>配布エリア全体マップ</h3>
+    <div class="map-legend">
+      <div class="map-legend-item"><div class="map-legend-dot" style="background:#c0392b"></div>サロン</div>
+      <div class="map-legend-item"><div class="map-legend-dot" style="background:#e74c3c"></div>南草津S</div>
+      <div class="map-legend-item"><div class="map-legend-dot" style="background:#e91e63"></div>瀬田A</div>
+      <div class="map-legend-item"><div class="map-legend-dot" style="background:#e67e22"></div>草津駅A</div>
+      <div class="map-legend-item"><div class="map-legend-dot" style="background:#27ae60"></div>栗東B</div>
+      <div class="map-legend-item"><div class="map-legend-dot" style="background:#2980b9"></div>大津沿線C</div>
+    </div>
+  </div>
+  <div id="distribution-map"></div>
+</div>
+
+<div class="mansion-area-title mat-s">S 南草津エリア（21,000枚 / 3回配布）</div>
+<div class="mansion-grid" id="mg-minami"></div>
+
+<div class="mansion-area-title mat-a">A 瀬田エリア（6,000枚 / 2回配布）</div>
+<div class="mansion-grid" id="mg-seta"></div>
+
+<div class="mansion-area-title mat-a2">A 草津駅エリア（8,000枚 / 2回配布）</div>
+<div class="mansion-grid" id="mg-kusatsu"></div>
+
+<div class="mansion-area-title mat-b">B 栗東エリア（5,000枚 / 1〜2回配布）</div>
+<div class="mansion-grid" id="mg-ritto"></div>
+
+<div class="mansion-area-title mat-c">C 大津沿線 石山・膳所・におの浜（10,000枚 / 1回配布）</div>
+<div class="mansion-grid" id="mg-otsu"></div>
+
+</div>
+
+<!-- ====== TAB 3: SCHEDULE ====== -->
+<div class="tab-panel" id="panel-schedule">
+
+<div class="section-title">日別配布スケジュール</div>
+
+<div class="kpi-strip">
+  <div class="kpi-card"><div class="kpi-label">総配布目標</div><div class="kpi-value v-total">50,000</div><div class="kpi-sub">枚</div></div>
+  <div class="kpi-card"><div class="kpi-label">配布済み</div><div class="kpi-value v-done" id="kpi-done">0</div><div class="kpi-sub">枚</div></div>
+  <div class="kpi-card"><div class="kpi-label">残り</div><div class="kpi-value v-remain" id="kpi-remain">50,000</div><div class="kpi-sub">枚</div></div>
+  <div class="kpi-card"><div class="kpi-label">稼働日数</div><div class="kpi-value v-days">18<span style="font-size:0.6em;color:#999">/18</span></div><div class="kpi-sub">日</div></div>
+  <div class="kpi-card"><div class="kpi-label">OPEN日</div><div class="kpi-value v-open">6/10</div><div class="kpi-sub" id="kpi-countdown"></div></div>
+</div>
+
+<div class="area-legend">
+  <div class="area-tag"><div class="area-dot" style="background:#c0392b"></div>南草津 S（21,000枚）</div>
+  <div class="area-tag"><div class="area-dot" style="background:#e91e63"></div>瀬田 A（6,000枚）</div>
+  <div class="area-tag"><div class="area-dot" style="background:#e67e22"></div>草津駅 A（8,000枚）</div>
+  <div class="area-tag"><div class="area-dot" style="background:#27ae60"></div>栗東 B（5,000枚）</div>
+  <div class="area-tag"><div class="area-dot" style="background:#2980b9"></div>大津沿線 C（10,000枚）</div>
+</div>
+
+<div class="member-legend">
+  <div class="ml-item"><div class="ml-dot" style="background:#c0392b">K</div>岸</div>
+  <div class="ml-item"><div class="ml-dot" style="background:#2980b9">N</div>中野</div>
+  <div class="ml-item"><div class="ml-dot" style="background:#27ae60">O</div>奥村</div>
+  <div class="ml-item"><div class="ml-dot" style="background:#e67e22">I</div>稲見</div>
+  <div class="ml-item"><div class="ml-dot" style="background:#ddd;color:#aaa">-</div>休み</div>
+  <div class="ml-item" style="margin-left:12px"><span style="color:#e67e22;font-size:0.65rem;font-weight:900">★金</span></div>
+  <div class="ml-item"><span style="color:#c0392b;font-size:0.65rem;font-weight:900">★土</span></div>
+</div>
+
+<div class="wave-nav">
+  <button class="wave-btn active" onclick="filterWave('all',this)">全日程<span class="wb-sub">18日間</span></button>
+  <button class="wave-btn" onclick="filterWave('w1',this)">第1波<span class="wb-sub">5/21〜27</span></button>
+  <button class="wave-btn" onclick="filterWave('w2',this)">第2波<span class="wb-sub">5/28〜6/4</span></button>
+  <button class="wave-btn" onclick="filterWave('w3',this)">第3波<span class="wb-sub">6/5〜9</span></button>
+</div>
+
+<div id="schedule-list"></div>
+
+<div class="cumulative-section">
+  <div class="cumulative-title">エリア別 配布進捗</div>
+  <div id="cum-bars"></div>
+  <div class="cum-bar-wrap" style="margin-top:12px;padding-top:12px;border-top:2px solid #f0ebe3">
+    <div class="cum-bar-label"><span style="font-weight:900">合計（目標 50,000枚）</span><span id="cum-total-val" style="font-weight:900">0</span></div>
+    <div class="cum-bar" style="height:26px"><div class="cum-fill" id="cum-total" style="width:0%;background:linear-gradient(90deg,#c0392b,#e74c3c)"></div></div>
+  </div>
+</div>
+
+</div>
+
+<!-- ====== TAB 4: REPEAT TRACKER ====== -->
+<div class="tab-panel" id="panel-repeat">
+
+<div class="section-title">重複配布トラッカー</div>
+
+<div class="insight-box" style="margin-bottom:20px">
+  <div class="insight-title">重複配布の狙い（ザイアンス効果）</div>
+  <ul class="insight-list">
+    <li><strong>1回目</strong>：認知（「こんなサロンがあるんだ」）</li>
+    <li><strong>2回目</strong>：検討（「また来た。ちょっと気になる」）→ 信頼UP</li>
+    <li><strong>3回目</strong>：行動（「オープン間近！予約しよう」）→ 緊急性で背中を押す</li>
+  </ul>
+</div>
+
+<div id="repeat-panels"></div>
+
+</div>
+
+</div>
+
+<footer>KISHI BEAUTY SALON チラシ配布マスタープラン | 最終更新：2026年5月21日</footer>
+
+<script>
+// ===== AREA CONFIG =====
+const AREAS = {
+  minami: {name:'南草津',color:'#c0392b',chipColor:'#c0392b',fillGrad:'linear-gradient(90deg,#c0392b,#e74c3c)',target:21000,rank:'S',repeats:3},
+  seta:   {name:'瀬田',color:'#e91e63',chipColor:'#e91e63',fillGrad:'linear-gradient(90deg,#e91e63,#f06292)',target:6000,rank:'A',repeats:2},
+  kusatsu:{name:'草津駅',color:'#e67e22',chipColor:'#e67e22',fillGrad:'linear-gradient(90deg,#e67e22,#f39c12)',target:8000,rank:'A',repeats:2},
+  ritto:  {name:'栗東',color:'#27ae60',chipColor:'#27ae60',fillGrad:'linear-gradient(90deg,#27ae60,#2ecc71)',target:5000,rank:'B',repeats:2},
+  otsu:   {name:'大津沿線',color:'#2980b9',chipColor:'#2980b9',fillGrad:'linear-gradient(90deg,#2980b9,#3498db)',target:10000,rank:'C',repeats:1}
+};
+
+// ===== SALON =====
+const SALON = {lat:34.9631,lng:135.9622};
+
+// ===== MANSIONS =====
+const MANSIONS = {
+  minami: [
+    {name:'ブランズシティ南草津',address:'草津市南草津2丁目',floors:15,units:'400戸超',year:'2026年',feature:'東急不動産。南草津駅徒歩2分。キッズルーム・コワーキング完備',lat:34.9636,lng:135.9594,repeats:3,gmap:'ブランズシティ南草津+草津市'},
+    {name:'シャリエパークナード南草津',address:'草津市野路1丁目',floors:15,units:'319戸',year:'2005年',feature:'南草津駅徒歩2分。大型ファミリーマンション',lat:34.9628,lng:135.9610,repeats:3,gmap:'シャリエパークナード南草津'},
+    {name:'ジオ南草津',address:'草津市野路町',floors:14,units:'65戸',year:'2019年',feature:'阪急阪神不動産。駅徒歩3分',lat:34.9620,lng:135.9605,repeats:3,gmap:'ジオ南草津+草津市'},
+    {name:'ジオ南草津フロントステージ',address:'草津市野路町',floors:'-',units:'-',feature:'ジオブランド第2弾',lat:34.9623,lng:135.9600,repeats:3,gmap:'ジオ南草津フロントステージ'},
+    {name:'エスリード南草津グランプレイス',address:'草津市野路町',floors:15,units:'83戸',year:'2021年',feature:'比較的新しい物件。若い世帯多い',lat:34.9615,lng:135.9598,repeats:3,gmap:'エスリード南草津グランプレイス'},
+    {name:'ブリリア南草津駅前',address:'草津市野路1丁目',floors:'-',units:'-',feature:'東京建物ブランド。駅前',lat:34.9632,lng:135.9615,repeats:3,gmap:'ブリリア南草津駅前'},
+    {name:'ファインレジデンス南草津',address:'草津市野路町',floors:'-',units:'-',feature:'京阪電鉄不動産',lat:34.9618,lng:135.9593,repeats:2,gmap:'ファインレジデンス南草津'},
+    {name:'ローレルコート南草津',address:'草津市野路町',floors:'-',units:'-',feature:'近鉄不動産ブランド',lat:34.9625,lng:135.9588,repeats:2,gmap:'ローレルコート南草津'},
+    {name:'パデシオン南草津駅前',address:'草津市野路1丁目',floors:'-',units:'-',feature:'駅前立地',lat:34.9630,lng:135.9620,repeats:2,gmap:'パデシオン南草津駅前'},
+    {name:'ユニハイム南草津',address:'草津市野路町',floors:'-',units:'-',feature:'-',lat:34.9612,lng:135.9602,repeats:2,gmap:'ユニハイム南草津'}
+  ],
+  seta: [
+    {name:'プラネスーペリア グラン大津瀬田',address:'大津市大萱1丁目',floors:15,units:'252戸',year:'2025年',feature:'瀬田駅徒歩3分。大津市初の大規模駅近レジデンス。2024年滋賀成約No.1',lat:34.9550,lng:135.9455,repeats:2,gmap:'プラネスーペリア+グラン大津瀬田'},
+    {name:'サーパス瀬田駅前',address:'大津市大萱1丁目',floors:'-',units:'-',feature:'瀬田駅前立地',lat:34.9545,lng:135.9450,repeats:2,gmap:'サーパス瀬田駅前+大津'},
+    {name:'瀬田エリア高級住宅街',address:'大津市一里山・大江',floors:'-',units:'-',feature:'一里山・大江エリアの閑静な戸建て高級住宅街。龍谷大学周辺',lat:34.9520,lng:135.9430,repeats:1,gmap:'大津市一里山'}
+  ],
+  kusatsu: [
+    {name:'アトラスタワー草津',address:'草津市大路1丁目',floors:26,units:'265戸',year:'2020年',feature:'旭化成。草津駅徒歩3分。24時間有人管理。22Fスカイラウンジ',lat:35.0142,lng:135.9612,repeats:2,gmap:'アトラスタワー草津'},
+    {name:'リーデンスタワー草津 TOWER111',address:'草津市大路1丁目',floors:32,units:'267戸',year:'2004年',feature:'草津駅徒歩3分。32階建て。滋賀県内有数の高層タワマン',lat:35.0138,lng:135.9608,repeats:2,gmap:'リーデンスタワー草津+TOWER111'},
+    {name:'プラウド草津',address:'草津市大路2丁目',floors:'-',units:'-',feature:'野村不動産ブランド',lat:35.0135,lng:135.9620,repeats:2,gmap:'プラウド草津+滋賀'},
+    {name:'ブランズ草津',address:'草津市西大路町',floors:'-',units:'-',feature:'東急不動産ブランド',lat:35.0145,lng:135.9625,repeats:1,gmap:'ブランズ草津+滋賀'},
+    {name:'ローレルコート草津',address:'草津市大路1丁目',floors:'-',units:'-',feature:'近鉄不動産ブランド',lat:35.0140,lng:135.9618,repeats:1,gmap:'ローレルコート草津'}
+  ],
+  ritto: [
+    {name:'アルファステイツ栗東駅',address:'栗東市綣',floors:'-',units:'-',feature:'あなぶき興産。駅前新築',lat:35.0238,lng:135.9832,repeats:2,gmap:'アルファステイツ栗東駅'},
+    {name:'サーパス栗東駅前',address:'栗東市綣',floors:'-',units:'-',feature:'駅前立地',lat:35.0235,lng:135.9828,repeats:2,gmap:'サーパス栗東駅前'},
+    {name:'エスリード栗東',address:'栗東市小柿',floors:'-',units:'-',feature:'-',lat:35.0220,lng:135.9840,repeats:1,gmap:'エスリード栗東'}
+  ],
+  otsu: [
+    {name:'エクストラマークシティ大津石山',address:'大津市粟津町',floors:'-',units:'大規模',year:'-',feature:'石山駅周辺の大規模分譲マンション',lat:34.9610,lng:135.9080,repeats:1,gmap:'エクストラマークシティ大津石山'},
+    {name:'コンフォート石山',address:'大津市晴嵐2丁目',floors:'-',units:'-',feature:'石山駅南側の住宅街',lat:34.9580,lng:135.9070,repeats:1,gmap:'コンフォート石山+大津'},
+    {name:'シャリエ大津膳所',address:'大津市相模町',floors:'-',units:'-',year:'新築',feature:'東レ建設・JR西日本不動産開発。膳所駅徒歩7分。新築分譲',lat:34.9920,lng:135.8830,repeats:1,gmap:'シャリエ大津膳所'},
+    {name:'シエリアシティ大津におの浜',address:'大津市におの浜2丁目',floors:'-',units:'708戸',year:'2026年',feature:'関電不動産。膳所駅徒歩7分。滋賀最大級の大規模新築マンション',lat:35.0035,lng:135.8710,repeats:1,gmap:'シエリアシティ大津におの浜'},
+    {name:'におの浜タワーマンション',address:'大津市におの浜',floors:22,units:'185戸',feature:'琵琶湖眺望。22階建てタワマン',lat:35.0030,lng:135.8700,repeats:1,gmap:'におの浜+タワーマンション+大津'},
+    {name:'プレサンスロジェ膳所',address:'大津市膳所',floors:'-',units:'-',feature:'膳所駅周辺',lat:34.9930,lng:135.8840,repeats:1,gmap:'プレサンスロジェ膳所'}
+  ]
+};
+
+// ===== SCHEDULE =====
+const SCHEDULE = [
+  // Wave 1: 南草津＋瀬田＋草津 (14,960)
+  {date:'5/21',dow:'木',month:5,day:21,wave:'w1',off:['K'],count:2613,areas:[
+    {area:'minami',name:'南草津 東側マンション群',desc:'ブランズシティ南草津(400戸超) / シャリエパークナード(319戸) / 野路町住宅街',count:2613,round:1}
+  ],note:'第1波初日。サロン最寄りの大型マンションから開始'},
+  {date:'5/22',dow:'金',month:5,day:22,wave:'w1',off:['N'],count:3750,areas:[
+    {area:'minami',name:'南草津 西側マンション群',desc:'ジオ南草津(65戸) / エスリード南草津GP(83戸) / ブリリア / ファインレジデンス',count:3750,round:1}
+  ],note:'★金曜：南草津の重要マンションに集中投下'},
+  {date:'5/23',dow:'土',month:5,day:23,wave:'w1',off:['O','I'],count:2500,areas:[
+    {area:'kusatsu',name:'草津駅 タワマンエリア',desc:'アトラスタワー草津(26F/265戸) / リーデンスタワー TOWER111(32F/267戸)',count:2500,round:1}
+  ],note:'★土曜：草津駅2大タワマンに投下'},
+  {date:'5/24',dow:'日',month:5,day:24,wave:'w1',off:['ALL'],count:0,rest:true,areas:[]},
+  {date:'5/25',dow:'月',month:5,day:25,wave:'w1',off:['N'],count:2613,areas:[
+    {area:'seta',name:'瀬田 プラネスーペリア周辺',desc:'プラネスーペリア グラン大津瀬田(252戸・新築) / サーパス瀬田駅前 / 駅周辺住宅街',count:2613,round:1}
+  ],note:'隣駅・瀬田エリアに投入。プラネスーペリア252戸が最重要'},
+  {date:'5/26',dow:'火',month:5,day:26,wave:'w1',off:['K','N'],count:1742,areas:[
+    {area:'minami',name:'南草津 南側住宅街',desc:'追分南・青地町の戸建て高級住宅街',count:1742,round:1}
+  ],note:'マンション以外の戸建て高級住宅街もカバー'},
+  {date:'5/27',dow:'水',month:5,day:27,wave:'w1',off:['I','K'],count:1742,areas:[
+    {area:'kusatsu',name:'草津駅 周辺住宅街',desc:'プラウド草津 / ブランズ草津 / 大路・西渋川の住宅街',count:1742,round:1}
+  ],note:'草津駅エリア1回目完了'},
+
+  // Wave 2: エリア拡大＋リマインド (21,929)
+  {date:'5/28',dow:'木',month:5,day:28,wave:'w2',off:['K'],count:2613,areas:[
+    {area:'otsu',name:'石山 駅周辺',desc:'エクストラマークシティ大津石山(大規模) / コンフォート石山 / 石山駅周辺住宅街',count:2613,round:1}
+  ],note:'大津沿線スタート。石山エリアから攻める'},
+  {date:'5/29',dow:'金',month:5,day:29,wave:'w2',off:['O','K'],count:2500,areas:[
+    {area:'minami',name:'南草津 東側 2回目リマインド',desc:'ブランズシティ・シャリエに2回目投下（初回から8日後）',count:2500,round:2}
+  ],note:'★金曜：南草津2回目開始。ザイアンス効果で信頼UP'},
+  {date:'5/30',dow:'土',month:5,day:30,wave:'w2',off:['O'],count:3750,areas:[
+    {area:'kusatsu',name:'草津駅 タワマン 2回目',desc:'アトラスタワー・リーデンスタワーに2回目投下',count:2000,round:2},
+    {area:'seta',name:'瀬田 2回目',desc:'プラネスーペリア・サーパス瀬田に2回目',count:1750,round:2}
+  ],note:'★土曜：草津タワマン2回目 + 瀬田2回目'},
+  {date:'5/31',dow:'日',month:5,day:31,wave:'w2',off:['O','I'],count:1742,areas:[
+    {area:'ritto',name:'栗東駅周辺',desc:'アルファステイツ栗東駅 / サーパス栗東駅前 / 綣エリア',count:1742,round:1}
+  ],note:'栗東エリア投入開始'},
+  {date:'6/1',dow:'月',month:6,day:1,wave:'w2',off:['O'],count:2613,areas:[
+    {area:'otsu',name:'膳所・におの浜',desc:'シャリエ大津膳所(新築) / プレサンスロジェ膳所 / シエリアシティ大津におの浜(708戸)',count:2613,round:1}
+  ],note:'大津沿線の膳所・におの浜エリアに投入'},
+  {date:'6/2',dow:'火',month:6,day:2,wave:'w2',off:[],count:3485,areas:[
+    {area:'minami',name:'南草津 西側 2回目リマインド',desc:'ジオ・エスリード・ブリリア等に2回目投下',count:2485,round:2},
+    {area:'ritto',name:'栗東 住宅街',desc:'小柿・安養寺の新興住宅地 / エスリード栗東',count:1000,round:1}
+  ],note:'全員稼働日。南草津2回目 + 栗東'},
+  {date:'6/3',dow:'水',month:6,day:3,wave:'w2',off:['N'],count:2613,areas:[
+    {area:'otsu',name:'におの浜 残り',desc:'におの浜タワマン(22F/185戸) / 湖岸マンション群',count:1613,round:1},
+    {area:'seta',name:'瀬田 一里山住宅街',desc:'一里山・大江エリアの戸建て高級住宅街',count:1000,round:1}
+  ],note:'大津・瀬田の残りエリアを網羅'},
+  {date:'6/4',dow:'木',month:6,day:4,wave:'w2',off:['I'],count:2613,areas:[
+    {area:'minami',name:'南草津 2回目残り',desc:'ローレルコート・パデシオン・ユニハイム等に2回目',count:1355,round:2},
+    {area:'otsu',name:'膳所 追加',desc:'膳所駅〜石山駅 間の住宅街',count:1258,round:1},
+  ],note:'第2波最終日。南草津2回目完了 + 大津沿線残り'},
+
+  // Wave 3: 追い込み (13,105)
+  {date:'6/5',dow:'金',month:6,day:5,wave:'w3',off:[],count:5000,areas:[
+    {area:'minami',name:'南草津 全域 3回目',desc:'主要マンション全てにピンポイント3回目。「残り枠わずか」の緊急チラシ',count:5000,round:3}
+  ],note:'★金曜・全員投入：南草津3回目の最大火力日。「あと5日でOPEN！」'},
+  {date:'6/6',dow:'土',month:6,day:6,wave:'w3',off:['I'],count:3750,areas:[
+    {area:'kusatsu',name:'草津駅 追い込み',desc:'アトラスタワー・リーデンスタワー周辺に最終投下',count:2000,round:2},
+    {area:'ritto',name:'栗東 リマインド',desc:'栗東駅周辺に最終リマインド',count:1750,round:2}
+  ],note:'★土曜：草津・栗東の最終追い込み'},
+  {date:'6/7',dow:'日',month:6,day:7,wave:'w3',off:['O','K'],count:1742,areas:[
+    {area:'minami',name:'南草津 反応良好エリア',desc:'LINE登録が多かったマンションにピンポイント再投下',count:1742,round:3}
+  ],note:'反応データを見てピンポイント配布'},
+  {date:'6/8',dow:'月',month:6,day:8,wave:'w3',off:['ALL'],count:0,rest:true,areas:[]},
+  {date:'6/9',dow:'火',month:6,day:9,wave:'w3',off:['N'],count:2613,areas:[
+    {area:'minami',name:'南草津 最終追い込み',desc:'「明日OPEN！初日の枠がラスト○名」の最終プッシュ',count:2613,round:3}
+  ],note:'最終日：「明日OPEN！」南草津に全力'}
+];
+
+const MEMBERS = {K:'岸',N:'中野',O:'奥村',I:'稲見'};
+const MEMBER_COLORS = {K:'m-k',N:'m-n',O:'m-o',I:'m-i'};
+
+// ===== TAB =====
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+  if(id==='map'&&!window.mapInit) initMap();
+}
+
+// ===== MAP =====
+window.mapInit=false;
+function initMap(){
+  const map=L.map('distribution-map').setView([34.985,135.930],12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:18}).addTo(map);
+
+  const si=L.divIcon({html:'<div style="background:#c0392b;color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.3)">★</div>',className:'',iconSize:[36,36],iconAnchor:[18,18]});
+  L.marker([SALON.lat,SALON.lng],{icon:si}).addTo(map).bindPopup('<strong>KISHI BEAUTY SALON</strong><br>草津市野路1丁目13-7<br><span style="color:#c0392b;font-weight:700">ここがサロン!</span>');
+
+  L.circle([SALON.lat,SALON.lng],{radius:1000,color:'#c0392b',fillColor:'#c0392b',fillOpacity:0.05,weight:1,dashArray:'5,5'}).addTo(map).bindTooltip('1km圏内');
+  L.circle([SALON.lat,SALON.lng],{radius:3000,color:'#e67e22',fillColor:'#e67e22',fillOpacity:0.03,weight:1,dashArray:'5,5'}).addTo(map).bindTooltip('3km圏内');
+  L.circle([SALON.lat,SALON.lng],{radius:5000,color:'#2980b9',fillColor:'#2980b9',fillOpacity:0.02,weight:1,dashArray:'5,5'}).addTo(map).bindTooltip('5km圏内');
+  L.circle([SALON.lat,SALON.lng],{radius:8000,color:'#95a5a6',fillColor:'#95a5a6',fillOpacity:0.01,weight:1,dashArray:'5,5'}).addTo(map).bindTooltip('8km圏内');
+
+  for(const [area,ms] of Object.entries(MANSIONS)){
+    const c=AREAS[area].color;
+    const r=AREAS[area].rank;
+    ms.forEach(m=>{
+      const ic=L.divIcon({html:`<div style="background:${c};color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.3)">${r}</div>`,className:'',iconSize:[22,22],iconAnchor:[11,11]});
+      const u=m.units&&m.units!=='-'?`<br>戸数：${m.units}`:'';
+      const f=m.floors&&m.floors!=='-'?` / ${m.floors}F`:'';
+      const g=`https://www.google.com/maps/search/${encodeURIComponent(m.gmap)}`;
+      L.marker([m.lat,m.lng],{icon:ic}).addTo(map).bindPopup(`<strong>${m.name}</strong>${f}${u}<br><span style="font-size:11px;color:#888">${m.address}</span><br><span style="font-size:11px;color:#666">${m.feature}</span><br><span style="font-size:11px;background:${c};color:#fff;padding:1px 6px;border-radius:3px">配布${m.repeats}回</span><br><a href="${g}" target="_blank" style="font-size:11px;color:#4285f4">Google Mapsで開く</a>`);
+    });
+  }
+  window.mapInit=true;
+  setTimeout(()=>map.invalidateSize(),100);
+}
+
+// ===== MANSION CARDS =====
+function renderMansions(){
+  const areaToGrid={minami:'mg-minami',seta:'mg-seta',kusatsu:'mg-kusatsu',ritto:'mg-ritto',otsu:'mg-otsu'};
+  for(const [area,ms] of Object.entries(MANSIONS)){
+    const el=document.getElementById(areaToGrid[area]);
+    if(!el) continue;
+    el.innerHTML=ms.map(m=>{
+      const g=`https://www.google.com/maps/search/${encodeURIComponent(m.gmap)}`;
+      const sv=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${m.lat},${m.lng}`;
+      const specs=[];
+      if(m.floors&&m.floors!=='-') specs.push({t:m.floors+'階建',h:m.floors>=20});
+      if(m.units&&m.units!=='-') specs.push({t:m.units,h:true});
+      if(m.year&&m.year!=='-') specs.push({t:m.year+'築',h:false});
+      specs.push({t:'配布'+m.repeats+'回',h:true});
+      const embed=`https://maps.google.com/maps?q=${encodeURIComponent(m.name+' '+m.address)}&z=17&output=embed`;
+      return `<div class="mansion-card"><div class="mansion-img"><iframe src="${embed}" loading="lazy" allowfullscreen></iframe></div><div class="mansion-body"><div class="mansion-name">${m.name}</div><div class="mansion-address">${m.address}</div><div class="mansion-specs">${specs.map(s=>`<span class="mansion-spec ${s.h?'ms-highlight':''}">${s.t}</span>`).join('')}</div><div style="font-size:0.62rem;color:#888;margin-bottom:8px;line-height:1.5">${m.feature}</div><div class="mansion-links"><a href="${g}" target="_blank" class="mansion-link ml-map">Google Maps</a><a href="${sv}" target="_blank" class="mansion-link ml-sv">ストリートビュー</a></div></div></div>`;
+    }).join('');
+  }
+}
+
+// ===== SCHEDULE =====
+function getToday(){const d=new Date();return{month:d.getMonth()+1,day:d.getDate()}}
+function isToday(s){const t=getToday();return s.month===t.month&&s.day===t.day}
+function isPast(s){const t=getToday();return new Date(2026,s.month-1,s.day)<new Date(2026,t.month-1,t.day)}
+
+function renderSchedule(filter){
+  const list=document.getElementById('schedule-list');
+  list.innerHTML='';
+  SCHEDULE.forEach(s=>{
+    if(filter!=='all'&&s.wave!==filter) return;
+    const card=document.createElement('div');
+    card.className='schedule-card';
+    if(s.rest) card.classList.add('rest');
+    if(isToday(s)) card.classList.add('today');
+    if(isPast(s)&&!isToday(s)) card.classList.add('past');
+    if(s.dow==='金') card.classList.add('fri-highlight');
+    if(s.dow==='土') card.classList.add('sat-highlight');
+
+    const tb=isToday(s)?'<span class="today-badge">TODAY</span>':'';
+    const dc=s.dow==='土'?'dow-sat':s.dow==='日'?'dow-sun':s.dow==='金'?'dow-fri':'';
+    const db=s.dow==='金'?'<div class="sc-day-badge db-fri">重要日</div>':s.dow==='土'?'<div class="sc-day-badge db-sat">重要日</div>':'';
+
+    const ua=[...new Set(s.areas.map(a=>a.area))];
+    let chips=s.rest?'<span class="sc-area-chip" style="background:#ccc;color:#888">全休</span>':ua.map(a=>{
+      const mr=Math.max(...s.areas.filter(x=>x.area===a).map(x=>x.round));
+      const rb=mr>1?`<span class="sc-repeat-badge">${mr}回目</span>`:'';
+      return `<span class="sc-area-chip" style="background:${AREAS[a].chipColor}">${AREAS[a].name}</span>${rb}`;
+    }).join('');
+
+    const mh=['K','N','O','I'].map(m=>(s.off.includes('ALL')||s.off.includes(m))?'<div class="sc-member m-off">-</div>':`<div class="sc-member ${MEMBER_COLORS[m]}">${m}</div>`).join('');
+
+    let body='';
+    if(!s.rest){
+      body='<div class="sc-detail-title">配布エリア詳細</div>';
+      s.areas.forEach(a=>{
+        const rl=a.round>1?`<span style="background:#fff3e0;color:#e67e22;font-size:0.55rem;font-weight:800;padding:1px 5px;border-radius:3px;margin-left:6px">${a.round}回目</span>`:'';
+        body+=`<div class="sc-spot" style="border-color:${AREAS[a.area].color}"><div style="flex:1"><div class="sc-spot-name">${a.name}${rl}</div><div class="sc-spot-desc">${a.desc}</div></div><div class="sc-spot-count">${a.count.toLocaleString()}枚</div></div>`;
+      });
+      if(s.note) body+=`<div class="sc-strategy-note">${s.note}</div>`;
+    }
+
+    card.innerHTML=`<div class="sc-header" onclick="this.parentElement.classList.toggle('open')"><div class="sc-date"><div class="sc-date-day">${s.date.split('/')[1]}${tb}</div><div class="sc-date-dow ${dc}">${s.date}（${s.dow}）</div>${db}</div><div class="sc-area-bar">${chips}</div><div class="sc-meta"><div class="sc-members">${mh}</div><div class="sc-count">${s.rest?'-':s.count.toLocaleString()+'枚'}</div><div class="sc-arrow">${s.rest?'':'&#9660;'}</div></div></div>${!s.rest?`<div class="sc-body">${body}</div>`:''}`;
+    list.appendChild(card);
+  });
+  updateCum();
+}
+
+function filterWave(w,btn){
+  document.querySelectorAll('.wave-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSchedule(w);
+}
+
+function updateCum(){
+  const totals={};
+  for(const k of Object.keys(AREAS)) totals[k]=0;
+  SCHEDULE.forEach(s=>s.areas.forEach(a=>{totals[a.area]=(totals[a.area]||0)+a.count}));
+
+  const barsEl=document.getElementById('cum-bars');
+  barsEl.innerHTML='';
+  let grand=0;
+  for(const [area,cfg] of Object.entries(AREAS)){
+    const v=totals[area]||0;
+    grand+=v;
+    const pct=Math.min((v/cfg.target)*100,100);
+    barsEl.innerHTML+=`<div class="cum-bar-wrap"><div class="cum-bar-label"><span>${cfg.name} ${cfg.rank}（目標 ${cfg.target.toLocaleString()}枚）</span><span>${v.toLocaleString()} / ${cfg.target.toLocaleString()}</span></div><div class="cum-bar"><div class="cum-fill" style="width:${pct}%;${cfg.fillGrad}"></div></div></div>`;
+  }
+
+  const tb=document.getElementById('cum-total');
+  const tv=document.getElementById('cum-total-val');
+  if(tb) tb.style.width=(grand/50000*100)+'%';
+  if(tv) tv.textContent=grand.toLocaleString()+' / 50,000';
+
+  const now=new Date(),open=new Date(2026,5,10);
+  const diff=Math.ceil((open-now)/(1000*60*60*24));
+  const cd=document.getElementById('kpi-countdown');
+  if(cd) cd.textContent=diff>0?'あと'+diff+'日':diff===0?'本日OPEN!':'OPEN済み';
+}
+
+// ===== REPEAT TRACKER =====
+function renderRepeat(){
+  const panel=document.getElementById('repeat-panels');
+  const groups=[
+    {title:'南草津 S（3回配布）',area:'minami',maxR:3,color:'#c0392b'},
+    {title:'瀬田 A（2回配布）',area:'seta',maxR:2,color:'#e91e63'},
+    {title:'草津駅 A（2回配布）',area:'kusatsu',maxR:2,color:'#e67e22'},
+    {title:'栗東 B（1〜2回配布）',area:'ritto',maxR:2,color:'#27ae60'},
+    {title:'大津沿線 C（1回配布）',area:'otsu',maxR:1,color:'#2980b9'}
+  ];
+  panel.innerHTML=groups.map(g=>{
+    const ms=MANSIONS[g.area];
+    const items=ms.map(m=>{
+      const dots=Array.from({length:g.maxR},(_,i)=>{
+        const cls=i<m.repeats?`rd-${i+1}`:'';
+        return `<div class="repeat-dot ${cls}">${i+1}</div>`;
+      }).join('');
+      return `<div class="repeat-item" style="border-color:${g.color}"><div class="repeat-name">${m.name}</div><div class="repeat-dots">${dots}</div></div>`;
+    }).join('');
+    return `<div class="repeat-tracker"><div class="repeat-title">${g.title}</div><div class="repeat-grid">${items}</div></div>`;
+  }).join('');
+}
+
+// ===== INIT =====
+renderMansions();
+renderSchedule('all');
+renderRepeat();
+</script>
+</body>
+</html>

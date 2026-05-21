@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <!-- Logo 4: Shield Crest - シールド紋章スタイル -->
+
+  <!-- Shield shape -->
+  <path d="M 300,60 L 480,130 L 480,340 Q 480,480 300,550 Q 120,480 120,340 L 120,130 Z" fill="none" stroke="#b8965a" stroke-width="2"/>
+  <path d="M 300,75 L 468,140 L 468,338 Q 468,470 300,537 Q 132,470 132,338 L 132,140 Z" fill="none" stroke="#b8965a" stroke-width="0.5" opacity="0.4"/>
+
+  <!-- Inner background subtle -->
+  <path d="M 300,90 L 455,152 L 455,336 Q 455,458 300,522 Q 145,458 145,336 L 145,152 Z" fill="#fdfbf7"/>
+
+  <!-- Wings -->
+  <g transform="translate(300, 230) scale(0.75)">
+    <!-- Blue wing -->
+    <path d="M -10,-20 C -25,-80 -15,-130 5,-160 C 10,-140 8,-100 0,-70 C -2,-55 -5,-40 -10,-20 Z" fill="#92B4D4" stroke="#2a2a2a" stroke-width="2"/>
+    <path d="M -10,-20 C -30,-60 -35,-110 -20,-150 C -15,-130 -12,-100 -10,-70 Z" fill="#92B4D4" stroke="#2a2a2a" stroke-width="1.5" opacity="0.8"/>
+    <path d="M -10,-20 C -40,-50 -50,-95 -40,-135 C -30,-110 -25,-80 -10,-50 Z" fill="#92B4D4" stroke="#2a2a2a" stroke-width="1.5" opacity="0.6"/>
+    <!-- Salmon wing -->
+    <path d="M -5,-10 C 30,-25 70,-35 120,-25 C 100,-15 70,-5 40,5 C 25,10 10,12 -5,-10 Z" fill="#D4937A" stroke="#2a2a2a" stroke-width="2"/>
+    <path d="M -5,-10 C 25,-35 65,-50 110,-45 C 85,-30 55,-20 30,-5 Z" fill="#D4937A" stroke="#2a2a2a" stroke-width="1.5" opacity="0.8"/>
+    <path d="M -5,-10 C 20,-15 55,-18 95,-8 C 70,0 40,8 15,10 Z" fill="#D4937A" stroke="#2a2a2a" stroke-width="1.5" opacity="0.6"/>
+    <!-- Wing joint -->
+    <ellipse cx="-5" cy="-15" rx="10" ry="8" fill="#8BA3C0" stroke="#2a2a2a" stroke-width="1.5"/>
+  </g>
+
+  <!-- Text inside shield -->
+  <text x="300" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="46" fill="#2a2a2a" text-anchor="middle" letter-spacing="10">KISHI</text>
+
+  <!-- Divider -->
+  <line x1="195" y1="315" x2="265" y2="315" stroke="#b8965a" stroke-width="1"/>
+  <circle cx="300" cy="315" r="4" fill="none" stroke="#b8965a" stroke-width="1"/>
+  <line x1="335" y1="315" x2="405" y2="315" stroke="#b8965a" stroke-width="1"/>
+
+  <!-- Sub text -->
+  <text x="300" y="355" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#b8965a" text-anchor="middle" letter-spacing="10">BEAUTY</text>
+  <text x="300" y="385" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#b8965a" text-anchor="middle" letter-spacing="10">SALON</text>
+
+  <!-- Bottom of shield -->
+  <text x="300" y="440" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#999" text-anchor="middle" letter-spacing="4">PRIVATE BEAUTY SALON</text>
+
+  <!-- Year banner -->
+  <rect x="265" y="460" width="70" height="24" rx="2" fill="#b8965a"/>
+  <text x="300" y="477" font-family="Georgia, serif" font-size="11" fill="white" text-anchor="middle" letter-spacing="3">2026</text>
+</svg>

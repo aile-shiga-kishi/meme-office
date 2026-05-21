@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>共通問診票 | KISHI BEAUTY SALON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.8; }
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; }
+    .header p { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .container { max-width: 700px; margin: 0 auto; padding: 32px 20px 60px; }
+    .form-title { font-family: 'Noto Serif JP', serif; font-size: 1.3rem; text-align: center; margin-bottom: 8px; }
+    .form-sub { text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 32px; }
+    .section { margin-bottom: 32px; }
+    .section-label { font-size: 0.78rem; font-weight: 700; color: #b8965a; letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e8e2d8; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; }
+    .field input[type="text"], .field input[type="date"], .field input[type="tel"], .field textarea, .field select {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.85rem; font-family: inherit; background: #fff;
+    }
+    .field textarea { height: 80px; resize: vertical; }
+    .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .radio-group label, .check-group label { font-size: 0.82rem; font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .radio-group input, .check-group input { width: 18px; height: 18px; accent-color: #b8965a; }
+    .note { font-size: 0.72rem; color: #999; margin-top: 4px; }
+    .submit-area { text-align: center; margin-top: 40px; }
+    .submit-btn { background: #b8965a; color: #fff; border: none; padding: 14px 48px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    .submit-btn:hover { background: #a07d45; }
+    @media print {
+      .header, .back-btn, .submit-area { display: none; }
+      .field input, .field textarea, .field select { border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>共通問診票（初回用）</h1>
+    <p>KISHI BEAUTY SALON</p>
+  </div>
+  <a href="index.html" class="back-btn">&#8592; 問診一覧</a>
+</div>
+
+<div class="container">
+  <div class="form-title">初回カウンセリングシート</div>
+  <div class="form-sub">ご来院ありがとうございます。施術の参考にさせていただきますので、ご記入をお願いいたします。</div>
+
+  <div class="section">
+    <div class="section-label">基本情報</div>
+    <div class="field">
+      <label>お名前</label>
+      <input type="text" placeholder="例：山田 花子">
+    </div>
+    <div class="field">
+      <label>フリガナ</label>
+      <input type="text" placeholder="例：ヤマダ ハナコ">
+    </div>
+    <div class="field">
+      <label>生年月日</label>
+      <input type="date">
+    </div>
+    <div class="field">
+      <label>性別</label>
+      <div class="radio-group">
+        <label><input type="radio" name="gender" value="female"> 女性</label>
+        <label><input type="radio" name="gender" value="male"> 男性</label>
+        <label><input type="radio" name="gender" value="other"> その他</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>ご連絡先（電話番号）</label>
+      <input type="tel" placeholder="例：090-1234-5678">
+    </div>
+    <div class="field">
+      <label>ご職業</label>
+      <input type="text" placeholder="例：事務職、立ち仕事、育児中 など">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">ご来院のきっかけ</div>
+    <div class="field">
+      <label>当サロンを何でお知りになりましたか？</label>
+      <div class="check-group">
+        <label><input type="checkbox" value="instagram"> Instagram</label>
+        <label><input type="checkbox" value="google"> Google検索</label>
+        <label><input type="checkbox" value="friend"> 知人の紹介</label>
+        <label><input type="checkbox" value="line"> LINE</label>
+        <label><input type="checkbox" value="other"> その他</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>ご紹介者のお名前（紹介の場合）</label>
+      <input type="text" placeholder="">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">お体の状態</div>
+    <div class="field">
+      <label>今回ご来院された一番のお悩みは何ですか？</label>
+      <textarea placeholder="例：フェイスラインのたるみが気になる、産後の骨盤の開き など"></textarea>
+    </div>
+    <div class="field">
+      <label>そのお悩みはいつ頃からですか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="duration" value="1month"> 1ヶ月以内</label>
+        <label><input type="radio" name="duration" value="3month"> 1〜3ヶ月</label>
+        <label><input type="radio" name="duration" value="6month"> 3〜6ヶ月</label>
+        <label><input type="radio" name="duration" value="1year"> 半年〜1年</label>
+        <label><input type="radio" name="duration" value="over1year"> 1年以上</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>その他に気になる症状があればお選びください（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 肩こり</label>
+        <label><input type="checkbox"> 腰痛</label>
+        <label><input type="checkbox"> 頭痛</label>
+        <label><input type="checkbox"> むくみ</label>
+        <label><input type="checkbox"> 冷え</label>
+        <label><input type="checkbox"> 便秘</label>
+        <label><input type="checkbox"> 不眠</label>
+        <label><input type="checkbox"> 疲れやすい</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">既往歴・注意事項</div>
+    <div class="field">
+      <label>現在通院中の病気・治療中のものはありますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="hospital" value="no"> なし</label>
+        <label><input type="radio" name="hospital" value="yes"> あり</label>
+      </div>
+      <input type="text" placeholder="「あり」の場合、病名・治療内容をご記入ください" style="margin-top: 8px;">
+    </div>
+    <div class="field">
+      <label>過去に大きな手術・ケガをしたことはありますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="surgery" value="no"> なし</label>
+        <label><input type="radio" name="surgery" value="yes"> あり</label>
+      </div>
+      <input type="text" placeholder="「あり」の場合、内容・時期をご記入ください" style="margin-top: 8px;">
+    </div>
+    <div class="field">
+      <label>妊娠中または妊娠の可能性はありますか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="pregnancy" value="no"> なし</label>
+        <label><input type="radio" name="pregnancy" value="yes"> あり</label>
+        <label><input type="radio" name="pregnancy" value="maybe"> 可能性あり</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>アレルギーはありますか？（ラテックス・金属・化粧品など）</label>
+      <textarea placeholder="該当するものがあればご記入ください"></textarea>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">生活習慣</div>
+    <div class="field">
+      <label>1日のデスクワーク/スマホ使用時間</label>
+      <div class="radio-group">
+        <label><input type="radio" name="desk" value="2h"> 2時間未満</label>
+        <label><input type="radio" name="desk" value="4h"> 2〜4時間</label>
+        <label><input type="radio" name="desk" value="6h"> 4〜6時間</label>
+        <label><input type="radio" name="desk" value="8h"> 6〜8時間</label>
+        <label><input type="radio" name="desk" value="over8h"> 8時間以上</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>運動習慣</label>
+      <div class="radio-group">
+        <label><input type="radio" name="exercise" value="none"> ほぼなし</label>
+        <label><input type="radio" name="exercise" value="1week"> 週1回程度</label>
+        <label><input type="radio" name="exercise" value="3week"> 週2〜3回</label>
+        <label><input type="radio" name="exercise" value="daily"> ほぼ毎日</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>睡眠時間</label>
+      <div class="radio-group">
+        <label><input type="radio" name="sleep" value="5h"> 5時間未満</label>
+        <label><input type="radio" name="sleep" value="6h"> 5〜6時間</label>
+        <label><input type="radio" name="sleep" value="7h"> 6〜7時間</label>
+        <label><input type="radio" name="sleep" value="8h"> 7時間以上</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">ご希望・ご質問</div>
+    <div class="field">
+      <label>施術に対するご希望やご質問があればお書きください</label>
+      <textarea placeholder="例：強い刺激は苦手です / 通うペースの相談をしたい など"></textarea>
+    </div>
+    <div class="field">
+      <label>理想の状態・目標を教えてください</label>
+      <textarea placeholder="例：3ヶ月後の結婚式までにフェイスラインを整えたい など"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="window.print()">この内容で印刷する</button>
+    <p class="note" style="margin-top: 8px;">※ タブレットでご記入の場合は「印刷」ボタンで保存できます</p>
+  </div>
+</div>
+
+</body>
+</html>

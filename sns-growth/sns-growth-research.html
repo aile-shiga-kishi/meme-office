@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNSグロース部｜リサーチ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f2f6f5;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(40,180,140,0.06) 0%, transparent 60%),
+        radial-gradient(circle at 80% 80%, rgba(60,120,200,0.06) 0%, transparent 60%);
+      min-height: 100vh; padding-bottom: 20px;
+    }
+    .header {
+      background: linear-gradient(135deg, #1a8a6a 0%, #0e5a4a 100%);
+      padding: 18px 28px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 20px rgba(14,90,74,0.3);
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-avatar { width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5); object-fit: cover; }
+    .header-left h1 { font-size: 1.15rem; font-weight: 900; color: white; letter-spacing: 1px; }
+    .header-left p  { font-size: 0.72rem; color: rgba(255,255,255,0.8); margin-top: 2px; }
+    .back-btn {
+      background: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.5);
+      color: white; padding: 7px 16px; border-radius: 8px;
+      font-size: 0.75rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.35); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.92rem; font-weight: 900; color: #0e4a3a;
+      letter-spacing: 3px; margin-bottom: 18px; margin-top: 36px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before, .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, #3dab72, transparent);
+    }
+
+    /* ===== タブ ===== */
+    .tab-bar {
+      display: flex; gap: 0; margin-bottom: 24px; border-bottom: 2px solid #d0e8dc;
+    }
+    .tab-btn {
+      padding: 12px 24px; font-size: 0.82rem; font-weight: 700;
+      background: transparent; border: none; color: #6a8a7a;
+      cursor: pointer; position: relative; transition: all 0.2s;
+      border-bottom: 3px solid transparent; margin-bottom: -2px;
+    }
+    .tab-btn.active { color: #0e4a3a; border-bottom-color: #1a8a6a; }
+    .tab-btn:hover { color: #0e4a3a; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== パイプライン ===== */
+    .pipeline {
+      display: flex; align-items: center; gap: 0; margin-bottom: 28px;
+      overflow-x: auto; padding: 4px 0;
+    }
+    .pipe-step { display: flex; align-items: center; gap: 0; white-space: nowrap; }
+    .pipe-node {
+      padding: 10px 20px; border-radius: 10px; font-size: 0.72rem; font-weight: 700;
+      text-align: center; line-height: 1.4; border: 1.5px solid;
+    }
+    .pipe-node.active { background: #1a8a6a; color: #fff; border-color: #1a8a6a; }
+    .pipe-node.done   { background: #e8f4ee; color: #1a6a50; border-color: #3dab72; }
+    .pipe-node.next   { background: #fff; color: #8aaa9a; border-color: #d0e0d8; }
+    .pipe-arrow { font-size: 1.1rem; color: #3dab72; margin: 0 6px; font-weight: 900; }
+    .pipe-sub { font-size: 0.55rem; font-weight: 400; display: block; }
+
+    /* ===== 入力エリア ===== */
+    .input-panel {
+      background: linear-gradient(145deg, #fff, #f0f8f4);
+      border: 2px solid #3dab72; border-radius: 16px;
+      padding: 24px 28px; margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(61,171,114,0.1);
+    }
+    .input-panel h3 { font-size: 0.95rem; font-weight: 900; color: #0e4a3a; margin-bottom: 6px; }
+    .input-panel .hint { font-size: 0.68rem; color: #6a8a7a; margin-bottom: 16px; line-height: 1.6; }
+
+    .input-main {
+      width: 100%; padding: 14px 16px; border: 1.5px solid #c0d8cc;
+      border-radius: 10px; font-size: 0.82rem; font-family: 'Noto Sans JP', sans-serif;
+      background: #fff; color: #2a4a3a; resize: vertical; min-height: 120px;
+      transition: border-color 0.2s;
+    }
+    .input-main:focus { outline: none; border-color: #1a8a6a; }
+    .input-main::placeholder { color: #a0c0b0; }
+
+    .input-row { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .input-sm {
+      flex: 1; min-width: 120px; padding: 9px 12px; border: 1.5px solid #c0d8cc;
+      border-radius: 8px; font-size: 0.75rem; font-family: 'Noto Sans JP', sans-serif;
+      background: #fff; color: #2a4a3a;
+    }
+    .input-sm:focus { outline: none; border-color: #1a8a6a; }
+    .input-sm::placeholder { color: #b0c8bc; }
+
+    .btn-analyze {
+      margin-top: 14px; background: linear-gradient(135deg, #1a8a6a, #0e5a4a);
+      color: #fff; border: none; padding: 14px 36px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 900; cursor: pointer; letter-spacing: 2px;
+      transition: all 0.2s; box-shadow: 0 4px 14px rgba(14,90,74,0.3);
+    }
+    .btn-analyze:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(14,90,74,0.4); }
+    .btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ===== トレンド発見パネル ===== */
+    .discover-panel {
+      background: linear-gradient(145deg, #fff, #f5f0fa);
+      border: 2px solid #9868c8; border-radius: 16px;
+      padding: 24px 28px; margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(152,104,200,0.1);
+    }
+    .discover-panel h3 { font-size: 0.95rem; font-weight: 900; color: #3a1a5a; margin-bottom: 6px; }
+    .discover-panel .hint { font-size: 0.68rem; color: #7a6a8a; margin-bottom: 16px; line-height: 1.6; }
+
+    .discover-flow {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    .discover-step {
+      background: #fff; border: 1.5px solid #e0d0f0; border-radius: 12px;
+      padding: 16px 20px; position: relative;
+    }
+    .discover-step-num {
+      position: absolute; top: -10px; left: 14px;
+      background: #9868c8; color: #fff; font-size: 0.6rem; font-weight: 900;
+      padding: 2px 10px; border-radius: 99px;
+    }
+    .discover-step h4 { font-size: 0.82rem; font-weight: 900; color: #3a1a5a; margin-bottom: 8px; margin-top: 4px; }
+    .discover-step p { font-size: 0.68rem; color: #6a5a7a; line-height: 1.6; margin-bottom: 10px; }
+
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-input {
+      flex: 1; min-width: 200px; padding: 10px 14px; border: 1.5px solid #d0c0e0;
+      border-radius: 8px; font-size: 0.78rem; font-family: 'Noto Sans JP', sans-serif;
+    }
+    .search-input:focus { outline: none; border-color: #9868c8; }
+    .btn-search {
+      padding: 10px 20px; border-radius: 8px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; border: none; transition: all 0.2s;
+    }
+    .btn-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+    .btn-ig:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-tiktok { background: linear-gradient(135deg, #25F4EE, #000, #FE2C55); color: #fff; }
+    .btn-tiktok:hover { opacity: 0.9; }
+
+    .quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .quick-tag {
+      background: #f5f0fa; border: 1px solid #d0c0e0; color: #5a3a7a;
+      font-size: 0.68rem; font-weight: 600; padding: 5px 12px; border-radius: 99px;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .quick-tag:hover { background: #e8d8f8; border-color: #9868c8; }
+
+    /* バッチURL入力 */
+    .batch-area {
+      width: 100%; min-height: 100px; padding: 12px 14px; border: 1.5px solid #d0c0e0;
+      border-radius: 10px; font-size: 0.75rem; font-family: 'Noto Sans JP', sans-serif;
+      background: #fff; color: #2a2a4a; resize: vertical; line-height: 1.8;
+    }
+    .batch-area:focus { outline: none; border-color: #9868c8; }
+    .batch-area::placeholder { color: #b0a0c0; }
+
+    .btn-batch {
+      padding: 12px 28px; border-radius: 10px; font-size: 0.82rem; font-weight: 900;
+      cursor: pointer; border: none; color: #fff; letter-spacing: 1px;
+      transition: all 0.2s; box-shadow: 0 4px 14px rgba(152,104,200,0.3);
+    }
+    .btn-batch.check { background: linear-gradient(135deg, #9868c8, #6838a8); }
+    .btn-batch.full  { background: linear-gradient(135deg, #1a8a6a, #0e5a4a); }
+    .btn-batch:hover { transform: translateY(-2px); }
+    .btn-batch:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* フィルター条件 */
+    .filter-bar {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      margin-top: 12px; padding: 10px 14px; background: #f8f4fc; border-radius: 8px;
+    }
+    .filter-item { display: flex; align-items: center; gap: 4px; }
+    .filter-item label { font-size: 0.65rem; font-weight: 700; color: #5a3a7a; white-space: nowrap; }
+    .filter-input {
+      width: 90px; padding: 5px 8px; border: 1px solid #d0c0e0; border-radius: 6px;
+      font-size: 0.7rem; font-family: 'Noto Sans JP', sans-serif; text-align: right;
+    }
+    .filter-input:focus { outline: none; border-color: #9868c8; }
+
+    /* バッチ結果 */
+    .batch-results { margin-top: 20px; }
+    .batch-result-card {
+      background: #fff; border-radius: 12px; border: 1.5px solid #d0e8dc;
+      padding: 14px 18px; margin-bottom: 10px; transition: all 0.2s;
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .batch-result-card.matched { border-color: #3dab72; border-left: 4px solid #1a8a6a; background: #f8fcfa; }
+    .batch-result-card.unmatched { border-color: #e0d0d0; opacity: 0.6; }
+    .br-rank {
+      font-size: 1.1rem; font-weight: 900; color: #1a8a6a; min-width: 30px; text-align: center;
+    }
+    .br-rank.gold { color: #e0a020; } .br-rank.silver { color: #8a8a8a; } .br-rank.bronze { color: #c07030; }
+    .br-info { flex: 1; min-width: 200px; }
+    .br-account { font-size: 0.78rem; font-weight: 700; color: #1a3a2a; }
+    .br-desc { font-size: 0.65rem; color: #6a8a7a; margin-top: 2px; line-height: 1.4; max-height: 2.8em; overflow: hidden; }
+    .br-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+    .br-stat {
+      font-size: 0.65rem; font-weight: 700; padding: 3px 10px; border-radius: 99px;
+    }
+    .br-stat.views { background: #e8f4ee; color: #1a6a50; }
+    .br-stat.likes { background: #fce8e8; color: #a03030; }
+    .br-stat.date  { background: #e8e8fc; color: #3030a0; }
+    .br-stat.pass  { background: #1a8a6a; color: #fff; }
+    .br-stat.fail  { background: #e8e0e0; color: #8a7070; }
+    .br-actions { display: flex; gap: 6px; }
+    .br-btn {
+      font-size: 0.62rem; font-weight: 700; padding: 5px 12px; border-radius: 6px;
+      cursor: pointer; border: 1.5px solid; transition: all 0.15s;
+    }
+    .br-btn.analyze { background: #1a8a6a; color: #fff; border-color: #1a8a6a; }
+    .br-btn.analyze:hover { background: #158060; }
+    .br-btn.open { background: #fff; color: #9868c8; border-color: #9868c8; }
+    .br-btn.open:hover { background: #f5f0fa; }
+
+    /* ===== 分析結果 ===== */
+    .analysis-result {
+      background: #fff; border-radius: 14px; border: 2px solid #3dab72;
+      padding: 0; margin-bottom: 28px; overflow: hidden;
+      box-shadow: 0 4px 16px rgba(61,171,114,0.08);
+      display: none;
+    }
+    .analysis-result.show { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ar-header {
+      background: linear-gradient(135deg, #e8f8f0, #d4f0e0);
+      padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #c0e0d0;
+    }
+    .ar-header h4 { font-size: 0.85rem; font-weight: 900; color: #0e4a3a; }
+    .ar-status {
+      font-size: 0.6rem; font-weight: 700; padding: 4px 12px; border-radius: 99px;
+      background: #1a8a6a; color: #fff;
+    }
+    .ar-body { padding: 20px 24px; }
+    .ar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ar-item { }
+    .ar-label { font-size: 0.6rem; font-weight: 700; color: #6a8a7a; letter-spacing: 1px; margin-bottom: 4px; }
+    .ar-value { font-size: 0.78rem; font-weight: 700; color: #1a3a2a; line-height: 1.6; }
+    .ar-value.hook { color: #c45585; font-size: 0.85rem; }
+    .ar-full { grid-column: 1 / -1; }
+    .ar-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .ar-tag {
+      font-size: 0.6rem; font-weight: 600; padding: 3px 10px; border-radius: 99px;
+      background: #f0f8f4; border: 1px solid #c0d8cc; color: #2a5a4a;
+    }
+    .ar-actions { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e8f0ec; }
+    .btn-sm {
+      padding: 8px 18px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; border: 1.5px solid;
+    }
+    .btn-sm.primary { background: #1a8a6a; color: #fff; border-color: #1a8a6a; }
+    .btn-sm.primary:hover { background: #158060; }
+    .btn-sm.secondary { background: #fff; color: #1a8a6a; border-color: #3dab72; }
+    .btn-sm.secondary:hover { background: #f0faf5; }
+    .btn-sm.send { background: linear-gradient(135deg, #e08848, #c06828); color: #fff; border-color: #e08848; }
+    .btn-sm.send:hover { background: linear-gradient(135deg, #d07838, #b05818); }
+
+    /* ===== リサーチデータ一覧 ===== */
+    .data-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+    .data-card {
+      background: #fff; border-radius: 12px; border: 1.5px solid #d0e8dc;
+      padding: 16px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: all 0.2s; cursor: pointer; position: relative;
+    }
+    .data-card:hover { border-color: #3dab72; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    .data-card.sent { border-left: 4px solid #e08848; }
+    .dc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .dc-no { font-size: 0.6rem; font-weight: 900; color: #fff; background: #1a8a6a; padding: 2px 8px; border-radius: 99px; }
+    .dc-account { font-size: 0.72rem; font-weight: 700; color: #1a3a2a; }
+    .dc-date { font-size: 0.6rem; color: #8aaa9a; }
+    .dc-views { font-size: 0.6rem; font-weight: 700; color: #1a6a50; background: rgba(61,171,114,0.1); padding: 2px 8px; border-radius: 99px; }
+    .dc-ratio { font-size: 0.6rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .dc-ratio.high { background: rgba(224,80,60,0.1); color: #a03020; }
+    .dc-ratio.mid  { background: rgba(224,168,60,0.1); color: #8a6a10; }
+    .dc-ratio.low  { background: rgba(100,100,100,0.08); color: #888; }
+    .dc-sent-badge { font-size: 0.55rem; font-weight: 700; color: #e08848; background: rgba(224,136,72,0.1); padding: 2px 8px; border-radius: 99px; }
+    .dc-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dc-field {}
+    .dc-field-label { font-size: 0.55rem; color: #8aaa9a; font-weight: 600; }
+    .dc-field-value { font-size: 0.7rem; color: #2a4a3a; line-height: 1.5; }
+    .dc-field-value.hook { color: #c45585; font-weight: 700; }
+    .dc-actions { position: absolute; top: 12px; right: 14px; display: flex; gap: 6px; }
+    .dc-btn {
+      font-size: 0.58rem; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+      font-weight: 700; border: 1px solid; transition: all 0.15s;
+    }
+    .dc-btn.send-btn { background: #fff8f0; color: #e08848; border-color: #f0c898; }
+    .dc-btn.send-btn:hover { background: #e08848; color: #fff; }
+    .dc-btn.del-btn { background: #fff5f5; color: #c06060; border-color: #e0a0a0; }
+    .dc-btn.del-btn:hover { background: #c06060; color: #fff; }
+
+    /* ===== 勝ちパターン ===== */
+    .pattern-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+    .pattern-card {
+      background: #fff; border-radius: 12px; padding: 18px 16px;
+      border: 1.5px solid #d0e8dc; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .pattern-card h4 { font-size: 0.78rem; font-weight: 900; color: #0e4a3a; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .pattern-list { list-style: none; }
+    .pattern-list li {
+      font-size: 0.68rem; color: #3a5a4a; padding: 5px 0;
+      border-bottom: 1px solid #f0f4f2; line-height: 1.5;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pattern-list li:last-child { border-bottom: none; }
+    .pattern-count {
+      font-size: 0.58rem; font-weight: 700; color: #1a8a6a;
+      background: rgba(61,171,114,0.1); padding: 1px 7px; border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pattern-empty { font-size: 0.68rem; color: #a0b8ac; text-align: center; padding: 16px 0; }
+
+    /* ===== 連携バナー ===== */
+    .link-banner {
+      background: linear-gradient(135deg, #faf0e8, #f5e0cc);
+      border: 2px solid #e08848; border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit;
+    }
+    .link-banner:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(224,136,72,0.15); }
+    .lb-left { display: flex; align-items: center; gap: 14px; }
+    .lb-icon { font-size: 2rem; }
+    .lb-text h4 { font-size: 0.88rem; font-weight: 900; color: #7a3a10; }
+    .lb-text p  { font-size: 0.68rem; color: #a06830; margin-top: 2px; }
+    .lb-count {
+      font-size: 1.3rem; font-weight: 900; color: #e08848;
+      display: flex; align-items: baseline; gap: 4px;
+    }
+    .lb-count span { font-size: 0.65rem; font-weight: 700; color: #a06830; }
+
+    /* ===== ローディング ===== */
+    .loading-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      z-index: 9999; align-items: center; justify-content: center;
+    }
+    .loading-overlay.show { display: flex; }
+    .loading-box {
+      background: #fff; border-radius: 16px; padding: 40px 48px;
+      text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      min-width: 300px;
+    }
+    .loading-spinner {
+      width: 48px; height: 48px; border: 4px solid #e8f0ec;
+      border-top-color: #1a8a6a; border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 0.82rem; font-weight: 700; color: #0e4a3a; }
+    .loading-sub  { font-size: 0.65rem; color: #6a8a7a; margin-top: 4px; }
+    .loading-progress { margin-top: 12px; }
+    .loading-bar {
+      width: 200px; height: 6px; background: #e8f0ec; border-radius: 99px;
+      margin: 0 auto; overflow: hidden;
+    }
+    .loading-bar-fill {
+      height: 100%; background: linear-gradient(90deg, #1a8a6a, #3dab72);
+      border-radius: 99px; transition: width 0.3s;
+    }
+    .loading-count { font-size: 0.6rem; color: #8aaa9a; margin-top: 4px; }
+
+    @media (max-width: 768px) {
+      .ar-grid { grid-template-columns: 1fr; }
+      .dc-body { grid-template-columns: 1fr; }
+      .pattern-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ローディング -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-box">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">分析中...</div>
+    <div class="loading-sub" id="loadingSub">台本からフック・企画・構成を自動抽出しています</div>
+    <div class="loading-progress" id="loadingProgress" style="display:none;">
+      <div class="loading-bar"><div class="loading-bar-fill" id="loadingBarFill" style="width:0%"></div></div>
+      <div class="loading-count" id="loadingCount"></div>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="header-left">
+    <img src="../images/characters/バジオウ.png" alt="バジオウ" class="header-avatar">
+    <div>
+      <h1>リサーチ</h1>
+      <p>バズリール発見 → 全自動分析 → リール制作連携</p>
+    </div>
+  </div>
+  <div style="display:flex; gap:8px;">
+    <a href="chat-sns-growth.html" class="back-btn">← SNSグロース部</a>
+    <a href="../index.html" class="back-btn">← トップ</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- サーバーステータス -->
+  <div id="serverStatus" style="background:#fff3f3; border:1.5px solid #e0a0a0; border-radius:10px; padding:12px 18px; margin-bottom:20px; display:none;">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span style="font-size:1.2rem;">⚠️</span>
+      <div>
+        <div style="font-size:0.78rem; font-weight:700; color:#a03030;">自動化サーバーが起動していません</div>
+        <div style="font-size:0.65rem; color:#806060; margin-top:2px;">
+          <code>start-research-server.command</code> をダブルクリックで起動
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="serverOk" style="background:#e8f8f0; border:1.5px solid #3dab72; border-radius:10px; padding:10px 18px; margin-bottom:20px; display:none;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span style="font-size:1rem;">✅</span>
+      <span style="font-size:0.72rem; font-weight:700; color:#1a6a50;">自動化サーバー稼働中（Whisper base）</span>
+    </div>
+  </div>
+
+  <!-- タブ -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('single')">URL分析</button>
+    <button class="tab-btn" onclick="switchTab('discover')">携帯から送信</button>
+  </div>
+
+  <!-- ===== タブ1: 単体URL分析 ===== -->
+  <div class="tab-content active" id="tab-single">
+
+    <!-- パイプライン -->
+    <div class="pipeline">
+      <div class="pipe-step"><div class="pipe-node active">URLを貼る<span class="pipe-sub">リールのリンク</span></div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-node next" id="pipeDownload">ダウンロード<span class="pipe-sub">自動取得</span></div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-node next" id="pipeTranscribe">文字起こし<span class="pipe-sub">Whisper AI</span></div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-node next" id="pipeAnalyze">自動分析<span class="pipe-sub">フック・企画・構成</span></div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><div class="pipe-node next" id="pipeSend">リール制作へ<span class="pipe-sub">自動連携</span></div></div>
+    </div>
+
+    <!-- URL入力 -->
+    <div class="input-panel">
+      <h3>リールのURLを貼るだけ</h3>
+      <div class="hint">
+        伸びてるリールのURLを貼り付けてください。ダウンロード → 文字起こし → 分析まで全自動。
+      </div>
+      <div style="display:flex; gap:12px; align-items:stretch;">
+        <input type="url" class="input-main" id="inputUrl" placeholder="https://www.instagram.com/reel/..." style="min-height:auto; flex:1; padding:14px 16px;">
+        <button class="btn-analyze" id="btnAnalyze" onclick="analyzeReel()" style="margin-top:0; white-space:nowrap;">全自動分析</button>
+      </div>
+      <details style="margin-top:14px;">
+        <summary style="font-size:0.68rem; color:#6a8a7a; cursor:pointer; font-weight:600;">台本を直接貼り付ける場合はこちら</summary>
+        <div style="margin-top:10px;">
+          <textarea class="input-main" id="inputScript" placeholder="リールの台本（文字起こし）を直接貼り付け..." style="min-height:100px;"></textarea>
+          <div class="input-row">
+            <input type="text" class="input-sm" id="inputAccount" placeholder="アカウント名（任意）">
+            <input type="text" class="input-sm" id="inputFollowers" placeholder="フォロワー数（任意）">
+            <input type="text" class="input-sm" id="inputViews" placeholder="再生数（任意）">
+          </div>
+          <button class="btn-analyze" onclick="analyzeScript()" style="margin-top:10px; background:linear-gradient(135deg,#3a98d0,#2a6890);">台本から分析</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- 分析結果（深掘り版） -->
+    <div class="analysis-result" id="analysisResult">
+      <div class="ar-header">
+        <h4>深掘り分析完了</h4>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="ar-status">AUTO</span>
+          <span id="arViralScore" style="font-size:0.65rem;font-weight:900;padding:4px 12px;border-radius:99px;background:#e08848;color:#fff;"></span>
+        </div>
+      </div>
+      <div class="ar-body">
+
+        <!-- フック分析 -->
+        <div style="background:#fdf0f5;border:1.5px solid #e8c0d0;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div class="ar-label" style="margin:0;">冒頭フック分析</div>
+            <div id="arHookScore" style="font-size:0.65rem;font-weight:900;padding:3px 10px;border-radius:99px;"></div>
+          </div>
+          <div class="ar-value hook" id="arHook" style="font-size:0.9rem;margin-bottom:8px;">-</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <span id="arHookType" style="font-size:0.65rem;font-weight:700;padding:3px 10px;border-radius:99px;background:#c45585;color:#fff;"></span>
+            <span id="arHookElements"></span>
+          </div>
+          <div id="arHookDetail" style="font-size:0.68rem;color:#6a4a5a;line-height:1.6;"></div>
+        </div>
+
+        <!-- 構成分析 -->
+        <div style="background:#f0f4fa;border:1.5px solid #c0d0e8;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <div class="ar-label">台本構成</div>
+          <div id="arStructure" style="font-size:0.82rem;font-weight:900;color:#1a3a5a;margin:4px 0;"></div>
+          <div id="arStructureDetail" style="font-size:0.68rem;color:#4a5a7a;line-height:1.6;margin-bottom:8px;"></div>
+          <div id="arStructureFlow" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+        </div>
+
+        <!-- バズの土台（なぜ伸びたか） -->
+        <div style="background:#f0faf4;border:1.5px solid #a0d8b8;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <div class="ar-label" style="color:#1a6a40;">バズの土台 — なぜ伸びたか</div>
+          <div id="arWhyViral" style="margin-top:8px;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;" id="arTriggerGrid">
+          </div>
+        </div>
+
+        <!-- テーマ・ターゲット・キーワード -->
+        <div class="ar-grid" style="margin-bottom:12px;">
+          <div class="ar-item">
+            <div class="ar-label">企画テーマ</div>
+            <div class="ar-value" id="arTheme">-</div>
+          </div>
+          <div class="ar-item">
+            <div class="ar-label">ターゲット層</div>
+            <div class="ar-value" id="arTarget">-</div>
+          </div>
+          <div class="ar-item ar-full">
+            <div class="ar-label">抽出キーワード</div>
+            <div class="ar-tags" id="arKeywords"></div>
+          </div>
+        </div>
+
+        <!-- 提案 -->
+        <div style="background:#fffaf0;border:1.5px solid #e8d0a0;border-radius:12px;padding:16px;margin-bottom:16px;">
+          <div class="ar-label" style="color:#8a6a20;">@seitai_shiga への提案</div>
+          <ul id="arRecommendations" style="margin-top:8px;padding-left:16px;"></ul>
+        </div>
+
+        <div class="ar-actions">
+          <button class="btn-sm primary" onclick="saveAnalysis()">保存して次へ</button>
+          <button class="btn-sm send" onclick="saveAndSendToReel()">保存 + リール制作へ送る</button>
+          <button class="btn-sm secondary" onclick="clearAnalysis()">やり直す</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== タブ2: 携帯から送信 ===== -->
+  <div class="tab-content" id="tab-discover">
+
+    <div class="discover-panel">
+      <h3>携帯からバズリールを送信</h3>
+      <div class="hint">
+        携帯のInstagramで見つけたバズリールのURLを、パソコンに自動転送。<br>
+        同じWiFiに接続した状態で、携帯のブラウザから送信ページを開いてください。
+      </div>
+
+      <div class="discover-flow">
+
+        <!-- STEP 1: 携帯でアクセス -->
+        <div class="discover-step">
+          <div class="discover-step-num">STEP 1</div>
+          <h4>携帯でこのページを開く</h4>
+          <p>同じWiFiに接続した携帯のブラウザ（Safari/Chrome）で以下のURLにアクセスしてください。</p>
+          <div style="background:#0e3a30; border-radius:10px; padding:16px 20px; margin:10px 0; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <code id="mobileUrl" style="color:#7ef0b8; font-size:0.9rem; font-weight:700; word-break:break-all;">読み込み中...</code>
+            <button onclick="copyMobileUrl()" style="background:#3dab72; color:#fff; border:none; padding:8px 16px; border-radius:8px; font-size:0.7rem; font-weight:700; cursor:pointer; white-space:nowrap;">コピー</button>
+          </div>
+          <div style="font-size:0.65rem; color:#7a6a8a; margin-top:6px; line-height:1.6;">
+            ※ WiFiの設定で「プライベートアドレス」がONだとアクセスできない場合があります<br>
+            ※ アクセスできない場合は、パソコンのIPアドレスを確認してください
+          </div>
+        </div>
+
+        <!-- STEP 2: 携帯で送信 -->
+        <div class="discover-step">
+          <div class="discover-step-num">STEP 2</div>
+          <h4>Instagramでリールを探して送信</h4>
+          <p>携帯のInstagramアプリでバズリールを見つけたら、共有 → リンクをコピー → 送信ページに貼り付けて送信。</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <div style="flex:1; min-width:140px; background:#f8f4fc; border-radius:10px; padding:12px; text-align:center;">
+              <div style="font-size:1.5rem;">📱</div>
+              <div style="font-size:0.68rem; font-weight:700; color:#3a1a5a; margin-top:4px;">リールを開く</div>
+            </div>
+            <div style="flex:0; display:flex; align-items:center; font-size:1.2rem; color:#9868c8;">→</div>
+            <div style="flex:1; min-width:140px; background:#f8f4fc; border-radius:10px; padding:12px; text-align:center;">
+              <div style="font-size:1.5rem;">🔗</div>
+              <div style="font-size:0.68rem; font-weight:700; color:#3a1a5a; margin-top:4px;">リンクをコピー</div>
+            </div>
+            <div style="flex:0; display:flex; align-items:center; font-size:1.2rem; color:#9868c8;">→</div>
+            <div style="flex:1; min-width:140px; background:#f8f4fc; border-radius:10px; padding:12px; text-align:center;">
+              <div style="font-size:1.5rem;">📤</div>
+              <div style="font-size:0.68rem; font-weight:700; color:#3a1a5a; margin-top:4px;">送信ページで送信</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: PC側で受信・一括分析 -->
+        <div class="discover-step">
+          <div class="discover-step-num">STEP 3</div>
+          <h4>受信したURL <span id="poolCount" style="font-size:1rem; font-weight:900; color:#1a8a6a; margin-left:8px;">0件</span></h4>
+          <p>携帯から送信されたURLがここに自動で表示されます。</p>
+          <div id="poolList" style="margin:10px 0;">
+            <div style="text-align:center; padding:20px; color:#a0b8ac; font-size:0.72rem;">携帯からの送信を待っています...</div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+            <button class="btn-batch full" id="btnPoolAnalyze" onclick="analyzePool()" disabled>受信したURLをまとめて全自動分析</button>
+            <button class="btn-batch check" onclick="clearPool()">クリア</button>
+          </div>
+          <div class="filter-bar" style="margin-top:12px;">
+            <span style="font-size:0.65rem; font-weight:900; color:#5a3a7a;">フィルター条件：</span>
+            <div class="filter-item">
+              <label>再生数</label>
+              <input type="text" class="filter-input" id="filterViews" value="500,000">
+              <span style="font-size:0.6rem; color:#8a7a9a;">以上</span>
+            </div>
+            <div class="filter-item">
+              <label>いいね</label>
+              <input type="text" class="filter-input" id="filterLikes" value="500">
+              <span style="font-size:0.6rem; color:#8a7a9a;">以上</span>
+            </div>
+            <div class="filter-item">
+              <label>期間</label>
+              <input type="text" class="filter-input" id="filterDays" value="90" style="width:50px;">
+              <span style="font-size:0.6rem; color:#8a7a9a;">日以内</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- バッチ結果 -->
+        <div class="discover-step" id="batchResultSection" style="display:none;">
+          <div class="discover-step-num">結果</div>
+          <h4>分析結果 <span id="batchSummary" style="font-size:0.7rem; font-weight:700; color:#1a8a6a; margin-left:8px;"></span></h4>
+          <div class="batch-results" id="batchResults"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 手動バッチ入力（折りたたみ） -->
+    <details style="margin-top:16px;">
+      <summary style="font-size:0.75rem; color:#6a8a7a; cursor:pointer; font-weight:700;">パソコンから直接URLをまとめて貼る場合はこちら</summary>
+      <div class="discover-panel" style="margin-top:12px; border-color:#d0e0d8;">
+        <h3>URLまとめ貼り</h3>
+        <textarea class="batch-area" id="batchUrls" placeholder="https://www.instagram.com/reel/xxx1/&#10;https://www.instagram.com/reel/xxx2/&#10;..."></textarea>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button class="btn-batch full" onclick="batchAnalyze()">まとめて全自動分析</button>
+        </div>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- ===== 共通: リール制作連携バナー ===== -->
+  <a class="link-banner" href="sns-growth-reel.html" id="linkBanner" style="display:none;">
+    <div class="lb-left">
+      <div class="lb-icon">🎬</div>
+      <div class="lb-text">
+        <h4>リール制作部にデータが届いています</h4>
+        <p>リサーチから送信された企画を元に、台本を自動生成できます</p>
+      </div>
+    </div>
+    <div class="lb-count" id="lbCount">0<span>件の企画</span></div>
+  </a>
+
+  <!-- ===== 勝ちパターン ===== -->
+  <div class="section-title" style="margin-top:28px;">勝ちパターン（自動検出）</div>
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <h4>🎯 企画の傾向</h4>
+      <ul class="pattern-list" id="patternTheme"><li class="pattern-empty">データ3件以上で自動表示</li></ul>
+    </div>
+    <div class="pattern-card">
+      <h4>🪝 フックの型</h4>
+      <ul class="pattern-list" id="patternHook"><li class="pattern-empty">データ3件以上で自動表示</li></ul>
+    </div>
+    <div class="pattern-card">
+      <h4>📐 構成パターン</h4>
+      <ul class="pattern-list" id="patternStructure"><li class="pattern-empty">データ3件以上で自動表示</li></ul>
+    </div>
+  </div>
+
+  <!-- ===== リサーチ済みデータ ===== -->
+  <div class="section-title">リサーチ済みデータ</div>
+  <div class="data-list" id="dataList">
+    <div class="pattern-empty" id="emptyState" style="padding:32px; text-align:center; background:#fff; border-radius:12px; border:1.5px solid #d0e8dc;">
+      まだデータがありません。上のフォームからリサーチを開始してください。
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'sns_growth_research';
+const REEL_QUEUE_KEY = 'sns_growth_reel_queue';
+const API_URL = 'http://localhost:5555';
+let currentAnalysis = null;
+let serverAvailable = false;
+
+function loadData()   { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+function saveData(d)  { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+function loadQueue()  { try { return JSON.parse(localStorage.getItem(REEL_QUEUE_KEY)) || []; } catch { return []; } }
+function saveQueue(d) { localStorage.setItem(REEL_QUEUE_KEY, JSON.stringify(d)); }
+function parseNum(s)  { return parseInt(String(s).replace(/,/g,''),10) || 0; }
+
+function formatNum(n) {
+  if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
+  if (n >= 10000)   return (n/10000).toFixed(1) + '万';
+  if (n >= 1000)    return (n/1000).toFixed(1) + 'K';
+  return String(n);
+}
+
+// ===== タブ =====
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (tabName === 'single' && i === 0) || (tabName === 'discover' && i === 1));
+  });
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+}
+
+// ===== サーバー確認 =====
+async function checkServer() {
+  try {
+    const res = await fetch(API_URL + '/api/health', { signal: AbortSignal.timeout(3000) });
+    if (res.ok) {
+      serverAvailable = true;
+      document.getElementById('serverOk').style.display = 'block';
+      document.getElementById('serverStatus').style.display = 'none';
+    }
+  } catch {
+    serverAvailable = false;
+    document.getElementById('serverStatus').style.display = 'block';
+    document.getElementById('serverOk').style.display = 'none';
+  }
+}
+
+// ===== 携帯連携: URLプール =====
+let poolUrls = [];
+let poolInterval = null;
+
+async function fetchPool() {
+  try {
+    const res = await fetch(API_URL + '/api/pool/list', { signal: AbortSignal.timeout(3000) });
+    const data = await res.json();
+    if (data.success && data.urls.length !== poolUrls.length) {
+      poolUrls = data.urls;
+      renderPool();
+    }
+  } catch {}
+}
+
+function renderPool() {
+  const el = document.getElementById('poolList');
+  const countEl = document.getElementById('poolCount');
+  const btn = document.getElementById('btnPoolAnalyze');
+
+  countEl.textContent = poolUrls.length + '件';
+  btn.disabled = poolUrls.length === 0;
+
+  if (poolUrls.length === 0) {
+    el.innerHTML = '<div style="text-align:center; padding:20px; color:#a0b8ac; font-size:0.72rem;">携帯からの送信を待っています...</div>';
+    return;
+  }
+
+  el.innerHTML = poolUrls.map((p, i) => `
+    <div style="display:flex; align-items:center; gap:10px; padding:8px 12px; background:#f8fcfa; border-radius:8px; margin-bottom:6px; border:1px solid #d0e8dc;">
+      <span style="font-size:0.6rem; font-weight:900; color:#fff; background:#1a8a6a; padding:2px 8px; border-radius:99px;">${i+1}</span>
+      <span style="font-size:0.68rem; color:#2a4a3a; flex:1; word-break:break-all;">${p.url}</span>
+      <span style="font-size:0.55rem; color:#8aaa9a;">${new Date(p.added_at).toLocaleTimeString('ja-JP', {hour:'2-digit',minute:'2-digit'})}</span>
+    </div>
+  `).join('');
+}
+
+async function analyzePool() {
+  if (poolUrls.length === 0) return;
+  const urls = poolUrls.map(p => p.url);
+
+  if (!serverAvailable) { await checkServer(); if (!serverAvailable) { alert('サーバーが起動していません'); return; } }
+
+  if (urls.length > 5) {
+    if (!confirm(`${urls.length}件を全自動分析します。1件あたり約30秒〜1分かかります。\n続行しますか？`)) return;
+  }
+
+  const btn = document.getElementById('btnPoolAnalyze');
+  btn.disabled = true;
+
+  showLoading('全自動分析中...', `${urls.length}件のリールをダウンロード→文字起こし→分析しています`, true);
+  updateProgress(0, urls.length);
+
+  try {
+    const res = await fetch(API_URL + '/api/batch-analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ urls }),
+    });
+
+    const result = await res.json();
+    hideLoading();
+    btn.disabled = false;
+
+    if (result.success) {
+      const data = loadData();
+      let saved = 0;
+      for (const r of result.results) {
+        if (r.success && r.data) {
+          r.data.id = Date.now() + saved;
+          data.unshift(r.data);
+          saved++;
+        }
+      }
+      saveData(data);
+      renderAll();
+
+      const batchFormatted = result.results.map(r => {
+        if (r.success && r.data) {
+          return {
+            success: true, url: r.data.url,
+            uploader: r.data.account, description: r.data.script?.substring(0, 100),
+            view_count: parseNum(r.data.views), like_count: parseNum(r.data.likes),
+            upload_date: r.data.uploadDate,
+            criteria: r.data.criteria || { meets_all: false },
+            analyzed: true,
+          };
+        }
+        return r;
+      });
+      renderBatchResults(batchFormatted, saved, result.total);
+
+      // プールクリア
+      await fetch(API_URL + '/api/pool/clear', { method: 'POST' });
+      poolUrls = [];
+      renderPool();
+
+      alert(`${saved}件の分析が完了しました！下にスクロールしてデータを確認できます。`);
+      // リサーチ済みデータまでスクロール
+      setTimeout(() => {
+        document.getElementById('dataList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 300);
+    }
+  } catch (e) {
+    hideLoading();
+    btn.disabled = false;
+    alert('エラー: ' + e.message);
+  }
+}
+
+async function clearPool() {
+  try {
+    await fetch(API_URL + '/api/pool/clear', { method: 'POST' });
+    poolUrls = [];
+    renderPool();
+  } catch {}
+}
+
+function copyMobileUrl() {
+  const url = document.getElementById('mobileUrl').textContent;
+  navigator.clipboard.writeText(url);
+  alert('コピーしました！携帯のブラウザに貼り付けてください。');
+}
+
+// 携帯用URLを取得
+async function getMobileUrl() {
+  const el = document.getElementById('mobileUrl');
+  try {
+    const r = await fetch(API_URL + '/api/health');
+    if (r.ok) {
+      const data = await r.json();
+      if (data.local_ip && data.local_ip !== '不明') {
+        el.textContent = `http://${data.local_ip}:5555/mobile`;
+      } else {
+        el.innerHTML = `http://<b style="color:#fff;">(パソコンのIP)</b>:5555/mobile`;
+      }
+    }
+  } catch {
+    el.innerHTML = `http://<b style="color:#fff;">(パソコンのIP)</b>:5555/mobile`;
+  }
+}
+
+// ===== バッチ全自動分析 =====
+async function batchAnalyze() {
+  const text = document.getElementById('batchUrls').value.trim();
+  if (!text) return;
+
+  if (!serverAvailable) { await checkServer(); if (!serverAvailable) { alert('サーバーが起動していません'); return; } }
+
+  const urls = text.split('\n').map(u => u.trim()).filter(u => u.startsWith('http'));
+  if (urls.length === 0) { alert('URLが見つかりません'); return; }
+
+  if (urls.length > 10) {
+    if (!confirm(`${urls.length}件を全自動分析します。1件あたり約30秒〜1分かかります。\n続行しますか？`)) return;
+  }
+
+  const btn = document.getElementById('btnBatchAnalyze');
+  btn.disabled = true;
+
+  showLoading('バッチ全自動分析中...', `${urls.length}件のリールをダウンロード→文字起こし→分析しています`, true);
+  updateProgress(0, urls.length);
+
+  try {
+    const res = await fetch(API_URL + '/api/batch-analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ urls }),
+    });
+
+    const result = await res.json();
+    hideLoading();
+    btn.disabled = false;
+
+    if (result.success) {
+      // 成功した分析結果を自動保存
+      const data = loadData();
+      let saved = 0;
+      for (const r of result.results) {
+        if (r.success && r.data) {
+          r.data.id = Date.now() + saved;
+          data.unshift(r.data);
+          saved++;
+        }
+      }
+      saveData(data);
+      renderAll();
+
+      // バッチ結果にも表示
+      const batchFormatted = result.results.map(r => {
+        if (r.success && r.data) {
+          return {
+            success: true, url: r.data.url,
+            uploader: r.data.account, description: r.data.script?.substring(0, 100),
+            view_count: parseNum(r.data.views), like_count: parseNum(r.data.likes),
+            upload_date: r.data.uploadDate,
+            criteria: r.data.criteria || { meets_all: false },
+            analyzed: true,
+          };
+        }
+        return r;
+      });
+      renderBatchResults(batchFormatted, saved, result.total);
+      alert(`${saved}件の分析が完了し、リサーチデータに保存されました！`);
+    }
+  } catch (e) {
+    hideLoading();
+    btn.disabled = false;
+    alert('エラー: ' + e.message);
+  }
+}
+
+// ===== バッチ結果レンダリング =====
+function renderBatchResults(results, matched, total) {
+  const section = document.getElementById('batchResultSection');
+  const el = document.getElementById('batchResults');
+  const summary = document.getElementById('batchSummary');
+
+  section.style.display = 'block';
+  summary.textContent = `${matched}件が条件クリア / ${total}件中`;
+
+  el.innerHTML = results.map((r, i) => {
+    if (!r.success) {
+      return `<div class="batch-result-card unmatched">
+        <div class="br-rank">${i+1}</div>
+        <div class="br-info"><div class="br-account" style="color:#a05050;">取得失敗</div><div class="br-desc">${r.url || ''}<br>${r.error || ''}</div></div>
+      </div>`;
+    }
+
+    const met = r.criteria?.meets_all;
+    const views = r.view_count || 0;
+    const likes = r.like_count || 0;
+    const rankClass = i === 0 ? 'gold' : (i === 1 ? 'silver' : (i === 2 ? 'bronze' : ''));
+
+    return `<div class="batch-result-card ${met ? 'matched' : 'unmatched'}">
+      <div class="br-rank ${rankClass}">${i+1}</div>
+      <div class="br-info">
+        <div class="br-account">${r.uploader || r.uploader_id || '不明'}</div>
+        <div class="br-desc">${(r.title || r.description || '').substring(0, 80)}</div>
+      </div>
+      <div class="br-stats">
+        <span class="br-stat views">${formatNum(views)}再生</span>
+        <span class="br-stat likes">${formatNum(likes)}いいね</span>
+        ${r.upload_date ? `<span class="br-stat date">${r.upload_date.substring(0,4)}/${r.upload_date.substring(4,6)}/${r.upload_date.substring(6,8)}</span>` : ''}
+        <span class="br-stat ${met ? 'pass' : 'fail'}">${met ? '条件クリア' : '条件外'}</span>
+        ${r.analyzed ? '<span class="br-stat pass">分析済</span>' : ''}
+      </div>
+      <div class="br-actions">
+        ${!r.analyzed ? `<button class="br-btn analyze" onclick="analyzeSingleUrl('${r.url}')">全自動分析</button>` : ''}
+        <button class="br-btn open" onclick="window.open('${r.url}','_blank')">開く</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// バッチ結果から単体分析
+async function analyzeSingleUrl(url) {
+  document.getElementById('inputUrl').value = url;
+  switchTab('single');
+  await analyzeReel();
+}
+
+// ===== URL全自動分析（単体） =====
+async function analyzeReel() {
+  const url = document.getElementById('inputUrl').value.trim();
+  if (!url) return;
+
+  if (!serverAvailable) {
+    await checkServer();
+    if (!serverAvailable) {
+      alert('自動化サーバーが起動していません。\nstart-research-server.command をダブルクリックで起動してください。');
+      return;
+    }
+  }
+
+  const btn = document.getElementById('btnAnalyze');
+  btn.disabled = true;
+  document.getElementById('pipeDownload').className = 'pipe-node active';
+  showLoading('リールをダウンロード中...', 'Instagramから動画を取得しています');
+
+  try {
+    setTimeout(() => {
+      document.getElementById('pipeDownload').className = 'pipe-node done';
+      document.getElementById('pipeTranscribe').className = 'pipe-node active';
+      document.getElementById('loadingText').textContent = '文字起こし中...';
+      document.getElementById('loadingSub').textContent = 'Whisper AIが音声をテキストに変換しています';
+    }, 3000);
+
+    setTimeout(() => {
+      document.getElementById('pipeTranscribe').className = 'pipe-node done';
+      document.getElementById('pipeAnalyze').className = 'pipe-node active';
+      document.getElementById('loadingText').textContent = '分析中...';
+      document.getElementById('loadingSub').textContent = 'フック・企画・構成を自動抽出しています';
+    }, 6000);
+
+    const res = await fetch(API_URL + '/api/analyze-reel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url }),
+    });
+
+    const result = await res.json();
+
+    if (!res.ok || result.error) throw new Error(result.error || '分析に失敗しました');
+
+    const d = result.data;
+    currentAnalysis = {
+      hook: d.hook, hookType: d.hookType, theme: d.theme,
+      target: d.target, structure: d.structure, keywords: d.keywords,
+      script: d.script, account: d.account || '', views: d.views || '',
+      followers: '', url: url, likes: d.likes || '',
+      duration: d.duration || 0, id: Date.now()
+    };
+
+    showDeepAnalysis(d);
+
+    document.getElementById('analysisResult').classList.add('show');
+    document.getElementById('pipeDownload').className = 'pipe-node done';
+    document.getElementById('pipeTranscribe').className = 'pipe-node done';
+    document.getElementById('pipeAnalyze').className = 'pipe-node done';
+
+    hideLoading();
+    btn.disabled = false;
+    document.getElementById('analysisResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  } catch (e) {
+    hideLoading();
+    btn.disabled = false;
+    ['pipeDownload','pipeTranscribe','pipeAnalyze'].forEach(id => document.getElementById(id).className = 'pipe-node next');
+    alert('エラー: ' + e.message);
+  }
+}
+
+// ===== 深掘り分析結果の表示 =====
+function showDeepAnalysis(d) {
+  // フック
+  document.getElementById('arHook').textContent = d.hook || d.hookAnalysis?.text || '-';
+  document.getElementById('arHookType').textContent = d.hookType || d.hookAnalysis?.type || '';
+
+  const ha = d.hookAnalysis || {};
+  const hookScore = ha.score || 5;
+  const scoreEl = document.getElementById('arHookScore');
+  scoreEl.textContent = `フック強度 ${hookScore}/10`;
+  scoreEl.style.background = hookScore >= 7 ? '#1a8a6a' : hookScore >= 5 ? '#e0a020' : '#c06060';
+  scoreEl.style.color = '#fff';
+
+  document.getElementById('arHookDetail').textContent = ha.typeDetail || d.hookAnalysis?.typeDetail || '';
+  document.getElementById('arHookElements').innerHTML = (ha.elements || []).map(e =>
+    `<span style="font-size:0.58rem;font-weight:600;padding:2px 8px;border-radius:99px;background:#f8e0ea;color:#8a3a5a;border:1px solid #e0b0c0;">${e}</span>`
+  ).join('');
+
+  // 構成
+  const sa = d.structureAnalysis || {};
+  document.getElementById('arStructure').textContent = d.structure || sa.type || '-';
+  document.getElementById('arStructureDetail').textContent = sa.detail || '';
+  document.getElementById('arStructureFlow').innerHTML = (sa.flow || []).map((step, i) =>
+    `<span style="display:inline-flex;align-items:center;gap:4px;">` +
+    (i > 0 ? `<span style="color:#3a78d0;font-weight:900;">→</span>` : '') +
+    `<span style="font-size:0.65rem;font-weight:700;padding:4px 12px;border-radius:8px;background:#d0e0f8;color:#1a3a6a;">${step}</span></span>`
+  ).join('');
+
+  // バズの土台
+  const va = d.viralAnalysis || {};
+  const vs = va.score || 0;
+  const vsEl = document.getElementById('arViralScore');
+  vsEl.textContent = `バズ指数 ${vs}/100`;
+  vsEl.style.background = vs >= 70 ? '#1a8a6a' : vs >= 40 ? '#e0a020' : '#c06060';
+
+  document.getElementById('arWhyViral').innerHTML = (va.whyViral || []).map(w =>
+    `<div style="font-size:0.72rem;color:#1a4a30;line-height:1.8;padding:2px 0;">${w}</div>`
+  ).join('') || '<div style="font-size:0.72rem;color:#8aaa9a;">分析データ不足</div>';
+
+  const tg = document.getElementById('arTriggerGrid');
+  tg.innerHTML = `
+    <div style="background:#fff;border-radius:8px;padding:10px;border:1px solid #c0e0d0;">
+      <div style="font-size:0.58rem;font-weight:700;color:#1a6a50;margin-bottom:4px;">保存される理由</div>
+      ${(va.saveTriggers || []).map(t => `<div style="font-size:0.62rem;color:#2a5a4a;line-height:1.5;">・${t}</div>`).join('') || '<div style="font-size:0.6rem;color:#a0b8ac;">検出なし</div>'}
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:10px;border:1px solid #d0c0e0;">
+      <div style="font-size:0.58rem;font-weight:700;color:#6a3a8a;margin-bottom:4px;">シェアされる理由</div>
+      ${(va.shareTriggers || []).map(t => `<div style="font-size:0.62rem;color:#4a3a5a;line-height:1.5;">・${t}</div>`).join('') || '<div style="font-size:0.6rem;color:#b0a0c0;">検出なし</div>'}
+    </div>
+    <div style="background:#fff;border-radius:8px;padding:10px;border:1px solid #e0c0c0;">
+      <div style="font-size:0.58rem;font-weight:700;color:#8a3a3a;margin-bottom:4px;">コメント誘発</div>
+      ${(va.commentTriggers || []).map(t => `<div style="font-size:0.62rem;color:#5a3a3a;line-height:1.5;">・${t}</div>`).join('') || '<div style="font-size:0.6rem;color:#c0a0a0;">検出なし</div>'}
+    </div>
+  `;
+
+  // テーマ・ターゲット・キーワード
+  document.getElementById('arTheme').textContent = d.theme || '-';
+  document.getElementById('arTarget').textContent = d.target || '-';
+  document.getElementById('arKeywords').innerHTML = (d.keywords || []).map(k => `<span class="ar-tag">${k}</span>`).join('');
+
+  // 提案
+  document.getElementById('arRecommendations').innerHTML = (d.recommendations || []).map(r =>
+    `<li style="font-size:0.72rem;color:#5a4a20;line-height:1.7;margin-bottom:4px;">${r}</li>`
+  ).join('');
+}
+
+// ===== 台本直接分析 =====
+function analyzeScript() {
+  const script = document.getElementById('inputScript').value.trim();
+  if (!script) return;
+  showLoading('台本を分析中...', 'フック・企画・構成を自動抽出しています');
+  setTimeout(() => {
+    const lines = script.split(/[\n。！!？?]+/).map(l => l.trim()).filter(Boolean);
+    const hook = lines[0] || '';
+    currentAnalysis = {
+      hook, hookType: classifyHook(hook), theme: extractTheme(script),
+      target: extractTarget(script), structure: extractStructure(script),
+      keywords: extractKeywords(script), script,
+      account: document.getElementById('inputAccount').value.trim(),
+      followers: document.getElementById('inputFollowers').value.trim(),
+      views: document.getElementById('inputViews').value.trim(),
+      url: document.getElementById('inputUrl').value.trim(),
+      id: Date.now()
+    };
+    showDeepAnalysis(currentAnalysis);
+    document.getElementById('analysisResult').classList.add('show');
+    hideLoading();
+    document.getElementById('analysisResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 800);
+}
+
+function classifyHook(hook) {
+  if (/知ってる|知ってた|ませんか|ないですか|してる人/.test(hook)) return '共感・問いかけ型';
+  if (/実は|逆効果|間違い|やめて|ダメ/.test(hook)) return '意外性・常識破壊型';
+  if (/\d+[つ個秒分日ヶ月週年]|たった|だけで/.test(hook)) return '数字・結果提示型';
+  if (/方法|やり方|コツ|ポイント|簡単/.test(hook)) return 'How To 型';
+  if (/変わった|痩せた|ビフォー|アフター/.test(hook)) return 'ビフォーアフター型';
+  return 'その他';
+}
+function extractTheme(s) {
+  const t = [];
+  if (/ダイエット|痩せ|体重|代謝/.test(s)) t.push('ダイエット');
+  if (/小顔|フェイス|たるみ|むくみ|ほうれい線/.test(s)) t.push('フェイシャルケア');
+  if (/整体|骨盤|姿勢|ゆがみ|巻き肩/.test(s)) t.push('美容整体');
+  if (/セルフケア|自宅|毎日|習慣|簡単/.test(s)) t.push('セルフケア');
+  if (/食事|食べ|栄養|水|白湯/.test(s)) t.push('食事・栄養');
+  if (/ストレッチ|マッサージ|運動|筋肉/.test(s)) t.push('ストレッチ・運動');
+  return t.length > 0 ? t.join(' × ') : '美容・健康系';
+}
+function extractTarget(s) {
+  if (/50代|50歳/.test(s)) return '50代女性';
+  if (/40代|40歳|アラフォー/.test(s)) return '40代女性';
+  if (/30代|30歳|アラサー/.test(s)) return '30代女性';
+  if (/更年期|年齢/.test(s)) return '40〜50代女性';
+  return '35〜50代女性（推定）';
+}
+function extractStructure(s) {
+  if (/ビフォー|アフター|変化|before|after/i.test(s)) return 'ビフォーアフター → 方法解説 → CTA';
+  if (/\d+つ|\d+個|\d+選|ポイント/.test(s)) return 'フック → リスト形式 → まとめ';
+  if (/実は|逆効果|間違い/.test(s)) return 'フック（常識否定） → 正しい方法 → CTA';
+  return 'フック → 問題提起 → 解決策 → CTA';
+}
+function extractKeywords(s) {
+  const kws = [];
+  [['ダイエット',/ダイエット/],['代謝',/代謝/],['小顔',/小顔/],['たるみ',/たるみ/],
+   ['むくみ',/むくみ/],['整体',/整体/],['骨盤',/骨盤/],['姿勢',/姿勢/],
+   ['セルフケア',/セルフケア/],['簡単',/簡単/],['毎日',/毎日/],['習慣',/習慣/],
+   ['食事',/食事/],['ストレッチ',/ストレッチ/],['マッサージ',/マッサージ/],
+   ['フェイスライン',/フェイスライン/],['ほうれい線',/ほうれい線/],['更年期',/更年期/],
+   ['自宅',/自宅|おうち/]].forEach(([l,r]) => { if (r.test(s)) kws.push(l); });
+  return kws.length > 0 ? kws : ['美容','健康'];
+}
+
+// ===== 保存 =====
+function saveAnalysis() {
+  if (!currentAnalysis) return;
+  const data = loadData();
+  data.unshift(currentAnalysis);
+  saveData(data);
+  clearForm();
+  renderAll();
+}
+
+function saveAndSendToReel() {
+  if (!currentAnalysis) return;
+  currentAnalysis.sentToReel = true;
+  const data = loadData();
+  data.unshift(currentAnalysis);
+  saveData(data);
+
+  const queue = loadQueue();
+  queue.unshift({
+    id: currentAnalysis.id, theme: currentAnalysis.theme,
+    hook: currentAnalysis.hook, hookType: currentAnalysis.hookType,
+    structure: currentAnalysis.structure, keywords: currentAnalysis.keywords,
+    sourceAccount: currentAnalysis.account, sourceViews: currentAnalysis.views,
+    hookAnalysis: currentAnalysis.hookAnalysis || null,
+    structureAnalysis: currentAnalysis.structureAnalysis || null,
+    viralAnalysis: currentAnalysis.viralAnalysis || null,
+    recommendations: currentAnalysis.recommendations || null,
+    script: currentAnalysis.script || null,
+    sentAt: new Date().toISOString(), status: 'pending'
+  });
+  saveQueue(queue);
+
+  clearForm();
+  renderAll();
+  document.getElementById('pipeSend').className = 'pipe-node done';
+  showLoading('リール制作部に送信中...', '企画データを連携しています');
+  setTimeout(() => {
+    hideLoading();
+    document.getElementById('linkBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 800);
+}
+
+function sendToReel(id) {
+  const data = loadData();
+  const item = data.find(d => d.id === id);
+  if (!item) return;
+  item.sentToReel = true;
+  saveData(data);
+  const queue = loadQueue();
+  if (!queue.find(q => q.id === id)) {
+    queue.unshift({
+      id: item.id, theme: item.theme, hook: item.hook, hookType: item.hookType,
+      structure: item.structure, keywords: item.keywords,
+      sourceAccount: item.account, sourceViews: item.views,
+      hookAnalysis: item.hookAnalysis || null,
+      structureAnalysis: item.structureAnalysis || null,
+      viralAnalysis: item.viralAnalysis || null,
+      recommendations: item.recommendations || null,
+      script: item.script || null,
+      sentAt: new Date().toISOString(), status: 'pending'
+    });
+    saveQueue(queue);
+  }
+  renderAll();
+}
+
+function deleteItem(id) {
+  saveData(loadData().filter(d => d.id !== id));
+  saveQueue(loadQueue().filter(q => q.id !== id));
+  renderAll();
+}
+
+// ===== 描画 =====
+function renderAll() {
+  renderDataList();
+  renderPatterns();
+  updateBanner();
+}
+
+function renderDataList() {
+  const data = loadData();
+  const el = document.getElementById('dataList');
+  const empty = document.getElementById('emptyState');
+
+  if (data.length === 0) { el.innerHTML = ''; el.appendChild(empty); empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  el.innerHTML = data.map((r, i) => {
+    const fNum = parseNum(r.followers), vNum = parseNum(r.views);
+    const ratio = fNum > 0 ? (vNum / fNum).toFixed(1) : null;
+    const ratioClass = ratio >= 3 ? 'high' : (ratio >= 2 ? 'mid' : 'low');
+    return `<div class="data-card ${r.sentToReel ? 'sent' : ''}">
+      <div class="dc-actions">
+        ${!r.sentToReel ? `<button class="dc-btn send-btn" onclick="event.stopPropagation();sendToReel(${r.id})">→ リール制作へ</button>` : `<span class="dc-sent-badge">送信済</span>`}
+        <button class="dc-btn del-btn" onclick="event.stopPropagation();deleteItem(${r.id})">削除</button>
+      </div>
+      <div class="dc-top">
+        <span class="dc-no">${data.length - i}</span>
+        ${r.account ? `<span class="dc-account">${r.account}</span>` : ''}
+        ${r.views ? `<span class="dc-views">${r.views}再生</span>` : ''}
+        ${ratio ? `<span class="dc-ratio ${ratioClass}">${ratio}倍</span>` : ''}
+      </div>
+      <div class="dc-body">
+        <div class="dc-field"><div class="dc-field-label">フック</div><div class="dc-field-value hook">${r.hook || '-'}</div></div>
+        <div class="dc-field"><div class="dc-field-label">フック型</div><div class="dc-field-value">${r.hookType || '-'}</div></div>
+        <div class="dc-field"><div class="dc-field-label">企画内容</div><div class="dc-field-value">${r.theme || '-'}</div></div>
+        <div class="dc-field"><div class="dc-field-label">構成</div><div class="dc-field-value">${r.structure || '-'}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPatterns() {
+  const data = loadData();
+  renderPatternList('patternTheme', data.map(d => d.theme).filter(Boolean), 3);
+  renderPatternList('patternHook', data.map(d => d.hookType).filter(Boolean), 3);
+  renderPatternList('patternStructure', data.map(d => d.structure).filter(Boolean), 3);
+}
+
+function renderPatternList(elId, items, minCount) {
+  const el = document.getElementById(elId);
+  if (items.length < minCount) {
+    el.innerHTML = `<li class="pattern-empty">データ${minCount}件以上で自動表示（現在${items.length}件）</li>`;
+    return;
+  }
+  const counts = {};
+  items.forEach(i => { counts[i] = (counts[i]||0) + 1; });
+  el.innerHTML = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 5).map(([name, count]) =>
+    `<li><span>${name}</span><span class="pattern-count">${count}件</span></li>`
+  ).join('');
+}
+
+function updateBanner() {
+  const pending = loadQueue().filter(q => q.status === 'pending');
+  const banner = document.getElementById('linkBanner');
+  if (pending.length > 0) {
+    banner.style.display = 'flex';
+    document.getElementById('lbCount').innerHTML = `${pending.length}<span>件の企画</span>`;
+  } else {
+    banner.style.display = 'none';
+  }
+}
+
+function clearAnalysis() {
+  currentAnalysis = null;
+  document.getElementById('analysisResult').classList.remove('show');
+}
+function clearForm() {
+  ['inputScript','inputAccount','inputFollowers','inputViews','inputUrl'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  clearAnalysis();
+}
+
+function showLoading(text, sub, showProgress) {
+  document.getElementById('loadingText').textContent = text;
+  document.getElementById('loadingSub').textContent = sub;
+  document.getElementById('loadingProgress').style.display = showProgress ? 'block' : 'none';
+  document.getElementById('loadingOverlay').classList.add('show');
+}
+function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
+function updateProgress(current, total) {
+  const pct = total > 0 ? Math.round((current / total) * 100) : 0;
+  document.getElementById('loadingBarFill').style.width = pct + '%';
+  document.getElementById('loadingCount').textContent = `${current} / ${total}`;
+}
+
+// 初期化
+renderAll();
+checkServer();
+getMobileUrl();
+fetchPool();
+setInterval(checkServer, 15000);
+// 携帯からの送信を3秒ごとにチェック
+setInterval(fetchPool, 3000);
+</script>
+</body>
+</html>

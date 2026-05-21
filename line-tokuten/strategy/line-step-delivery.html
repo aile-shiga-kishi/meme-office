@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LINE育成ステップ配信｜Day0〜Day10 全文スクリプト</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c45585;
+      --primary-light: #f8e8ef;
+      --primary-soft: #e8a0bf;
+      --accent-green: #06c755;
+      --accent-green-light: #e8f8ee;
+      --accent-blue: #4a90d9;
+      --accent-blue-light: #eaf2fc;
+      --accent-gold: #c9956b;
+      --accent-gold-light: #fdf3e8;
+      --bg-cream: #fdfaf7;
+      --bg-white: #ffffff;
+      --text-dark: #3a2a2e;
+      --text-mid: #6b555a;
+      --text-light: #9a848a;
+      --border-soft: #f0e0e6;
+      --shadow-soft: 0 4px 20px rgba(196,85,133,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== ページヘッダー ===== */
+    .page-header {
+      background: linear-gradient(180deg, #fff8f0 0%, #fff 60%, var(--bg-cream) 100%);
+      padding: 48px 24px 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--accent-green), var(--primary), var(--accent-green));
+    }
+    .page-header-inner { max-width: 800px; margin: 0 auto; }
+    .page-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-green); color: #fff;
+      font-size: 0.78rem; font-weight: 700;
+      padding: 6px 20px; border-radius: 99px; margin-bottom: 18px;
+    }
+    .page-header h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 900; color: var(--text-dark);
+      line-height: 1.4; margin-bottom: 12px;
+    }
+    .page-header h1 span { color: var(--primary); }
+    .page-header-sub {
+      font-size: 0.88rem; color: var(--text-mid); line-height: 1.8;
+    }
+
+    /* ===== ファネル概要 ===== */
+    .funnel-overview {
+      background: var(--bg-white);
+      padding: 44px 24px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .funnel-inner { max-width: 800px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 4px;
+      color: var(--primary); text-align: center; margin-bottom: 6px;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+      font-weight: 900; text-align: center;
+      color: var(--text-dark); margin-bottom: 32px; line-height: 1.45;
+    }
+    .section-title em { color: var(--primary); font-style: normal; }
+
+    .funnel-flow {
+      display: flex; align-items: stretch; gap: 0;
+      max-width: 700px; margin: 0 auto 28px;
+    }
+    .funnel-phase {
+      flex: 1; text-align: center; padding: 18px 12px;
+      border-radius: 14px; position: relative;
+    }
+    .funnel-phase + .funnel-phase::before {
+      content: '→'; position: absolute; left: -12px; top: 50%;
+      transform: translateY(-50%); font-size: 1.2rem; font-weight: 900;
+      color: var(--primary-soft);
+    }
+    .fp-icon { font-size: 1.6rem; margin-bottom: 6px; }
+    .fp-name { font-size: 0.82rem; font-weight: 900; margin-bottom: 3px; }
+    .fp-desc { font-size: 0.62rem; color: var(--text-light); line-height: 1.5; }
+    .fp-days { font-size: 0.58rem; font-weight: 700; margin-top: 6px; padding: 3px 10px; border-radius: 99px; display: inline-block; }
+
+    .fp-welcome { background: var(--accent-green-light); }
+    .fp-welcome .fp-name { color: #059a45; }
+    .fp-welcome .fp-days { background: #d0f0dc; color: #059a45; }
+
+    .fp-trust { background: var(--accent-blue-light); }
+    .fp-trust .fp-name { color: var(--accent-blue); }
+    .fp-trust .fp-days { background: #d4e6f8; color: var(--accent-blue); }
+
+    .fp-invite { background: var(--primary-light); }
+    .fp-invite .fp-name { color: var(--primary); }
+    .fp-invite .fp-days { background: #f0d0de; color: var(--primary); }
+
+    .fp-close { background: var(--accent-gold-light); }
+    .fp-close .fp-name { color: var(--accent-gold); }
+    .fp-close .fp-days { background: #f0e0cc; color: #a07040; }
+
+    /* KPI帯 */
+    .kpi-bar {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 0;
+    }
+    .kpi-item {
+      background: var(--bg-cream); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 10px 18px; text-align: center;
+      min-width: 120px;
+    }
+    .kpi-label { font-size: 0.6rem; color: var(--text-light); font-weight: 700; letter-spacing: 1px; }
+    .kpi-value { font-size: 1.1rem; font-weight: 900; color: var(--primary); }
+
+    /* ===== 目次 ===== */
+    .toc-section {
+      background: var(--bg-cream);
+      padding: 40px 24px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .toc-inner { max-width: 700px; margin: 0 auto; }
+    .toc-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .toc-item {
+      background: var(--bg-white); border: 1px solid var(--border-soft);
+      border-radius: 10px; padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.78rem; font-weight: 600; color: var(--text-dark);
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .toc-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+    .toc-day {
+      font-size: 0.58rem; font-weight: 900; letter-spacing: 1px;
+      padding: 3px 8px; border-radius: 6px; flex-shrink: 0;
+    }
+    .toc-phase-a .toc-day { background: var(--accent-green-light); color: #059a45; }
+    .toc-phase-b .toc-day { background: var(--accent-blue-light); color: var(--accent-blue); }
+    .toc-phase-c .toc-day { background: var(--primary-light); color: var(--primary); }
+    .toc-phase-d .toc-day { background: var(--accent-gold-light); color: #a07040; }
+
+    /* ===== Day配信カード ===== */
+    .day-section {
+      padding: 40px 24px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .day-section:nth-child(odd) { background: var(--bg-white); }
+    .day-section:nth-child(even) { background: var(--bg-cream); }
+
+    .day-inner { max-width: 720px; margin: 0 auto; }
+
+    .day-header {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 24px; padding-bottom: 16px;
+      border-bottom: 2px solid var(--border-soft);
+    }
+    .day-badge {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #fff; flex-shrink: 0;
+    }
+    .day-badge-label { font-size: 0.4rem; font-weight: 700; opacity: 0.85; letter-spacing: 1px; }
+    .day-badge-num { font-size: 1.3rem; font-weight: 900; line-height: 1; }
+    .day-meta { flex: 1; }
+    .day-phase-tag {
+      font-size: 0.55rem; font-weight: 700; letter-spacing: 2px;
+      padding: 2px 10px; border-radius: 99px; display: inline-block; margin-bottom: 4px;
+    }
+    .day-title { font-size: 1.1rem; font-weight: 900; color: var(--text-dark); line-height: 1.4; }
+    .day-timing {
+      flex-shrink: 0; text-align: right;
+      font-size: 0.68rem; color: var(--text-light); font-weight: 600;
+    }
+    .day-timing .time { font-size: 0.9rem; font-weight: 900; color: var(--text-mid); }
+
+    /* フェーズ別カラー */
+    .phase-welcome .day-badge { background: linear-gradient(135deg, #059a45, var(--accent-green)); }
+    .phase-welcome .day-phase-tag { background: var(--accent-green-light); color: #059a45; }
+
+    .phase-trust .day-badge { background: linear-gradient(135deg, #3a78c0, var(--accent-blue)); }
+    .phase-trust .day-phase-tag { background: var(--accent-blue-light); color: var(--accent-blue); }
+
+    .phase-invite .day-badge { background: linear-gradient(135deg, #a84070, var(--primary)); }
+    .phase-invite .day-phase-tag { background: var(--primary-light); color: var(--primary); }
+
+    .phase-close .day-badge { background: linear-gradient(135deg, #a07040, var(--accent-gold)); }
+    .phase-close .day-phase-tag { background: var(--accent-gold-light); color: #a07040; }
+
+    /* 目的・ゴール */
+    .day-purpose {
+      background: var(--bg-cream); border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 20px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .day-section:nth-child(even) .day-purpose { background: var(--bg-white); }
+    .day-purpose-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    .day-purpose-text { font-size: 0.78rem; color: var(--text-mid); line-height: 1.7; }
+    .day-purpose-text strong { color: var(--text-dark); }
+
+    /* LINE吹き出し */
+    .line-messages { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+    .line-msg {
+      max-width: 85%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-size: 0.82rem;
+      line-height: 1.85;
+      position: relative;
+    }
+    .line-msg-bot {
+      align-self: flex-start;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px 18px 18px 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .day-section:nth-child(even) .line-msg-bot {
+      background: var(--bg-cream);
+      border-color: #e8d8de;
+    }
+    .line-msg-bot::before {
+      content: '🤖';
+      position: absolute; top: -8px; left: -4px;
+      font-size: 0.7rem;
+      background: var(--accent-green);
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .line-msg-image {
+      align-self: flex-start;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .day-section:nth-child(even) .line-msg-image {
+      background: var(--bg-cream);
+    }
+    .line-msg-image .img-placeholder {
+      background: linear-gradient(135deg, var(--primary-light), #f0e8ff);
+      border-radius: 10px; padding: 28px 20px;
+      margin-bottom: 8px;
+      font-size: 0.75rem; color: var(--primary); font-weight: 700;
+    }
+    .line-msg-image .img-note {
+      font-size: 0.62rem; color: var(--text-light);
+    }
+
+    .line-msg-cta {
+      align-self: flex-start;
+      max-width: 85%;
+    }
+    .line-msg-cta .cta-box {
+      background: var(--bg-white);
+      border: 1.5px solid var(--accent-green);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(6,199,85,0.1);
+    }
+    .day-section:nth-child(even) .line-msg-cta .cta-box {
+      background: var(--bg-cream);
+    }
+    .cta-box-body { padding: 14px 18px; }
+    .cta-box-title { font-size: 0.82rem; font-weight: 900; color: var(--text-dark); margin-bottom: 4px; }
+    .cta-box-desc { font-size: 0.68rem; color: var(--text-light); }
+    .cta-box-btn {
+      display: block; width: 100%;
+      background: var(--accent-green); color: #fff;
+      text-align: center; padding: 12px;
+      font-size: 0.82rem; font-weight: 900;
+      border: none; cursor: pointer;
+      text-decoration: none;
+    }
+
+    .line-msg b, .line-msg strong { font-weight: 900; color: var(--text-dark); }
+    .line-msg .emoji { font-size: 1rem; }
+
+    /* 配信タイミング注意 */
+    .timing-note {
+      background: #fffbe6; border: 1px solid #f0e0a0;
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 0.7rem; color: #8a7030;
+      display: flex; gap: 8px; align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    /* 解説メモ */
+    .script-note {
+      background: var(--accent-blue-light);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 0.72rem; color: #3a6090;
+      line-height: 1.75;
+      margin-top: 16px;
+    }
+    .script-note .note-label {
+      font-size: 0.6rem; font-weight: 900; letter-spacing: 2px;
+      color: var(--accent-blue); margin-bottom: 4px;
+    }
+
+    /* 温度管理 */
+    .temp-section {
+      padding: 44px 24px;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .temp-inner { max-width: 720px; margin: 0 auto; }
+
+    .temp-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-bottom: 24px;
+    }
+    @media (max-width: 600px) { .temp-grid { grid-template-columns: 1fr; } }
+
+    .temp-card {
+      border-radius: 14px; padding: 20px 18px;
+      text-align: center;
+      border: 1.5px solid;
+    }
+    .temp-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .temp-label { font-size: 0.82rem; font-weight: 900; margin-bottom: 6px; }
+    .temp-desc { font-size: 0.68rem; line-height: 1.7; }
+    .temp-action { font-size: 0.72rem; font-weight: 700; margin-top: 10px; padding: 6px 14px; border-radius: 8px; display: inline-block; }
+
+    .temp-hot { background: #fff5f5; border-color: #f0b0b0; }
+    .temp-hot .temp-label { color: #d04040; }
+    .temp-hot .temp-desc { color: #a05050; }
+    .temp-hot .temp-action { background: #fde0e0; color: #c03030; }
+
+    .temp-warm { background: #fffbe6; border-color: #f0dda0; }
+    .temp-warm .temp-label { color: #a08020; }
+    .temp-warm .temp-desc { color: #806830; }
+    .temp-warm .temp-action { background: #f8f0d0; color: #907020; }
+
+    .temp-cold { background: #f5f5f8; border-color: #d0d0d8; }
+    .temp-cold .temp-label { color: #808090; }
+    .temp-cold .temp-desc { color: #707080; }
+    .temp-cold .temp-action { background: #e8e8ee; color: #606070; }
+
+    /* CTA文言集 */
+    .cta-collection {
+      padding: 44px 24px;
+      background: var(--bg-cream);
+    }
+    .cta-inner { max-width: 720px; margin: 0 auto; }
+
+    .cta-list { display: flex; flex-direction: column; gap: 12px; }
+    .cta-card {
+      background: var(--bg-white); border: 1.5px solid var(--border-soft);
+      border-radius: 14px; padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .cta-card-label {
+      font-size: 0.58rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--primary); margin-bottom: 6px;
+    }
+    .cta-card-text {
+      font-size: 0.88rem; font-weight: 900; color: var(--text-dark);
+      line-height: 1.6; margin-bottom: 8px;
+      padding: 10px 14px; background: var(--primary-light);
+      border-radius: 8px;
+    }
+    .cta-card-when { font-size: 0.66rem; color: var(--text-light); }
+
+    /* 印刷用 */
+    @media print {
+      body { background: #fff; font-size: 11px; }
+      .day-section { break-inside: avoid; padding: 24px 16px; }
+      .line-msg-bot::before { display: none; }
+    }
+
+    @media (max-width: 540px) {
+      .funnel-flow { flex-direction: column; gap: 8px; align-items: center; }
+      .funnel-phase + .funnel-phase::before { content: '↓'; left: 50%; top: -10px; transform: translateX(-50%); }
+      .funnel-phase { width: 100%; max-width: 260px; }
+      .day-header { flex-wrap: wrap; }
+      .day-timing { width: 100%; text-align: left; margin-top: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ページヘッダー ===== -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <span class="page-badge">💬 LINE育成ステップ配信</span>
+    <h1>
+      Day0〜Day10<br>
+      <span>全文スクリプト</span>
+    </h1>
+    <p class="page-header-sub">
+      LINE登録後〜Zoom相談予約までの自動配信メッセージ全文<br>
+      ターゲット：35〜50歳女性｜「頑張っているのに変わらない」に反応する層
+    </p>
+  </div>
+</div>
+
+<!-- ===== ファネル概要 ===== -->
+<div class="funnel-overview">
+  <div class="funnel-inner">
+    <div class="section-label">FUNNEL OVERVIEW</div>
+    <div class="section-title">LINE育成の<em>全体設計</em></div>
+
+    <div class="funnel-flow">
+      <div class="funnel-phase fp-welcome">
+        <div class="fp-icon">👋</div>
+        <div class="fp-name">ウェルカム</div>
+        <div class="fp-desc">特典配布＋<br>動画①案内</div>
+        <div class="fp-days">Day 0</div>
+      </div>
+      <div class="funnel-phase fp-trust">
+        <div class="fp-icon">💡</div>
+        <div class="fp-name">信頼構築</div>
+        <div class="fp-desc">動画②＋ミニTips<br>で価値提供</div>
+        <div class="fp-days">Day 1〜4</div>
+      </div>
+      <div class="funnel-phase fp-invite">
+        <div class="fp-icon">🎯</div>
+        <div class="fp-name">相談誘導</div>
+        <div class="fp-desc">お客様の声＋<br>Zoom案内</div>
+        <div class="fp-days">Day 5〜8</div>
+      </div>
+      <div class="funnel-phase fp-close">
+        <div class="fp-icon">🔥</div>
+        <div class="fp-name">最終クロージング</div>
+        <div class="fp-desc">限定性＋<br>背中を押す</div>
+        <div class="fp-days">Day 9〜10</div>
+      </div>
+    </div>
+
+    <div class="kpi-bar">
+      <div class="kpi-item">
+        <div class="kpi-label">開封率 目標</div>
+        <div class="kpi-value">60%以上</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">返信率 目標</div>
+        <div class="kpi-value">15%以上</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Zoom予約率</div>
+        <div class="kpi-value">8〜12%</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">配信チャネル</div>
+        <div class="kpi-value">LINE公式</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 目次 ===== -->
+<div class="toc-section">
+  <div class="toc-inner">
+    <div class="section-label">CONTENTS</div>
+    <div class="section-title">配信スケジュール一覧</div>
+    <div class="toc-grid">
+      <a class="toc-item toc-phase-a" href="#day0"><span class="toc-day">DAY 0</span>ウェルカム＋動画①</a>
+      <a class="toc-item toc-phase-b" href="#day1"><span class="toc-day">DAY 1</span>動画②案内</a>
+      <a class="toc-item toc-phase-b" href="#day2"><span class="toc-day">DAY 2</span>朝の白湯Tips</a>
+      <a class="toc-item toc-phase-b" href="#day3"><span class="toc-day">DAY 3</span>チェックシート案内</a>
+      <a class="toc-item toc-phase-b" href="#day4"><span class="toc-day">DAY 4</span>食事Tips＋共感</a>
+      <a class="toc-item toc-phase-c" href="#day5"><span class="toc-day">DAY 5</span>お客様の声①</a>
+      <a class="toc-item toc-phase-c" href="#day6"><span class="toc-day">DAY 6</span>Zoom相談の案内</a>
+      <a class="toc-item toc-phase-c" href="#day7"><span class="toc-day">DAY 7</span>お客様の声②</a>
+      <a class="toc-item toc-phase-c" href="#day8"><span class="toc-day">DAY 8</span>Q&amp;A＋不安解消</a>
+      <a class="toc-item toc-phase-d" href="#day9"><span class="toc-day">DAY 9</span>限定枠のご案内</a>
+      <a class="toc-item toc-phase-d" href="#day10"><span class="toc-day">DAY 10</span>最終メッセージ</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 0：ウェルカム＋動画①案内 -->
+<!-- ========================================== -->
+<div class="day-section" id="day0">
+  <div class="day-inner">
+    <div class="day-header phase-welcome">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">0</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 1：ウェルカム</div>
+        <div class="day-title">ウェルカムメッセージ＋動画①案内</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">即時配信</div>
+        登録直後
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>「登録してよかった」と安心させる＋特典動画①をすぐ視聴してもらう<br>
+        <strong>ゴール：</strong>動画①の視聴開始 ＋ 「この人は信頼できそう」という第一印象
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        ご登録ありがとうございます☺️✨<br><br>
+        はじめまして！<br>
+        整骨院12店舗の副代表をしている<br>
+        〇〇です。<br><br>
+        Instagramを見て<br>
+        登録してくださったんですね。<br><br>
+        「体を変えたい」<br>
+        「でも何をしたらいいかわからない」<br><br>
+        そう思って行動されたこと、<br>
+        それだけで本当にすごいことです👏
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        さっそくですが、<br>
+        お約束していた<b>3大特典</b>を<br>
+        お届けしますね🎁<br><br>
+        まずは<b>特典①</b>の動画から！
+      </div>
+
+      <div class="line-msg line-msg-image">
+        <div class="img-placeholder">
+          🎬 特典動画①サムネイル画像<br>
+          「頑張っているのに変わらない本当の理由」
+        </div>
+        <div class="img-note">※リッチメッセージ or カードタイプで配信</div>
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">🎁 特典①：解説動画（8〜10分）</div>
+            <div class="cta-box-desc">「頑張っているのに変わらない本当の理由」を解説</div>
+          </div>
+          <a class="cta-box-btn" href="#">▶ 今すぐ動画を見る</a>
+        </div>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        8〜10分の動画です📱<br>
+        家事の合間や、お風呂上がりに<br>
+        サクッと見られます。<br><br>
+        見終わったら、ぜひ<br>
+        <b>「見ました！」</b>と一言だけ<br>
+        返信してもらえると嬉しいです😊<br><br>
+        明日は<b>特典②</b>をお届けしますね。<br>
+        楽しみにしていてください✨
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・登録後<b>1分以内</b>の自動配信がベスト（即時応答が信頼に直結）<br>
+      ・「見ました！」の返信を促すことで<b>返信率を計測</b>＋双方向コミュニケーションのきっかけに<br>
+      ・返信があった人は「ホット見込み」としてタグ付けする
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 1：動画②案内 -->
+<!-- ========================================== -->
+<div class="day-section" id="day1">
+  <div class="day-inner">
+    <div class="day-header phase-trust">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">1</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 2：信頼構築</div>
+        <div class="day-title">特典②動画「3つの習慣」案内</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">19:00</div>
+        登録翌日
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>具体的なノウハウを提供して「この人は本物だ」と感じてもらう<br>
+        <strong>ゴール：</strong>動画②の視聴開始 ＋ 「自分にもできそう」という希望
+      </div>
+    </div>
+
+    <div class="timing-note">
+      <span>⏰</span>
+      <span>配信時間 19:00推奨 — 夕食準備〜リラックスタイムの入口。35〜50代女性の開封率が最も高い時間帯</span>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんばんは😊<br>
+        〇〇です。<br><br>
+        昨日の動画①、<br>
+        もう見ていただけましたか？<br><br>
+        「変わらない人に共通する<br>
+        　3つのパターン」<br><br>
+        当てはまるものがあった方、<br>
+        多いんじゃないかなと思います。<br><br>
+        でも大丈夫です。<br>
+        <b>原因がわかれば、あとは<br>
+        「正しい順番」で整えるだけ。</b>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        今日はその<br>
+        「正しい順番」を具体的にお伝えする<br><br>
+        <b>特典②「体の土台を整える<br>
+        3つの習慣」実践動画</b><br><br>
+        をお届けします🎁
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">🎁 特典②：実践動画（10〜12分）</div>
+            <div class="cta-box-desc">道具不要・今日から始められる3つの習慣</div>
+          </div>
+          <a class="cta-box-btn" href="#">▶ 動画を見る</a>
+        </div>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        この動画で紹介する3つは<br>
+        どれも<b>道具もジムも不要</b>。<br><br>
+        📌 習慣① 朝のセルフケア（30秒）<br>
+        📌 習慣② 食事の「質」の変え方<br>
+        📌 習慣③ 続くための仕組み化<br><br>
+        「これなら私にもできる！」<br>
+        と感じてもらえると思います。<br><br>
+        動画を見て「やってみます！」と<br>
+        返信もらえたら嬉しいです✨
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・動画①を見ていない人にも「橋渡し」になるよう、前日の振り返りから入る<br>
+      ・3つの習慣を箇条書きで「ちら見せ」→ 動画を見たくなる構成<br>
+      ・返信の温度が高い人には個別メッセージで深掘り
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 2：朝の白湯Tips -->
+<!-- ========================================== -->
+<div class="day-section" id="day2">
+  <div class="day-inner">
+    <div class="day-header phase-trust">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">2</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 2：信頼構築</div>
+        <div class="day-title">ミニTips「朝の白湯習慣」</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">7:30</div>
+        朝配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>軽い価値提供で「営業感」を消す。生活の中に入り込む<br>
+        <strong>ゴール：</strong>「このLINE、役に立つからブロックしない」と思ってもらう
+      </div>
+    </div>
+
+    <div class="timing-note">
+      <span>⏰</span>
+      <span>朝7:30配信 — 起床後すぐのスマホチェック時間帯を狙う。短文で軽く</span>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        おはようございます☀️<br>
+        〇〇です。<br><br>
+        今朝はひとつだけ<br>
+        すぐできるTipsを。<br><br>
+        <b>「朝イチの白湯」</b><br>
+        やっていますか？
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        朝いちばんに白湯を飲むと<br><br>
+        ✅ 体温が上がる → 代謝アップ<br>
+        ✅ 腸が動く → お通じ改善<br>
+        ✅ 水分補給 → むくみ予防<br><br>
+        たった1杯で、<br>
+        この3つが同時に手に入ります。<br><br>
+        <b>コツはレンジで1分半。</b><br>
+        50〜60℃くらいの<br>
+        「ちょっと熱いかな」が適温です。<br><br>
+        動画②の「習慣①」と合わせると<br>
+        さらに効果的ですよ😊
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        明日もちょっとしたTipsを<br>
+        お届けしますね。<br><br>
+        それでは、今日も<br>
+        いい一日になりますように✨
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・Day2は<b>あえて動画・CTAなし</b>。「売り込まれない安心感」を育てる日<br>
+      ・朝配信で「朝起きたら〇〇さんからLINEが来てる」という生活リズムに入り込む<br>
+      ・短文×実用Tipsで「このLINEは有益」というイメージを固める
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 3：チェックシート案内 -->
+<!-- ========================================== -->
+<div class="day-section" id="day3">
+  <div class="day-inner">
+    <div class="day-header phase-trust">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">3</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 2：信頼構築</div>
+        <div class="day-title">特典③「7日間チェックシート」配布</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">19:00</div>
+        夜配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>特典③を配布し「行動する仕組み」を手渡す。個別FBの約束で1対1関係を築く<br>
+        <strong>ゴール：</strong>チェックシートのダウンロード＋「やってみよう」という気持ち
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんばんは😊<br>
+        〇〇です。<br><br>
+        昨日の「朝の白湯」<br>
+        今朝やってみましたか？☕<br><br>
+        小さなことでも<br>
+        「やってみた」という事実が<br>
+        体を変える第一歩です👏
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        さて、今日は最後の特典<br><br>
+        <b>特典③「今日からできる！<br>
+        7日間習慣チェックシート」</b><br><br>
+        をお届けします📋✨
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">📋 特典③：7日間チェックシート</div>
+            <div class="cta-box-desc">A4 PDF・1日2分で記録OK・個別フィードバック付き</div>
+          </div>
+          <a class="cta-box-btn" href="#">📥 シートをダウンロードする</a>
+        </div>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        使い方はカンタンです。<br><br>
+        ① 印刷する（コンビニOK）<br>
+        ② 毎日チェックをつける（2分）<br>
+        ③ 7日後にこのLINEに写真を送る<br><br>
+        写真を送ってくれた方には<br>
+        <b>私が直接フィードバック</b>を<br>
+        お返しします💬<br><br>
+        「ちゃんと見てくれる人がいる」<br>
+        それだけで続けやすくなります。<br><br>
+        ぜひ今日から始めてみてくださいね😊
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・3大特典の配布がDay0〜3で完了。ここまでで<b>「もらうだけ」のフェーズ終了</b><br>
+      ・「個別FB」の約束がZoom誘導への布石になる<br>
+      ・シートの写真を送ってくれた人 = 最もホットな見込み客
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 4：食事Tips＋共感 -->
+<!-- ========================================== -->
+<div class="day-section" id="day4">
+  <div class="day-inner">
+    <div class="day-header phase-trust">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">4</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 2：信頼構築</div>
+        <div class="day-title">食事Tips＋「あなたは悪くない」共感</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">12:00</div>
+        昼配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>「正しい知識」＋「共感」で信頼を深める。翌日以降の相談誘導への橋渡し<br>
+        <strong>ゴール：</strong>「この人は私の気持ちをわかってくれる」という感覚
+      </div>
+    </div>
+
+    <div class="timing-note">
+      <span>⏰</span>
+      <span>昼12:00配信 — ランチタイムに「食事の話」を。タイミングと内容の一致で開封率UP</span>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんにちは😊<br>
+        〇〇です。<br><br>
+        お昼のタイミングに<br>
+        食事の話をひとつ。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        「食べてないのに太る」<br>
+        「がんばってるのに変わらない」<br><br>
+        そう思ったこと、ありませんか？<br><br>
+        実はこれ、<br>
+        <b>「食べる量」じゃなくて<br>
+        「食べる順番と質」</b>が<br>
+        原因であることがほとんどです。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        たとえば今日のお昼、<br><br>
+        🥗 サラダや汁物を<b>最初に</b>食べる<br>
+        🍖 次にたんぱく質（肉・魚・卵）<br>
+        🍚 最後にごはんやパン<br><br>
+        これだけで血糖値の急上昇が<br>
+        抑えられて、脂肪がつきにくくなります。<br><br>
+        「制限」じゃなく「順番」を変えるだけ。<br>
+        ストレスなく続けられますよ✨
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        それと、もうひとつ<br>
+        お伝えしたいことがあります。<br><br>
+        <b>体が変わらないのは<br>
+        あなたのせいじゃありません。</b><br><br>
+        正しい方法を知らなかっただけ。<br>
+        続けられる環境がなかっただけ。<br><br>
+        数千人を見てきて<br>
+        断言できます。<br><br>
+        <b>正しいやり方と、<br>
+        ちょっとしたサポートがあれば<br>
+        何歳からでも体は変われます。</b><br><br>
+        明日からは、<br>
+        実際に変わった方の<br>
+        リアルな声をお届けしますね。<br><br>
+        楽しみにしていてください😊
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・信頼構築フェーズの最終日。ここで<b>「あなたは悪くない」の共感メッセージ</b>が重要<br>
+      ・翌日の「お客様の声」への予告で期待感を持たせる<br>
+      ・Day0〜4で「知識提供 → 共感 → 信頼」の流れが完成
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 5：お客様の声① -->
+<!-- ========================================== -->
+<div class="day-section" id="day5">
+  <div class="day-inner">
+    <div class="day-header phase-invite">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">5</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 3：相談誘導</div>
+        <div class="day-title">お客様の声①「50代・3ヶ月で-8kg」</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">19:00</div>
+        夜配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>「自分と同じ年代・同じ悩みの人が変われた」という社会的証明<br>
+        <strong>ゴール：</strong>「私もこうなれるかも」という期待と「どうやったの？」という興味
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんばんは😊<br>
+        〇〇です。<br><br>
+        今日は、実際に体が変わった方の<br>
+        声をお届けしますね。
+      </div>
+
+      <div class="line-msg line-msg-image">
+        <div class="img-placeholder">
+          📸 ビフォーアフター写真<br>
+          Aさん（52歳）3ヶ月の変化<br>
+          ※許可取得済みのもの
+        </div>
+        <div class="img-note">※お客様の許可を得た写真を使用</div>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        <b>Aさん（52歳・主婦）</b><br><br>
+        「更年期に入ってから<br>
+        　何をしても痩せなくて…<br>
+        　食事制限も運動も全部やった。<br>
+        　でも全然変わらなかった。」<br><br>
+        「でも〇〇さんに<br>
+        　"体の土台から整えましょう"<br>
+        　と言われて、<br>
+        　食事の順番と朝のルーティンを<br>
+        　変えただけで<br>
+        　<b>3ヶ月で-8kg。</b>」<br><br>
+        「一番嬉しかったのは、<br>
+        　<b>娘に"お母さんキレイになったね"<br>
+        　と言われた</b>こと。<br>
+        　もう泣きそうでした。」
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        Aさんが特別だったわけではありません。<br><br>
+        「正しいやり方」と<br>
+        「伴走してくれるサポート」があれば<br>
+        誰でもこうなれます。<br><br>
+        「私の場合はどうなんだろう？」<br>
+        と思った方へ。<br><br>
+        <b>近日中に、無料でお話しできる<br>
+        Zoom相談のご案内</b>を<br>
+        お届けしますね😊<br><br>
+        楽しみにしていてください✨
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・ターゲットと<b>同年代・同じ悩み</b>のお客様の声が最も響く<br>
+      ・数字（-8kg）だけでなく<b>感情エピソード</b>（娘に褒められた）を入れる<br>
+      ・この段階ではZoomを「予告」だけ。まだ直接誘導しない
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 6：Zoom相談の案内 -->
+<!-- ========================================== -->
+<div class="day-section" id="day6">
+  <div class="day-inner">
+    <div class="day-header phase-invite">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">6</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 3：相談誘導</div>
+        <div class="day-title">無料Zoom体型診断のご案内</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">19:00</div>
+        夜配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>Zoom無料相談を正式にオファー。「売り込み」ではなく「診断」として見せる<br>
+        <strong>ゴール：</strong>Zoom予約フォームへの遷移＋予約完了
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんばんは😊<br>
+        〇〇です。<br><br>
+        昨日のAさんの声、<br>
+        たくさんの方から<br>
+        反応をいただきました。<br><br>
+        「私も変われますか？」<br>
+        「何から始めたらいいですか？」<br><br>
+        そんなメッセージを<br>
+        いくつもいただいたので…
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        今回、特別に<br><br>
+        <b>🎁 無料Zoom体型診断<br>
+        （30分・完全無料）</b><br><br>
+        をご用意しました。
+      </div>
+
+      <div class="line-msg line-msg-image">
+        <div class="img-placeholder">
+          🖥️ Zoom体型診断バナー画像<br>
+          「30分で"あなた専用"の<br>
+          体が変わるロードマップをお渡しします」
+        </div>
+        <div class="img-note">※リッチメッセージで配信</div>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        <b>【Zoom体型診断でわかること】</b><br><br>
+        ✅ あなたの体が変わらない<br>
+        　 本当の原因<br>
+        ✅ 年齢・体質に合った<br>
+        　 最適なアプローチ<br>
+        ✅ 「まず何から始めるべきか」<br>
+        　 の具体的な1歩目<br><br>
+        30分間、<b>あなたのための時間</b>です。<br><br>
+        売り込みは一切ありません。<br>
+        「今の自分の状態を知りたい」<br>
+        それだけでOKです。
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">🖥️ 無料Zoom体型診断（30分）</div>
+            <div class="cta-box-desc">先着5名様限定・完全無料・売り込みなし</div>
+          </div>
+          <a class="cta-box-btn" href="#">📅 空き日程を見て予約する</a>
+        </div>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        ⚠️ 今回は<b>先着5名様限定</b>です。<br><br>
+        お一人おひとりに丁寧に<br>
+        向き合いたいので、<br>
+        枠が埋まり次第終了とさせてください🙏<br><br>
+        「ちょっと話を聞いてみたい」<br>
+        そのくらいの気持ちで大丈夫です😊
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・「Zoom営業」ではなく<b>「体型診断」</b>として見せることで心理的ハードルを下げる<br>
+      ・<b>先着5名の限定性</b>で緊急度を持たせる<br>
+      ・「売り込みなし」の明記が35〜50代女性の警戒心を解く重要ポイント<br>
+      ・予約フォームはGoogleフォーム or LINE内フォームで簡潔に
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 7：お客様の声② -->
+<!-- ========================================== -->
+<div class="day-section" id="day7">
+  <div class="day-inner">
+    <div class="day-header phase-invite">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">7</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 3：相談誘導</div>
+        <div class="day-title">お客様の声②「40代・体重より見た目が変わった」</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">12:00</div>
+        昼配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>別の角度のお客様の声で「体重だけじゃない変化」を伝える。Zoom予約の再訴求<br>
+        <strong>ゴール：</strong>Day6で予約しなかった人の背中を押す
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんにちは😊<br>
+        〇〇です。<br><br>
+        今日はもうお一人、<br>
+        変化を実感された方の声を<br>
+        紹介させてください。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        <b>Bさん（43歳・会社員）</b><br><br>
+        「正直、体重はそこまで<br>
+        　減ってないんです。<br>
+        　-3kgくらい。」<br><br>
+        「でも、周りから<br>
+        　"なんか痩せた？"<br>
+        　"姿勢よくなった！"<br>
+        　って言われるようになって。」<br><br>
+        「<b>鏡を見るのが楽しくなった。</b><br>
+        　朝起きるのが苦じゃなくなった。」<br><br>
+        「数字じゃなくて、<br>
+        　<b>自分のことを好きになれた</b>のが<br>
+        　いちばん大きな変化です。」
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        体重の数字だけが<br>
+        すべてではありません。<br><br>
+        <b>体の土台が整うと、<br>
+        見た目も、気持ちも、<br>
+        毎日の過ごし方も変わります。</b><br><br>
+        「自分の場合はどうだろう？」<br>
+        と思った方は、<br>
+        ぜひ無料のZoom体型診断で<br>
+        お話しましょう😊
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">🖥️ 無料Zoom体型診断</div>
+            <div class="cta-box-desc">残り枠わずか・30分・完全無料</div>
+          </div>
+          <a class="cta-box-btn" href="#">📅 予約する（残りわずか）</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・Day5とは<b>別の切り口</b>（体重→見た目・気持ち）で訴求<br>
+      ・「-3kg」というリアルな数字が逆に信頼感を生む<br>
+      ・「残り枠わずか」で緊急性UP
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 8：Q&A＋不安解消 -->
+<!-- ========================================== -->
+<div class="day-section" id="day8">
+  <div class="day-inner">
+    <div class="day-header phase-invite">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">8</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 3：相談誘導</div>
+        <div class="day-title">よくある質問＋不安解消</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">19:00</div>
+        夜配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>Zoom予約に踏み切れない人の「不安」を先回りして解消する<br>
+        <strong>ゴール：</strong>「それなら話だけ聞いてみようかな」という心理
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんばんは😊<br>
+        〇〇です。<br><br>
+        Zoom体型診断について<br>
+        いくつかご質問をいただいたので<br>
+        まとめてお答えしますね。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        <b>Q. 何か売り込まれませんか？</b><br>
+        → いいえ。30分間は100%<br>
+        　 あなたのための時間です。<br>
+        　 無理な勧誘は一切しません。<br><br>
+
+        <b>Q. Zoom使ったことないけど大丈夫？</b><br>
+        → 大丈夫です！スマホでタップ<br>
+        　 するだけでつながります。<br>
+        　 事前に使い方もお伝えします。<br><br>
+
+        <b>Q. 顔出ししないとダメですか？</b><br>
+        → カメラOFFでも全然OKです😊<br>
+        　 お気軽にご参加ください。<br><br>
+
+        <b>Q. 本当に無料ですか？</b><br>
+        → はい、完全無料です。<br>
+        　 後から請求することもありません。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        「話だけ聞いてみたい」<br>
+        「自分に合うか確認したい」<br><br>
+        そのくらいの気持ちで<br>
+        全然大丈夫です😊<br><br>
+        むしろ、そういう方の方が<br>
+        多いですよ。
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">🖥️ 無料Zoom体型診断</div>
+            <div class="cta-box-desc">カメラOFF OK・30分・完全無料</div>
+          </div>
+          <a class="cta-box-btn" href="#">📅 空き枠を確認する</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・35〜50代女性の主な不安要素を<b>先回りしてQ&A形式で解消</b><br>
+      ・「カメラOFF OK」「売り込みなし」は特に重要なキーワード<br>
+      ・「話だけ聞いてみたい」というハードルの低い入口を明示
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 9：限定枠のご案内 -->
+<!-- ========================================== -->
+<div class="day-section" id="day9">
+  <div class="day-inner">
+    <div class="day-header phase-close">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">9</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 4：最終クロージング</div>
+        <div class="day-title">限定枠＋「変わりたいなら今」</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">19:00</div>
+        夜配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>限定性＋感情に訴えかけて最後の一押し<br>
+        <strong>ゴール：</strong>「今予約しなきゃ」という行動喚起
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんばんは。<br>
+        〇〇です。<br><br>
+        この1週間、<br>
+        動画やTipsをお届けしてきましたが<br><br>
+        正直にお聞きしますね。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        <b>「知識」は手に入った。<br>
+        でも、まだ「行動」には<br>
+        移せていない…</b><br><br>
+        そうじゃないですか？<br><br>
+        実は、それが普通なんです。<br><br>
+        人は<b>「一人では変われない」</b>。<br>
+        これは意志の問題じゃなくて<br>
+        人間の脳の仕組みです。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        だからこそ、<br>
+        <b>「一緒に走ってくれる人」</b>が<br>
+        必要なんです。<br><br>
+        Zoom体型診断は、<br>
+        その第一歩。<br><br>
+        30分で<br>
+        「あなた専用のロードマップ」を<br>
+        一緒に作ります。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        ⚠️ <b>残り枠あと2名</b>です。<br><br>
+        枠が埋まったら<br>
+        次回の募集は未定です。<br><br>
+        「いつかやろう」の<br>
+        「いつか」は来ません。<br><br>
+        <b>変わりたいと思った<br>
+        「今」が、いちばんいい<br>
+        タイミングです。</b>
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">🔥 無料Zoom体型診断【残り2枠】</div>
+            <div class="cta-box-desc">30分であなた専用のロードマップを作成</div>
+          </div>
+          <a class="cta-box-btn" href="#">📅 今すぐ予約する（残り2枠）</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・<b>「知識はあるけど行動できていない」</b>という図星をつく<br>
+      ・「意志の問題じゃなく脳の仕組み」→ 罪悪感を取り除きつつ、サポートの必要性を伝える<br>
+      ・<b>残り2枠</b>という具体的な数字で緊急性MAX
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- Day 10：最終メッセージ -->
+<!-- ========================================== -->
+<div class="day-section" id="day10">
+  <div class="day-inner">
+    <div class="day-header phase-close">
+      <div class="day-badge">
+        <div class="day-badge-label">DAY</div>
+        <div class="day-badge-num">10</div>
+      </div>
+      <div class="day-meta">
+        <div class="day-phase-tag">PHASE 4：最終クロージング</div>
+        <div class="day-title">最終メッセージ「あなたの未来は」</div>
+      </div>
+      <div class="day-timing">
+        <div class="time">19:00</div>
+        夜配信
+      </div>
+    </div>
+
+    <div class="day-purpose">
+      <div class="day-purpose-icon">🎯</div>
+      <div class="day-purpose-text">
+        <strong>目的：</strong>ステップ配信の締めくくり。「これが最後のチャンス」と伝えつつ、温かく送り出す<br>
+        <strong>ゴール：</strong>最後の予約獲得 ＋ 予約しなかった人も好印象で終わる
+      </div>
+    </div>
+
+    <div class="line-messages">
+      <div class="line-msg line-msg-bot">
+        こんばんは。<br>
+        〇〇です。<br><br>
+        LINE登録から10日間、<br>
+        お付き合いいただき<br>
+        ありがとうございました😊
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        最後に、<br>
+        ひとつだけ想像してみてください。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        <b>3ヶ月後のあなた。</b><br><br>
+        朝起きて、鏡を見る。<br>
+        「あれ、なんか変わってきたかも」<br><br>
+        お気に入りの服に袖を通す。<br>
+        「前より似合うようになった気がする」<br><br>
+        久しぶりに会った友人に言われる。<br>
+        <b>「なんかキレイになった？<br>
+        　何やってるの？」</b><br><br>
+        …そんな未来、<br>
+        想像できますか？
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        「変わりたい」と思って<br>
+        このLINEに登録したあなたなら<br>
+        きっと、変われます。<br><br>
+        あとは<b>最初の一歩を<br>
+        踏み出すかどうか</b>。<br>
+        それだけです。
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        Zoom体型診断の枠は<br>
+        <b>本日が最終ご案内</b>です。<br><br>
+        30分、無料。<br>
+        カメラOFFでOK。<br>
+        売り込みなし。<br><br>
+        「話だけ聞いてみよう」<br>
+        それだけで十分です😊
+      </div>
+
+      <div class="line-msg line-msg-cta">
+        <div class="cta-box">
+          <div class="cta-box-body">
+            <div class="cta-box-title">🖥️ 無料Zoom体型診断【最終案内】</div>
+            <div class="cta-box-desc">本日が最後のご案内です</div>
+          </div>
+          <a class="cta-box-btn" href="#">📅 最後のチャンス — 予約する</a>
+        </div>
+      </div>
+
+      <div class="line-msg line-msg-bot">
+        予約されなかった方へも。<br><br>
+        今後もLINEでは<br>
+        役に立つ情報をお届けします。<br><br>
+        いつでもメッセージください。<br>
+        <b>あなたが「変わりたい」と<br>
+        思ったタイミングが、<br>
+        ベストなタイミング</b>です。<br><br>
+        これからもよろしくお願いします✨<br>
+        〇〇
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 運用ポイント</div>
+      ・<b>未来の姿を具体的にイメージさせる</b>ストーリーテリング<br>
+      ・「本日が最終案内」で最後のクロージング<br>
+      ・予約しなかった人への温かいフォローも重要（今後の通常配信で再アプローチ可能に）<br>
+      ・このDay10の配信後、反応なしの人は「コールド」タグをつけて管理
+    </div>
+  </div>
+</div>
+
+<!-- ===== 見込み温度管理 ===== -->
+<div class="temp-section">
+  <div class="temp-inner">
+    <div class="section-label">LEAD MANAGEMENT</div>
+    <div class="section-title">見込み客の<em>温度管理</em></div>
+
+    <div class="temp-grid">
+      <div class="temp-card temp-hot">
+        <div class="temp-icon">🔥</div>
+        <div class="temp-label">ホット（返信あり）</div>
+        <div class="temp-desc">
+          動画の感想を返信<br>
+          チェックシートを提出<br>
+          質問メッセージあり
+        </div>
+        <div class="temp-action">→ 個別メッセージで<br>Zoom予約を直接誘導</div>
+      </div>
+      <div class="temp-card temp-warm">
+        <div class="temp-icon">✨</div>
+        <div class="temp-label">ウォーム（開封あり）</div>
+        <div class="temp-desc">
+          メッセージは開封<br>
+          リンクもクリック<br>
+          ただし返信はなし
+        </div>
+        <div class="temp-action">→ ステップ配信継続<br>Day5以降で反応を待つ</div>
+      </div>
+      <div class="temp-card temp-cold">
+        <div class="temp-icon">😴</div>
+        <div class="temp-label">コールド（反応なし）</div>
+        <div class="temp-desc">
+          未開封が続く<br>
+          クリックなし<br>
+          反応ゼロ
+        </div>
+        <div class="temp-action">→ 通常配信に移行<br>月1〜2回の軽い情報のみ</div>
+      </div>
+    </div>
+
+    <div class="script-note">
+      <div class="note-label">📝 タグ付けルール</div>
+      ・Day0で返信あり → <b>「ホット_Day0」</b>タグ<br>
+      ・Day3でチェックシート提出 → <b>「ホット_提出」</b>タグ（最優先）<br>
+      ・Day6でZoom予約完了 → <b>「予約済」</b>タグ → セールス部門へ引き継ぎ<br>
+      ・Day10終了時に反応なし → <b>「コールド」</b>タグ → 通常配信リストへ
+    </div>
+  </div>
+</div>
+
+<!-- ===== Zoom誘導CTA文言集 ===== -->
+<div class="cta-collection">
+  <div class="cta-inner">
+    <div class="section-label">CTA SCRIPTS</div>
+    <div class="section-title">Zoom誘導<em>CTA文言集</em></div>
+
+    <div class="cta-list">
+      <div class="cta-card">
+        <div class="cta-card-label">TYPE A — 診断型（メイン）</div>
+        <div class="cta-card-text">「無料で30分、あなた専用の体型診断をします」</div>
+        <div class="cta-card-when">使用場面：Day6のメインオファー。「営業」ではなく「診断」で心理ハードルを下げる</div>
+      </div>
+
+      <div class="cta-card">
+        <div class="cta-card-label">TYPE B — 限定型</div>
+        <div class="cta-card-text">「今月は先着5名様限定です。枠が埋まり次第終了します」</div>
+        <div class="cta-card-when">使用場面：Day6・Day9。限定性で「今やらなきゃ」という気持ちを引き出す</div>
+      </div>
+
+      <div class="cta-card">
+        <div class="cta-card-label">TYPE C — 共感型</div>
+        <div class="cta-card-text">「"自分に合ったやり方"を一緒に見つけませんか？」</div>
+        <div class="cta-card-when">使用場面：Day7・Day8。不安が強い人向け。「売り込み」から最も遠いトーン</div>
+      </div>
+
+      <div class="cta-card">
+        <div class="cta-card-label">TYPE D — 緊急型</div>
+        <div class="cta-card-text">「"いつか"の"いつか"は来ません。変わるなら、今です」</div>
+        <div class="cta-card-when">使用場面：Day9・Day10。行動を迷っている人の背中を押す。最終クロージングで使用</div>
+      </div>
+
+      <div class="cta-card">
+        <div class="cta-card-label">TYPE E — 安心型</div>
+        <div class="cta-card-text">「カメラOFF OK・売り込みゼロ・30分だけお時間ください」</div>
+        <div class="cta-card-when">使用場面：Day8のQ&A直後。具体的な不安要素をすべて取り除くワンフレーズ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== フッター ===== -->
+<div style="background: var(--bg-white); padding: 32px 24px; text-align: center; border-top: 1px solid var(--border-soft);">
+  <div style="max-width: 600px; margin: 0 auto;">
+    <p style="font-size: 0.72rem; color: var(--text-light); line-height: 1.8; margin-bottom: 12px;">
+      B2Cコンサル事業部｜ダイエットコンサル 集客・LINE部門<br>
+      LINE育成ステップ配信 Day0〜Day10 全文スクリプト
+    </p>
+    <p style="font-size: 0.62rem; color: var(--text-light);">
+      ターゲット：35〜50歳女性｜Instagram経由LINE登録者<br>
+      KPI：開封率60%以上 ／ 返信率15%以上 ／ Zoom予約率8〜12%
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

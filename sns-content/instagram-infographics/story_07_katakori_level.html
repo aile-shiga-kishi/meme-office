@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;font-family:'Helvetica Neue','Hiragino Sans','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;background:#111;color:#fff;overflow:hidden}
+.hero{padding:60px 48px 30px;text-align:center;background:linear-gradient(180deg,#001020 0%,#111 100%)}
+.hero-sub{font-size:36px;font-weight:700;color:#4FC3F7;margin-bottom:10px;letter-spacing:2px}
+.hero-title{font-size:68px;font-weight:900;line-height:1.25}
+.hero-title .accent{display:inline-block;background:linear-gradient(135deg,#0277BD,#0288D1);color:#fff;padding:6px 18px;border-radius:14px;font-size:76px;margin-right:8px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.card{padding:28px 28px 24px;border:1px solid rgba(255,255,255,0.08);position:relative;min-height:340px}
+.card:nth-child(odd){background:rgba(255,255,255,0.03)}
+.card:nth-child(even){background:rgba(255,255,255,0.06)}
+.card-num{position:absolute;top:12px;left:14px;font-size:32px;font-weight:900;color:rgba(79,195,247,0.7)}
+.card-emoji{font-size:80px;text-align:center;margin:4px 0 10px;line-height:1.1}
+.card h3{font-size:30px;font-weight:900;color:#fff;margin-bottom:8px;line-height:1.3}
+.card p{font-size:21px;color:#bbb;line-height:1.65}
+.card p strong{color:#4FC3F7;font-weight:700}
+.card .level{display:inline-block;padding:4px 14px;border-radius:8px;font-size:18px;font-weight:900;margin-top:6px}
+.lv-green{background:rgba(76,175,80,0.2);color:#81C784}
+.lv-yellow{background:rgba(255,193,7,0.2);color:#FFD54F}
+.lv-orange{background:rgba(255,152,0,0.2);color:#FFB74D}
+.lv-red{background:rgba(244,67,54,0.2);color:#EF9A9A}
+.footer-bar{padding:20px 48px;text-align:center}
+.footer-bar .brand{font-size:22px;color:rgba(255,255,255,0.3)}
+</style></head><body>
+
+<div class="hero">
+  <div class="hero-sub">あなたは何レベル？</div>
+  <div class="hero-title"><span class="accent">肩こり</span>レベル<br>セルフ診断</div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-num">Lv.1</div>
+    <div class="card-emoji">😊</div>
+    <h3>肩を回すと<br>ゴリゴリ音がする</h3>
+    <p><strong>軽度の筋肉の緊張</strong>状態。まだ自覚症状は少ないですが、放置すると悪化します。1日3回の肩回しを習慣に。</p>
+    <div class="level lv-green">レベル1：軽度</div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Lv.5</div>
+    <div class="card-emoji">🤢</div>
+    <h3>肩こりで<br>吐き気がする</h3>
+    <p><strong>自律神経にも影響</strong>が出ています。首周りの血流が極端に悪化し、脳への酸素供給が不足している状態です。</p>
+    <div class="level lv-orange">レベル5：重度</div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Lv.2</div>
+    <div class="card-emoji">😐</div>
+    <h3>デスクワーク後に<br>肩が重い</h3>
+    <p><strong>同じ姿勢の継続</strong>で筋肉が固まっています。1時間に1回は立ち上がり、肩甲骨を動かすストレッチを入れましょう。</p>
+    <div class="level lv-green">レベル2：軽〜中度</div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Lv.6</div>
+    <div class="card-emoji">😫</div>
+    <h3>腕が上がり<br>にくくなった</h3>
+    <p><strong>肩関節の可動域が低下</strong>しています。四十肩・五十肩の前兆かもしれません。早めのケアで悪化を防ぎましょう。</p>
+    <div class="level lv-red">レベル6：重度</div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Lv.3</div>
+    <div class="card-emoji">😣</div>
+    <h3>朝起きた時から<br>肩が痛い</h3>
+    <p><strong>慢性化</strong>しています。寝ても回復しない状態は、姿勢の歪みが根本原因かもしれません。枕の見直しも効果的。</p>
+    <div class="level lv-yellow">レベル3：中度</div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Lv.7</div>
+    <div class="card-emoji">😵</div>
+    <h3>手がしびれる<br>ことがある</h3>
+    <p><strong>神経が圧迫</strong>されている可能性があります。ストレートネックが進行しているサイン。プロの施術を受けることをおすすめします。</p>
+    <div class="level lv-red">レベル7：危険</div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">Lv.4</div>
+    <div class="card-emoji">🤕</div>
+    <h3>肩こりから<br>頭痛がくる</h3>
+    <p><strong>緊張型頭痛</strong>の可能性。首・肩の筋肉の緊張が頭まで影響しています。頭痛薬に頼る前に、根本原因を見直して。</p>
+    <div class="level lv-yellow">レベル4：中〜重度</div>
+  </div>
+
+  <div class="card">
+    <div class="card-num">✅</div>
+    <div class="card-emoji">💆</div>
+    <h3>Lv.3以上の人は<br>プロに相談を</h3>
+    <p>セルフケアだけでは限界があります。<strong>骨格・姿勢から整える</strong>ことで、肩こりの根本原因にアプローチできます。</p>
+    <div class="level lv-green">まずはご相談ください</div>
+  </div>
+</div>
+
+<div class="footer-bar">
+  <div class="brand">AILE SHIGA｜小顔・姿勢・骨盤矯正専門整体｜@aile_shiga_seitai</div>
+</div>
+
+</body></html>

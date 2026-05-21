@@ -1,0 +1,3233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AILE SHIGA バーチャルオフィス</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background-color: #f7f7f5;
+      color: #1a0a00;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    body::before {
+      display: none;
+    }
+
+    .header, main, footer { position: relative; z-index: 1; }
+
+    @keyframes zzz-float {
+      0%   { opacity: 0; transform: translateY(0) scale(0.8); }
+      30%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-4px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(196,168,130,0.15); }
+      50%       { box-shadow: 0 0 20px rgba(196,168,130,0.3); }
+    }
+
+    /* ===== ヘッダー ===== */
+    .header {
+      background: #fff;
+      border-bottom: 2px solid #e8e4dc;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 16px; }
+
+    .header-logo h1 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+    .header-logo p {
+      font-size: 0.65rem;
+      color: #a09070;
+      letter-spacing: 3px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .header-nav { display: flex; gap: 4px; }
+    .nav-btn {
+      padding: 6px 16px;
+      background: #f7f5f0;
+      border: 1px solid #e0dcd4;
+      border-radius: 4px;
+      color: #6a5a3a;
+      font-size: 0.8rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #c9a227;
+      color: #fff;
+    }
+
+    /* ===== メインコンテンツ ===== */
+    main { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+    /* ===== セクションタイトル ===== */
+    .section-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 4px;
+      text-align: center;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .section-title::before, .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e8e4dc, transparent);
+    }
+
+    /* ===== 本部幹部グリッド ===== */
+    .honbu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .dept-card {
+      background: #fff;
+      border: 2px solid #c9a227;
+      border-radius: 6px;
+      padding: 16px 10px 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      position: relative;
+    }
+    .dept-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .dept-avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      animation: bob 4s ease-in-out infinite;
+    }
+
+    .dept-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .zzz-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #888;
+      opacity: 0.55;
+      font-family: 'Noto Serif JP', serif;
+      pointer-events: none;
+    }
+
+    .dept-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #2a2a2a;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .dept-chara {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #c9a227;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    .dept-role {
+      font-size: 0.6rem;
+      color: #888;
+      margin-bottom: 10px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-style: italic;
+    }
+
+    .dept-avatar-kanji {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .dept-btn-row { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+    .dept-btn {
+      font-size: 0.6rem;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid #c9a227;
+      background: rgba(196,162,39,0.1);
+      color: #6a5a3a;
+      cursor: pointer;
+      font-family: 'Noto Sans JP', sans-serif;
+      transition: all 0.15s;
+    }
+    .dept-btn:hover { background: #c9a227; color: white; }
+    .dept-btn.active { background: #10b981; border-color: #10b981; color: white; }
+
+    .status-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #a8d4b0;
+    }
+    .status-badge.active { background: #10b981; box-shadow: 0 0 6px #10b981; }
+
+    /* ===== 事業部セクション ===== */
+    .jigyobu-section {
+      background: #fff;
+      border: 1.5px solid #c9a227;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    /* 左パネル */
+    .jigyobu-left {
+      width: 200px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .jigyobu-section-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 3px;
+      text-align: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(196,162,39,0.4);
+    }
+
+    .portrait-frames {
+      display: flex;
+      gap: 8px;
+    }
+
+    .portrait-frame {
+      width: 90px;
+      flex-shrink: 0;
+      background: #fafaf8;
+      border: 2px solid #c9a227;
+      border-radius: 4px;
+      overflow: hidden;
+      height: 120px;
+      box-shadow: inset 0 0 0 1px rgba(196,162,39,0.2);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .portrait-frame img {
+      width: 90px;
+      height: 120px;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+
+    .jigyobu-tools {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      width: 30px;
+      height: 30px;
+      background: rgba(196,162,39,0.1);
+      border: 1px solid rgba(196,162,39,0.4);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tool-btn:hover { background: rgba(196,162,39,0.35); }
+
+    /* 右パネル */
+    .jigyobu-right {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* 旧スタイル（互換） */
+    .jigyobu-title { font-size: 1rem; font-weight: 900; color: #2a2a2a; letter-spacing: 3px; }
+
+    /* ===== 制作物グリッド ===== */
+    .seisaku-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .seisaku-item {
+      width: 80px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(196,162,39,0.3);
+      border-radius: 6px;
+      padding: 10px 6px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .seisaku-item:hover { background: rgba(255,255,255,0.9); border-color: #c9a227; }
+    .seisaku-item.done { background: rgba(16,185,129,0.08); border-color: #10b981; }
+    .seisaku-item.done .seisaku-icon { filter: none; }
+
+    .seisaku-icon {
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      display: block;
+      filter: grayscale(0.3);
+    }
+    .seisaku-item.done .seisaku-icon { filter: none; }
+
+    .seisaku-name {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: #2a2a2a;
+      line-height: 1.3;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .seisaku-status {
+      font-size: 0.55rem;
+      margin-top: 3px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .seisaku-item.done .seisaku-status { color: #10b981; font-weight: 700; }
+    .seisaku-item:not(.done) .seisaku-status { color: #999; }
+
+    .seisaku-check {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 0.6rem;
+      color: #10b981;
+      display: none;
+    }
+    .seisaku-item.done .seisaku-check { display: block; }
+
+    /* ===== B2Cカテゴリリスト ===== */
+    .b2c-category {
+      margin-bottom: 14px;
+    }
+    .b2c-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: rgba(196,162,39,0.08);
+      border-radius: 6px 6px 0 0;
+      border-bottom: 2px solid rgba(196,162,39,0.2);
+    }
+    .b2c-cat-icon { font-size: 1rem; }
+    .b2c-cat-name {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #6a5a3a;
+      letter-spacing: 0.1em;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .b2c-cat-count {
+      margin-left: auto;
+      font-size: 0.6rem;
+      color: #10b981;
+      font-weight: 700;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .b2c-list {
+      list-style: none;
+    }
+    .b2c-list-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(196,162,39,0.1);
+      font-family: 'Noto Sans JP', sans-serif;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .b2c-list-item:last-child { border-bottom: none; }
+    .b2c-list-item:hover { background: rgba(255,255,255,0.5); }
+    .b2c-list-item .item-icon { font-size: 1.1rem; flex-shrink: 0; width: 24px; text-align: center; }
+    .b2c-list-item .item-name {
+      flex: 1;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #2a2a2a;
+    }
+    .b2c-list-item .item-badge {
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 50px;
+      flex-shrink: 0;
+    }
+    .b2c-list-item .item-badge.done {
+      background: rgba(16,185,129,0.12);
+      color: #10b981;
+      border: 1px solid rgba(16,185,129,0.3);
+    }
+    .b2c-list-item .item-badge.todo {
+      background: rgba(196,162,39,0.08);
+      color: #888;
+      border: 1px solid rgba(196,162,39,0.25);
+    }
+    .b2c-list-item.is-done { opacity: 0.55; }
+    .b2c-list-item.is-done .item-name { text-decoration: line-through; color: #888; }
+
+    /* B2C バナーリンク */
+    .b2c-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fff;
+      border: 1.5px solid #e0dcd4;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .b2c-banner:hover {
+      transform: translateY(-2px);
+      border-color: #c9a227;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .b2c-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #c9a227, #e6c54b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .b2c-banner-body { flex: 1; }
+    .b2c-banner-label {
+      font-size: 0.55rem;
+      color: #c9a227;
+      letter-spacing: 0.15em;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .b2c-banner-title {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 0.05em;
+    }
+    .b2c-banner-arrow {
+      color: #c9a227;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== 進捗バー ===== */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .progress-label { font-size: 0.7rem; color: #888; font-family: 'Noto Sans JP', sans-serif; white-space: nowrap; }
+    .progress-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: rgba(196,162,39,0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c9a227, #f0c040);
+      border-radius: 99px;
+      transition: width 0.5s ease;
+    }
+    .progress-bar-fill.green { background: linear-gradient(90deg, #10b981, #34d399); }
+    .progress-pct { font-size: 0.7rem; font-weight: 700; color: #2a2a2a; font-family: 'Noto Sans JP', sans-serif; white-space: nowrap; }
+
+    /* ===== SNSモーダル ===== */
+    .sns-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+    .sns-modal-overlay.open { display: flex; }
+
+    .sns-modal {
+      background: #fff;
+      border: 1.5px solid #e8e4dc;
+      border-radius: 12px;
+      padding: 28px 24px;
+      width: 90%;
+      max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .sns-modal-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .sns-modal-sub {
+      font-size: 0.72rem;
+      color: #888;
+      text-align: center;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 22px;
+    }
+
+    .sns-modal-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sns-modal-card {
+      background: #fafaf8;
+      border: 1.5px solid #e8e4dc;
+      border-radius: 10px;
+      padding: 20px 14px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sns-modal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      background: #fff;
+      border-color: #c9a227;
+    }
+    .sns-modal-card-icon { font-size: 2.4rem; margin-bottom: 10px; display: block; }
+    .sns-modal-card-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 10px;
+      display: block;
+      border: 2px solid rgba(196,162,39,0.4);
+    }
+    .sns-modal-card-name {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .sns-modal-card-desc {
+      font-size: 0.65rem;
+      color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.5;
+    }
+    .sns-modal-card-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.6rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(196,162,39,0.15);
+      border: 1px solid #c9a227;
+      color: #6a5a3a;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    .sns-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 1.2rem;
+      color: #888;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+    .sns-modal-close:hover { color: #2a2a2a; }
+
+    /* ===== 財務部モーダル ===== */
+    .finance-modal {
+      background: #fff;
+      border: 1.5px solid #e8e4dc;
+      border-radius: 12px;
+      padding: 28px 24px;
+      width: 92%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      position: relative;
+    }
+    .finance-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .finance-kpi-card {
+      background: #fafaf8;
+      border: 1px solid #c9a227;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .finance-kpi-label {
+      font-size: 0.62rem;
+      color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 4px;
+    }
+    .finance-kpi-value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 1px;
+    }
+    .finance-kpi-value.up { color: #10b981; }
+    .finance-kpi-value.down { color: #e53e3e; }
+    .finance-kpi-sub {
+      font-size: 0.58rem;
+      color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-top: 2px;
+    }
+    .finance-section {
+      margin-bottom: 16px;
+    }
+    .finance-section-title {
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(196,162,39,0.4);
+    }
+    .finance-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .finance-list li {
+      font-size: 0.68rem;
+      color: #6a5a3a;
+      font-family: 'Noto Sans JP', sans-serif;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(196,162,39,0.15);
+      line-height: 1.5;
+    }
+    .finance-today-box {
+      background: linear-gradient(135deg, #3a7d44, #2d6836);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #fff;
+      text-align: center;
+    }
+    .finance-today-label {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      opacity: 0.85;
+      margin-bottom: 4px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .finance-today-value {
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .finance-badge {
+      display: inline-block;
+      font-size: 0.58rem;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(196,162,39,0.15);
+      border: 1px solid #c9a227;
+      color: #6a5a3a;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .finance-badge.red {
+      background: rgba(229,62,62,0.1);
+      border-color: #e53e3e;
+      color: #c53030;
+    }
+    .finance-badge.green {
+      background: rgba(16,185,129,0.1);
+      border-color: #10b981;
+      color: #047857;
+    }
+
+    /* ===== MEme株式会社バナー ===== */
+    .meme-corp-banner {
+      background: linear-gradient(135deg, #fafafa 0%, #f0f0f8 100%);
+      border: 2px solid #5b4dc7;
+      border-radius: 14px;
+      padding: 0;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(91,77,199,0.1);
+      overflow: hidden;
+    }
+    .meme-corp-header {
+      background: linear-gradient(135deg, #5b4dc7 0%, #7c6dd8 50%, #9b8ce8 100%);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .meme-corp-logo {
+      width: 52px; height: 52px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #5b4dc7;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .meme-corp-header-text h3 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    .meme-corp-header-text p {
+      font-size: 0.65rem;
+      opacity: 0.75;
+      letter-spacing: 0.12em;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-top: 3px;
+    }
+    .meme-corp-badge {
+      margin-left: auto;
+      font-size: 0.6rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-weight: 700;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .meme-corp-body {
+      padding: 20px 24px 24px;
+    }
+    .meme-corp-desc {
+      font-size: 0.75rem;
+      color: #666;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .meme-corp-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      padding-left: 16px;
+    }
+    .meme-corp-tree::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: #d0cce8;
+    }
+    .meme-branch {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .meme-branch::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 18px;
+      width: 14px;
+      height: 2px;
+      background: #d0cce8;
+    }
+    .meme-branch-card {
+      background: #fff;
+      border: 1.5px solid #d0cce8;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-left: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .meme-branch-card:hover {
+      border-color: #5b4dc7;
+      box-shadow: 0 2px 12px rgba(91,77,199,0.12);
+      transform: translateY(-1px);
+    }
+    .meme-branch-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .meme-branch-info { flex: 1; min-width: 0; }
+    .meme-branch-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #2a2a2a;
+      letter-spacing: 0.05em;
+    }
+    .meme-branch-detail {
+      font-size: 0.65rem;
+      color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-top: 2px;
+    }
+    .meme-branch-status {
+      font-size: 0.55rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-family: 'Noto Sans JP', sans-serif;
+      flex-shrink: 0;
+    }
+    .meme-status-active {
+      background: rgba(91,77,199,0.1);
+      color: #5b4dc7;
+    }
+    .meme-status-prep {
+      background: rgba(237,137,54,0.1);
+      color: #dd6b20;
+    }
+    .meme-branch-arrow {
+      font-size: 0.8rem;
+      color: #bbb;
+      flex-shrink: 0;
+    }
+    .meme-corp-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .meme-info-chip {
+      background: #f5f3ff;
+      border: 1px solid #e0ddf5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .meme-info-chip-label {
+      font-size: 0.55rem;
+      color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+      letter-spacing: 0.08em;
+    }
+    .meme-info-chip-value {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #5b4dc7;
+      margin-top: 3px;
+    }
+
+    /* ===== かけっこ教室バナー ===== */
+    .kakekko-banner {
+      background: #fff;
+      border: 1.5px solid #c9a227;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .kakekko-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+    .kakekko-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #34d399);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .kakekko-header-text h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 0.05em;
+    }
+    .kakekko-header-text p {
+      font-size: 0.65rem;
+      color: #10b981;
+      letter-spacing: 0.15em;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-top: 2px;
+    }
+    .kakekko-badge {
+      margin-left: auto;
+      font-size: 0.6rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: rgba(16,185,129,0.1);
+      color: #047857;
+      font-weight: 700;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .kakekko-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kakekko-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      background: #fafaf8;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .kakekko-step:hover {
+      border-color: #c9a227;
+      background: #fff;
+    }
+    .kakekko-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c9a227, #e6c54b);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .kakekko-step-body { flex: 1; }
+    .kakekko-step-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #2a2a2a;
+      margin-bottom: 3px;
+    }
+    .kakekko-step-desc {
+      font-size: 0.62rem;
+      color: #888;
+      line-height: 1.5;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .kakekko-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #eee;
+    }
+    .kakekko-tag {
+      font-size: 0.6rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid #e0dcd4;
+      color: #6a5a3a;
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #fff;
+    }
+    .kakekko-link-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kakekko-link {
+      font-size: 0.65rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      background: #10b981;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .kakekko-link:hover { background: #059669; }
+    .kakekko-link.secondary {
+      background: rgba(196,162,39,0.1);
+      color: #6a5a3a;
+      border: 1px solid #e0dcd4;
+    }
+    .kakekko-link.secondary:hover { border-color: #c9a227; background: rgba(196,162,39,0.2); }
+
+    /* ===== ヨウタンワ バナー ===== */
+    .ytw-banner {
+      margin: 32px 20px;
+      background: #fff;
+      border: 1.5px solid #e0dcd4;
+      border-radius: 16px;
+      padding: 24px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .ytw-banner::before {
+      display: none;
+    }
+    .ytw-banner:hover {
+      transform: translateY(-3px);
+      border-color: #c9a227;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+    }
+    .ytw-banner-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c9a227, #e6c54b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: relative;
+      z-index: 1;
+    }
+    .ytw-banner-body {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+    .ytw-banner-label {
+      font-size: 0.6rem;
+      color: #b08c20;
+      letter-spacing: 0.2em;
+      font-family: 'Noto Sans JP', sans-serif;
+      margin-bottom: 4px;
+    }
+    .ytw-banner-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #2a2a2a;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .ytw-banner-desc {
+      font-size: 0.72rem;
+      color: #a08030;
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.5;
+    }
+    .ytw-banner-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(201,162,39,0.15);
+      border: 1px solid #c9a22766;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c9a227;
+      font-size: 16px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s;
+    }
+    .ytw-banner:hover .ytw-banner-arrow {
+      background: rgba(201,162,39,0.3);
+    }
+
+    /* ===== フッター ===== */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.7rem;
+      color: #a09070;
+      letter-spacing: 3px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* ===== スタッフ連携セクション ===== */
+    .staff-section {
+      margin-top: 40px;
+    }
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .staff-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background: #fff;
+      border: 1.5px solid #e0dcd4;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .staff-banner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .staff-banner.yamaguchi:hover { border-color: #4A90D9; }
+    .staff-banner.kishi:hover { border-color: #5CB85C; }
+    .staff-banner.shared:hover { border-color: #c9a227; }
+
+    .staff-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: #fff; flex-shrink: 0;
+      font-family: 'Noto Serif JP', serif; font-weight: 900;
+    }
+    .staff-avatar.yamaguchi { background: linear-gradient(135deg, #4A90D9, #6BB3F0); }
+    .staff-avatar.kishi { background: linear-gradient(135deg, #5CB85C, #7ED47E); }
+    .staff-avatar.shared { background: linear-gradient(135deg, #c9a227, #e6c54b); }
+
+    .staff-info { flex: 1; min-width: 0; }
+    .staff-label {
+      font-size: 0.55rem; letter-spacing: 0.12em;
+      font-family: 'Noto Sans JP', sans-serif; margin-bottom: 2px;
+    }
+    .staff-label.yamaguchi { color: #4A90D9; }
+    .staff-label.kishi { color: #5CB85C; }
+    .staff-label.shared { color: #c9a227; }
+    .staff-name {
+      font-size: 0.88rem; font-weight: 900; color: #2a2a2a;
+      letter-spacing: 0.03em; margin-bottom: 2px;
+    }
+    .staff-role {
+      font-size: 0.65rem; color: #888;
+      font-family: 'Noto Sans JP', sans-serif;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .staff-arrow { color: #bbb; font-size: 1rem; flex-shrink: 0; }
+    .staff-banner:hover .staff-arrow { color: #888; }
+
+    .staff-path-box {
+      background: #f7f5f0; border: 1px solid #e8e4dc; border-radius: 8px;
+      padding: 12px 16px; margin-top: 10px;
+    }
+    .staff-path-title {
+      font-size: 0.65rem; color: #a09070; font-weight: 700;
+      letter-spacing: 0.1em; margin-bottom: 8px;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .staff-path-cmd {
+      font-size: 0.72rem; font-family: 'SF Mono', 'Menlo', monospace;
+      color: #6a5a3a; background: #fff; border: 1px solid #e0dcd4;
+      border-radius: 4px; padding: 8px 12px; margin-bottom: 6px;
+      cursor: pointer; transition: all 0.15s; position: relative;
+      line-height: 1.5;
+    }
+    .staff-path-cmd:last-child { margin-bottom: 0; }
+    .staff-path-cmd:hover { background: #fffcf0; border-color: #c9a227; }
+    .staff-path-cmd::after {
+      content: 'COPY'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      font-size: 0.55rem; color: #bbb; font-weight: 700; letter-spacing: 0.05em;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .staff-path-cmd:hover::after { color: #c9a227; }
+    .staff-path-cmd.copied::after { content: 'COPIED!'; color: #5CB85C; }
+
+    /* ===== スタッフ詳細モーダル ===== */
+    .staff-modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55); z-index: 200;
+      align-items: flex-start; justify-content: center;
+      padding: 40px 16px; overflow-y: auto;
+    }
+    .staff-modal-overlay.open { display: flex; }
+    .staff-modal {
+      background: #fff; border: 1.5px solid #e8e4dc; border-radius: 12px;
+      padding: 32px 28px; width: 90%; max-width: 640px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12); position: relative;
+    }
+    .staff-modal-header {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #e8e4dc;
+    }
+    .staff-modal-header .staff-avatar { width: 52px; height: 52px; font-size: 1.5rem; }
+    .staff-modal-header-info {}
+    .staff-modal-header-name { font-size: 1.1rem; font-weight: 900; color: #2a2a2a; }
+    .staff-modal-header-role { font-size: 0.72rem; color: #888; font-family: 'Noto Sans JP', sans-serif; }
+    .staff-modal-close {
+      position: absolute; top: 12px; right: 16px;
+      font-size: 1.2rem; color: #888; cursor: pointer;
+      background: none; border: none; line-height: 1;
+    }
+    .staff-modal-close:hover { color: #2a2a2a; }
+    .staff-modal-section {
+      margin-bottom: 18px;
+    }
+    .staff-modal-section-title {
+      font-size: 0.75rem; font-weight: 900; color: #c9a227;
+      letter-spacing: 0.1em; margin-bottom: 8px;
+      font-family: 'Noto Sans JP', sans-serif;
+      padding-bottom: 4px; border-bottom: 1px solid #f0ece4;
+    }
+    .staff-modal-list {
+      list-style: none; padding: 0;
+    }
+    .staff-modal-list li {
+      font-size: 0.82rem; color: #444; padding: 5px 0 5px 16px;
+      position: relative; line-height: 1.6;
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .staff-modal-list li::before {
+      content: ''; position: absolute; left: 0; top: 12px;
+      width: 6px; height: 6px; border-radius: 50%; background: #c9a227;
+    }
+    .staff-modal-folder {
+      display: flex; align-items: center; gap: 10px;
+      background: #f7f5f0; border: 1px solid #e8e4dc; border-radius: 6px;
+      padding: 10px 14px; margin-bottom: 6px; font-size: 0.78rem;
+      font-family: 'SF Mono', 'Menlo', monospace; color: #6a5a3a;
+    }
+    .staff-modal-folder-icon { font-size: 1rem; flex-shrink: 0; }
+    .staff-modal-note {
+      font-size: 0.72rem; color: #aaa; font-family: 'Noto Sans JP', sans-serif;
+      text-align: center; margin-top: 16px; padding-top: 12px;
+      border-top: 1px solid #f0ece4;
+    }
+
+    /* ===== タブ切り替え ===== */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 600px) {
+      .honbu-grid { grid-template-columns: repeat(3, 1fr); }
+      .seisaku-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo">
+      <h1>AILE SHIGA</h1>
+      <p>AI VIRTUAL OFFICE</p>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" onclick="switchTab('org')">組織図</button>
+      <button class="nav-btn" onclick="switchTab('office')">オフィス</button>
+      <button class="nav-btn" onclick="switchTab('info')">更新情報</button>
+      <button class="nav-btn" onclick="switchTab('library')">AIライブラリ</button>
+    </nav>
+  </div>
+  <div style="font-size:0.7rem; color:#a09070; font-family:'Noto Sans JP',sans-serif; text-align:right;">
+    <div id="currentDate" style="font-size:0.8rem; color:#2a2a2a; font-weight:700;"></div>
+    <div>きし ゆうき｜代表取締役</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 組織図タブ ===== -->
+  <div class="tab-content active" id="tab-org">
+
+    <div class="section-title">本部 幹部</div>
+
+    <div class="honbu-grid">
+
+      <!-- 社長室 - セイ（嬴政） -->
+      <div class="dept-card" onclick="openDept('ceo')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge active"></div>
+        <div class="dept-avatar"><img src="images/characters/セイ.png" alt="セイ"></div>
+        <div class="dept-name">社長室</div>
+        <div class="dept-chara">セイ（嬴政）</div>
+        <div class="dept-role">「光だ！」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn active">稼働中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('ceo')">役割</span>
+        </div>
+      </div>
+
+      <!-- 財務部 - リボク（李牧） -->
+      <div class="dept-card" onclick="openDept('finance')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge"></div>
+        <div class="dept-avatar"><img src="images/characters/リボク.png" alt="リボク"></div>
+        <div class="dept-name">財務部</div>
+        <div class="dept-chara">リボク（李牧）</div>
+        <div class="dept-role">「想定の範囲内です」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn">待機中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('finance')">役割</span>
+        </div>
+      </div>
+
+      <!-- 整体事業部 - オウキ（王騎） -->
+      <div class="dept-card" onclick="openDept('seitai')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge active"></div>
+        <div class="dept-avatar"><img src="images/characters/オウキ.png" alt="オウキ"></div>
+        <div class="dept-name">整体事業部</div>
+        <div class="dept-chara">オウキ（王騎）</div>
+        <div class="dept-role">「ンフフフフ」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn active">稼働中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('seitai')">役割</span>
+        </div>
+      </div>
+
+      <!-- SNS部 - トウ（騰） -->
+      <div class="dept-card" onclick="openDept('sns')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge active"></div>
+        <div class="dept-avatar"><img src="images/characters/トウ.png" alt="トウ"></div>
+        <div class="dept-name">SNS部</div>
+        <div class="dept-chara">トウ（騰）</div>
+        <div class="dept-role">「ファルファル」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn active">稼働中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('sns')">役割</span>
+        </div>
+      </div>
+
+      <!-- 集客部 - カリョウテン（河了貂） -->
+      <div class="dept-card" onclick="openDept('marketing')">
+        <div class="status-badge"></div>
+        <div class="dept-avatar"><img src="images/characters/カリョウテン.png" alt="カリョウテン"></div>
+        <div class="dept-name">集客部</div>
+        <div class="dept-chara">カリョウテン</div>
+        <div class="dept-role">「まかせといて！」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn active">稼働中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('marketing')">役割</span>
+        </div>
+      </div>
+
+      <!-- 人事部 - ショウヘイクン（昌平君） -->
+      <div class="dept-card" onclick="openDept('hr')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge"></div>
+        <div class="dept-avatar"><img src="images/characters/ショウヘイクン.png" alt="ショウヘイクン"></div>
+        <div class="dept-name">人事部</div>
+        <div class="dept-chara">ショウヘイクン</div>
+        <div class="dept-role">「整理すると〜」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn">待機中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('hr')">役割</span>
+        </div>
+      </div>
+
+      <!-- コンサル事業部 - オウセン（王翦） -->
+      <div class="dept-card" onclick="openDept('consul')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge"></div>
+        <div class="dept-avatar"><img src="images/characters/オウセン.png" alt="オウセン"></div>
+        <div class="dept-name">コンサル事業部</div>
+        <div class="dept-chara">オウセン（王翦）</div>
+        <div class="dept-role">「勝つ戦以外、興味はない」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn">待機中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('consul')">役割</span>
+        </div>
+      </div>
+
+      <!-- Meme株式会社 - キョウカイ（羌瘣） -->
+      <div class="dept-card" onclick="openDept('care')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge active"></div>
+        <div class="dept-avatar"><img src="images/characters/キョウカイ.png" alt="キョウカイ"></div>
+        <div class="dept-name">Meme株式会社</div>
+        <div class="dept-chara">キョウカイ（羌瘣）</div>
+        <div class="dept-role">「以上！」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn active">稼働中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('care')">役割</span>
+        </div>
+      </div>
+
+      <!-- 動画制作部 - カンキ（桓騎） -->
+      <div class="dept-card" onclick="openDept('video')">
+        <div class="status-badge active"></div>
+        <div class="dept-avatar"><img src="images/characters/カンキ.png" alt="カンキ"></div>
+        <div class="dept-name">動画制作部</div>
+        <div class="dept-chara">カンキ（桓騎）</div>
+        <div class="dept-role">「くだらねぇな」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn active">稼働中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('video')">役割</span>
+        </div>
+      </div>
+
+      <!-- 音声処理部 - 昌文君 -->
+      <div class="dept-card" onclick="openDept('audio')">
+        <span class="zzz-badge">Z</span>
+        <div class="status-badge"></div>
+        <div class="dept-avatar"><img src="images/characters/昌文君.png" alt="昌文君"></div>
+        <div class="dept-name">音声処理部</div>
+        <div class="dept-chara">昌文君（ショウブンクン）</div>
+        <div class="dept-role">「記録は任せよ」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn">待機中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('audio')">役割</span>
+        </div>
+      </div>
+
+      <!-- 戦略知庫 - 那貴 -->
+      <div class="dept-card" onclick="window.open('shoubunkun-library.html')">
+        <div class="status-badge active"></div>
+        <div class="dept-avatar"><img src="images/characters/那貴.png" alt="那貴"></div>
+        <div class="dept-name">戦略知庫</div>
+        <div class="dept-chara">那貴（ナキ）</div>
+        <div class="dept-role">「情報は全て掴んである」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn active">稼働中</span>
+          <span class="dept-btn" onclick="event.stopPropagation(); openRole('knowledge')">役割</span>
+        </div>
+      </div>
+
+      <!-- 美容整体専門院 開業プロジェクト - ヨウタンワ -->
+      <div class="dept-card" onclick="window.open('kaigyou/kaigyou-plan.html')" style="border:2px solid #d4a76a;">
+        <div class="status-badge" style="background:#d4a76a;"></div>
+        <div class="dept-avatar"><img src="images/characters/ヨウタンワ.png" alt="ヨウタンワ"></div>
+        <div class="dept-name" style="color:#b08a40;">開業プロジェクト</div>
+        <div class="dept-chara">ヨウタンワ</div>
+        <div class="dept-role">「我が手で新たな国を築く」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn" style="background:#d4a76a; color:#fff; border-color:#d4a76a;">NEW</span>
+          <span class="dept-btn">計画中</span>
+        </div>
+      </div>
+
+      <!-- 家族旅行 2026夏 -->
+      <div class="dept-card" onclick="window.open('../0_社長室/family-trip-2026/index.html')" style="border:2px solid #00b4d8;">
+        <div class="status-badge" style="background:#00b4d8;"></div>
+        <div class="dept-avatar" style="display:flex;align-items:center;justify-content:center;">
+          <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#00b4d8,#0077b6);display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 4px 12px rgba(0,180,216,0.3);">&#9992;</div>
+        </div>
+        <div class="dept-name" style="color:#0077b6;">家族旅行 2026</div>
+        <div class="dept-chara" style="color:#00b4d8;">夏の家族旅行プラン</div>
+        <div class="dept-role">「滋賀発・2泊4日」</div>
+        <div class="dept-btn-row">
+          <span class="dept-btn" style="background:#00b4d8; color:#fff; border-color:#00b4d8;">SUMMER</span>
+          <span class="dept-btn">計画中</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== キングダムキャラ一覧バナー ===== -->
+    <div style="background:#fff; border:1.5px solid #c9a227; border-radius:12px; padding:20px 24px; margin-bottom:24px; box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #eee;">
+        <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#c9a227,#e6c54b);display:flex;align-items:center;justify-content:center;font-size:20px;">&#9876;</div>
+        <div>
+          <div style="font-size:0.95rem;font-weight:900;color:#2a2a2a;letter-spacing:0.05em;">キングダムキャラクター 配置図</div>
+          <div style="font-size:0.6rem;color:#888;font-family:'Noto Sans JP',sans-serif;margin-top:2px;">KINGDOM CHARACTER ASSIGNMENT MAP</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px;font-size:0.55rem;font-family:'Noto Sans JP',sans-serif;">
+          <span style="background:rgba(201,162,39,0.15);color:#b8941f;padding:3px 10px;border-radius:12px;font-weight:700;">使用中 12</span>
+          <span style="background:rgba(16,185,129,0.15);color:#059669;padding:3px 10px;border-radius:12px;font-weight:700;">空き 5</span>
+          <span style="background:rgba(150,150,150,0.15);color:#888;padding:3px 10px;border-radius:12px;font-weight:700;">画像なし 2</span>
+        </div>
+      </div>
+
+      <!-- 使用中 -->
+      <div style="font-size:0.6rem;font-weight:700;color:#b8941f;margin-bottom:8px;letter-spacing:0.08em;">ASSIGNED（部門割り当て済み）</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <div style="text-align:center;width:64px;" title="0_社長室">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/セイ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">セイ</div>
+          <div style="font-size:0.45rem;color:#b8941f;">社長室</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="1_財務部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/リボク.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">リボク</div>
+          <div style="font-size:0.45rem;color:#b8941f;">財務部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="2_整体事業部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/オウキ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">オウキ</div>
+          <div style="font-size:0.45rem;color:#b8941f;">整体事業部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="3_SNS部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/トウ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">トウ</div>
+          <div style="font-size:0.45rem;color:#b8941f;">SNS部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="4_集客部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/カリョウテン.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">カリョウテン</div>
+          <div style="font-size:0.45rem;color:#b8941f;">集客部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="5_人事部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/ショウヘイクン.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">ショウヘイクン</div>
+          <div style="font-size:0.45rem;color:#b8941f;">人事部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="6_Meme株式会社">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/キョウカイ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">キョウカイ</div>
+          <div style="font-size:0.45rem;color:#b8941f;">Meme株式会社</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="8_動画制作部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/カンキ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">カンキ</div>
+          <div style="font-size:0.45rem;color:#b8941f;">動画制作部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="9_コンサル事業部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/オウセン.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">オウセン</div>
+          <div style="font-size:0.45rem;color:#b8941f;">コンサル事業部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="10_音声処理部">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/昌文君.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">昌文君</div>
+          <div style="font-size:0.45rem;color:#b8941f;">音声処理部</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="11_戦略知庫">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/那貴.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">那貴</div>
+          <div style="font-size:0.45rem;color:#b8941f;">戦略知庫</div>
+        </div>
+        <div style="text-align:center;width:64px;" title="12_開業プロジェクト">
+          <div style="width:56px;height:68px;border:2px solid #c9a227;border-radius:6px;overflow:hidden;background:#faf9f6;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/ヨウタンワ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;">ヨウタンワ</div>
+          <div style="font-size:0.45rem;color:#b8941f;">開業PJ</div>
+        </div>
+      </div>
+
+      <!-- 空き -->
+      <div style="font-size:0.6rem;font-weight:700;color:#059669;margin-bottom:8px;letter-spacing:0.08em;">AVAILABLE（割り当て可能）</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/シン.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">シン</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/尾平.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">尾平</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/エンサン.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">エンサン</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/バジオウ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">バジオウ</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/ヒョウコウ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">ヒョウコウ</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/オギコ.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">オギコ</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/万極.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">万極</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/慶舎.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">慶舎</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/渕さん.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">渕さん</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/タンタン.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">タンタン</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/蒙武.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">蒙武</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/蒙恬.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">蒙恬</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/紫夏.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">紫夏</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/廉頗.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">廉頗</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/龐煖.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">龐煖</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/王賁.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">王賁</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px solid #10b981;border-radius:6px;overflow:hidden;background:#f0fdf4;display:flex;align-items:flex-end;justify-content:center;margin:0 auto;"><img src="images/characters/輪虎.png" style="height:64px;object-fit:contain;"></div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#059669;">輪虎</div>
+          <div style="font-size:0.45rem;color:#888;">空き</div>
+        </div>
+      </div>
+
+      <!-- 画像なし -->
+      <div style="font-size:0.6rem;font-weight:700;color:#888;margin-bottom:8px;letter-spacing:0.08em;">NO IMAGE（画像作成が必要）</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="text-align:center;width:64px;">
+          <div style="width:56px;height:68px;border:2px dashed #ccc;border-radius:6px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:0.5rem;color:#aaa;">画像なし</div>
+          <div style="font-size:0.55rem;font-weight:700;margin-top:3px;color:#888;">リョフイ</div>
+          <div style="font-size:0.45rem;color:#aaa;">未使用</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 事業部セクション ===== -->
+    <div class="section-title">事業部 制作進捗</div>
+
+    <!-- B2Cコンサル事業部 -->
+    <div class="jigyobu-section">
+      <div class="jigyobu-left">
+        <div class="jigyobu-section-title">B2Cコンサル事業部</div>
+        <div class="portrait-frames">
+          <div class="portrait-frame"><img src="images/characters/ヨウタンワ.png" alt="ヨウタンワ"></div>
+          <div class="portrait-frame"><img src="images/characters/バジオウ.png" alt="バジオウ"></div>
+        </div>
+        <div class="jigyobu-tools">
+          <div class="tool-btn">💬</div>
+          <div class="tool-btn">📊</div>
+          <div class="tool-btn">📅</div>
+          <div class="tool-btn">📝</div>
+          <div class="tool-btn">📈</div>
+        </div>
+      </div>
+      <div class="jigyobu-right">
+
+      <!-- バナー：ヨウタンワの事務所 -->
+      <a class="b2c-banner" href="youtanwa-office.html">
+        <div class="b2c-banner-icon">🏔</div>
+        <div class="b2c-banner-body">
+          <div class="b2c-banner-label">CONSULTATION</div>
+          <div class="b2c-banner-title">ヨウタンワの事務所</div>
+        </div>
+        <div class="b2c-banner-arrow">→</div>
+      </a>
+
+      <!-- カテゴリ1：Instagram集客 -->
+      <div class="b2c-category">
+        <div class="b2c-cat-header">
+          <span class="b2c-cat-icon">📸</span>
+          <span class="b2c-cat-name">Instagram集客</span>
+          <span class="b2c-cat-count">3/5</span>
+        </div>
+        <ul class="b2c-list">
+          <li class="b2c-list-item is-done">
+            <span class="item-icon">👤</span><span class="item-name">ペルソナ定義</span><span class="item-badge done">完了</span>
+          </li>
+          <li class="b2c-list-item is-done">
+            <span class="item-icon">📲</span><span class="item-name">Instagram導線</span><span class="item-badge done">完了</span>
+          </li>
+          <li class="b2c-list-item is-done">
+            <span class="item-icon">🔗</span><span class="item-name">プロフィールリンク</span><span class="item-badge done">完了</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">🎬</span><span class="item-name">診断系リール台本</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">📊</span><span class="item-name">集客ファネル全体設計</span><span class="item-badge todo">未着手</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- カテゴリ2：LINE育成 -->
+      <div class="b2c-category">
+        <div class="b2c-cat-header">
+          <span class="b2c-cat-icon">💬</span>
+          <span class="b2c-cat-name">LINE育成</span>
+          <span class="b2c-cat-count">4/5</span>
+        </div>
+        <ul class="b2c-list">
+          <li class="b2c-list-item is-done">
+            <span class="item-icon">📋</span><span class="item-name">ルール設計</span><span class="item-badge done">完了</span>
+          </li>
+          <li class="b2c-list-item is-done">
+            <span class="item-icon">🎁</span><span class="item-name">無料特典（3大特典）</span><span class="item-badge done">完了</span>
+          </li>
+          <li class="b2c-list-item is-done">
+            <span class="item-icon">✉️</span><span class="item-name">ステップ配信</span><span class="item-badge done">完了</span>
+          </li>
+          <li class="b2c-list-item is-done">
+            <span class="item-icon">🤖</span><span class="item-name">LINE応答メッセージ</span><span class="item-badge done">完了</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">🗓️</span><span class="item-name">6ヶ月ロードマップ</span><span class="item-badge todo">未着手</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- カテゴリ3：Zoom誘導 -->
+      <div class="b2c-category">
+        <div class="b2c-cat-header">
+          <span class="b2c-cat-icon">🎥</span>
+          <span class="b2c-cat-name">Zoom誘導</span>
+          <span class="b2c-cat-count">0/6</span>
+        </div>
+        <ul class="b2c-list">
+          <li class="b2c-list-item">
+            <span class="item-icon">📄</span><span class="item-name">Zoom相談ページ</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">🎯</span><span class="item-name">クロージングトーク</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">📝</span><span class="item-name">LP構成案</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">🌱</span><span class="item-name">ベーシックプラン</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">⭐</span><span class="item-name">スタンダードプラン</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">👑</span><span class="item-name">プレミアムプラン</span><span class="item-badge todo">未着手</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-label">B2C進捗</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="b2c-bar" style="width:44%"></div>
+        </div>
+        <span class="progress-pct" id="b2c-pct">44%</span>
+      </div>
+      </div><!-- /jigyobu-right -->
+    </div>
+
+    <!-- B2Bセミナー事業部 -->
+    <div class="jigyobu-section">
+      <div class="jigyobu-left">
+        <div class="jigyobu-section-title">B2Bセミナー事業部</div>
+        <div class="portrait-frames">
+          <div class="portrait-frame"><img src="images/characters/ヒョウコウ.png" alt="ヒョウコウ"></div>
+          <div class="portrait-frame"><img src="images/characters/昌文君.png" alt="昌文君"></div>
+        </div>
+        <div class="jigyobu-tools">
+          <div class="tool-btn">💬</div>
+          <div class="tool-btn">📊</div>
+          <div class="tool-btn">📅</div>
+          <div class="tool-btn">📝</div>
+          <div class="tool-btn">📈</div>
+        </div>
+      </div>
+      <div class="jigyobu-right">
+
+
+      <div class="seisaku-grid">
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">📊</span>
+          <div class="seisaku-name">セミナー構成</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">📣</span>
+          <div class="seisaku-name">集客LP</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">✉️</span>
+          <div class="seisaku-name">フォローメール</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">💰</span>
+          <div class="seisaku-name">価格設計</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">B2B進捗</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="b2b-bar" style="width:0%"></div>
+        </div>
+        <span class="progress-pct" id="b2b-pct">0%</span>
+      </div>
+      </div><!-- /jigyobu-right -->
+    </div>
+
+    <!-- 整体事業部（AILE SHIGA本体） -->
+    <div class="jigyobu-section">
+      <div class="jigyobu-left">
+        <div class="jigyobu-section-title">整体事業部</div>
+        <div class="portrait-frames">
+          <div class="portrait-frame"><img src="images/characters/シン.png" alt="シン"></div>
+          <div class="portrait-frame"><img src="images/characters/尾平.png" alt="尾平"></div>
+        </div>
+        <div class="jigyobu-tools">
+          <div class="tool-btn">💬</div>
+          <div class="tool-btn">📊</div>
+          <div class="tool-btn">📅</div>
+          <div class="tool-btn">📝</div>
+          <div class="tool-btn">📈</div>
+        </div>
+      </div>
+      <div class="jigyobu-right">
+      <div class="seisaku-grid">
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">📋</span>
+          <div class="seisaku-name">施術マニュアル</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">🗂️</span>
+          <div class="seisaku-name">CRM設計</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">📅</span>
+          <div class="seisaku-name">予約管理</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">⚙️</span>
+          <div class="seisaku-name">業務フロー</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">💆</span>
+          <div class="seisaku-name">離脱予防施策</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+      </div>
+      <div class="progress-row">
+        <span class="progress-label">整体事業進捗</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="seitai-bar" style="width:0%"></div>
+        </div>
+        <span class="progress-pct" id="seitai-pct">0%</span>
+      </div>
+      </div><!-- /jigyobu-right -->
+    </div>
+
+    <!-- かけっこ教室 AXIS研修バナー -->
+    <div class="kakekko-banner">
+      <div class="kakekko-header">
+        <div class="kakekko-icon">🏃</div>
+        <div class="kakekko-header-text">
+          <h3>かけっこ教室 運営マニュアル</h3>
+          <p>AXIS ACADEMY 研修 — 一般社団法人 日本トレーニング推進協会</p>
+        </div>
+        <span class="kakekko-badge" style="background:rgba(16,185,129,0.2); color:#047857;">AXIS研修 8/8 完了!</span>
+      </div>
+
+      <div class="kakekko-steps">
+        <div class="kakekko-step">
+          <div class="kakekko-step-num">1</div>
+          <div class="kakekko-step-body">
+            <div class="kakekko-step-title">会場予約</div>
+            <div class="kakekko-step-desc">2ヶ月前に予約。バレーコート1面分（200〜300㎡）、料金1万円以内、駐車場60台が目安</div>
+          </div>
+        </div>
+        <div class="kakekko-step">
+          <div class="kakekko-step-num">2</div>
+          <div class="kakekko-step-body">
+            <div class="kakekko-step-title">後援申請</div>
+            <div class="kakekko-step-desc">教育委員会に後援申請（許可まで2週間〜1ヶ月）。営利感NGのチラシを添付して提出</div>
+          </div>
+        </div>
+        <div class="kakekko-step">
+          <div class="kakekko-step-num">3</div>
+          <div class="kakekko-step-body">
+            <div class="kakekko-step-title">チラシ作成・発注</div>
+            <div class="kakekko-step-desc">ラクスルA4片面カラー7営業日が最安。2アップ印刷→裁断でコスト半減。院名は記載NG</div>
+          </div>
+        </div>
+        <div class="kakekko-step">
+          <div class="kakekko-step-num">4</div>
+          <div class="kakekko-step-body">
+            <div class="kakekko-step-title">小学校へ電話</div>
+            <div class="kakekko-step-desc">教頭先生に連絡。団体名・内容・後援取得済を一気に伝達。児童数を確認して印刷部数を確定</div>
+          </div>
+        </div>
+        <div class="kakekko-step">
+          <div class="kakekko-step-num">5</div>
+          <div class="kakekko-step-body">
+            <div class="kakekko-step-title">申込フォーム作成</div>
+            <div class="kakekko-step-desc">セキュアフォーム（月額990円）で作成。公式LINE → リンクツリー → 申込フォームの導線</div>
+          </div>
+        </div>
+        <div class="kakekko-step">
+          <div class="kakekko-step-num">6</div>
+          <div class="kakekko-step-body">
+            <div class="kakekko-step-title">チラシ配布・当日</div>
+            <div class="kakekko-step-desc">クラスボックスに分けて直接持ち込み。郵送より確実。配布は後援許可が降りてから</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kakekko-checklist">
+        <span class="kakekko-tag">主催：日本トレーニング推進協会</span>
+        <span class="kakekko-tag">参加費：500円 or 無料</span>
+        <span class="kakekko-tag">定員：30名（会場による）</span>
+        <span class="kakekko-tag">申込期限：開催1週間前</span>
+        <span class="kakekko-tag">持ち物：室内シューズ・飲み物・タオル</span>
+        <span class="kakekko-tag">QRコードは後援申請後に追加</span>
+        <span class="kakekko-tag">院名・営利目的の記載NG</span>
+      </div>
+
+      <div class="kakekko-link-row">
+        <a class="kakekko-link" onclick="window.open('/Users/kishiyuuki/Desktop/AILE資料/社内資料/整体事業部/AXIS研修_感想文一覧.html')">AXIS研修 感想文一覧を開く</a>
+        <a class="kakekko-link secondary" onclick="window.open('/Users/kishiyuuki/Desktop/AILE資料/社内資料/店舗資料/かけっこ教室/202505_かけっこ教室開催のご案内 2.pdf')">チラシサンプル（PDF）</a>
+      </div>
+    </div>
+
+    <!-- ===== MEme株式会社 バナー ===== -->
+    <div class="meme-corp-banner">
+      <div class="meme-corp-header">
+        <div class="meme-corp-logo">MEme</div>
+        <div class="meme-corp-header-text">
+          <h3>MEme株式会社</h3>
+          <p>MEME CORPORATION</p>
+        </div>
+        <div class="meme-corp-badge">2026年 設立</div>
+      </div>
+      <div class="meme-corp-body">
+        <div class="meme-corp-desc">
+          MEme株式会社を親会社として、介護鍼灸事業・SNSコンサル事業・田口個人事業が枝分かれする事業構成。<br>
+          営業時間：10:00〜19:00（土日祝休み）
+        </div>
+
+        <div class="meme-corp-tree">
+
+          <!-- 01 介護鍼灸事業部 -->
+          <div class="meme-branch">
+            <div class="meme-branch-card" onclick="openDept('care')">
+              <div class="meme-branch-icon" style="background:rgba(16,185,129,0.12);">🏥</div>
+              <div class="meme-branch-info">
+                <div class="meme-branch-name">介護鍼灸事業部</div>
+                <div class="meme-branch-detail">訪問鍼灸・マッサージ事業（保険適用）| ケアマネ営業・施設契約</div>
+              </div>
+              <div class="meme-branch-status meme-status-active">構築中</div>
+              <div class="meme-branch-arrow">&rsaquo;</div>
+            </div>
+          </div>
+
+          <!-- 02 SNSコンサル事業部 -->
+          <div class="meme-branch">
+            <div class="meme-branch-card" onclick="openDept('consul')">
+              <div class="meme-branch-icon" style="background:rgba(91,77,199,0.12);">📊</div>
+              <div class="meme-branch-info">
+                <div class="meme-branch-name">SNSコンサル事業部</div>
+                <div class="meme-branch-detail">SNSコンサルティング事業（MEme株式会社メイン事業）</div>
+              </div>
+              <div class="meme-branch-status meme-status-prep">準備中</div>
+              <div class="meme-branch-arrow">&rsaquo;</div>
+            </div>
+          </div>
+
+          <!-- 03 田口個人事業 -->
+          <div class="meme-branch">
+            <div class="meme-branch-card">
+              <div class="meme-branch-icon" style="background:rgba(237,137,54,0.12);">👤</div>
+              <div class="meme-branch-info">
+                <div class="meme-branch-name">田口 個人事業</div>
+                <div class="meme-branch-detail">田口が個人で進めている活動・事業</div>
+              </div>
+              <div class="meme-branch-status meme-status-prep">準備中</div>
+              <div class="meme-branch-arrow">&rsaquo;</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="meme-corp-info-grid">
+          <div class="meme-info-chip">
+            <div class="meme-info-chip-label">LINE</div>
+            <div class="meme-info-chip-value">MEmeカスタマーサポート</div>
+          </div>
+          <div class="meme-info-chip">
+            <div class="meme-info-chip-label">業種</div>
+            <div class="meme-info-chip-value">SNSコンサルティング</div>
+          </div>
+          <div class="meme-info-chip">
+            <div class="meme-info-chip-label">共通ツール</div>
+            <div class="meme-info-chip-value">LINE / Chatwork / HP / LP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ===== /MEme株式会社 バナー ===== -->
+
+    <!-- Meme株式会社 -->
+    <div class="jigyobu-section" style="border-color:#10b981; margin-left:16px; border-left:3px solid #10b981;">
+      <div class="jigyobu-left">
+        <div class="jigyobu-section-title" onclick="openDept('care')" style="cursor:pointer; color:#047857; border-bottom-color:rgba(16,185,129,0.4);" title="クリックでダッシュボードを開く">Meme株式会社</div>
+        <div class="portrait-frames">
+          <div class="portrait-frame"><img src="images/characters/エンサン.png" alt="エンサン"></div>
+          <div class="portrait-frame"><img src="images/characters/那貴.png" alt="那貴"></div>
+        </div>
+        <div class="jigyobu-tools">
+          <div class="tool-btn">💬</div>
+          <div class="tool-btn">📊</div>
+          <div class="tool-btn">📅</div>
+          <div class="tool-btn">📝</div>
+          <div class="tool-btn">📈</div>
+        </div>
+      </div>
+      <div class="jigyobu-right">
+      <div class="seisaku-grid">
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">🎯</span>
+          <div class="seisaku-name">営業戦略</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">📝</span>
+          <div class="seisaku-name">同意書・契約書</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">💰</span>
+          <div class="seisaku-name">保険請求設計</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">👥</span>
+          <div class="seisaku-name">鍼灸師採用計画</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+        <div class="seisaku-item" onclick="toggleSeisaku(this)">
+          <span class="seisaku-check">✓</span>
+          <span class="seisaku-icon">🗺️</span>
+          <div class="seisaku-name">エリア展開図</div>
+          <div class="seisaku-status">未作成</div>
+        </div>
+      </div>
+      <!-- 訪問鍼灸・新規事業 カテゴリ -->
+      <!-- カテゴリ1：LINE公式アカウント開設 -->
+      <div class="b2c-category">
+        <div class="b2c-cat-header">
+          <span class="b2c-cat-icon">💬</span>
+          <span class="b2c-cat-name">LINE公式アカウント開設（3件）</span>
+          <span class="b2c-cat-count">0/3</span>
+        </div>
+        <ul class="b2c-list">
+          <li class="b2c-list-item">
+            <span class="item-icon">🏥</span><span class="item-name">訪問鍼灸用アカウント登録</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">💼</span><span class="item-name">コンサルティング事業用アカウント登録</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">👤</span><span class="item-name">田口の営業用アカウント作成</span><span class="item-badge todo">未着手</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- カテゴリ2：チャットワーク導入・運用構築 -->
+      <div class="b2c-category">
+        <div class="b2c-cat-header">
+          <span class="b2c-cat-icon">🔧</span>
+          <span class="b2c-cat-name">チャットワーク導入・運用構築</span>
+          <span class="b2c-cat-count">0/2</span>
+        </div>
+        <ul class="b2c-list">
+          <li class="b2c-list-item">
+            <span class="item-icon">🏗️</span><span class="item-name">チャットワーク運用体制の整備</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">⚙️</span><span class="item-name">システム構築全般（仕様調査含む）</span><span class="item-badge todo">未着手</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- カテゴリ3：組織・ブランド基盤の整備 -->
+      <div class="b2c-category">
+        <div class="b2c-cat-header">
+          <span class="b2c-cat-icon">🏢</span>
+          <span class="b2c-cat-name">組織・ブランド基盤の整備</span>
+          <span class="b2c-cat-count">0/2</span>
+        </div>
+        <ul class="b2c-list">
+          <li class="b2c-list-item">
+            <span class="item-icon">🎧</span><span class="item-name">各会社のカスタマーサポート体制の作成</span><span class="item-badge todo">未着手</span>
+          </li>
+          <li class="b2c-list-item">
+            <span class="item-icon">🎨</span><span class="item-name">会社のロゴ作成</span><span class="item-badge todo">未着手</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- カテゴリ4：Web制作 -->
+      <div class="b2c-category">
+        <div class="b2c-cat-header">
+          <span class="b2c-cat-icon">🌐</span>
+          <span class="b2c-cat-name">Web制作</span>
+          <span class="b2c-cat-count">0/1</span>
+        </div>
+        <ul class="b2c-list">
+          <li class="b2c-list-item">
+            <span class="item-icon">📄</span><span class="item-name">各事業ごとのLP（ランディングページ）作成</span><span class="item-badge todo">未着手</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-label">Meme 進捗</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill green" id="care-bar" style="width:0%"></div>
+        </div>
+        <span class="progress-pct" id="care-pct">0%</span>
+      </div>
+      </div><!-- /jigyobu-right -->
+    </div>
+
+    <!-- SNSコンサル事業部（MEme） -->
+    <div class="jigyobu-section" style="border-color:#5b4dc7; margin-left:16px; border-left:3px solid #5b4dc7;">
+      <div class="jigyobu-left">
+        <div class="jigyobu-section-title" style="color:#5b4dc7; border-bottom-color:rgba(91,77,199,0.4);">SNSコンサル事業部</div>
+        <div style="text-align:center; padding:12px 0;">
+          <div style="width:64px; height:64px; background:rgba(91,77,199,0.1); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto;">📊</div>
+          <div style="font-size:0.6rem; color:#888; margin-top:6px; font-family:'Noto Sans JP', sans-serif;">MEme株式会社<br>メイン事業</div>
+        </div>
+      </div>
+      <div class="jigyobu-right">
+        <div class="seisaku-grid">
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">📱</span>
+            <div class="seisaku-name">SNS戦略設計</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">📋</span>
+            <div class="seisaku-name">サービスメニュー</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">💰</span>
+            <div class="seisaku-name">料金体系</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">📄</span>
+            <div class="seisaku-name">提案資料</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">🎓</span>
+            <div class="seisaku-name">カリキュラム</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">SNSコンサル 進捗</span>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width:0%; background:linear-gradient(90deg,#5b4dc7,#9b8ce8);"></div>
+          </div>
+          <span class="progress-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 田口個人事業（MEme） -->
+    <div class="jigyobu-section" style="border-color:#ed8936; margin-left:16px; border-left:3px solid #ed8936;">
+      <div class="jigyobu-left">
+        <div class="jigyobu-section-title" style="color:#c05621; border-bottom-color:rgba(237,137,54,0.4);">田口 個人事業</div>
+        <div style="text-align:center; padding:12px 0;">
+          <div style="width:64px; height:64px; background:rgba(237,137,54,0.1); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto;">👤</div>
+          <div style="font-size:0.6rem; color:#888; margin-top:6px; font-family:'Noto Sans JP', sans-serif;">田口の個人<br>活動・事業</div>
+        </div>
+      </div>
+      <div class="jigyobu-right">
+        <div class="seisaku-grid">
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">📝</span>
+            <div class="seisaku-name">事業計画</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">🎯</span>
+            <div class="seisaku-name">営業戦略</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+          <div class="seisaku-item" onclick="toggleSeisaku(this)">
+            <span class="seisaku-check">✓</span>
+            <span class="seisaku-icon">💼</span>
+            <div class="seisaku-name">ポートフォリオ</div>
+            <div class="seisaku-status">未作成</div>
+          </div>
+        </div>
+        <div class="progress-row">
+          <span class="progress-label">田口事業 進捗</span>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width:0%; background:linear-gradient(90deg,#ed8936,#fbd38d);"></div>
+          </div>
+          <span class="progress-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== スタッフ連携セクション ===== -->
+    <div class="staff-section">
+      <div class="section-title">スタッフ Claude Code 連携</div>
+
+      <div class="staff-grid">
+        <!-- 山口 -->
+        <div class="staff-banner yamaguchi" onclick="document.getElementById('staffModal-yamaguchi').classList.add('open')">
+          <div class="staff-avatar yamaguchi">山</div>
+          <div class="staff-info">
+            <div class="staff-label yamaguchi">COLLECTION DIVISION</div>
+            <div class="staff-name">山口｜集客部門</div>
+            <div class="staff-role">Web制作 / 広告運用 / SEO / SNS集客</div>
+          </div>
+          <div class="staff-arrow">→</div>
+        </div>
+
+        <!-- 岸 -->
+        <div class="staff-banner kishi" onclick="document.getElementById('staffModal-kishi').classList.add('open')">
+          <div class="staff-avatar kishi">岸</div>
+          <div class="staff-info">
+            <div class="staff-label kishi">OPERATION DIVISION</div>
+            <div class="staff-name">岸｜運用・業務効率化部門</div>
+            <div class="staff-role">HPB運用 / 業務フロー改善 / リピート施策</div>
+          </div>
+          <div class="staff-arrow">→</div>
+        </div>
+
+        <!-- 共有リソース -->
+        <div class="staff-banner shared" onclick="document.getElementById('staffModal-shared').classList.add('open')">
+          <div class="staff-avatar shared">共</div>
+          <div class="staff-info">
+            <div class="staff-label shared">SHARED RESOURCES</div>
+            <div class="staff-name">共有リソース（aile-shiga-shared）</div>
+            <div class="staff-role">全スタッフ共通ルール / 事業基本情報 / Git管理</div>
+          </div>
+          <div class="staff-arrow">→</div>
+        </div>
+      </div>
+
+      <!-- ターミナル起動コマンド -->
+      <div class="staff-path-box">
+        <div class="staff-path-title">TERMINAL - CLAUDE CODE 起動コマンド</div>
+        <div class="staff-path-cmd" onclick="copyCmd(this, 'cd ~/Documents/Claudeプロジェクトファイル/スタッフ_山口 && claude')">
+          <span style="color:#4A90D9;">山口</span>: cd "<span style="color:#4A90D9;">~/Documents/Claudeプロジェクトファイル/スタッフ_山口</span>" && claude
+        </div>
+        <div class="staff-path-cmd" onclick="copyCmd(this, 'cd ~/Documents/Claudeプロジェクトファイル/スタッフ_岸 && claude')">
+          <span style="color:#5CB85C;">岸</span>: cd "<span style="color:#5CB85C;">~/Documents/Claudeプロジェクトファイル/スタッフ_岸</span>" && claude
+        </div>
+        <div class="staff-path-cmd" onclick="copyCmd(this, 'cd ~/Documents/Claudeプロジェクトファイル/aile-shiga-shared && claude')">
+          <span style="color:#c9a227;">共有</span>: cd "<span style="color:#c9a227;">~/Documents/Claudeプロジェクトファイル/aile-shiga-shared</span>" && claude
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-org -->
+
+  <!-- ===== オフィスタブ ===== -->
+  <div class="tab-content" id="tab-office">
+    <div class="section-title">クイックアクセス</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-bottom:30px;">
+
+      <div class="dept-card" onclick="window.open('b2c-consul/chat-b2c-consul-v2.html')">
+        <div class="dept-avatar" style="background:linear-gradient(145deg,#fff5f7,#ffe8ec);">💆</div>
+        <div class="dept-name">B2Cコンサル</div>
+        <div class="dept-role">3部門AIチャット</div>
+        <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+      </div>
+
+      <div class="dept-card" onclick="window.open('b2c-consul/chat-b2b-seminar.html')">
+        <div class="dept-avatar" style="background:linear-gradient(145deg,#f0f4ff,#e8ecff);">🎯</div>
+        <div class="dept-name">B2Bセミナー</div>
+        <div class="dept-role">セミナー制作AI</div>
+        <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+      </div>
+
+      <div class="dept-card" onclick="window.open('system/ai-ceo-center-guide.html')">
+        <div class="dept-avatar" style="background:linear-gradient(145deg,#f0fff4,#e8fff2);">📖</div>
+        <div class="dept-name">セットアップガイド</div>
+        <div class="dept-role">使い方マニュアル</div>
+        <div class="dept-btn-row"><span class="dept-btn">開く</span></div>
+      </div>
+
+    </div>
+
+    <div class="section-title">ターミナル起動コマンド</div>
+    <div style="background:#2a2a2a; border-radius:8px; padding:20px; font-family:monospace; font-size:0.8rem; color:#f0d9a0; line-height:2;">
+      <div style="color:#a09070; margin-bottom:8px;"># 各部門を起動（iTerm2の各ペインで実行）</div>
+      <div>cd "<span style="color:#f093fb;">~/Documents/Claudeプロジェクトファイル/3_SNS部/B2Cコンサル事業部/1_集客・LINE部門</span>" && claude</div>
+      <div>cd "<span style="color:#f093fb;">~/Documents/Claudeプロジェクトファイル/3_SNS部/B2Cコンサル事業部/2_セールス部門</span>" && claude</div>
+      <div>cd "<span style="color:#f093fb;">~/Documents/Claudeプロジェクトファイル/3_SNS部/B2Cコンサル事業部/3_カリキュラム部門</span>" && claude</div>
+      <div>cd "<span style="color:#f093fb;">~/Documents/Claudeプロジェクトファイル</span>" && claude</div>
+    </div>
+  </div>
+
+  <!-- ===== 更新情報タブ ===== -->
+  <div class="tab-content" id="tab-info">
+    <div class="section-title">更新ログ</div>
+    <div style="background:#fff; border:1.5px solid #e8e4dc; border-radius:8px; padding:20px;">
+      <div style="border-left:3px solid #c9a227; padding-left:14px; margin-bottom:20px;">
+        <div style="font-size:0.75rem; color:#888; font-family:'Noto Sans JP',sans-serif; margin-bottom:4px;">2026年4月8日</div>
+        <div style="font-size:0.9rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">バーチャルオフィス全面刷新・6部門体制へ移行</div>
+        <div style="font-size:0.8rem; color:#6a5a3a; font-family:'Noto Sans JP',sans-serif; line-height:1.8;">
+          キングダム形式を参考に、AILE SHIGAのバーチャルオフィスをダッシュボード型に刷新。
+          6部門（財務・整体・SNS・集客・人事・介護鍼灸）を一覧表示できるようになった。
+          B2Cコンサル事業部の制作進捗も見える化完了。
+          ステップ配信・無料特典・ルールブックの作成が完了している。
+        </div>
+      </div>
+      <div style="border-left:3px solid #c9a227; padding-left:14px; margin-bottom:20px;">
+        <div style="font-size:0.75rem; color:#888; font-family:'Noto Sans JP',sans-serif; margin-bottom:4px;">2026年4月8日</div>
+        <div style="font-size:0.9rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">B2Cコンサル3部門・CLAUDE.md・ステップ配信作成</div>
+        <div style="font-size:0.8rem; color:#6a5a3a; font-family:'Noto Sans JP',sans-serif; line-height:1.8;">
+          集客・LINE部門 / セールス部門 / カリキュラム部門の3部門を設立。
+          各部門のCLAUDE.mdルールブック・部門概要ファイルを生成。
+          ステップ配信全文（Day0〜Day21）・無料特典フェイシャルケアガイドを作成。
+        </div>
+      </div>
+      <div style="border-left:3px solid #c9a227; padding-left:14px;">
+        <div style="font-size:0.75rem; color:#888; font-family:'Noto Sans JP',sans-serif; margin-bottom:4px;">2026年4月8日</div>
+        <div style="font-size:0.9rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">Claudeプロジェクトファイル 6部署体制を構築</div>
+        <div style="font-size:0.8rem; color:#6a5a3a; font-family:'Noto Sans JP',sans-serif; line-height:1.8;">
+          フォルダを整理し、6部署（財務・整体・SNS・集客・人事・介護鍼灸）を作成。
+          各部署にCLAUDE.mdを設置。iTerm2で複数ペイン同時作業環境を構築。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== AIライブラリタブ ===== -->
+  <div class="tab-content" id="tab-library">
+    <div class="section-title">📁 財務部ライブラリ</div>
+
+    <!-- 📊 財務レポート -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size:0.72rem; font-weight:700; color:#888; letter-spacing:2px; margin-bottom:12px; font-family:'Noto Sans JP',sans-serif; padding-left:4px;">📊 財務レポート・分析</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px;">
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/05_月次レポート/2026年/2026-04_年間財務分析レポート.md')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">📈</div>
+          <div class="dept-name">年間財務分析レポート</div>
+          <div class="dept-role">2025/1〜2026/3　15ヶ月分析</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/月次売上サマリー.csv')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">💰</div>
+          <div class="dept-name">月次売上サマリー</div>
+          <div class="dept-role">月別実績一覧　2025/1〜2026/3</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/05_月次レポート/2026年/2026-04_月次レポート.md')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">📋</div>
+          <div class="dept-name">月次レポート（4月）</div>
+          <div class="dept-role">2026年4月　月次PL</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/04_5カ年計画/5カ年事業計画_2026-2030.csv')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">🎯</div>
+          <div class="dept-name">5カ年事業計画</div>
+          <div class="dept-role">2026〜2030年　銀行提出用</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/dashboard.html')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">💳</div>
+          <div class="dept-name">収支ダッシュボード</div>
+          <div class="dept-role">3銀行・AMEX内訳　月次入力</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/06_銀行提出用/銀行別支出内訳.html')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">🏦</div>
+          <div class="dept-name">銀行別支出内訳</div>
+          <div class="dept-role">関西みらい・滋賀銀行・京都信金</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('finance/kansai-mirai-202603.html')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">📒</div>
+          <div class="dept-name">関西みらい通帳データ</div>
+          <div class="dept-role">取引明細　2026/3〜5月</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('finance/shigabank-202603.html')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">📒</div>
+          <div class="dept-name">滋賀銀行 通帳データ</div>
+          <div class="dept-role">取引明細　2026/3〜4月</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('finance/kyoshin-202601-03.html')" style="border:2px solid #3a4a6b;">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">🏦</div>
+          <div class="dept-name">京都信用金庫 通帳データ</div>
+          <div class="dept-role">取引明細　2026/1〜3月</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('finance/monthly-expenses.html')" style="border:2px solid #c04040;">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">📊</div>
+          <div class="dept-name">月別 売上・支出サマリー</div>
+          <div class="dept-role">全体の月ごとの支出を見える化</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 📅 行動計画書 -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size:0.72rem; font-weight:700; color:#888; letter-spacing:2px; margin-bottom:12px; font-family:'Noto Sans JP',sans-serif; padding-left:4px;">📅 月次行動計画書（2025年）</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px;">
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-01_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年1月</div>
+          <div class="dept-role">実績 ¥4,107,660</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-03_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年3月</div>
+          <div class="dept-role">実績 ¥3,996,725</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-04_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年4月</div>
+          <div class="dept-role">実績 ¥3,870,828</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-05_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年5月</div>
+          <div class="dept-role">実績 ¥3,845,140</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-06_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年6月</div>
+          <div class="dept-role">実績 ¥4,059,378</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-07_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年7月</div>
+          <div class="dept-role">実績 ¥4,403,594</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-08_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年8月</div>
+          <div class="dept-role">実績 ¥4,494,700</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-09_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年9月</div>
+          <div class="dept-role">実績 ¥4,386,240</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-10_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年10月</div>
+          <div class="dept-role">実績 ¥5,075,264</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-11_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年11月</div>
+          <div class="dept-role">実績 ¥4,400,580</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2025年/2025-12_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2025年12月</div>
+          <div class="dept-role">実績 ¥4,047,780</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 📅 行動計画書 2026年 -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size:0.72rem; font-weight:700; color:#888; letter-spacing:2px; margin-bottom:12px; font-family:'Noto Sans JP',sans-serif; padding-left:4px;">📅 月次行動計画書（2026年）</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px;">
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2026年/2026-01_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2026年1月</div>
+          <div class="dept-role">実績 ¥5,786,821　過去最高</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2026年/2026-02_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2026年2月</div>
+          <div class="dept-role">実績 ¥4,868,633</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/07_会議資料/2026年/2026-03_行動計画書.png')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🗓</div>
+          <div class="dept-name">2026年3月</div>
+          <div class="dept-role">実績 ¥3,164,919　予算比-17.8%</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 📊 PL・費用分析 -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size:0.72rem; font-weight:700; color:#888; letter-spacing:2px; margin-bottom:12px; font-family:'Noto Sans JP',sans-serif; padding-left:4px;">📊 損益計算書・費用分析</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px;">
+
+        <div class="dept-card" onclick="window.open('finance/monthly-financial-statements.html')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">📋</div>
+          <div class="dept-name">月次財務諸表（P/L・B/S）</div>
+          <div class="dept-role">2026/3〜4月　全口座統合版</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('finance/finance-pl.html')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">📊</div>
+          <div class="dept-name">損益計算書（PL）</div>
+          <div class="dept-role">2025/3〜2026/3　13ヶ月実績</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('finance/finance-cost-analysis.html')">
+          <div class="dept-avatar" style="font-size:2rem; display:flex; align-items:center; justify-content:center;">🔍</div>
+          <div class="dept-name">固定費・変動費分析</div>
+          <div class="dept-role">無駄な経費の洗い出し</div>
+          <div class="dept-btn-row"><span class="dept-btn active">開く</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 🗄️ マスターデータ -->
+    <div style="margin-bottom: 28px;">
+      <div style="font-size:0.72rem; font-weight:700; color:#888; letter-spacing:2px; margin-bottom:12px; font-family:'Noto Sans JP',sans-serif; padding-left:4px;">🗄️ マスターデータ</div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px;">
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/00_マスターデータ/固定費_マスター.csv')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">💳</div>
+          <div class="dept-name">固定費マスター</div>
+          <div class="dept-role">毎月の固定支出一覧</div>
+          <div class="dept-btn-row"><span class="dept-btn">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/00_マスターデータ/銀行口座_マスター.csv')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">🏦</div>
+          <div class="dept-name">銀行口座マスター</div>
+          <div class="dept-role">3口座（関西みらい・滋賀・京信）</div>
+          <div class="dept-btn-row"><span class="dept-btn">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/00_マスターデータ/クレジットカード_マスター.csv')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">💳</div>
+          <div class="dept-name">クレカマスター</div>
+          <div class="dept-role">Marriott Bonvoy AMEX</div>
+          <div class="dept-btn-row"><span class="dept-btn">開く</span></div>
+        </div>
+
+        <div class="dept-card" onclick="window.open('file:///Users/kishiyuuki/Documents/Claudeプロジェクトファイル/1_財務部/00_マスターデータ/科目体系_マスター.csv')">
+          <div class="dept-avatar" style="font-size:1.6rem; display:flex; align-items:center; justify-content:center;">📑</div>
+          <div class="dept-name">科目体系マスター</div>
+          <div class="dept-role">勘定科目・分類体系</div>
+          <div class="dept-btn-row"><span class="dept-btn">開く</span></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+</main>
+
+<!-- ===== 動画制作部 モーダル ===== -->
+<div class="sns-modal-overlay" id="videoModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="sns-modal">
+    <button class="sns-modal-close" onclick="document.getElementById('videoModal').classList.remove('open')">✕</button>
+    <div class="sns-modal-title">🎬 AI動画制作エージェントチーム</div>
+    <div class="sns-modal-sub">担当：カンキ（桓騎） ─ 4つのAIエージェントチームが動画制作を自動化</div>
+    <div class="sns-modal-cards">
+      <div class="sns-modal-card" onclick="location.href='dashboard/video-production.html'">
+        <span class="sns-modal-card-icon">📝</span>
+        <div class="sns-modal-card-name">文字起こし解析チーム</div>
+        <div class="sns-modal-card-desc">Whisper API・タイムスタンプ・フィラー検出</div>
+        <span class="sns-modal-card-badge" style="background:#10b981;color:#fff;">稼働中</span>
+      </div>
+      <div class="sns-modal-card" onclick="location.href='dashboard/video-production.html'">
+        <span class="sns-modal-card-icon">🎥</span>
+        <div class="sns-modal-card-name">動画解析チーム</div>
+        <div class="sns-modal-card-desc">無音検出・シーン分析・品質チェック</div>
+        <span class="sns-modal-card-badge" style="background:#10b981;color:#fff;">稼働中</span>
+      </div>
+      <div class="sns-modal-card" onclick="location.href='dashboard/video-production.html'">
+        <span class="sns-modal-card-icon">✂️</span>
+        <div class="sns-modal-card-name">編集最適化チーム</div>
+        <div class="sns-modal-card-desc">ジェットカット・テロップ同期・BGM配置</div>
+        <span class="sns-modal-card-badge" style="background:#10b981;color:#fff;">稼働中</span>
+      </div>
+      <div class="sns-modal-card" onclick="location.href='dashboard/video-production.html'">
+        <span class="sns-modal-card-icon">🔄</span>
+        <div class="sns-modal-card-name">合成＆検証ループ</div>
+        <div class="sns-modal-card-desc">Remotionレンダリング・自動修正・品質90点以上で完了</div>
+        <span class="sns-modal-card-badge" style="background:#10b981;color:#fff;">稼働中</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Meme株式会社 モーダル ===== -->
+<div class="sns-modal-overlay" id="careModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="sns-modal" style="max-width:640px;">
+    <button class="sns-modal-close" onclick="document.getElementById('careModal').classList.remove('open')">✕</button>
+    <div class="sns-modal-title" style="font-size:1.2rem;">MEme株式会社</div>
+    <div class="sns-modal-sub">事業部・タスク管理を選択してください</div>
+    <div class="sns-modal-cards" style="grid-template-columns:1fr 1fr; gap:14px;">
+
+      <!-- 訪問鍼灸部 -->
+      <div class="sns-modal-card" onclick="window.open('dashboard/care-acupuncture-dashboard-v2.html','_blank'); document.getElementById('careModal').classList.remove('open')" style="border-left:4px solid #10b981;">
+        <span class="sns-modal-card-icon">🏥</span>
+        <div class="sns-modal-card-name">訪問鍼灸部</div>
+        <div class="sns-modal-card-desc">訪問鍼灸・マッサージ事業<br>事業ダッシュボード・KPI・組織・書類</div>
+        <span class="sns-modal-card-badge" style="background:rgba(16,185,129,0.12); color:#047857;">構築中</span>
+      </div>
+
+      <!-- Meme株式会社 コンサルティング事業 -->
+      <div class="sns-modal-card" style="border-left:4px solid #5b4dc7; opacity:0.7; cursor:default;">
+        <span class="sns-modal-card-icon">📊</span>
+        <div class="sns-modal-card-name">Meme コンサルティング事業</div>
+        <div class="sns-modal-card-desc">SNSコンサルティング事業<br>MEme株式会社のメイン事業</div>
+        <span class="sns-modal-card-badge" style="background:rgba(91,77,199,0.12); color:#5b4dc7;">準備中</span>
+      </div>
+
+      <!-- 田口のコンサルティング事業 -->
+      <div class="sns-modal-card" style="border-left:4px solid #ed8936; opacity:0.7; cursor:default;">
+        <span class="sns-modal-card-icon">👤</span>
+        <div class="sns-modal-card-name">田口 コンサルティング事業</div>
+        <div class="sns-modal-card-desc">田口が個人で進めている<br>コンサルティング活動・事業</div>
+        <span class="sns-modal-card-badge" style="background:rgba(237,137,54,0.12); color:#c05621;">準備中</span>
+      </div>
+
+      <!-- 騎士のタスク管理 -->
+      <div class="sns-modal-card" onclick="window.open('dashboard/care-acupuncture-dashboard-v2.html#todo','_blank'); document.getElementById('careModal').classList.remove('open')" style="border-left:4px solid #e53e3e;">
+        <span class="sns-modal-card-icon">&#9876;</span>
+        <div class="sns-modal-card-name">騎士のタスク管理</div>
+        <div class="sns-modal-card-desc">MEme株式会社 全事業の<br>やることリスト・進捗管理</div>
+        <span class="sns-modal-card-badge" style="background:rgba(229,62,62,0.12); color:#e53e3e;">タスク管理</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== コンサル事業部 集客部モーダル ===== -->
+<div class="sns-modal-overlay" id="consulModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="sns-modal" style="max-width:560px;">
+    <button class="sns-modal-close" onclick="document.getElementById('consulModal').classList.remove('open')">✕</button>
+    <div class="sns-modal-title">📊 コンサル事業部</div>
+    <div class="sns-modal-sub">集客部｜参考資料・ツール</div>
+    <div class="sns-modal-cards" style="grid-template-columns:1fr 1fr;">
+      <div class="sns-modal-card" onclick="window.open('consul/yuimaaru-price-list.html','_blank'); document.getElementById('consulModal').classList.remove('open')">
+        <span class="sns-modal-card-icon">💰</span>
+        <div class="sns-modal-card-name">ゆいまーる料金一覧</div>
+        <div class="sns-modal-card-desc">Web制作・LP・HP・広告代行の料金表</div>
+        <span class="sns-modal-card-badge">2026年4月</span>
+      </div>
+      <div class="sns-modal-card" onclick="window.open('b2c-consul/chat-b2c-consul-v2.html','_blank'); document.getElementById('consulModal').classList.remove('open')">
+        <span class="sns-modal-card-icon">💆</span>
+        <div class="sns-modal-card-name">B2Cコンサル 集客・LINE</div>
+        <div class="sns-modal-card-desc">ダイエットコンサル 構造マップ</div>
+        <span class="sns-modal-card-badge">集客・LINE部門</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 財務部 モーダル ===== -->
+<div class="sns-modal-overlay" id="financeModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="finance-modal">
+    <button class="sns-modal-close" onclick="document.getElementById('financeModal').classList.remove('open')">✕</button>
+    <div class="sns-modal-title">💰 財務部　現況レポート</div>
+    <div class="sns-modal-sub">リボク（李牧）｜最終更新：2026年4月11日</div>
+
+    <!-- 📊 現状サマリー -->
+    <div class="finance-section">
+      <div class="finance-section-title">📊 現状サマリー</div>
+      <div class="finance-kpi-grid">
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-label">最新月実績（2026/3月）</div>
+          <div class="finance-kpi-value down">¥3,164,919</div>
+          <div class="finance-kpi-sub">予算比 −17.8%<span class="finance-badge red">要注意</span></div>
+        </div>
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-label">月平均売上（14ヶ月）</div>
+          <div class="finance-kpi-value">¥4,322,019</div>
+          <div class="finance-kpi-sub">2025/1〜2026/3</div>
+        </div>
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-label">最高月（2026/1月）</div>
+          <div class="finance-kpi-value up">¥5,786,821</div>
+          <div class="finance-kpi-sub">月平均比 +34%<span class="finance-badge green">過去最高</span></div>
+        </div>
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-label">クレカ支出月平均</div>
+          <div class="finance-kpi-value">¥1,096,485</div>
+          <div class="finance-kpi-sub">15ヶ月計 ¥16,447,278</div>
+        </div>
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-label">概算月次差額（売上−クレカ）</div>
+          <div class="finance-kpi-value up">¥3,225,534</div>
+          <div class="finance-kpi-sub">※人件費30〜50万/月を別途差引</div>
+        </div>
+        <div class="finance-kpi-card">
+          <div class="finance-kpi-label">14ヶ月合計売上</div>
+          <div class="finance-kpi-value">¥60,508,262</div>
+          <div class="finance-kpi-sub">2025/2月データなし</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⚠️ 課題・リスク -->
+    <div class="finance-section">
+      <div class="finance-section-title">⚠️ 課題・リスク</div>
+      <ul class="finance-list">
+        <li>① 変動費が大きすぎる<span class="finance-badge red">最重要</span>　月86万〜181万と2倍以上の差。大型スポット出費が多い</li>
+        <li>② 広告費ROIが未計測　Google+Facebook+トリドリで月20〜35万円。売上貢献が数値化されていない</li>
+        <li>③ ツール費の積み上がり　MARLO・プロモスト・UTAGE等で月17万円固定（サブスク25件以上）</li>
+        <li>④ 接待交際費が高水準　ゴルフ会員複数＋飲食で月10〜20万円</li>
+      </ul>
+    </div>
+
+    <!-- 💡 改善提案 -->
+    <div class="finance-section">
+      <div class="finance-section-title">💡 改善提案（優先順位付き）</div>
+      <ul class="finance-list">
+        <li><strong>優先度高①</strong>　広告費ROI管理　──　月次費用と新規顧客獲得数を紐付ける</li>
+        <li><strong>優先度高②</strong>　ツール費棚卸し　──　不要サービス削減（目標：月3万円削減）</li>
+        <li><strong>優先度中③</strong>　人件費の正確化　──　スタッフ別月次人件費を確定させる</li>
+        <li><strong>優先度中④</strong>　接待費の分類　──　事業目的と個人消費を分離し税務対策を強化</li>
+        <li><strong>優先度低⑤</strong>　法人カード化　──　個人名義カードから法人カードへ移行検討</li>
+      </ul>
+    </div>
+
+    <!-- ✅ 今月やること -->
+    <div class="finance-today-box">
+      <div class="finance-today-label">✅ 今月やること（1つ）</div>
+      <div class="finance-today-value">4月売上データの入力 → PLを生成する</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 整体事業部 モーダル ===== -->
+<div class="sns-modal-overlay" id="seitaiModal" onclick="if(event.target===this)document.getElementById('seitaiModal').classList.remove('open')">
+  <div class="sns-modal" style="width:680px;">
+    <button class="sns-modal-close" onclick="document.getElementById('seitaiModal').classList.remove('open')">✕</button>
+    <div class="sns-modal-title">💪 整体事業部</div>
+    <div class="sns-modal-sub">どちらの事業部を選択しますか？</div>
+    <div class="sns-modal-cards" style="grid-template-columns:1fr 1fr 1fr;gap:14px;">
+      <div class="sns-modal-card" style="background:linear-gradient(135deg,#7dd8f0,#a8e6f7);border-color:#5bbcd8;cursor:pointer;" onclick="window.open('file:///Users/kishiyuuki/Desktop/AILE%E8%B3%87%E6%96%99/%E7%A4%BE%E5%86%85%E8%B3%87%E6%96%99/%E6%95%B4%E4%BD%93%E4%BA%8B%E6%A5%AD%E9%83%A8/%E2%91%A0%E6%95%B4%E4%BD%93%E4%BA%8B%E6%A5%AD/index.html'); document.getElementById('seitaiModal').classList.remove('open')">
+        <span class="sns-modal-card-icon">💪</span>
+        <div class="sns-modal-card-name" style="color:#1a6a85;">整体事業</div>
+        <div class="sns-modal-card-desc" style="color:#2a7a95;">新規フロー・リピートフロー<br>電話対応・ツール資料</div>
+      </div>
+      <div class="sns-modal-card" style="background:linear-gradient(135deg,#f7b8d4,#fcd5e7);border-color:#e090b8;cursor:pointer;" onclick="window.open('file:///Users/kishiyuuki/Desktop/AILE%E8%B3%87%E6%96%99/%E7%A4%BE%E5%86%85%E8%B3%87%E6%96%99/%E6%95%B4%E4%BD%93%E4%BA%8B%E6%A5%AD%E9%83%A8/%E2%91%A1%E7%BE%8E%E5%AE%B9%E4%BA%8B%E6%A5%AD/index.html'); document.getElementById('seitaiModal').classList.remove('open')">
+        <span class="sns-modal-card-icon">✨</span>
+        <div class="sns-modal-card-name" style="color:#a04070;">美容事業</div>
+        <div class="sns-modal-card-desc" style="color:#b05080;">新規フロー・リピートフロー<br>電話対応・ツール資料</div>
+      </div>
+      <div class="sns-modal-card" style="background:linear-gradient(135deg,#c9a227,#e6c54b);border-color:#a8860e;cursor:pointer;" onclick="window.open('file:///Users/kishiyuuki/Desktop/AILE%E8%B3%87%E6%96%99/%E7%A4%BE%E5%86%85%E8%B3%87%E6%96%99/shuushi-keikaku.html'); document.getElementById('seitaiModal').classList.remove('open')">
+        <span class="sns-modal-card-icon">📊</span>
+        <div class="sns-modal-card-name" style="color:#2a2a2a;">AILE SHIGA収支計画</div>
+        <div class="sns-modal-card-desc" style="color:#6a5a3a;">事業別収支・3ヵ年ロードマップ<br>月次PL・財務方針</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SNS部 モーダル ===== -->
+<div class="sns-modal-overlay" id="snsModal" onclick="closeSnsModal(event)">
+  <div class="sns-modal" style="width:720px;">
+    <button class="sns-modal-close" onclick="document.getElementById('snsModal').classList.remove('open')">✕</button>
+    <div class="sns-modal-title">📱 SNS部</div>
+    <div class="sns-modal-sub">どの事業部で作業しますか？</div>
+    <div class="sns-modal-cards" style="grid-template-columns:1fr 1fr 1fr 1fr;">
+      <div class="sns-modal-card" onclick="window.open('b2c-consul/chat-b2c-consul-v2.html'); document.getElementById('snsModal').classList.remove('open')">
+        <img src="logo-b2c.png" alt="楊端和" class="sns-modal-card-logo">
+        <div class="sns-modal-card-name">B2Cコンサル</div>
+        <div class="sns-modal-card-desc">楊端和（ヨウタンワ）<br>Instagramフォロワー向け美容コンサル</div>
+        <span class="sns-modal-card-badge">89,000フォロワー</span>
+      </div>
+      <div class="sns-modal-card" onclick="window.open('b2c-consul/chat-b2b-seminar.html'); document.getElementById('snsModal').classList.remove('open')">
+        <img src="logo-b2b.png" alt="麃公" class="sns-modal-card-logo">
+        <div class="sns-modal-card-name">B2Bセミナー</div>
+        <div class="sns-modal-card-desc">麃公（ヒョウコウ）<br>整体院オーナー向けセミナー事業</div>
+        <span class="sns-modal-card-badge">院長・オーナー向け</span>
+      </div>
+      <div class="sns-modal-card" onclick="window.open('sns-growth/chat-sns-growth.html'); document.getElementById('snsModal').classList.remove('open')">
+        <img src="images/characters/バジオウ.png" alt="バジオウ" class="sns-modal-card-logo">
+        <div class="sns-modal-card-name">SNSグロース</div>
+        <div class="sns-modal-card-desc">バジオウ<br>Instagram成長戦略・アルゴリズム攻略</div>
+        <span class="sns-modal-card-badge">10万人突破へ</span>
+      </div>
+      <div class="sns-modal-card" onclick="window.open('voicy/voicy-guide.html'); document.getElementById('snsModal').classList.remove('open')" style="border-color:#FF8C00;">
+        <img src="images/characters/キョウカイ.png" alt="キョウカイ" class="sns-modal-card-logo">
+        <div class="sns-modal-card-name">Voicy</div>
+        <div class="sns-modal-card-desc">キョウカイ（羌瘣）<br>音声配信・Instagram連携戦略</div>
+        <span class="sns-modal-card-badge" style="background:rgba(255,140,0,0.12);color:#FF8C00;border-color:rgba(255,140,0,0.3);">NEW</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>― AILE SHIGA AI EXECUTIVE TEAM ― <span id="footerDate"></span></footer>
+
+<script>
+  // 日付表示
+  const now = new Date();
+  const dateStr = `${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日`;
+  document.getElementById('currentDate').textContent = dateStr;
+  document.getElementById('footerDate').textContent = `Last Updated: ${dateStr}`;
+
+  // タブ切り替え
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // 制作物トグル
+  function toggleSeisaku(el) {
+    el.classList.toggle('done');
+    el.querySelector('.seisaku-status').textContent = el.classList.contains('done') ? '作成済' : '未作成';
+    updateAllProgress();
+    saveState();
+  }
+
+  // 進捗更新
+  function updateAllProgress() {
+    updateSectionProgress('b2c', 7, 16);
+    updateSectionProgress('b2b', 15, 19);
+    updateSectionProgress('seitai', 19, 24);
+    updateSectionProgress('care', 24, 29);
+  }
+
+  function updateSectionProgress(id, start, end) {
+    const all = document.querySelectorAll('.seisaku-item');
+    const items = Array.from(all).slice(start, end);
+    const done = items.filter(i => i.classList.contains('done')).length;
+    const pct = items.length > 0 ? Math.round((done / items.length) * 100) : 0;
+    const bar = document.getElementById(id + '-bar');
+    const pctEl = document.getElementById(id + '-pct');
+    if (bar) bar.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+  }
+
+  // 状態保存
+  function saveState() {
+    const states = Array.from(document.querySelectorAll('.seisaku-item')).map(el => el.classList.contains('done'));
+    localStorage.setItem('aile_dashboard_state', JSON.stringify(states));
+  }
+
+  function loadState() {
+    const saved = localStorage.getItem('aile_dashboard_state');
+    if (!saved) return;
+    const states = JSON.parse(saved);
+    document.querySelectorAll('.seisaku-item').forEach((el, i) => {
+      if (states[i]) {
+        el.classList.add('done');
+        el.querySelector('.seisaku-status').textContent = '作成済';
+      }
+    });
+    updateAllProgress();
+  }
+
+  function copyCmd(el, cmd) {
+    navigator.clipboard.writeText(cmd).then(() => {
+      el.classList.add('copied');
+      setTimeout(() => el.classList.remove('copied'), 1500);
+    });
+  }
+
+  function openDept(id) {
+    if (id === 'ceo') {
+      window.open('sei-dashboard.html', '_blank');
+    } else if (id === 'video') {
+      document.getElementById('videoModal').classList.add('open');
+    } else if (id === 'seitai') {
+      document.getElementById('seitaiModal').classList.add('open');
+    } else if (id === 'sns') {
+      document.getElementById('snsModal').classList.add('open');
+    } else if (id === 'care') {
+      document.getElementById('careModal').classList.add('open');
+    } else if (id === 'consul') {
+      document.getElementById('consulModal').classList.add('open');
+    } else if (id === 'marketing') {
+      window.open('dashboard/shukkyaku-analytics.html', '_blank');
+    } else if (id === 'audio') {
+      fetch('http://localhost:3456/api/status').then(r => {
+        if (r.ok) window.open('http://localhost:3456', '_blank');
+        else window.open('audio-workflow.html', '_blank');
+      }).catch(() => window.open('audio-workflow.html', '_blank'));
+    } else if (id === 'finance') {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-library').classList.add('active');
+      document.querySelector('[onclick="switchTab(\'library\')"]').classList.add('active');
+    }
+  }
+  function closeSnsModal(event) {
+    if (event.target === document.getElementById('snsModal')) {
+      document.getElementById('snsModal').classList.remove('open');
+    }
+  }
+  function openRole(id) {}
+
+  loadState();
+  updateAllProgress();
+</script>
+
+<!-- ===== スタッフ詳細モーダル: 山口 ===== -->
+<div class="staff-modal-overlay" id="staffModal-yamaguchi" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="staff-modal">
+    <button class="staff-modal-close" onclick="document.getElementById('staffModal-yamaguchi').classList.remove('open')">&#10005;</button>
+    <div class="staff-modal-header">
+      <div class="staff-avatar yamaguchi">山</div>
+      <div class="staff-modal-header-info">
+        <div class="staff-modal-header-name">山口｜集客部門</div>
+        <div class="staff-modal-header-role">COLLECTION DIVISION - Web制作 / 広告運用 / SEO / SNS集客</div>
+      </div>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">CLAUDE.md ルール</div>
+      <ul class="staff-modal-list">
+        <li>事業基本情報は <code>../共有リソース/事業基本情報_ALC.md</code> を必ず確認</li>
+        <li>会社共通ルールは <code>../CLAUDE.md</code> を参照</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">担当業務</div>
+      <ul class="staff-modal-list">
+        <li>Web制作（サイト構築・LP制作・デザイン）</li>
+        <li>集客全般（広告運用・SEO・SNS集客施策）</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">作業フォルダ</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> Web制作/ — Webサイト・LP関連のファイル</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> 集客/ — 集客施策・広告関連のファイル</div>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">Web制作ルール</div>
+      <ul class="staff-modal-list">
+        <li>レスポンシブ対応必須（スマホファーストで設計）</li>
+        <li>画像は適切に圧縮してから使用する</li>
+        <li>ページの表示速度を意識する（不要なライブラリを入れない）</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">集客ルール</div>
+      <ul class="staff-modal-list">
+        <li>広告費に関わる設定変更は、実行前にきしさんに確認する</li>
+        <li>顧客データの取り扱いは会社共通ルールに従う</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-note">
+      ファイルパス: ~/Documents/Claudeプロジェクトファイル/スタッフ_山口/CLAUDE.md
+    </div>
+  </div>
+</div>
+
+<!-- ===== スタッフ詳細モーダル: 岸 ===== -->
+<div class="staff-modal-overlay" id="staffModal-kishi" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="staff-modal">
+    <button class="staff-modal-close" onclick="document.getElementById('staffModal-kishi').classList.remove('open')">&#10005;</button>
+    <div class="staff-modal-header">
+      <div class="staff-avatar kishi">岸</div>
+      <div class="staff-modal-header-info">
+        <div class="staff-modal-header-name">岸｜運用・業務効率化部門</div>
+        <div class="staff-modal-header-role">OPERATION DIVISION - HPB運用 / 業務フロー改善 / リピート施策</div>
+      </div>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">CLAUDE.md ルール</div>
+      <ul class="staff-modal-list">
+        <li>事業基本情報は <code>../共有リソース/事業基本情報_ALC.md</code> を必ず確認</li>
+        <li>会社共通ルールは <code>../CLAUDE.md</code> を参照</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">担当業務</div>
+      <ul class="staff-modal-list">
+        <li>整体院の業務効率化（業務フロー改善・ツール導入）</li>
+        <li>ホットペッパービューティー運用（ブログ・口コミ返信・メニュー更新）</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">作業フォルダ</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> 業務効率化/ — 業務改善施策・ツール関連</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> ホットペッパー運用/ — ブログ記事・口コミ返信・メニュー情報</div>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">ホットペッパー運用ルール</div>
+      <ul class="staff-modal-list">
+        <li>ブログ記事は公開前にきしさんに確認する</li>
+        <li>口コミ返信は丁寧な言葉遣いで、感謝の気持ちを伝える</li>
+        <li>メニューの料金変更は必ずきしさんの承認を得る</li>
+        <li>薬機法・景表法に違反する表現は使わない（「絶対治る」「必ず痩せる」等は禁止）</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">業務効率化ルール</div>
+      <ul class="staff-modal-list">
+        <li>既存の業務フローを変更する場合は、変更前の手順を記録しておく</li>
+        <li>新しいツール・サービスの導入は費用を確認してからきしさんに相談する</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-note">
+      ファイルパス: ~/Documents/Claudeプロジェクトファイル/スタッフ_岸/CLAUDE.md
+    </div>
+  </div>
+</div>
+
+<!-- ===== スタッフ詳細モーダル: 共有リソース ===== -->
+<div class="staff-modal-overlay" id="staffModal-shared" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="staff-modal">
+    <button class="staff-modal-close" onclick="document.getElementById('staffModal-shared').classList.remove('open')">&#10005;</button>
+    <div class="staff-modal-header">
+      <div class="staff-avatar shared">共</div>
+      <div class="staff-modal-header-info">
+        <div class="staff-modal-header-name">共有リソース（aile-shiga-shared）</div>
+        <div class="staff-modal-header-role">SHARED RESOURCES - 全スタッフ共通ルール / 事業基本情報 / Git管理</div>
+      </div>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">会社概要</div>
+      <ul class="staff-modal-list">
+        <li><strong>事業名:</strong> ALC｜<strong>店舗名:</strong> 小顔・姿勢・骨盤矯正専門整体 AILE SHIGA</li>
+        <li><strong>代表:</strong> きし ゆうき｜<strong>スタッフ数:</strong> 6名｜<strong>業態:</strong> 完全自費の整体院</li>
+        <li><strong>所在地:</strong> 滋賀県草津市野路1丁目13-7（南草津駅 徒歩3分）</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">スタッフ体制</div>
+      <ul class="staff-modal-list">
+        <li><strong>山口（集客部門）:</strong> Web制作 / 広告運用 / SEO / SNS集客施策</li>
+        <li><strong>岸（運用・業務効率化部門）:</strong> HPB運用 / 業務フロー改善 / リピート施策</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">数値目標</div>
+      <ul class="staff-modal-list">
+        <li>客単価: 5,000円 → 10,000円以上へ引き上げ</li>
+        <li>1人あたりLTV: 35万円（1年〜1年半スパン）</li>
+        <li>一人生産性: 200万円を目指す</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">基本方針・セキュリティ</div>
+      <ul class="staff-modal-list">
+        <li>日本語で応答 / 確認は最小限 / 自分で判断して即実行</li>
+        <li>APIキー・パスワードは <code>.env</code> に格納（Gitにコミットしない）</li>
+        <li>顧客の個人情報をログやコメントに残さない</li>
+        <li>外部サービスへの課金が発生する操作は実行前に必ず報告</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">禁止事項</div>
+      <ul class="staff-modal-list">
+        <li>本番DBの直接操作禁止 / 他スタッフのフォルダを許可なく変更しない</li>
+        <li>破壊的な操作（rm -rf、DROP TABLE等）は実行前に必ず確認</li>
+      </ul>
+    </div>
+
+    <div class="staff-modal-section">
+      <div class="staff-modal-section-title">フォルダ構成</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> 3_SNS部/ — B2Cコンサル事業部</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> 9_開業プロジェクト/</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> ai-sns-hub/</div>
+      <div class="staff-modal-folder"><span class="staff-modal-folder-icon">&#128193;</span> 事業基本情報_ALC.md</div>
+    </div>
+
+    <div class="staff-modal-note">
+      ファイルパス: ~/Documents/Claudeプロジェクトファイル/aile-shiga-shared/CLAUDE.md<br>
+      Git管理済み（.git あり）
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

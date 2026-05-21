@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社長室 - AILE SHIGA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #fafaf8;
+      color: #2a2a2a;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: #fff;
+      border-bottom: 1px solid #e8e4dc;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid #c9a227; overflow: hidden;
+    }
+    .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .header-title h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem; font-weight: 900; color: #2a2a2a; letter-spacing: 3px;
+    }
+    .header-title p { font-size: 0.68rem; color: #a09070; letter-spacing: 1.5px; }
+    .back-btn {
+      padding: 7px 18px; background: #f7f5f0; border: 1px solid #e0dcd4;
+      border-radius: 6px; color: #6a5a3a; font-size: 0.78rem; cursor: pointer;
+      text-decoration: none; font-family: 'Noto Sans JP', sans-serif; transition: all 0.2s;
+    }
+    .back-btn:hover { background: #ede9e0; }
+
+    .main { max-width: 1200px; margin: 0 auto; padding: 24px 28px 60px; }
+
+    /* 挨拶 */
+    .greeting {
+      background: #fff; border: 1px solid #e8e4dc; border-radius: 12px;
+      padding: 24px 28px; margin-bottom: 24px; position: relative; overflow: hidden;
+    }
+    .greeting::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, #c9a227, #e0c860, #c9a227, transparent);
+    }
+    .greeting-date { font-size: 0.78rem; color: #a09070; margin-bottom: 8px; }
+    .greeting-text {
+      font-family: 'Noto Serif JP', serif; font-size: 1.05rem;
+      color: #2a2a2a; line-height: 1.8; font-weight: 600;
+    }
+    .greeting-text .name { color: #c9a227; font-weight: 900; }
+
+    /* KPIバー */
+    .kpi-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+    .kpi-card {
+      background: #fff; border: 1px solid #e8e4dc; border-radius: 10px;
+      padding: 16px 14px; text-align: center;
+    }
+    .kpi-label { font-size: 0.68rem; color: #999; margin-bottom: 4px; letter-spacing: 1px; }
+    .kpi-value { font-family: 'Noto Serif JP', serif; font-size: 1.5rem; font-weight: 900; color: #2a2a2a; }
+    .kpi-sub { font-size: 0.65rem; color: #c9a227; margin-top: 2px; }
+    .kpi-input {
+      width: 100%; border: none; border-bottom: 1px dashed #ddd; text-align: center;
+      font-family: 'Noto Serif JP', serif; font-size: 1.5rem; font-weight: 900;
+      color: #2a2a2a; background: transparent; outline: none; padding: 0;
+    }
+    .kpi-input:focus { border-bottom-color: #c9a227; }
+
+    /* タブ */
+    .tab-bar {
+      display: flex; gap: 4px; margin-bottom: 20px;
+      background: #fff; border: 1px solid #e8e4dc; border-radius: 10px; padding: 4px;
+    }
+    .tab-btn {
+      flex: 1; padding: 10px 16px; border: none; background: transparent;
+      font-family: 'Noto Sans JP', sans-serif; font-size: 0.82rem; font-weight: 700;
+      color: #999; cursor: pointer; border-radius: 8px; transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+    .tab-btn.active { background: #2a2a2a; color: #fff; }
+    .tab-btn:hover:not(.active) { background: #f5f3ef; color: #666; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* セクション */
+    .section {
+      background: #fff; border: 1px solid #e8e4dc; border-radius: 10px;
+      overflow: hidden; margin-bottom: 20px;
+    }
+    .section-head {
+      padding: 14px 20px; border-bottom: 1px solid #f0ece4;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-head-icon { font-size: 1rem; }
+    .section-head-title {
+      font-family: 'Noto Serif JP', serif; font-size: 0.88rem;
+      font-weight: 700; letter-spacing: 1.5px; flex: 1;
+    }
+    .section-head-badge {
+      font-size: 0.65rem; background: #c9a227; color: #fff;
+      padding: 2px 10px; border-radius: 10px; font-weight: 700;
+    }
+    .section-body { padding: 16px 20px; }
+
+    /* 2カラム */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* 決断タスク */
+    .decision-card {
+      background: #fff; border: 1px solid #e8e4dc; border-radius: 10px;
+      padding: 16px 18px; margin-bottom: 12px; position: relative;
+      transition: all 0.15s;
+    }
+    .decision-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .decision-card.done-card { opacity: 0.4; }
+
+    .decision-top { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .decision-check {
+      width: 22px; height: 22px; border: 2px solid #d0ccc4; border-radius: 50%;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; margin-top: 2px;
+    }
+    .decision-check:hover { border-color: #10b981; }
+    .decision-check.checked { background: #10b981; border-color: #10b981; }
+    .decision-check.checked::after { content: '\2713'; color: #fff; font-size: 0.7rem; font-weight: 900; }
+
+    .decision-text {
+      font-size: 0.88rem; font-weight: 600; color: #2a2a2a; line-height: 1.5; flex: 1;
+    }
+    .decision-text.done-text { text-decoration: line-through; }
+
+    .decision-type {
+      font-size: 0.55rem; font-weight: 800; padding: 2px 8px; border-radius: 4px;
+      flex-shrink: 0; letter-spacing: 0.05em;
+    }
+    .type-decide { background: #fde8e8; color: #b91c1c; }
+    .type-design { background: #dbeafe; color: #1d4ed8; }
+    .type-review { background: #fef3c7; color: #b45309; }
+    .type-delegate { background: #d1fae5; color: #065f46; }
+
+    .decision-meta {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-size: 0.68rem; color: #999;
+    }
+    .meta-tag {
+      padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 0.6rem;
+    }
+    .meta-dept { background: rgba(201,162,39,0.1); color: #c9a227; }
+    .meta-person { background: rgba(99,102,241,0.1); color: #6366f1; }
+    .meta-deadline { background: rgba(239,68,68,0.08); color: #ef4444; }
+    .meta-deadline.ok { background: rgba(16,185,129,0.08); color: #10b981; }
+
+    .decision-actions {
+      display: flex; gap: 4px; margin-left: auto;
+    }
+    .act-btn {
+      width: 24px; height: 24px; border: none; background: #f5f3ef;
+      border-radius: 4px; cursor: pointer; font-size: 0.65rem; color: #999;
+      display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .act-btn:hover { background: #ede9e0; color: #666; }
+    .act-btn.del:hover { background: #fde8e8; color: #ef4444; }
+
+    /* 追加フォーム */
+    .add-form {
+      background: #faf8f4; border: 1px dashed #e0dcd4; border-radius: 10px;
+      padding: 14px 16px; margin-top: 16px;
+    }
+    .add-row { display: flex; gap: 6px; margin-bottom: 8px; }
+    .add-row:last-child { margin-bottom: 0; }
+    .add-input {
+      flex: 1; border: 1px solid #e0dcd4; border-radius: 6px; padding: 8px 12px;
+      font-size: 0.8rem; font-family: 'Noto Sans JP', sans-serif; outline: none; background: #fff;
+    }
+    .add-input:focus { border-color: #c9a227; }
+    .add-select {
+      border: 1px solid #e0dcd4; border-radius: 6px; padding: 6px 8px;
+      font-size: 0.72rem; font-family: 'Noto Sans JP', sans-serif;
+      background: #fff; color: #666; outline: none;
+    }
+    .add-btn {
+      padding: 8px 14px; background: #c9a227; border: none; border-radius: 6px;
+      color: #fff; font-size: 0.78rem; cursor: pointer; font-family: 'Noto Sans JP', sans-serif;
+      white-space: nowrap; transition: background 0.2s;
+    }
+    .add-btn:hover { background: #b89220; }
+
+    /* 事業部 */
+    .dept-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 0; border-bottom: 1px solid #f5f3ef;
+    }
+    .dept-row:last-child { border-bottom: none; }
+    .dept-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dept-info { flex: 1; min-width: 0; }
+    .dept-name-row { font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .dept-chara { font-size: 0.65rem; color: #a09070; font-weight: 400; }
+    .dept-status-text { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .dept-progress-bar { width: 70px; height: 6px; background: #f0ece4; border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+    .dept-progress-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+    .dept-progress-num { font-size: 0.7rem; font-weight: 700; color: #888; width: 32px; text-align: right; flex-shrink: 0; }
+
+    /* メモ */
+    .memo-area {
+      width: 100%; min-height: 80px; border: 1px solid #e8e4dc; border-radius: 8px;
+      padding: 12px; font-family: 'Noto Sans JP', sans-serif; font-size: 0.82rem;
+      color: #2a2a2a; background: #faf8f4; outline: none; resize: vertical; line-height: 1.7;
+    }
+    .memo-area:focus { border-color: #c9a227; }
+    .memo-save-hint { font-size: 0.65rem; color: #bbb; margin-top: 4px; text-align: right; }
+
+    /* 週次 */
+    .weekly-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .weekly-stat { text-align: center; padding: 14px; background: #faf8f4; border-radius: 8px; }
+    .weekly-stat-num { font-family: 'Noto Serif JP', serif; font-size: 1.3rem; font-weight: 900; }
+    .weekly-stat-label { font-size: 0.68rem; color: #999; margin-top: 4px; }
+
+    /* カンバン */
+    .kanban-container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .kanban-col { background: #f9f7f3; border-radius: 10px; padding: 14px; min-height: 200px; }
+    .kanban-col-head {
+      font-family: 'Noto Serif JP', serif; font-size: 0.82rem; font-weight: 700;
+      padding: 8px 12px; border-radius: 6px; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .kanban-col-head.todo { background: #eee8d5; color: #6a5a3a; }
+    .kanban-col-head.doing { background: #fef3c7; color: #b45309; }
+    .kanban-col-head.done-col { background: #d1fae5; color: #065f46; }
+    .kanban-card {
+      background: #fff; border: 1px solid #e8e4dc; border-radius: 8px;
+      padding: 12px; margin-bottom: 8px; transition: all 0.15s;
+    }
+    .kanban-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .kanban-card-text { font-size: 0.8rem; font-weight: 500; margin-bottom: 6px; }
+    .kanban-card-meta { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .kanban-card.done-card { opacity: 0.5; }
+    .kanban-card.done-card .kanban-card-text { text-decoration: line-through; }
+    .kanban-empty { text-align: center; color: #ccc; font-size: 0.75rem; padding: 30px 10px; }
+    .wip-warning { font-size: 0.65rem; color: #ef4444; font-weight: 700; margin-left: auto; }
+
+    /* 振り返り */
+    .review-area {
+      width: 100%; min-height: 60px; border: 1px solid #e8e4dc; border-radius: 8px;
+      padding: 12px; font-family: 'Noto Sans JP', sans-serif; font-size: 0.82rem;
+      color: #2a2a2a; background: #faf8f4; outline: none; resize: vertical; line-height: 1.7;
+      margin-bottom: 8px;
+    }
+    .review-area:focus { border-color: #c9a227; }
+    .review-label { font-size: 0.75rem; font-weight: 700; color: #666; margin-bottom: 6px; }
+
+    @media (max-width: 900px) {
+      .kpi-bar { grid-template-columns: repeat(3, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .kanban-container { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-bar { grid-template-columns: repeat(2, 1fr); }
+      .tab-btn { font-size: 0.72rem; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="header-avatar">
+        <img src="images/characters/セイ.png" alt="セイ">
+      </div>
+      <div class="header-title">
+        <h1>社長室</h1>
+        <p>セイ（嬴政） ── AILE SHIGA 統括</p>
+      </div>
+    </div>
+    <a href="index.html" class="back-btn">オフィスに戻る</a>
+  </div>
+
+  <div class="main">
+
+    <div class="greeting">
+      <div class="greeting-date" id="dateDisplay"></div>
+      <div class="greeting-text" id="greetingText"></div>
+    </div>
+
+    <!-- KPIバー（事業KPI） -->
+    <div class="kpi-bar">
+      <div class="kpi-card">
+        <div class="kpi-label">月間売上</div>
+        <input class="kpi-input" id="kpiRevenue" placeholder="0" style="color:#c9a227;">
+        <div class="kpi-sub">万円（目標: 200万）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">新規数（今月）</div>
+        <input class="kpi-input" id="kpiNewCustomer" placeholder="0" style="color:#3b82f6;">
+        <div class="kpi-sub">人</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">リピート率</div>
+        <input class="kpi-input" id="kpiRepeat" placeholder="0" style="color:#10b981;">
+        <div class="kpi-sub">%（目標: 80%）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">客単価</div>
+        <input class="kpi-input" id="kpiUnitPrice" placeholder="0" style="color:#f59e0b;">
+        <div class="kpi-sub">円（目標: 10,000円）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">未決断</div>
+        <div class="kpi-value" id="kpiUndecided" style="color:#ef4444;">0</div>
+        <div class="kpi-sub" id="kpiUndecidedSub">件</div>
+      </div>
+    </div>
+
+    <!-- タブ -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('decide')">社長の決断</button>
+      <button class="tab-btn" onclick="switchTab('kanban')">カンバン</button>
+      <button class="tab-btn" onclick="switchTab('weekly')">週次レビュー</button>
+    </div>
+
+    <!-- ===== TAB 1: 社長の決断 ===== -->
+    <div class="tab-panel active" id="panel-decide">
+      <div class="two-col">
+        <div>
+          <!-- 今週の決断事項 -->
+          <div class="section">
+            <div class="section-head">
+              <span class="section-head-icon">&#9876;</span>
+              <span class="section-head-title">今週の決断・判断</span>
+              <span class="section-head-badge" id="decisionBadge">0</span>
+            </div>
+            <div class="section-body" id="decisionList"></div>
+          </div>
+
+          <!-- ストック -->
+          <div class="section">
+            <div class="section-head">
+              <span class="section-head-icon">&#128203;</span>
+              <span class="section-head-title">来週以降のストック</span>
+              <span class="section-head-badge" id="stockBadge" style="background:#888;">0</span>
+            </div>
+            <div class="section-body" id="stockList"></div>
+          </div>
+
+          <!-- 追加フォーム -->
+          <div class="add-form">
+            <div style="font-size:0.72rem; font-weight:700; color:#888; margin-bottom:8px;">タスク追加</div>
+            <div class="add-row">
+              <input class="add-input" id="newText" placeholder="何を決断・判断するか？" onkeydown="if(event.key==='Enter')addDecision()">
+            </div>
+            <div class="add-row">
+              <select class="add-select" id="newType">
+                <option value="decide">決断する</option>
+                <option value="design">仕組みを作る</option>
+                <option value="review">確認・判断</option>
+                <option value="delegate">人に任せる</option>
+              </select>
+              <select class="add-select" id="newDept">
+                <option value="全社">全社</option>
+                <option value="整体事業部">整体事業部</option>
+                <option value="財務部">財務部</option>
+                <option value="SNS部">SNS部</option>
+                <option value="集客部">集客部</option>
+                <option value="人事部">人事部</option>
+                <option value="Meme株式会社">Meme</option>
+                <option value="動画制作部">動画制作</option>
+                <option value="コンサル事業部">コンサル</option>
+                <option value="開業PJ">開業PJ</option>
+              </select>
+              <select class="add-select" id="newPerson">
+                <option value="自分">自分</option>
+                <option value="山口">山口</option>
+                <option value="岸">岸</option>
+                <option value="田口">田口</option>
+                <option value="スタッフ">スタッフ</option>
+                <option value="外注">外注</option>
+              </select>
+              <input class="add-select" id="newDeadline" type="date" style="width:130px;">
+              <select class="add-select" id="newScope">
+                <option value="today">今週</option>
+                <option value="stock">ストック</option>
+              </select>
+              <button class="add-btn" onclick="addDecision()">追加</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- 事業部進捗 -->
+          <div class="section" style="margin-bottom:16px;">
+            <div class="section-head">
+              <span class="section-head-icon">&#127970;</span>
+              <span class="section-head-title">事業部 進捗</span>
+            </div>
+            <div class="section-body" id="deptList"></div>
+          </div>
+
+          <!-- 社長メモ -->
+          <div class="section">
+            <div class="section-head">
+              <span class="section-head-icon">&#128221;</span>
+              <span class="section-head-title">社長メモ</span>
+            </div>
+            <div class="section-body">
+              <textarea class="memo-area" id="memoArea" placeholder="自由にメモ。自動保存されます。"></textarea>
+              <div class="memo-save-hint" id="memoHint">自動保存</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 2: カンバン ===== -->
+    <div class="tab-panel" id="panel-kanban">
+      <div class="kanban-container">
+        <div class="kanban-col">
+          <div class="kanban-col-head todo">未着手 <span class="section-head-badge" id="kanbanTodoCount" style="background:#6a5a3a;">0</span></div>
+          <div id="kanbanTodo"></div>
+        </div>
+        <div class="kanban-col">
+          <div class="kanban-col-head doing">
+            進行中
+            <span class="section-head-badge" id="kanbanDoingCount" style="background:#b45309;">0</span>
+            <span class="wip-warning" id="wipWarn" style="display:none;">WIP上限!</span>
+          </div>
+          <div id="kanbanDoing"></div>
+        </div>
+        <div class="kanban-col">
+          <div class="kanban-col-head done-col">完了 <span class="section-head-badge" id="kanbanDoneCount" style="background:#065f46;">0</span></div>
+          <div id="kanbanDone"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB 3: 週次レビュー ===== -->
+    <div class="tab-panel" id="panel-weekly">
+      <div class="section">
+        <div class="section-head">
+          <span class="section-head-icon">&#128202;</span>
+          <span class="section-head-title">今週のサマリー</span>
+        </div>
+        <div class="section-body">
+          <div class="weekly-stats">
+            <div class="weekly-stat">
+              <div class="weekly-stat-num" id="weekDone" style="color:#10b981;">0</div>
+              <div class="weekly-stat-label">完了した決断</div>
+            </div>
+            <div class="weekly-stat">
+              <div class="weekly-stat-num" id="weekRemain" style="color:#f59e0b;">0</div>
+              <div class="weekly-stat-label">持ち越し</div>
+            </div>
+            <div class="weekly-stat">
+              <div class="weekly-stat-num" id="weekRate">0%</div>
+              <div class="weekly-stat-label">決断率</div>
+            </div>
+          </div>
+          <div id="weekDeptBreakdown"></div>
+        </div>
+      </div>
+
+      <!-- 振り返り -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-head-icon">&#128172;</span>
+          <span class="section-head-title">週次ふりかえり</span>
+        </div>
+        <div class="section-body">
+          <div class="review-label">今週うまくいったこと</div>
+          <textarea class="review-area" id="reviewGood" placeholder="成果・前進したこと..."></textarea>
+          <div class="review-label">今週うまくいかなかったこと・原因</div>
+          <textarea class="review-area" id="reviewBad" placeholder="滞ったこと・その理由..."></textarea>
+          <div class="review-label">来週の最優先（1つだけ）</div>
+          <textarea class="review-area" id="reviewNext" placeholder="来週これだけは絶対やる..."></textarea>
+          <div class="memo-save-hint" id="reviewHint">自動保存</div>
+        </div>
+      </div>
+
+      <!-- ストック引き上げ -->
+      <div class="section">
+        <div class="section-head">
+          <span class="section-head-icon">&#128203;</span>
+          <span class="section-head-title">ストックから今週に引き上げる</span>
+        </div>
+        <div class="section-body" id="stockPromoteList"></div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+const STORAGE_KEY = 'sei-dashboard-v5';
+const KPI_KEY = 'sei-dashboard-kpi';
+const MEMO_KEY = 'sei-dashboard-memo';
+const REVIEW_KEY = 'sei-dashboard-review';
+const WIP_LIMIT = 3;
+
+const DEPARTMENTS = [
+  { id: 'seitai', name: '整体事業部', chara: 'オウキ', color: '#c9a227', status: 'active', note: '売上管理・リピート率改善' },
+  { id: 'zaimu', name: '財務部', chara: 'リボク', color: '#60a5fa', status: 'active', note: 'PL管理・借入整理' },
+  { id: 'sns', name: 'SNS部', chara: 'トウ', color: '#f472b6', status: 'active', note: 'Instagram運用・B2Cコンサル' },
+  { id: 'shukaku', name: '集客部', chara: 'カリョウテン', color: '#34d399', status: 'active', note: 'ファネル設計・LINE集客' },
+  { id: 'meme', name: 'Meme株式会社', chara: 'キョウカイ', color: '#a78bfa', status: 'planning', note: '介護鍼灸事業・訪問鍼灸' },
+  { id: 'consul', name: 'コンサル事業部', chara: 'オウセン', color: '#fb923c', status: 'standby', note: 'B2C/B2Bコンサル戦略' },
+  { id: 'douga', name: '動画制作部', chara: 'カンキ', color: '#f87171', status: 'active', note: 'リール自動編集' },
+  { id: 'jinji', name: '人事部', chara: 'ショウヘイクン', color: '#fb7185', status: 'standby', note: '採用・教育・評価' },
+  { id: 'kaigyou', name: '開業プロジェクト', chara: 'ヨウタンワ', color: '#2dd4bf', status: 'planning', note: 'KISHI BEAUTY SALON' },
+];
+
+const TYPE_MAP = {
+  decide: { label: '決断', cls: 'type-decide' },
+  design: { label: '仕組み', cls: 'type-design' },
+  review: { label: '確認', cls: 'type-review' },
+  delegate: { label: '任せる', cls: 'type-delegate' },
+};
+
+const DEFAULT_TASKS = [
+  // 社長が「決断」すべきこと
+  { id: 1, text: '客単価10,000円への価格改定をいつ・どう実施するか決める', type: 'decide', dept: '整体事業部', person: '自分', deadline: '', phase: 'todo', done: false, scope: 'today' },
+  { id: 2, text: 'Meme株式会社の初月売上目標と撤退ラインを決める', type: 'decide', dept: 'Meme株式会社', person: '自分', deadline: '', phase: 'todo', done: false, scope: 'today' },
+  { id: 3, text: '山口の集客部門に今月の広告予算をいくら配分するか決める', type: 'decide', dept: '集客部', person: '自分', deadline: '', phase: 'todo', done: false, scope: 'today' },
+
+  // 社長が「仕組みを作る」こと
+  { id: 4, text: 'スタッフ日次報告の仕組みを作る（次回予約率・リピート率を毎日見える化）', type: 'design', dept: '整体事業部', person: '岸', deadline: '', phase: 'todo', done: false, scope: 'today' },
+  { id: 5, text: '月次PL（損益計算書）を毎月5日に自動で見れる仕組みを作る', type: 'design', dept: '財務部', person: '自分', deadline: '', phase: 'todo', done: false, scope: 'today' },
+
+  // 社長が「確認・判断」すること
+  { id: 6, text: '今月のPL（損益）を見て、削るべき経費がないか判断する', type: 'review', dept: '財務部', person: '自分', deadline: '', phase: 'todo', done: false, scope: 'today' },
+
+  // 社長が「人に任せる」こと
+  { id: 7, text: 'Instagram投稿のルーティンを山口に完全移管する', type: 'delegate', dept: 'SNS部', person: '山口', deadline: '', phase: 'todo', done: false, scope: 'today' },
+  { id: 8, text: '口コミ返信をスタッフに任せるルールを作って渡す', type: 'delegate', dept: '整体事業部', person: 'スタッフ', deadline: '', phase: 'todo', done: false, scope: 'today' },
+
+  // ストック
+  { id: 9, text: 'FC展開のための業務マニュアル体系を設計する', type: 'design', dept: '全社', person: '自分', deadline: '', phase: 'todo', done: false, scope: 'stock' },
+  { id: 10, text: '田口のコンサル事業の料金体系を承認する', type: 'decide', dept: 'コンサル事業部', person: '田口', deadline: '', phase: 'todo', done: false, scope: 'stock' },
+  { id: 11, text: '来なくなったお客様への再来院施策の方針を決める', type: 'decide', dept: '整体事業部', person: '自分', deadline: '', phase: 'todo', done: false, scope: 'stock' },
+  { id: 12, text: '訪問鍼灸のLINE公式アカウント構築を岸に指示する', type: 'delegate', dept: 'Meme株式会社', person: '岸', deadline: '', phase: 'todo', done: false, scope: 'stock' },
+];
+
+// データ管理
+function loadTasks() {
+  var saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) { try { return JSON.parse(saved); } catch(e) {} }
+  return JSON.parse(JSON.stringify(DEFAULT_TASKS));
+}
+function saveTasks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+
+var tasks = loadTasks();
+var nextId = Math.max.apply(null, tasks.map(function(t){ return t.id; }).concat([0])) + 1;
+
+// KPI保存・復元
+function loadKPI() {
+  var saved = localStorage.getItem(KPI_KEY);
+  if (saved) { try { return JSON.parse(saved); } catch(e) {} }
+  return {};
+}
+function saveKPI() {
+  var data = {
+    revenue: document.getElementById('kpiRevenue').value,
+    newCustomer: document.getElementById('kpiNewCustomer').value,
+    repeat: document.getElementById('kpiRepeat').value,
+    unitPrice: document.getElementById('kpiUnitPrice').value,
+  };
+  localStorage.setItem(KPI_KEY, JSON.stringify(data));
+}
+var kpiData = loadKPI();
+if (kpiData.revenue) document.getElementById('kpiRevenue').value = kpiData.revenue;
+if (kpiData.newCustomer) document.getElementById('kpiNewCustomer').value = kpiData.newCustomer;
+if (kpiData.repeat) document.getElementById('kpiRepeat').value = kpiData.repeat;
+if (kpiData.unitPrice) document.getElementById('kpiUnitPrice').value = kpiData.unitPrice;
+
+['kpiRevenue','kpiNewCustomer','kpiRepeat','kpiUnitPrice'].forEach(function(id) {
+  document.getElementById(id).addEventListener('input', saveKPI);
+});
+
+// タブ切替
+function switchTab(name) {
+  var panels = ['decide','kanban','weekly'];
+  document.querySelectorAll('.tab-btn').forEach(function(btn, i) {
+    btn.classList.toggle('active', panels[i] === name);
+  });
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('panel-' + name).classList.add('active');
+  render();
+}
+
+// 期限表示
+function deadlineHTML(deadline) {
+  if (!deadline) return '';
+  var d = new Date(deadline);
+  var now = new Date();
+  now.setHours(0,0,0,0);
+  var diff = Math.ceil((d - now) / (1000*60*60*24));
+  var label = (d.getMonth()+1) + '/' + d.getDate();
+  if (diff < 0) return '<span class="meta-tag meta-deadline">' + label + ' (期限切れ)</span>';
+  if (diff === 0) return '<span class="meta-tag meta-deadline">' + label + ' (今日)</span>';
+  if (diff <= 3) return '<span class="meta-tag meta-deadline">' + label + ' (あと' + diff + '日)</span>';
+  return '<span class="meta-tag meta-deadline ok">' + label + '</span>';
+}
+
+function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// 描画
+function render() {
+  renderDecisions();
+  renderKanban();
+  renderWeekly();
+  renderDepts();
+  renderKPICount();
+}
+
+function renderDecisions() {
+  var today = tasks.filter(function(t) { return t.scope === 'today'; });
+  var stock = tasks.filter(function(t) { return t.scope === 'stock' && !t.done; });
+
+  // 今週: 未完了を上、完了を下
+  var todayActive = today.filter(function(t) { return !t.done; });
+  var todayDone = today.filter(function(t) { return t.done; });
+
+  document.getElementById('decisionBadge').textContent = todayActive.length;
+  document.getElementById('decisionList').innerHTML =
+    todayActive.map(function(t) { return decisionCardHTML(t); }).join('') +
+    todayDone.map(function(t) { return decisionCardHTML(t); }).join('') +
+    (today.length === 0 ? '<div style="text-align:center;color:#ccc;padding:20px;">今週の決断事項なし</div>' : '');
+
+  document.getElementById('stockBadge').textContent = stock.length;
+  document.getElementById('stockList').innerHTML =
+    stock.map(function(t) { return decisionCardHTML(t, true); }).join('') +
+    (stock.length === 0 ? '<div style="text-align:center;color:#ccc;padding:20px;">ストックなし</div>' : '');
+}
+
+function decisionCardHTML(t, isStock) {
+  var info = TYPE_MAP[t.type] || TYPE_MAP.review;
+  var btns = '';
+  if (!t.done) {
+    if (t.phase === 'todo') btns += '<button class="act-btn" onclick="movePhase(' + t.id + ',\'doing\')" title="着手">&#9654;</button>';
+    if (t.phase === 'doing') btns += '<button class="act-btn" onclick="movePhase(' + t.id + ',\'todo\')" title="戻す">&#9664;</button>';
+  }
+  if (isStock) btns += '<button class="act-btn" onclick="promoteToToday(' + t.id + ')" title="今週に移動" style="color:#c9a227;font-weight:700;">&#8593;</button>';
+  else btns += '<button class="act-btn" onclick="moveToStock(' + t.id + ')" title="ストックへ">&#8595;</button>';
+  btns += '<button class="act-btn del" onclick="deleteTask(' + t.id + ')" title="削除">&#10005;</button>';
+
+  return '<div class="decision-card' + (t.done ? ' done-card' : '') + '">' +
+    '<div class="decision-top">' +
+      '<div class="decision-check' + (t.done ? ' checked' : '') + '" onclick="toggleDone(' + t.id + ')"></div>' +
+      '<div class="decision-text' + (t.done ? ' done-text' : '') + '">' + esc(t.text) + '</div>' +
+      '<span class="decision-type ' + info.cls + '">' + info.label + '</span>' +
+    '</div>' +
+    '<div class="decision-meta">' +
+      '<span class="meta-tag meta-dept">' + t.dept + '</span>' +
+      '<span class="meta-tag meta-person">' + t.person + '</span>' +
+      deadlineHTML(t.deadline) +
+      '<div class="decision-actions">' + btns + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderKanban() {
+  var todoTasks = tasks.filter(function(t) { return t.phase === 'todo' && !t.done && t.scope === 'today'; });
+  var doingTasks = tasks.filter(function(t) { return t.phase === 'doing' && !t.done; });
+  var doneTasks = tasks.filter(function(t) { return t.done; });
+
+  document.getElementById('kanbanTodo').innerHTML = todoTasks.length > 0
+    ? todoTasks.map(kanbanCardHTML).join('') : '<div class="kanban-empty">なし</div>';
+  document.getElementById('kanbanDoing').innerHTML = doingTasks.length > 0
+    ? doingTasks.map(kanbanCardHTML).join('') : '<div class="kanban-empty">なし</div>';
+  document.getElementById('kanbanDone').innerHTML = doneTasks.length > 0
+    ? doneTasks.slice(0,10).map(function(t) { return kanbanCardHTML(t, true); }).join('')
+    : '<div class="kanban-empty">なし</div>';
+
+  document.getElementById('kanbanTodoCount').textContent = todoTasks.length;
+  document.getElementById('kanbanDoingCount').textContent = doingTasks.length;
+  document.getElementById('kanbanDoneCount').textContent = doneTasks.length;
+  document.getElementById('wipWarn').style.display = doingTasks.length >= WIP_LIMIT ? 'inline' : 'none';
+}
+
+function kanbanCardHTML(t, isDone) {
+  var info = TYPE_MAP[t.type] || TYPE_MAP.review;
+  var btns = '';
+  if (!t.done) {
+    if (t.phase === 'todo') btns = '<button class="act-btn" onclick="event.stopPropagation();movePhase(' + t.id + ',\'doing\')" title="着手">&#9654;</button>';
+    if (t.phase === 'doing') btns = '<button class="act-btn" onclick="event.stopPropagation();movePhase(' + t.id + ',\'todo\')" title="戻す">&#9664;</button>';
+    btns += '<button class="act-btn" onclick="event.stopPropagation();toggleDone(' + t.id + ')" title="完了">&#10003;</button>';
+  }
+  return '<div class="kanban-card' + (isDone ? ' done-card' : '') + '">' +
+    '<div class="kanban-card-text">' + esc(t.text) + '</div>' +
+    '<div class="kanban-card-meta">' +
+      '<span class="meta-tag ' + info.cls + '">' + info.label + '</span>' +
+      '<span class="meta-tag meta-dept">' + t.dept + '</span>' +
+      '<span class="meta-tag meta-person">' + t.person + '</span>' +
+      btns +
+    '</div>' +
+  '</div>';
+}
+
+function renderWeekly() {
+  var done = tasks.filter(function(t) { return t.done; });
+  var remain = tasks.filter(function(t) { return !t.done && t.scope === 'today'; });
+  var total = done.length + remain.length;
+  var rate = total > 0 ? Math.round((done.length / total) * 100) : 0;
+
+  document.getElementById('weekDone').textContent = done.length;
+  document.getElementById('weekRemain').textContent = remain.length;
+  document.getElementById('weekRate').textContent = rate + '%';
+
+  var breakdown = document.getElementById('weekDeptBreakdown');
+  var deptStats = DEPARTMENTS.map(function(d) {
+    var dt = tasks.filter(function(t) { return t.dept === d.name; });
+    return { name: d.name, total: dt.length, done: dt.filter(function(t) { return t.done; }).length, color: d.color };
+  }).filter(function(d) { return d.total > 0; });
+
+  breakdown.innerHTML = deptStats.map(function(d) {
+    return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:0.78rem;">' +
+      '<div style="width:8px;height:8px;border-radius:50%;background:' + d.color + ';flex-shrink:0;"></div>' +
+      '<span style="flex:1;">' + d.name + '</span>' +
+      '<span style="color:#10b981;font-weight:700;">' + d.done + '</span>' +
+      '<span style="color:#999;">/ ' + d.total + '</span>' +
+    '</div>';
+  }).join('');
+
+  // ストック引き上げ
+  var stock = tasks.filter(function(t) { return t.scope === 'stock' && !t.done; });
+  var el = document.getElementById('stockPromoteList');
+  el.innerHTML = stock.length > 0
+    ? stock.map(function(t) {
+        var info = TYPE_MAP[t.type] || TYPE_MAP.review;
+        return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f5f3ef;">' +
+          '<span style="flex:1;font-size:0.82rem;">' + esc(t.text) + '</span>' +
+          '<span class="meta-tag ' + info.cls + '">' + info.label + '</span>' +
+          '<span class="meta-tag meta-person">' + t.person + '</span>' +
+          '<button class="act-btn" onclick="promoteToToday(' + t.id + ')" style="color:#c9a227;font-weight:700;" title="今週に引き上げ">&#8593;</button>' +
+        '</div>';
+      }).join('')
+    : '<div style="text-align:center;color:#ccc;padding:20px;font-size:0.8rem;">ストックなし</div>';
+}
+
+function renderDepts() {
+  var el = document.getElementById('deptList');
+  el.innerHTML = DEPARTMENTS.map(function(d) {
+    var dt = tasks.filter(function(t) { return t.dept === d.name; });
+    var total = dt.length;
+    var doneCount = dt.filter(function(t) { return t.done; }).length;
+    var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+    var statusDot = d.status === 'active' ? 'green' : d.status === 'planning' ? 'yellow' : 'gray';
+    var statusDotStyle = statusDot === 'green' ? 'background:#10b981;' : statusDot === 'yellow' ? 'background:#f59e0b;' : 'background:#d1d5db;';
+    var statusLabel = d.status === 'active' ? '稼働中' : d.status === 'planning' ? '準備中' : '待機中';
+    var barColor = pct >= 80 ? '#10b981' : pct >= 40 ? '#f59e0b' : d.color;
+    return '<div class="dept-row">' +
+      '<div class="dept-dot" style="' + statusDotStyle + '"></div>' +
+      '<div class="dept-info">' +
+        '<div class="dept-name-row">' + d.name + ' <span class="dept-chara">' + d.chara + ' / ' + statusLabel + '</span></div>' +
+        '<div class="dept-status-text">' + d.note + (total > 0 ? ' — ' + doneCount + '/' + total + '件' : '') + '</div>' +
+      '</div>' +
+      '<div class="dept-progress-bar"><div class="dept-progress-fill" style="width:' + pct + '%;background:' + barColor + ';"></div></div>' +
+      '<div class="dept-progress-num">' + pct + '%</div>' +
+    '</div>';
+  }).join('');
+}
+
+function renderKPICount() {
+  var undecided = tasks.filter(function(t) { return !t.done && t.scope === 'today'; }).length;
+  document.getElementById('kpiUndecided').textContent = undecided;
+  document.getElementById('kpiUndecidedSub').textContent = undecided === 0 ? '全完了!' : '件';
+}
+
+// 操作
+function toggleDone(id) {
+  var t = tasks.find(function(x) { return x.id === id; });
+  if (t) { t.done = !t.done; if (t.done) t.phase = 'done'; else t.phase = 'todo'; saveTasks(); render(); }
+}
+
+function movePhase(id, phase) {
+  var t = tasks.find(function(x) { return x.id === id; });
+  if (!t) return;
+  if (phase === 'doing') {
+    var doingCount = tasks.filter(function(x) { return x.phase === 'doing' && !x.done; }).length;
+    if (doingCount >= WIP_LIMIT) { alert('進行中は' + WIP_LIMIT + '個まで。先に完了させてください。'); return; }
+  }
+  t.phase = phase; saveTasks(); render();
+}
+
+function moveToStock(id) {
+  var t = tasks.find(function(x) { return x.id === id; });
+  if (t) { t.scope = 'stock'; saveTasks(); render(); }
+}
+
+function promoteToToday(id) {
+  var t = tasks.find(function(x) { return x.id === id; });
+  if (t) { t.scope = 'today'; t.phase = 'todo'; saveTasks(); render(); }
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter(function(t) { return t.id !== id; });
+  saveTasks(); render();
+}
+
+function addDecision() {
+  var input = document.getElementById('newText');
+  var text = input.value.trim();
+  if (!text) return;
+  tasks.push({
+    id: nextId++,
+    text: text,
+    type: document.getElementById('newType').value,
+    dept: document.getElementById('newDept').value,
+    person: document.getElementById('newPerson').value,
+    deadline: document.getElementById('newDeadline').value,
+    phase: 'todo',
+    done: false,
+    scope: document.getElementById('newScope').value
+  });
+  saveTasks(); input.value = ''; render();
+}
+
+// メモ
+var memoArea = document.getElementById('memoArea');
+var memoHint = document.getElementById('memoHint');
+var memoTimer;
+memoArea.value = localStorage.getItem(MEMO_KEY) || '';
+memoArea.addEventListener('input', function() {
+  clearTimeout(memoTimer);
+  memoHint.textContent = '保存中...';
+  memoTimer = setTimeout(function() {
+    localStorage.setItem(MEMO_KEY, memoArea.value);
+    memoHint.textContent = '保存済み';
+  }, 500);
+});
+
+// 週次ふりかえり保存
+function loadReview() {
+  var saved = localStorage.getItem(REVIEW_KEY);
+  if (saved) { try { return JSON.parse(saved); } catch(e) {} }
+  return {};
+}
+function saveReview() {
+  var data = {
+    good: document.getElementById('reviewGood').value,
+    bad: document.getElementById('reviewBad').value,
+    next: document.getElementById('reviewNext').value,
+  };
+  localStorage.setItem(REVIEW_KEY, JSON.stringify(data));
+}
+var reviewData = loadReview();
+if (reviewData.good) document.getElementById('reviewGood').value = reviewData.good;
+if (reviewData.bad) document.getElementById('reviewBad').value = reviewData.bad;
+if (reviewData.next) document.getElementById('reviewNext').value = reviewData.next;
+
+var reviewTimer;
+['reviewGood','reviewBad','reviewNext'].forEach(function(id) {
+  document.getElementById(id).addEventListener('input', function() {
+    clearTimeout(reviewTimer);
+    document.getElementById('reviewHint').textContent = '保存中...';
+    reviewTimer = setTimeout(function() {
+      saveReview();
+      document.getElementById('reviewHint').textContent = '保存済み';
+    }, 500);
+  });
+});
+
+// 初期化
+var now = new Date();
+var days = ['日','月','火','水','木','金','土'];
+document.getElementById('dateDisplay').textContent =
+  now.getFullYear() + '年' + (now.getMonth()+1) + '月' + now.getDate() + '日（' + days[now.getDay()] + '）';
+
+var hour = now.getHours();
+var timeGreet = hour < 12 ? 'おはよう' : hour < 18 ? 'お疲れ様' : '遅くまでお疲れ様';
+document.getElementById('greetingText').innerHTML =
+  timeGreet + '、<span class="name">きし</span>。<br>' +
+  '社長の仕事は <strong>「決断」「仕組みづくり」「人に任せる」</strong> の3つだけ。<br>' +
+  '作業は任せろ。お前は判断に集中しろ。';
+
+render();
+</script>
+
+</body>
+</html>

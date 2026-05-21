@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>京都信用金庫 通帳データ｜2026年1月〜3月</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.7; }
+
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header-left h1 { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; font-weight: 900; color: #2a2a2a; }
+    .header-left p { font-size: 0.72rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; transition: all 0.2s; }
+    .back-btn:hover { background: #3a4a6b; color: #fff; border-color: #3a4a6b; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    .badge { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 4px 14px; border-radius: 99px; margin-bottom: 20px; }
+    .badge-month { color: #3a4a6b; background: rgba(58,74,107,0.1); border: 1px solid rgba(58,74,107,0.3); }
+    .badge-info { color: #888; background: #f5f3f0; border: 1px solid #e0dcd4; margin-left: 8px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+    .kpi-card { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 10px; padding: 16px; text-align: center; }
+    .kpi-label { font-size: 0.68rem; color: #888; margin-bottom: 4px; }
+    .kpi-value { font-size: 1.15rem; font-weight: 900; }
+    .kpi-value.green { color: #3a6b4a; }
+    .kpi-value.red { color: #c04040; }
+    .kpi-value.blue { color: #3a4a6b; }
+    .kpi-note { font-size: 0.62rem; color: #aaa; margin-top: 2px; }
+
+    .month-tabs { display: flex; gap: 4px; margin-bottom: 20px; }
+    .month-tab { padding: 8px 20px; border-radius: 6px; border: 1.5px solid #e0dcd4; background: #fff; color: #6a5a3a; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .month-tab:hover { border-color: #3a4a6b; color: #3a4a6b; }
+    .month-tab.active { background: #3a4a6b; color: #fff; border-color: #3a4a6b; }
+
+    .month-view { display: none; }
+    .month-view.active { display: block; }
+
+    .section { margin-bottom: 32px; }
+    .section-title { font-family: 'Noto Serif JP', serif; font-size: 1rem; font-weight: 900; color: #fff; background: #3a4a6b; padding: 12px 20px; border-radius: 8px 8px 0 0; letter-spacing: 1px; }
+    .section-body { background: #fff; border: 1.5px solid #e8e2d8; border-top: none; border-radius: 0 0 8px 8px; padding: 0; overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    thead th { background: #faf7f2; padding: 10px 12px; text-align: center; font-weight: 700; color: #6a5a3a; border-bottom: 2px solid #e8e2d8; font-size: 0.7rem; white-space: nowrap; }
+    tbody td { padding: 10px 12px; border-bottom: 1px solid #f0ebe3; }
+    tbody tr:last-child td { border-bottom: none; }
+    .td-date { white-space: nowrap; color: #555; font-weight: 500; }
+    .td-detail { font-size: 0.75rem; color: #444; }
+    .td-out { text-align: right; color: #c04040; font-weight: 700; }
+    .td-in { text-align: right; color: #3a6b4a; font-weight: 700; }
+    .td-balance { text-align: right; font-weight: 700; color: #2a2a2a; white-space: nowrap; }
+    .row-in { background: #f8fcf9; }
+    .row-subtotal { background: #faf7f2; }
+    .row-subtotal td { font-weight: 900; border-top: 2px solid #e8e2d8; }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 20px; }
+    .cat-card { background: #faf7f2; border-radius: 8px; padding: 14px; }
+    .cat-name { font-size: 0.78rem; font-weight: 700; color: #2a2a2a; margin-bottom: 4px; }
+    .cat-amount { font-size: 1rem; font-weight: 900; color: #c04040; }
+    .cat-amount.income { color: #3a6b4a; }
+    .cat-detail { font-size: 0.65rem; color: #999; margin-top: 4px; line-height: 1.5; }
+
+    .pattern-section { margin-bottom: 32px; }
+    .pattern-table { background: #fff; border: 1.5px solid #e8e2d8; border-radius: 8px; overflow: hidden; }
+    .pattern-table table { margin: 0; }
+    .pattern-table thead th { background: #3a4a6b; color: #fff; font-size: 0.68rem; }
+    .pattern-table tbody td { font-size: 0.75rem; }
+    .td-cat { font-size: 0.65rem; color: #888; }
+
+    .note-box { background: #fffcf5; border: 1px solid #f0e8d4; border-radius: 6px; padding: 14px 18px; margin-top: 16px; font-size: 0.72rem; color: #8a7a5a; line-height: 1.8; }
+    .source-note { text-align: center; font-size: 0.65rem; color: #aaa; margin-top: 24px; }
+
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-grid { grid-template-columns: 1fr; }
+      table { font-size: 0.7rem; }
+      .month-tabs { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>京都信用金庫 通帳データ</h1>
+    <p>財務部｜ALC普通預金 取引明細（サブ口座・各種引落用）</p>
+  </div>
+  <a href="../index.html" class="back-btn">&#8592; トップへ戻る</a>
+</div>
+
+<div class="container">
+
+  <span class="badge badge-month">2026年1月〜3月</span>
+  <span class="badge badge-info">通帳ページ 8〜9 より転記</span>
+
+  <!-- 月タブ -->
+  <div class="month-tabs">
+    <button class="month-tab active" onclick="showMonth('jan')">1月</button>
+    <button class="month-tab" onclick="showMonth('feb')">2月</button>
+    <button class="month-tab" onclick="showMonth('mar')">3月</button>
+    <button class="month-tab" onclick="showMonth('pattern')">定期引落パターン</button>
+  </div>
+
+  <!-- ===== 1月 ===== -->
+  <div class="month-view active" id="month-jan">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">1月 総出金</div>
+        <div class="kpi-value red">&yen;733,322</div>
+        <div class="kpi-note">14件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">1月 総入金</div>
+        <div class="kpi-value green">&yen;81,220</div>
+        <div class="kpi-note">2件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">1月 収支</div>
+        <div class="kpi-value red">-&yen;652,102</div>
+        <div class="kpi-note">出超</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">1月末残高</div>
+        <div class="kpi-value blue">&yen;393,268</div>
+        <div class="kpi-note">1/30時点</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">1月 取引明細（1/22〜1/30）</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>日付</th><th>摘要</th><th>出金</th><th>入金</th><th>残高</th></tr></thead>
+          <tbody>
+            <tr><td class="td-date">1/22</td><td class="td-detail">NSSデイムモン</td><td class="td-out">&yen;96,797</td><td></td><td class="td-balance">&yen;948,673</td></tr>
+            <tr><td class="td-date">1/23</td><td class="td-detail">SMBC(カビジョン)</td><td class="td-out">&yen;9,405</td><td></td><td class="td-balance">&yen;939,268</td></tr>
+            <tr class="row-in"><td class="td-date">1/26</td><td class="td-detail">振込 リクルート</td><td></td><td class="td-in">&yen;15,220</td><td class="td-balance">&yen;954,488</td></tr>
+            <tr><td class="td-date">1/26</td><td class="td-detail">セイサクワコウコウ</td><td class="td-out">&yen;48,485</td><td></td><td class="td-balance">&yen;906,003</td></tr>
+            <tr><td class="td-date">1/26</td><td class="td-detail">セイサクワコウコウ</td><td class="td-out">&yen;37,137</td><td></td><td class="td-balance">&yen;868,866</td></tr>
+            <tr><td class="td-date">1/26</td><td class="td-detail">アラスト</td><td class="td-out">&yen;7,700</td><td></td><td class="td-balance">&yen;861,166</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">JCエイブル</td><td class="td-out">&yen;59,708</td><td></td><td class="td-balance">&yen;801,458</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">シャックス</td><td class="td-out">&yen;12,100</td><td></td><td class="td-balance">&yen;789,358</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">シャックス</td><td class="td-out">&yen;23,400</td><td></td><td class="td-balance">&yen;765,958</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;10,330</td><td></td><td class="td-balance">&yen;755,628</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;112,590</td><td></td><td class="td-balance">&yen;643,038</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;251,570</td><td></td><td class="td-balance">&yen;391,468</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">APPプラス</td><td class="td-out">&yen;30,100</td><td></td><td class="td-balance">&yen;361,368</td></tr>
+            <tr><td class="td-date">1/27</td><td class="td-detail">振込 カシクルート</td><td class="td-out">&yen;34,100</td><td></td><td class="td-balance">&yen;327,268</td></tr>
+            <tr class="row-in"><td class="td-date">1/30</td><td class="td-detail">振込入金</td><td></td><td class="td-in">&yen;66,000</td><td class="td-balance">&yen;393,268</td></tr>
+            <tr class="row-subtotal"><td></td><td>1月合計</td><td class="td-out">&yen;733,322</td><td class="td-in">&yen;81,220</td><td class="td-balance">&yen;393,268</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">1月 出金カテゴリ内訳</div>
+      <div class="section-body">
+        <div class="cat-grid">
+          <div class="cat-card"><div class="cat-name">DF.ゼンホレンク（全保連）</div><div class="cat-amount">&yen;374,490</div><div class="cat-detail">3件｜賃貸保証会社</div></div>
+          <div class="cat-card"><div class="cat-name">NSSデイムモン</div><div class="cat-amount">&yen;96,797</div><div class="cat-detail">1件｜要確認</div></div>
+          <div class="cat-card"><div class="cat-name">セイサクワコウコウ</div><div class="cat-amount">&yen;85,622</div><div class="cat-detail">2件｜クレカ等</div></div>
+          <div class="cat-card"><div class="cat-name">JCエイブル</div><div class="cat-amount">&yen;59,708</div><div class="cat-detail">1件｜不動産関連</div></div>
+          <div class="cat-card"><div class="cat-name">シャックス</div><div class="cat-amount">&yen;35,500</div><div class="cat-detail">2件｜要確認</div></div>
+          <div class="cat-card"><div class="cat-name">カシクルート + APPプラス</div><div class="cat-amount">&yen;64,200</div><div class="cat-detail">ローン系</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2月 ===== -->
+  <div class="month-view" id="month-feb">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">2月 総出金</div>
+        <div class="kpi-value red">&yen;921,448</div>
+        <div class="kpi-note">18件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2月 総入金</div>
+        <div class="kpi-value green">&yen;1,019,788</div>
+        <div class="kpi-note">4件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2月 収支</div>
+        <div class="kpi-value green">+&yen;98,340</div>
+        <div class="kpi-note">入超</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2月末残高</div>
+        <div class="kpi-value blue">&yen;491,608</div>
+        <div class="kpi-note">2/27時点</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2月 取引明細（2/02〜2/27）</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>日付</th><th>摘要</th><th>出金</th><th>入金</th><th>残高</th></tr></thead>
+          <tbody>
+            <tr><td class="td-date">2/02</td><td class="td-detail">融資利息</td><td class="td-out">&yen;3,682</td><td></td><td class="td-balance">&yen;389,586</td></tr>
+            <tr><td class="td-date">2/02</td><td class="td-detail">融資返済</td><td class="td-out">&yen;88,016</td><td></td><td class="td-balance">&yen;301,570</td></tr>
+            <tr><td class="td-date">2/02</td><td class="td-detail">DF.シセイカルテ（UTAGE）</td><td class="td-out">&yen;21,670</td><td></td><td class="td-balance">&yen;279,900</td></tr>
+            <tr class="row-in"><td class="td-date">2/02</td><td class="td-detail">ATMカード入金</td><td></td><td class="td-in">&yen;730,000</td><td class="td-balance">&yen;1,009,900</td></tr>
+            <tr class="row-in"><td class="td-date">2/03</td><td class="td-detail">PAYPAY入金</td><td></td><td class="td-in">&yen;171,758</td><td class="td-balance">&yen;1,181,658</td></tr>
+            <tr><td class="td-date">2/12</td><td class="td-detail">ATM出金</td><td class="td-out">&yen;33,000</td><td></td><td class="td-balance">&yen;1,148,658</td></tr>
+            <tr class="row-in"><td class="td-date">2/17</td><td class="td-detail">振込 カユイマール入金</td><td></td><td class="td-in">&yen;109,350</td><td class="td-balance">&yen;1,258,008</td></tr>
+            <tr><td class="td-date">2/24</td><td class="td-detail">SMBC(カビジョン)</td><td class="td-out">&yen;9,616</td><td></td><td class="td-balance">&yen;1,248,392</td></tr>
+            <tr><td class="td-date">2/24</td><td class="td-detail">NSSデイムモン</td><td class="td-out">&yen;76,839</td><td></td><td class="td-balance">&yen;1,171,553</td></tr>
+            <tr class="row-in"><td class="td-date">2/25</td><td class="td-detail">振込 リクルート入金</td><td></td><td class="td-in">&yen;8,680</td><td class="td-balance">&yen;1,180,233</td></tr>
+            <tr><td class="td-date">2/25</td><td class="td-detail">セイサクワコウコウ</td><td class="td-out">&yen;59,633</td><td></td><td class="td-balance">&yen;1,120,600</td></tr>
+            <tr><td class="td-date">2/25</td><td class="td-detail">セイサクワコウコウ</td><td class="td-out">&yen;48,424</td><td></td><td class="td-balance">&yen;1,072,176</td></tr>
+            <tr><td class="td-date">2/25</td><td class="td-detail">セイサクワコウコウ</td><td class="td-out">&yen;37,078</td><td></td><td class="td-balance">&yen;1,035,098</td></tr>
+            <tr><td class="td-date">2/26</td><td class="td-detail">アラスト</td><td class="td-out">&yen;7,700</td><td></td><td class="td-balance">&yen;1,027,398</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">APPプラス</td><td class="td-out">&yen;34,100</td><td></td><td class="td-balance">&yen;993,298</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">NSSサッツル</td><td class="td-out">&yen;30,100</td><td></td><td class="td-balance">&yen;963,198</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">JCエイブル</td><td class="td-out">&yen;61,600</td><td></td><td class="td-balance">&yen;901,598</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">シャックス</td><td class="td-out">&yen;12,100</td><td></td><td class="td-balance">&yen;889,498</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;23,400</td><td></td><td class="td-balance">&yen;866,098</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;10,330</td><td></td><td class="td-balance">&yen;855,768</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;112,590</td><td></td><td class="td-balance">&yen;743,178</td></tr>
+            <tr><td class="td-date">2/27</td><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;251,570</td><td></td><td class="td-balance">&yen;491,608</td></tr>
+            <tr class="row-subtotal"><td></td><td>2月合計</td><td class="td-out">&yen;921,448</td><td class="td-in">&yen;1,019,788</td><td class="td-balance">&yen;491,608</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2月 出金カテゴリ内訳</div>
+      <div class="section-body">
+        <div class="cat-grid">
+          <div class="cat-card"><div class="cat-name">DF.ゼンホレンク（全保連）</div><div class="cat-amount">&yen;397,890</div><div class="cat-detail">4件｜賃貸保証会社</div></div>
+          <div class="cat-card"><div class="cat-name">セイサクワコウコウ</div><div class="cat-amount">&yen;145,135</div><div class="cat-detail">3件｜クレカ等</div></div>
+          <div class="cat-card"><div class="cat-name">融資利息+返済</div><div class="cat-amount">&yen;91,698</div><div class="cat-detail">京信融資</div></div>
+          <div class="cat-card"><div class="cat-name">NSSデイムモン</div><div class="cat-amount">&yen;76,839</div><div class="cat-detail">1件｜要確認</div></div>
+          <div class="cat-card"><div class="cat-name">JCエイブル</div><div class="cat-amount">&yen;61,600</div><div class="cat-detail">1件｜不動産関連</div></div>
+          <div class="cat-card"><div class="cat-name">その他</div><div class="cat-amount">&yen;148,286</div><div class="cat-detail">APPプラス/NSSサッツル/ATM出金等</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 3月 ===== -->
+  <div class="month-view" id="month-mar">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">3月 総出金</div>
+        <div class="kpi-value red">&yen;177,704</div>
+        <div class="kpi-note">4件（部分データ）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">3月 総入金</div>
+        <div class="kpi-value green">&yen;1,429,429</div>
+        <div class="kpi-note">6件</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">3月 収支</div>
+        <div class="kpi-value green">+&yen;1,251,725</div>
+        <div class="kpi-note">入超（部分）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">3月残高</div>
+        <div class="kpi-value blue">&yen;1,743,333</div>
+        <div class="kpi-note">3/16時点</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3月 取引明細（3/02〜3/16）※部分データ</div>
+      <div class="section-body">
+        <table>
+          <thead><tr><th>日付</th><th>摘要</th><th>出金</th><th>入金</th><th>残高</th></tr></thead>
+          <tbody>
+            <tr class="row-in"><td class="td-date">3/02</td><td class="td-detail">振込入金</td><td></td><td class="td-in">&yen;85,413</td><td class="td-balance">&yen;577,021</td></tr>
+            <tr class="row-in"><td class="td-date">3/02</td><td class="td-detail">振込入金</td><td></td><td class="td-in">&yen;57,780</td><td class="td-balance">&yen;634,801</td></tr>
+            <tr><td class="td-date">3/02</td><td class="td-detail">SBペイメントサービス</td><td class="td-out">&yen;3,945</td><td></td><td class="td-balance">&yen;630,856</td></tr>
+            <tr><td class="td-date">3/02</td><td class="td-detail">ライフカード</td><td class="td-out">&yen;88,234</td><td></td><td class="td-balance">&yen;542,622</td></tr>
+            <tr><td class="td-date">3/02</td><td class="td-detail">DF.シセイカルテ（UTAGE）</td><td class="td-out">&yen;21,670</td><td></td><td class="td-balance">&yen;520,952</td></tr>
+            <tr class="row-in"><td class="td-date">3/03</td><td class="td-detail">振込入金</td><td></td><td class="td-in">&yen;107,360</td><td class="td-balance">&yen;628,312</td></tr>
+            <tr class="row-in"><td class="td-date">3/03</td><td class="td-detail">振込入金</td><td></td><td class="td-in">&yen;177,744</td><td class="td-balance">&yen;806,056</td></tr>
+            <tr class="row-in"><td class="td-date">3/06</td><td class="td-detail">ATM入金</td><td></td><td class="td-in">&yen;1,000,000</td><td class="td-balance">&yen;1,806,056</td></tr>
+            <tr><td class="td-date">3/06</td><td class="td-detail">出金</td><td class="td-out">&yen;33,000</td><td></td><td class="td-balance">&yen;1,773,056</td></tr>
+            <tr><td class="td-date">3/13</td><td class="td-detail">カユイマール</td><td class="td-out">&yen;30,855</td><td></td><td class="td-balance">&yen;1,742,201</td></tr>
+            <tr class="row-in"><td class="td-date">3/16</td><td class="td-detail">決算利息</td><td></td><td class="td-in">&yen;1,132</td><td class="td-balance">&yen;1,743,333</td></tr>
+            <tr class="row-subtotal"><td></td><td>3月合計（部分）</td><td class="td-out">&yen;177,704</td><td class="td-in">&yen;1,429,429</td><td class="td-balance">&yen;1,743,333</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>注意：</strong>3月は3/02〜3/16の部分データです。3/22以降の月次引落（NSSデイムモン、セイサクワコウコウ、JCエイブル、DF.ゼンホレンク等）は次の通帳ページに記録されます。
+    </div>
+  </div>
+
+  <!-- ===== 定期引落パターン ===== -->
+  <div class="month-view" id="month-pattern">
+    <div class="section">
+      <div class="section-title">毎月の定期引落パターン（1月・2月比較）</div>
+      <div class="section-body pattern-table">
+        <table>
+          <thead><tr><th>引落先</th><th>1月</th><th>2月</th><th>引落日</th><th>推定カテゴリ</th></tr></thead>
+          <tbody>
+            <tr><td class="td-detail">DF.ゼンホレンク</td><td class="td-out">&yen;374,490</td><td class="td-out">&yen;397,890</td><td>27日</td><td class="td-cat">全保連（保証会社）</td></tr>
+            <tr><td class="td-detail">セイサクワコウコウ</td><td class="td-out">&yen;85,622</td><td class="td-out">&yen;145,135</td><td>25〜26日</td><td class="td-cat">クレカ等</td></tr>
+            <tr><td class="td-detail">NSSデイムモン</td><td class="td-out">&yen;96,797</td><td class="td-out">&yen;76,839</td><td>22〜24日</td><td class="td-cat">要確認</td></tr>
+            <tr><td class="td-detail">融資利息+返済</td><td>—</td><td class="td-out">&yen;91,698</td><td>2日</td><td class="td-cat">京信融資</td></tr>
+            <tr><td class="td-detail">JCエイブル</td><td class="td-out">&yen;59,708</td><td class="td-out">&yen;61,600</td><td>27日</td><td class="td-cat">不動産関連</td></tr>
+            <tr><td class="td-detail">シャックス</td><td class="td-out">&yen;35,500</td><td class="td-out">&yen;12,100</td><td>27日</td><td class="td-cat">要確認</td></tr>
+            <tr><td class="td-detail">APPプラス</td><td class="td-out">&yen;30,100</td><td class="td-out">&yen;34,100</td><td>27日</td><td class="td-cat">アプラス（ローン）</td></tr>
+            <tr><td class="td-detail">DF.シセイカルテ</td><td>—</td><td class="td-out">&yen;21,670</td><td>2日</td><td class="td-cat">UTAGE（システム）</td></tr>
+            <tr><td class="td-detail">SMBC(カビジョン)</td><td class="td-out">&yen;9,405</td><td class="td-out">&yen;9,616</td><td>23〜24日</td><td class="td-cat">手数料</td></tr>
+            <tr><td class="td-detail">アラスト</td><td class="td-out">&yen;7,700</td><td class="td-out">&yen;7,700</td><td>26日</td><td class="td-cat">固定費</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>凡例：</strong><br>
+      DF = 口座振替（ダイレクトファンド）<br>
+      ゼンホレンク = 全保連（賃貸保証会社）<br>
+      シセイカルテ = UTAGE（月額&yen;21,670）<br>
+      原本画像: IMG_1023.HEIC / IMG_1024.HEIC
+    </div>
+  </div>
+
+  <div class="source-note">データソース: 京都信用金庫 通帳ページ8〜9｜2026年1月22日〜3月16日</div>
+</div>
+
+<script>
+function showMonth(id) {
+  document.querySelectorAll('.month-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.month-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('month-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

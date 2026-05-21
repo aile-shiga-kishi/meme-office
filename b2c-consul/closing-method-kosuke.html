@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2回クロージング法｜こうすけさんZoom学習ノート</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f8f4ff; color: #1a1030; line-height: 1.75; }
+
+    header {
+      background: linear-gradient(135deg, #5a3090 0%, #2a1060 100%);
+      color: #fff; padding: 28px 28px; text-align: center;
+    }
+    header .label { font-size: 0.7rem; letter-spacing: 3px; opacity: 0.8; margin-bottom: 6px; }
+    header h1 { font-size: 1.4rem; font-weight: 900; }
+    header .sub { font-size: 0.78rem; opacity: 0.8; margin-top: 6px; }
+    header .meta { font-size: 0.65rem; opacity: 0.6; margin-top: 10px; }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+
+    /* 全体フロー */
+    .overview {
+      background: #fff; border-radius: 14px; border: 1.5px solid #d0b8e8;
+      padding: 24px; margin-bottom: 36px;
+    }
+    .overview h2 {
+      font-size: 1rem; font-weight: 900; color: #5a3090; margin-bottom: 16px;
+      padding-bottom: 8px; border-bottom: 2px solid #e8d8f8;
+    }
+    .overview-flow {
+      display: flex; gap: 0; align-items: center; flex-wrap: wrap; justify-content: center;
+    }
+    .flow-box {
+      background: linear-gradient(135deg, #7c4dba, #5a3090); color: #fff;
+      border-radius: 10px; padding: 12px 18px; text-align: center; min-width: 120px;
+    }
+    .flow-box.bridge {
+      background: linear-gradient(135deg, #c9956b, #a07040);
+    }
+    .flow-box .fb-label { font-size: 0.6rem; opacity: 0.7; letter-spacing: 1px; }
+    .flow-box .fb-title { font-size: 0.82rem; font-weight: 900; margin-top: 2px; }
+    .flow-box .fb-sub { font-size: 0.6rem; opacity: 0.7; margin-top: 2px; }
+    .flow-arrow { color: #b090d8; font-size: 1.2rem; padding: 0 8px; }
+
+    /* フェーズカード */
+    .phase {
+      border-radius: 14px; margin-bottom: 24px; overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .phase-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 20px;
+    }
+    .phase-badge {
+      padding: 4px 14px; border-radius: 99px; color: #fff;
+      font-size: 0.72rem; font-weight: 900; flex-shrink: 0;
+    }
+    .phase-title { font-size: 1rem; font-weight: 900; color: #fff; }
+
+    .phase-body { padding: 20px 24px; background: #fff; }
+
+    /* ステップ */
+    .step {
+      margin-bottom: 20px; padding: 16px; border-radius: 10px;
+      border-left: 4px solid #8b68c4; background: #faf8ff;
+    }
+    .step.green { border-left-color: #3dab72; background: #f5faf8; }
+    .step.orange { border-left-color: #c9956b; background: #fef8f2; }
+    .step.pink { border-left-color: #c45585; background: #fef5f8; }
+    .step.red { border-left-color: #e04040; background: #fef5f5; }
+    .step-title {
+      font-size: 0.85rem; font-weight: 900; color: #5a3090; margin-bottom: 8px;
+    }
+    .step.green .step-title { color: #1a7a4a; }
+    .step.orange .step-title { color: #8a5a20; }
+    .step.pink .step-title { color: #8a2050; }
+    .step.red .step-title { color: #a02020; }
+    .step-desc { font-size: 0.8rem; color: #3a2060; line-height: 1.8; }
+    .step-desc ul { margin-left: 16px; margin-top: 6px; }
+    .step-desc li { margin-bottom: 4px; }
+
+    /* ポイント */
+    .point-box {
+      background: #fffde8; border: 1px solid #f8e060; border-radius: 8px;
+      padding: 12px 16px; margin-top: 10px; font-size: 0.75rem; color: #5a4800;
+    }
+    .point-box strong { color: #8b6800; }
+    .point-box.critical {
+      background: #fff0f0; border-color: #f08080;
+      color: #6a1010;
+    }
+    .point-box.critical strong { color: #a02020; }
+
+    /* キーポイント */
+    .key-insight {
+      background: linear-gradient(135deg, #fff0f5, #f8e8ff);
+      border: 1.5px solid #d482a0; border-radius: 12px;
+      padding: 20px; margin-bottom: 24px;
+    }
+    .key-insight h3 {
+      font-size: 0.9rem; font-weight: 900; color: #a04070; margin-bottom: 10px;
+    }
+    .key-insight p { font-size: 0.8rem; color: #5a2040; line-height: 1.8; }
+
+    /* 動画リンク */
+    .video-section {
+      background: #fff; border-radius: 14px; border: 1.5px solid #b090d8;
+      padding: 20px 24px; margin-bottom: 24px;
+    }
+    .video-section h3 {
+      font-size: 0.9rem; font-weight: 900; color: #5a3090; margin-bottom: 12px;
+    }
+    .video-note {
+      font-size: 0.75rem; color: #6a5080; background: #f5f0ff;
+      border-radius: 8px; padding: 12px 16px; line-height: 1.7;
+    }
+
+    .back-link {
+      display: inline-block; margin-top: 20px;
+      background: rgba(90,48,144,0.1); color: #5a3090;
+      padding: 10px 20px; border-radius: 8px; text-decoration: none;
+      font-size: 0.8rem; font-weight: 700; transition: all 0.2s;
+    }
+    .back-link:hover { background: rgba(90,48,144,0.2); }
+
+    /* セクション区切り */
+    .section-divider {
+      text-align: center; margin: 40px 0 32px; position: relative;
+    }
+    .section-divider::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 50%;
+      height: 1.5px; background: linear-gradient(90deg, transparent, #d0b8e8, transparent);
+    }
+    .section-divider span {
+      background: #f8f4ff; padding: 0 16px; position: relative;
+      font-size: 0.65rem; color: #8a68b4; letter-spacing: 3px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="label">B2C CONSUL / SALES METHOD</div>
+  <h1>2回クロージング法</h1>
+  <div class="sub">こうすけさんZoomコンサル 学習ノート</div>
+  <div class="meta">収録日: 2026年5月 ｜ ソース: Zoom + Google Meet</div>
+</header>
+
+<div class="container">
+
+  <!-- 全体フロー -->
+  <div class="overview">
+    <h2>全体の流れ：2回に分けてクロージング</h2>
+    <div class="overview-flow">
+      <div class="flow-box">
+        <div class="fb-label">1回目</div>
+        <div class="fb-title">ヒアリング＋信頼構築</div>
+        <div class="fb-sub">イエス取り・角度・チェックシート</div>
+      </div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-box bridge">
+        <div class="fb-label">1回目〜2回目の間</div>
+        <div class="fb-title">無料プレゼント配布</div>
+        <div class="fb-sub">気持ちの維持（3日以内）</div>
+      </div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-box">
+        <div class="fb-label">2回目</div>
+        <div class="fb-title">振り返り＋金額説明</div>
+        <div class="fb-sub">前回の確認・今限定の料金</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- キーインサイト -->
+  <div class="key-insight">
+    <h3>最重要マインド</h3>
+    <p>「売りたい」ではなく「やりたい」にさせる。<br>
+    こちらから売り込むのではなく、相手が自ら「やりたい」と思える状態をつくることがゴール。</p>
+  </div>
+
+  <!-- ===== 1回目クロージング ===== -->
+  <div class="phase">
+    <div class="phase-head" style="background: linear-gradient(135deg, #5a3090, #3a1870);">
+      <span class="phase-badge" style="background: #7c4dba;">1回目</span>
+      <span class="phase-title">ヒアリング＋信頼構築</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="step">
+        <div class="step-title">STEP 1｜イエス取り（15個のイエス）</div>
+        <div class="step-desc">
+          ヒアリングの中で、相手から<strong>15個の「はい」「そうです」</strong>を引き出す。
+          <ul>
+            <li>小さなイエスを積み重ねることで、相手の心理的ハードルを下げる</li>
+            <li>「はい」が取れなかった場合は、<strong>その場で修正して戻る</strong></li>
+            <li>無理に先に進まず、相手の温度感に合わせる</li>
+          </ul>
+          <div class="point-box">
+            <strong>ポイント：</strong>イエスが取れない＝まだ信頼・共感が足りていないサイン。焦らず戻る。「売りたい」ではなく「やりたい」にさせる。
+          </div>
+        </div>
+      </div>
+
+      <div class="step green">
+        <div class="step-title">STEP 2｜角度をつける</div>
+        <div class="step-desc">
+          相手に<strong>「すごい人と話している」</strong>という感覚を持たせる。
+          <ul>
+            <li>自分の専門性・実績・経験を自然に伝える</li>
+            <li>権威性を演出し、相手の信頼度を一気に高める</li>
+            <li>「この人に教わりたい」と思わせる状態をつくる</li>
+          </ul>
+          <div class="point-box">
+            <strong>ポイント：</strong>自慢ではなく、事実として自然に伝えることが大切。相手が「この人なら大丈夫」と安心する。
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"><span>CHECKSHEET</span></div>
+
+      <div class="step">
+        <div class="step-title">STEP 3｜チェックシート：ヒアリング</div>
+        <div class="step-desc">
+          チェックシートを使いながら、<strong>相手の話を徹底的に聞く</strong>。
+          <ul>
+            <li><strong>悩みを聞く</strong>：今どんなことに困っているのか</li>
+            <li><strong>変化のきっかけを聞く</strong>：なぜ変わろうと思ったのか</li>
+            <li>こちらが話すのではなく、相手に話させることが重要</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">STEP 4｜チェックシート：ストーリー（共感）</div>
+        <div class="step-desc">
+          自分自身の体験談を共有し、<strong>共感を生む</strong>。
+          <ul>
+            <li>「自分も同じ体験をした」</li>
+            <li>「自分も同じ悩みがあった」</li>
+            <li>相手が「この人は自分をわかってくれる」と感じる状態をつくる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-title">STEP 5｜チェックシート：変化（ビフォーアフター）</div>
+        <div class="step-desc">
+          自分がどのように変わったかを伝える。
+          <ul>
+            <li>「自分も変わった」という事実</li>
+            <li>「こういう流れで良くなった」という具体的なプロセス</li>
+            <li>変化のストーリーで、相手に「自分もできるかも」と思わせる</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step orange">
+        <div class="step-title">STEP 6｜チェックシート：ティーアップ（商品の前振り）</div>
+        <div class="step-desc">
+          商品・サービスの紹介に入る前の<strong>ティーアップ</strong>。
+          <ul>
+            <li>自然な流れで商品の話題に持っていく</li>
+            <li>相手から<strong>「その話もっと聞きたいです」</strong>を引き出すのが理想</li>
+            <li>ここまでの信頼構築があるからこそ、ティーアップが効く</li>
+          </ul>
+          <div class="point-box">
+            <strong>重要：</strong>気持ちは3日までしか維持できない。1回目から2回目の間隔を空けすぎない。
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 1回目〜2回目の間 ===== -->
+  <div class="phase">
+    <div class="phase-head" style="background: linear-gradient(135deg, #c9956b, #8a6030);">
+      <span class="phase-badge" style="background: #daa870;">中間</span>
+      <span class="phase-title">1回目〜2回目の間：無料プレゼント配布</span>
+    </div>
+    <div class="phase-body">
+      <div class="step orange">
+        <div class="step-title">無料プレゼントの配布</div>
+        <div class="step-desc">
+          1回目と2回目の間に、<strong>無料プレゼント</strong>を配布する。
+          <ul>
+            <li>1回目で高まった気持ちを維持するためのフォロー</li>
+            <li>価値提供を先にすることで、さらに信頼を積み上げる</li>
+            <li>「ここまでしてくれるなら、お金を払ってでもやりたい」と思わせる</li>
+          </ul>
+          <div class="point-box">
+            <strong>タイミング：</strong>気持ちの維持は3日が限界。1回目の直後〜翌日に配布し、2回目は3日以内に設定する。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2回目クロージング ===== -->
+  <div class="phase">
+    <div class="phase-head" style="background: linear-gradient(135deg, #a04070, #701040);">
+      <span class="phase-badge" style="background: #c45585;">2回目</span>
+      <span class="phase-title">振り返り＋金額説明＋クロージング</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="step pink">
+        <div class="step-title">STEP 1｜前回の振り返り</div>
+        <div class="step-desc">
+          1回目の内容を振り返り、<strong>認識のズレがないか確認</strong>する。
+          <ul>
+            <li>「前回お話しいただいた○○のお悩みですが…」と復習</li>
+            <li>相手の悩み・理想の状態を再確認</li>
+            <li>ズレがあれば、ここで修正してから先に進む</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step pink">
+        <div class="step-title">STEP 2｜金額説明</div>
+        <div class="step-desc">
+          具体的な金額を提示する。
+          <ul>
+            <li><strong>今限定での料金</strong>を提示（限定性・緊急性）</li>
+            <li>価格の前に「手に入る価値」を十分に伝えてから金額へ</li>
+            <li>「この価格でこれだけのことが手に入る」と納得感を出す</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-divider"><span>CUSTOMER SUPPORT & VALUE</span></div>
+
+  <!-- ===== カスタマーサポート ===== -->
+  <div class="phase">
+    <div class="phase-head" style="background: linear-gradient(135deg, #2a6a4a, #1a4a30);">
+      <span class="phase-badge" style="background: #3dab72;">価値</span>
+      <span class="phase-title">カスタマーサポート：50万円の価値</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="step green">
+        <div class="step-title">50万円の価値を明確にする</div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>手に入れられる結果を明確化</strong>：具体的にどう変わるのか</li>
+            <li><strong>消費者の成果地点</strong>：ゴールをはっきり見せる</li>
+            <li><strong>自分の思い</strong>：なぜこの事業をやっているのか</li>
+            <li><strong>金額との差別化</strong>：セルフケア・食事・トレーニング全てが含まれる</li>
+          </ul>
+          <div class="point-box">
+            <strong>結論：</strong>50万円であれば安い、と思わせる。自分というストーリーが大切。<strong>ダイエットで自己紹介する</strong>（自分自身が商品の証明）。
+          </div>
+        </div>
+      </div>
+
+      <div class="step green">
+        <div class="step-title">マインドセット</div>
+        <div class="step-desc">
+          <ul>
+            <li><strong>期待値の調整</strong>：過度な期待をさせない</li>
+            <li><strong>背中を押すことはできる</strong>：でもやるのはあなた</li>
+            <li>依存ではなく自立を促す姿勢</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="key-insight" style="margin-top: 16px;">
+        <h3>最も重要なこと</h3>
+        <p><strong>自分自身が「安い」と思える内容であるべき！</strong><br><br>
+        自分が本当に「50万円でもこの内容なら安い」と心から思えるサービスを提供する。<br>
+        この確信がなければ、クロージングに迷いが出る。<br>
+        まず自分が自信を持てる商品・サービスをつくることがスタートライン。</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 全体まとめ -->
+  <div class="overview" style="border-color: #c9748a;">
+    <h2 style="color: #a04070; border-color: #f0d0e0;">全体の流れまとめ</h2>
+    <div style="font-size:0.82rem; color:#3a2060; line-height:2.2;">
+      <strong style="color:#5a3090;">【1回目】ヒアリング＋信頼構築</strong><br>
+      &nbsp;&nbsp;1. イエス取り（15個のイエス）<br>
+      &nbsp;&nbsp;2. 角度をつける（すごい人と話している感覚）<br>
+      &nbsp;&nbsp;3. チェックシート：ヒアリング（悩み・変化のきっかけ）<br>
+      &nbsp;&nbsp;4. チェックシート：ストーリー（自分も同じだった）<br>
+      &nbsp;&nbsp;5. チェックシート：変化（自分はこう変わった）<br>
+      &nbsp;&nbsp;6. チェックシート：ティーアップ（もっと聞きたいを引き出す）<br>
+      <br>
+      <strong style="color:#c9956b;">【中間】無料プレゼント配布</strong>（3日以内に2回目へ）<br>
+      <br>
+      <strong style="color:#a04070;">【2回目】振り返り＋金額説明</strong><br>
+      &nbsp;&nbsp;1. 前回の振り返り（認識ズレの確認）<br>
+      &nbsp;&nbsp;2. 金額説明（今限定の料金）<br>
+      <br>
+      <strong style="color:#1a7a4a;">【カスタマーサポート】</strong><br>
+      &nbsp;&nbsp;- 50万円の価値を明確化（結果・成果地点・思い・差別化）<br>
+      &nbsp;&nbsp;- マインドセット（期待値調整・背中を押す・やるのはあなた）<br>
+      &nbsp;&nbsp;- <span style="color:#a02020; font-weight:900;">自分自身が「安い」と思える内容であるべき！</span>
+    </div>
+  </div>
+
+  <!-- 動画セクション -->
+  <div class="video-section">
+    <h3>録画データ</h3>
+    <div class="video-note">
+      Google Meetで録画した動画データあり。<br>
+      保存先を確認して、このセクションにリンクを追加予定。<br>
+      <br>
+      <strong>内容：</strong>こうすけさんとのZoomコンサルセッション<br>
+      <strong>テーマ：</strong>2回クロージング法の実践解説
+    </div>
+  </div>
+
+  <a class="back-link" href="chat-b2c-consul-v2.html">&larr; B2Cコンサル事業部に戻る</a>
+
+</div>
+
+</body>
+</html>

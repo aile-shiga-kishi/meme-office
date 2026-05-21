@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平森塾 第9期 第1回 第三部：入口戦略</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #f7f7f5;
+  color: #2a2a2a;
+  line-height: 1.8;
+}
+
+/* ===== 共通パーツ ===== */
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.slide {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  border: 1.5px solid #e8e4dc;
+  page-break-inside: avoid;
+}
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8e4dc;
+  font-size: 0.6rem;
+  color: #a09070;
+  letter-spacing: 0.15em;
+}
+
+.slide-header .section-badge {
+  padding: 3px 10px;
+  background: #3d7a3d;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.slide-body {
+  padding: 36px 32px;
+}
+
+/* ===== タイトルスライド ===== */
+.title-slide {
+  background: #fff;
+  border-radius: 16px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  border: 1.5px solid #e8e4dc;
+}
+
+.title-slide .title-top {
+  padding: 16px 28px;
+  background: #faf8f4;
+  border-bottom: 1px solid #e8e4dc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.6rem;
+  color: #a09070;
+  letter-spacing: 0.1em;
+}
+
+.title-slide .title-main {
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+}
+
+.title-slide .title-main::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(61,122,61,0.03) 0%, transparent 70%);
+}
+
+.title-kikan {
+  display: inline-block;
+  padding: 6px 20px;
+  background: #3d7a3d;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.title-main-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #2a2a2a;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.title-sub-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  letter-spacing: 0.1em;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.core-message-box {
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  border-radius: 10px;
+  position: relative;
+}
+
+.core-message-label {
+  font-size: 0.5rem;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+
+.core-message-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.08em;
+}
+
+.title-slide .title-footer {
+  padding: 12px 28px;
+  background: #faf8f4;
+  border-top: 1px solid #e8e4dc;
+  text-align: right;
+  font-size: 0.5rem;
+  color: #bbb;
+  letter-spacing: 0.1em;
+}
+
+/* ===== セクションタイトル ===== */
+.section-title-bar {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #c9a227;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title-bar .sec-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.sec-icon.green { background: rgba(61,122,61,0.1); color: #3d7a3d; }
+.sec-icon.orange { background: rgba(201,162,39,0.12); color: #c9a227; }
+.sec-icon.red { background: rgba(220,80,60,0.1); color: #dc503c; }
+
+/* ===== カード系 ===== */
+.info-card {
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.info-card.green-light {
+  background: rgba(61,122,61,0.04);
+  border: 1px solid rgba(61,122,61,0.15);
+}
+
+.info-card.orange-light {
+  background: rgba(201,162,39,0.05);
+  border: 1px solid rgba(201,162,39,0.18);
+}
+
+.info-card.red-light {
+  background: rgba(220,80,60,0.04);
+  border: 1px solid rgba(220,80,60,0.15);
+}
+
+.info-card.white-bordered {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+}
+
+.info-card.dark-green {
+  background: #3d7a3d;
+  border: none;
+  color: #fff;
+}
+
+.card-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.card-label.green { color: #3d7a3d; }
+.card-label.orange { color: #c9a227; }
+.card-label.red { color: #dc503c; }
+.card-label.white { color: rgba(255,255,255,0.7); }
+
+/* ===== 3カラム限界カード ===== */
+.limit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 680px) {
+  .limit-grid { grid-template-columns: 1fr; }
+}
+
+.limit-card {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.limit-card .limit-num {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.limit-card .limit-icon {
+  font-size: 1.8rem;
+  margin: 8px 0 10px;
+}
+
+.limit-card .limit-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 10px;
+}
+
+.limit-card .limit-desc {
+  font-size: 0.72rem;
+  color: #666;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* ===== VS比較 ===== */
+.vs-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .vs-container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .vs-divider { display: none; }
+}
+
+.vs-box {
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.vs-box.left {
+  background: rgba(220,80,60,0.04);
+  border: 1.5px solid rgba(220,80,60,0.2);
+}
+
+.vs-box.right {
+  background: rgba(61,122,61,0.04);
+  border: 1.5px solid rgba(61,122,61,0.2);
+}
+
+.vs-box-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vs-box.left .vs-box-title { color: #dc503c; }
+.vs-box.right .vs-box-title { color: #3d7a3d; }
+
+.vs-box .vs-list {
+  list-style: none;
+  font-size: 0.78rem;
+  color: #555;
+  line-height: 2;
+}
+
+.vs-box .vs-list li::before {
+  content: '●';
+  font-size: 0.4rem;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.vs-box.left .vs-list li::before { color: #dc503c; }
+.vs-box.right .vs-list li::before { color: #3d7a3d; }
+
+.vs-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.vs-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  color: #fff;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+}
+
+/* ===== ポイント ===== */
+.point-box {
+  background: rgba(201,162,39,0.06);
+  border-left: 4px solid #c9a227;
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+.point-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #c9a227;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.point-text {
+  font-size: 0.8rem;
+  color: #444;
+  line-height: 1.7;
+}
+
+/* ===== 引用グリーン ===== */
+.quote-green {
+  background: linear-gradient(135deg, #3d7a3d, #5a9a5a);
+  border-radius: 12px;
+  padding: 20px 28px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.quote-green-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.quote-green-sub {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.8);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* ===== 引用レッド ===== */
+.quote-red {
+  background: linear-gradient(135deg, #dc503c, #e87060);
+  border-radius: 12px;
+  padding: 20px 28px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.quote-red-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ===== 心理カード ===== */
+.psychology-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 680px) {
+  .psychology-grid { grid-template-columns: 1fr; }
+}
+
+.psychology-card {
+  background: #fff;
+  border: 1.5px solid #e8e4dc;
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.psychology-card:hover {
+  border-color: rgba(201,162,39,0.4);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.psychology-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.psychology-icon.anxiety { background: rgba(220,80,60,0.08); }
+.psychology-icon.doubt { background: rgba(201,162,39,0.08); }
+.psychology-icon.compare { background: rgba(61,122,61,0.08); }
+
+.psychology-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 8px;
+}
+
+.psychology-desc {
+  font-size: 0.72rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ===== 失敗カード ===== */
+.failure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .failure-grid { grid-template-columns: 1fr; }
+}
+
+.failure-card {
+  background: rgba(220,80,60,0.03);
+  border: 1.5px solid rgba(220,80,60,0.15);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.failure-card .failure-mark {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #dc503c;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.failure-card .failure-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #dc503c;
+  margin-bottom: 6px;
+}
+
+.failure-card .failure-desc {
+  font-size: 0.72rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ===== 7ステップフロー ===== */
+.step-flow {
+  margin: 24px 0;
+  position: relative;
+}
+
+.step-item {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  position: relative;
+}
+
+.step-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 56px;
+  bottom: -4px;
+  width: 2px;
+  background: linear-gradient(to bottom, #3d7a3d, rgba(61,122,61,0.2));
+}
+
+.step-number {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3d7a3d, #5a9a5a);
+  color: #fff;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+  z-index: 1;
+}
+
+.step-content {
+  flex: 1;
+  padding-top: 4px;
+}
+
+.step-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  font-size: 0.75rem;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* ===== 教育カード ===== */
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .education-grid { grid-template-columns: 1fr; }
+}
+
+.education-card {
+  border-radius: 12px;
+  padding: 24px;
+  border: 1.5px solid #e8e4dc;
+  background: #fff;
+}
+
+.education-card .edu-num {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227, #e6c54b);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-align: center;
+  line-height: 28px;
+  margin-bottom: 10px;
+}
+
+.education-card .edu-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 8px;
+}
+
+.education-card .edu-question {
+  font-size: 0.78rem;
+  color: #c9a227;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.education-card .edu-list {
+  list-style: none;
+  font-size: 0.72rem;
+  color: #555;
+  line-height: 1.9;
+}
+
+.education-card .edu-list li::before {
+  content: '●';
+  font-size: 0.35rem;
+  margin-right: 8px;
+  vertical-align: middle;
+  color: #c9a227;
+}
+
+/* ===== BEFORE/AFTER ===== */
+.ba-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: center;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .ba-container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ba-arrow { transform: rotate(90deg); }
+}
+
+.ba-box {
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.ba-box.before {
+  background: rgba(220,80,60,0.04);
+  border: 1.5px solid rgba(220,80,60,0.2);
+}
+
+.ba-box.after {
+  background: rgba(61,122,61,0.04);
+  border: 1.5px solid rgba(61,122,61,0.2);
+}
+
+.ba-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+
+.ba-box.before .ba-label { color: #dc503c; }
+.ba-box.after .ba-label { color: #3d7a3d; }
+
+.ba-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 10px;
+}
+
+.ba-list {
+  list-style: none;
+  font-size: 0.72rem;
+  color: #555;
+  line-height: 2;
+}
+
+.ba-list li::before {
+  content: '●';
+  font-size: 0.35rem;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.ba-box.before .ba-list li::before { color: #dc503c; }
+.ba-box.after .ba-list li::before { color: #3d7a3d; }
+
+.ba-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-size: 1.8rem;
+  color: #c9a227;
+}
+
+/* ===== まとめスライド ===== */
+.summary-banner {
+  background: linear-gradient(135deg, #3d7a3d, #5a9a5a);
+  border-radius: 12px;
+  padding: 28px 32px;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.summary-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.summary-list {
+  list-style: none;
+  font-size: 0.8rem;
+  line-height: 2.2;
+}
+
+.summary-list li::before {
+  content: '✦';
+  margin-right: 10px;
+  color: #e6c54b;
+}
+
+/* ===== 大きいメッセージ ===== */
+.big-message {
+  text-align: center;
+  padding: 32px 20px;
+  margin: 20px 0;
+}
+
+.big-message-text {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  letter-spacing: 0.08em;
+  line-height: 2;
+}
+
+.big-message-sub {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 8px;
+}
+
+/* ===== チェックリスト ===== */
+.checklist-grid {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  background: rgba(201,162,39,0.04);
+  border: 1px solid rgba(201,162,39,0.15);
+  border-radius: 10px;
+}
+
+.checklist-box {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #c9a227;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checklist-content {
+  flex: 1;
+}
+
+.checklist-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 4px;
+}
+
+.checklist-desc {
+  font-size: 0.7rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ===== タイムライン（自院ワーク） ===== */
+.timeline-bar {
+  display: flex;
+  margin: 24px 0 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 48px;
+}
+
+.timeline-bar-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.timeline-bar-item:nth-child(1) { background: #3d7a3d; flex: 2; }
+.timeline-bar-item:nth-child(2) { background: #c9a227; flex: 2; }
+.timeline-bar-item:nth-child(3) { background: #dc503c; flex: 4; }
+.timeline-bar-item:nth-child(4) { background: #6b46c1; flex: 2; }
+
+/* ===== サマリーアプローチ ===== */
+.summary-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .summary-approach-grid { grid-template-columns: 1fr; }
+}
+
+.summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #faf8f4;
+  border-radius: 10px;
+  border-left: 3px solid;
+}
+
+.summary-item.green { border-left-color: #3d7a3d; }
+.summary-item.orange { border-left-color: #c9a227; }
+
+.summary-item-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.summary-item-text {
+  font-size: 0.75rem;
+  color: #444;
+  line-height: 1.7;
+}
+
+.summary-item-text strong {
+  color: #2a2a2a;
+}
+
+/* ===== 成約率カード ===== */
+.success-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 680px) {
+  .success-grid { grid-template-columns: 1fr; }
+}
+
+.success-card {
+  background: #fff;
+  border: 1.5px solid rgba(61,122,61,0.2);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.success-card:hover {
+  border-color: rgba(61,122,61,0.4);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.success-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(61,122,61,0.08);
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.success-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  margin-bottom: 8px;
+}
+
+.success-desc {
+  font-size: 0.7rem;
+  color: #666;
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* ===== 本質カード（左右レイアウト） ===== */
+.essence-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .essence-container { grid-template-columns: 1fr; }
+}
+
+.essence-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.essence-card {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1.5px solid #e8e4dc;
+  background: #fff;
+}
+
+.essence-card .essence-icon {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.essence-card .essence-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2a2a2a;
+  margin-bottom: 6px;
+}
+
+.essence-card .essence-desc {
+  font-size: 0.72rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+.essence-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.seek-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(61,122,61,0.04);
+  border: 1px solid rgba(61,122,61,0.12);
+  border-radius: 10px;
+}
+
+.seek-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.seek-content { flex: 1; }
+
+.seek-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3d7a3d;
+  margin-bottom: 4px;
+}
+
+.seek-desc {
+  font-size: 0.68rem;
+  color: #666;
+  line-height: 1.6;
+}
+
+</style>
+</head>
+<body>
+<div class="page" style="padding-top:32px; padding-bottom:60px;">
+
+<!-- ===== SLIDE 1: TITLE ===== -->
+<div class="title-slide">
+  <div class="title-top">
+    <span>HIRAMORI JUKU — 9TH TERM</span>
+    <span>SESSION 01 / SECTION 03</span>
+  </div>
+  <div class="title-main">
+    <div class="title-kikan">平森塾 1回 第3部</div>
+    <div class="title-main-text">入口戦略</div>
+    <div class="title-sub-text">〜初診で未来は決まる〜</div>
+    <div class="core-message-box">
+      <div class="core-message-label">CORE MESSAGE</div>
+      <div class="core-message-text">「初診は施術日ではなく教育日である。」</div>
+    </div>
+  </div>
+  <div class="title-footer">CONFIDENTIAL — 平森塾 第9期 受講者限定資料</div>
+</div>
+
+<!-- ===== SLIDE 2: なぜ入口が重要なのか ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 02 ／ なぜ入口が重要なのか</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">01</div>
+      STEP1 入口戦略 〜初診で未来は決まる〜
+    </div>
+
+    <p style="font-family:'Noto Serif JP',serif; font-size:0.95rem; font-weight:700; color:#2a2a2a; margin-bottom:16px;">● 初診患者様の心理状態</p>
+
+    <div class="quote-green">
+      <div class="quote-green-text">「初診の印象がすべての出発点になる」</div>
+      <div class="quote-green-sub">入口での「理解」がその後の行動を決える</div>
+    </div>
+
+    <div class="psychology-grid">
+      <div class="psychology-card">
+        <div class="psychology-icon anxiety">?</div>
+        <div class="psychology-name">不安</div>
+        <div class="psychology-desc">本当に治るのか、どんな先生なのか、という不安</div>
+      </div>
+      <div class="psychology-card">
+        <div class="psychology-icon doubt">&#x1F50D;</div>
+        <div class="psychology-name">疑い</div>
+        <div class="psychology-desc">売り込まれないか、技術は確かなのかという疑念</div>
+      </div>
+      <div class="psychology-card">
+        <div class="psychology-icon compare">&#x2696;&#xFE0F;</div>
+        <div class="psychology-name">比較</div>
+        <div class="psychology-desc">他院との違いは何か、自分に合っているかの選別</div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <div class="point-label">POINT</div>
+      <div class="point-text">入口での「理解」がその後の行動を決める：</div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <div class="info-card green-light">
+        <ul style="list-style:none; font-size:0.82rem; color:#444; line-height:2.2;">
+          <li style="display:flex; align-items:flex-start; gap:8px;"><span style="color:#3d7a3d; font-weight:700;">●</span> 信頼関係（ラポール）の構築</li>
+          <li style="display:flex; align-items:flex-start; gap:8px;"><span style="color:#3d7a3d; font-weight:700;">●</span> 通院継続への納得感</li>
+          <li style="display:flex; align-items:flex-start; gap:8px;"><span style="color:#3d7a3d; font-weight:700;">●</span> 紹介が発生する心理的土壌</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: 初診で決まる3つのポイント ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 03 ／ 初診で決まる3つのポイント</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon orange">01</div>
+      POINT 01：経営の安定を左右する「3つの経営数値」
+    </div>
+
+    <p style="font-size:0.82rem; color:#555; line-height:1.8; margin-bottom:20px;">初診時の対応は、単なる一時的な満足度ではありません。この期間に決定されます。</p>
+
+    <div class="limit-grid">
+      <div class="limit-card">
+        <div class="limit-num">1</div>
+        <div class="limit-icon">&#x1F504;</div>
+        <div class="limit-title">継続するか</div>
+        <div class="limit-desc">LTVの向上 — 初診での信頼構築が、長期的な通院継続と生涯売上を決定づけます。</div>
+      </div>
+      <div class="limit-card">
+        <div class="limit-num">2</div>
+        <div class="limit-icon">&#x1F91D;</div>
+        <div class="limit-title">紹介するか</div>
+        <div class="limit-desc">信頼の証 — 「この先生を紹介したい」と思わせる初診体験が、口コミの原点になります。</div>
+      </div>
+      <div class="limit-card">
+        <div class="limit-num">3</div>
+        <div class="limit-icon">&#x1F4B0;</div>
+        <div class="limit-title">単価が上がるか</div>
+        <div class="limit-desc">価値の理解 — 患者様が施術の価値を深く理解することで、適正な単価設定が可能になります。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4: 多くの院が失敗する初診対応 ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 04 ／ 多くの院が失敗する初診対応</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon red">&#x26A0;</div>
+      多くの院が失敗する初診対応
+    </div>
+
+    <div class="quote-red">
+      <div class="quote-red-text">良かれと思ってやっていることが、実は「離脱」を招いていませんか？</div>
+    </div>
+
+    <div class="failure-grid">
+      <div class="failure-card">
+        <div class="failure-mark">&#x2716; すでにしまって</div>
+        <div class="failure-title">技術要約だけの初診</div>
+        <div class="failure-desc">初めてなのに施術に入ってしまう。患者様の理解が追いつかないまま進行してしまいます。</div>
+      </div>
+      <div class="failure-card">
+        <div class="failure-mark">&#x2716; 良かれと思って</div>
+        <div class="failure-title">過剰な施術メニュー</div>
+        <div class="failure-desc">何種類もの施術をやってしまう。多すぎる施術は逆に患者様を混乱させます。</div>
+      </div>
+      <div class="failure-card">
+        <div class="failure-mark">&#x2716; でもこれは</div>
+        <div class="failure-title">説明時間の不足</div>
+        <div class="failure-desc">説明やアフターケアの時間がない。施術偏重で教育の機会を逃しています。</div>
+      </div>
+      <div class="failure-card">
+        <div class="failure-mark">&#x2716; いい人で</div>
+        <div class="failure-title">初回割引頼みの集客</div>
+        <div class="failure-desc">初回割引だけで、「また来てね」で終わってしまう。次回来院の動機づけが不十分です。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5: 初診の本質 ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 05 ／ 初診の本質</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">&#x2728;</div>
+      初診の本質
+    </div>
+
+    <div class="essence-container">
+      <div class="essence-left">
+        <div class="essence-card" style="border-left:3px solid #dc503c;">
+          <div class="essence-icon">&#x274C;</div>
+          <div class="essence-title">目の前の痛みを取る</div>
+          <div class="essence-desc">一回だけの施術で変化を見せて一時的に満足させること...ではない</div>
+        </div>
+        <div class="essence-card" style="border-left:3px solid #3d7a3d;">
+          <div class="essence-icon">&#x2B50;</div>
+          <div class="essence-title">患者様からの信頼を取る</div>
+          <div class="essence-desc">初診の最大の目的は「症状の消失」ではなく「深い信頼関係の構築」にあります</div>
+        </div>
+      </div>
+
+      <div class="essence-right">
+        <div class="quote-green" style="margin-bottom:12px;">
+          <div class="quote-green-text" style="font-size:0.85rem;">初診で患者様が求めるもの</div>
+          <div class="quote-green-sub">「深い信頼関係の構築」にあります</div>
+        </div>
+        <div class="seek-item">
+          <div class="seek-icon">&#x1F50D;</div>
+          <div class="seek-content">
+            <div class="seek-title">原因説明</div>
+            <div class="seek-desc">どこが悪いのか、なぜその状態になっているかを明確に伝える</div>
+          </div>
+        </div>
+        <div class="seek-item">
+          <div class="seek-icon">&#x1F6E1;&#xFE0F;</div>
+          <div class="seek-content">
+            <div class="seek-title">安心の通知</div>
+            <div class="seek-desc">改善するためには、どのようなプロセスを経るのか。この先生にまかせれば、もう大丈夫だと感じさせる</div>
+          </div>
+        </div>
+        <div class="seek-item">
+          <div class="seek-icon">&#x1F4AC;</div>
+          <div class="seek-content">
+            <div class="seek-title">安心の道筋</div>
+            <div class="seek-desc">あの問題を解決したら、どのような未来を味方にできるかを伝える</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <div class="point-label">POINT</div>
+      <div class="point-text">これらを実現したあとで、患者は「治る実感」を見つける</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 6: 初診導線の黄金フロー ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 06 ／ 初診導線の黄金フロー</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">&#x1F3AF;</div>
+      初診導線の黄金フロー「7つの必須ステップ」
+    </div>
+
+    <p style="font-size:0.82rem; color:#555; margin-bottom:24px;">信頼を築き、患者と未来は決まる〜</p>
+
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <div class="step-title">共感</div>
+          <div class="step-desc">不安に寄り添う。「辛いですよね」「わかります」安心感を持てる一歩を踏み出してもらう</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <div class="step-title">ヒアリング</div>
+          <div class="step-desc">なぜだるいか、何がつらいか。生活環境や深い悩みを丁寧に拾い上げる</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <div class="step-title">検査</div>
+          <div class="step-desc">持続的・客観的なデータで身体の状態を可視化する</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">04</div>
+        <div class="step-content">
+          <div class="step-title">原因説明</div>
+          <div class="step-desc">なぜ歪むのか？なぜこの痛みが出ているのか？構造的（骨格）×機能的（筋力）な視点を明確に伝える</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">05</div>
+        <div class="step-content">
+          <div class="step-title">ゴール設定</div>
+          <div class="step-desc">痛みを治すだけの未来ではなく具体的な到達目標。改善後の「理想の姿」を共有する</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">06</div>
+        <div class="step-content">
+          <div class="step-title">提案</div>
+          <div class="step-desc">改善に必要な動線指標的な回数・期間・プランを提示。費用を出し、結果を出し、納得感を持たせる</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">07</div>
+        <div class="step-content">
+          <div class="step-title">次回予約</div>
+          <div class="step-desc">改善への第一歩を踏み出す。「予約を取る」に踏み出してもらい納得を付ける</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="point-box">
+      <div class="point-label">POINT</div>
+      <div class="point-text">一つ一つのステップを丁寧に確認することで、無理な売り込みをせずとも自然と次回予約に繋がります。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 7: ゴール設定の落とし穴 ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 07 ／ ゴール設定の落とし穴</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon orange">&#x26A0;</div>
+      ゴール設定の落とし穴
+    </div>
+
+    <div class="vs-container">
+      <div class="vs-box left">
+        <div class="vs-box-title">&#x25B2; 離脱を招く「点」の戦略</div>
+        <ul class="vs-list">
+          <li>「痛みを取ること」だけを目標にする</li>
+          <li>違和感が消える＝通院理由の消滅</li>
+          <li>最短量は「治った」と自己判断し中断</li>
+          <li>ゴールの設計が決まらない</li>
+        </ul>
+      </div>
+      <div class="vs-divider">
+        <div class="vs-badge">VS</div>
+      </div>
+      <div class="vs-box right">
+        <div class="vs-box-title">&#x25CE; 継続を生む「線」の戦略</div>
+        <ul class="vs-list">
+          <li>痛みの先の「なりたい姿」を共有する</li>
+          <li>再発しない身体作りを継続する</li>
+          <li>現在の立ち位置とゴールまでの道筋を共有</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quote-green">
+      <div class="quote-green-text">「痛み改善」だけで終わらせない。</div>
+      <div class="quote-green-sub">患者様にとって「治った」と「痛くない」は同じ。最終的に「治った」と自己判断し中断。現在の立ち位置とゴールまでの道筋を提示することが重要です。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 8: 初診で教育するべき4つの内容 ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 08 ／ 初診で教育するべき4つの内容</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon orange">&#x1F4DA;</div>
+      初診で教育するべき4つの内容
+    </div>
+
+    <div class="education-grid">
+      <div class="education-card">
+        <div class="edu-num">1</div>
+        <div class="edu-title">痛みの「原因」</div>
+        <div class="edu-question">Q: なぜ、この痛みが出ているのか？</div>
+        <ul class="edu-list">
+          <li>構造的（骨格）×機能的（筋力）</li>
+          <li>「原因」が解説のポイントとなる視点</li>
+        </ul>
+      </div>
+      <div class="education-card">
+        <div class="edu-num">2</div>
+        <div class="edu-title">「放置」のリスク</div>
+        <div class="edu-question">&#x25B2; 放置するとどうなるのか？（悪化予測）</div>
+        <ul class="edu-list">
+          <li>中短期的による他部位への波及リスク</li>
+          <li>「今やる理由」を期限に提示する</li>
+        </ul>
+      </div>
+      <div class="education-card">
+        <div class="edu-num">3</div>
+        <div class="edu-title">「生活習慣」の改善</div>
+        <div class="edu-question">日常のクセが痛みの原因である認識</div>
+        <ul class="edu-list">
+          <li>院外での23時間の重要性</li>
+          <li>通院を「治る」と「治らない」の理解ステップ</li>
+        </ul>
+      </div>
+      <div class="education-card">
+        <div class="edu-num">4</div>
+        <div class="edu-title">「継続」の必要性</div>
+        <div class="edu-question">1回で「治る」と「治らない」の関連</div>
+        <ul class="edu-list">
+          <li>組織が入れ替わるまでの改善ステップ</li>
+          <li>通院を「治療」に変える教育</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 9: 患者様の認識を書き換える ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 09 ／ 患者様の認識を書き換える</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">&#x1F504;</div>
+      患者様の認識を書き換える
+    </div>
+
+    <div class="ba-container">
+      <div class="ba-box before">
+        <div class="ba-label">BEFORE</div>
+        <div class="ba-title">短期的な「痛み」への回想</div>
+        <ul class="ba-list">
+          <li>「今ある痛みを今すぐ取ってほしい」</li>
+          <li>その場限りの変化を重視する</li>
+          <li>良くなったら通院を止める考え</li>
+        </ul>
+      </div>
+      <div class="ba-arrow">&#x27A1;</div>
+      <div class="ba-box after">
+        <div class="ba-label">AFTER</div>
+        <div class="ba-title">長期的な「健康」への投資</div>
+        <ul class="ba-list">
+          <li>「再発しない身体を作りたい」</li>
+          <li>根本的な原因の変化を重視する</li>
+          <li>良い状態を維持する為に通う考え</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-card green-light" style="margin-top:20px;">
+      <p style="font-family:'Noto Serif JP',serif; font-size:0.9rem; font-weight:700; color:#3d7a3d; line-height:1.8;">初診の「説明」で、患者様の通院目的をアップデートすることが不可欠です。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 10: 初診成約率80%を誇る院の共通点 ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 10 ／ 初診成約率80%を誇る院の共通点</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">&#x1F3C6;</div>
+      初診成約率80%を誇る院の共通点
+    </div>
+
+    <div class="success-grid">
+      <div class="success-card">
+        <div class="success-icon">&#x1F4CA;</div>
+        <div class="success-name">検査の価値提供</div>
+        <div class="success-desc">現在の身体の状態を視覚化・数値化して提示。「見える」ことへの価値を提供します。</div>
+      </div>
+      <div class="success-card">
+        <div class="success-icon">&#x1F3AF;</div>
+        <div class="success-name">通院理由の明確化</div>
+        <div class="success-desc">なぜ「今」なのか、なぜ「当院」なのか。改善の道筋をイメージさせ「選ばれる必然性」を言語化します。</div>
+      </div>
+      <div class="success-card">
+        <div class="success-icon">&#x1F6A9;</div>
+        <div class="success-name">明確なゴール設定</div>
+        <div class="success-desc">「いつまでに、どうなるか」具体的な未来を提示する。改善の道筋をイメージさせます。</div>
+      </div>
+    </div>
+
+    <div class="quote-green">
+      <div class="quote-green-text">成約率の高い院は「施術技術」よりも「患者様の理解と納得」を優先している</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 11: 自院ワーク① ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 11 ／ 自院ワーク①</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon orange">&#x270F;&#xFE0F;</div>
+      自院ワーク①：初診時間の内訳分析
+    </div>
+
+    <p style="font-size:0.82rem; color:#555; line-height:1.8; margin-bottom:20px;">まずは現状を可視化しましょう。初診にかける合計時間の内訳はどのようになっていますか？<br>「どこに時間をかけ、どこを削るべきか」を考える出発点です。</p>
+
+    <div class="timeline-bar">
+      <div class="timeline-bar-item">問診・聴取</div>
+      <div class="timeline-bar-item">検査・説明</div>
+      <div class="timeline-bar-item">施術</div>
+      <div class="timeline-bar-item">提案・予約</div>
+    </div>
+
+    <div class="info-card red-light" style="margin-top:16px;">
+      <p style="font-size:0.78rem; color:#dc503c; font-weight:600;">&#x26A0; 施術時間が大きすぎて、教育や提案の時間が不足していませんか？</p>
+    </div>
+
+    <div style="margin-top:20px; padding:16px 20px; background:#faf8f4; border-radius:10px; border:1px solid #e8e4dc; text-align:center;">
+      <span style="font-size:0.82rem; color:#888;">合計初診時間：約</span>
+      <span style="display:inline-block; width:80px; border-bottom:2px solid #c9a227; margin:0 4px;">&nbsp;</span>
+      <span style="font-size:0.82rem; color:#888;">分</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 12: 自院ワーク② ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 12 ／ 自院ワーク②</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon orange">&#x270F;&#xFE0F;</div>
+      自院ワーク②：未継続理由の分析
+    </div>
+
+    <p style="font-family:'Noto Serif JP',serif; font-size:0.95rem; font-weight:700; color:#2a2a2a; margin-bottom:8px;">「なぜ、あの患者は二度と来院しなかったのでしょうか？」</p>
+    <p style="font-size:0.78rem; color:#888; margin-bottom:24px;">未継続の主な要因（推測を含む）：</p>
+
+    <div class="checklist-grid">
+      <div class="checklist-item">
+        <div class="checklist-box"></div>
+        <div class="checklist-content">
+          <div class="checklist-title">説明・納得感の不足</div>
+          <div class="checklist-desc">原因がよくわからなかった。「何をされたか」を思い出せない</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-box"></div>
+        <div class="checklist-content">
+          <div class="checklist-title">ヒアリングの深掘り不足</div>
+          <div class="checklist-desc">患者が本当に気にしていること「何のため」が読めなくなった</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-box"></div>
+        <div class="checklist-content">
+          <div class="checklist-title">ゴール設定の未共有</div>
+          <div class="checklist-desc">価値と価値感のミスマッチ。「何をゴールに」「以上の効果が持続」を思い出してもらう</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="checklist-box"></div>
+        <div class="checklist-content">
+          <div class="checklist-title">心理的ハードル・不信感</div>
+          <div class="checklist-desc">先生との相性が合わないと感じた。次回予約的に対応に満足できなかった</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 13: 第三部まとめ ===== -->
+<div class="slide">
+  <div class="slide-header">
+    <span class="section-badge">SECTION 03</span>
+    <span>SLIDE 13 ／ 第三部まとめ</span>
+  </div>
+  <div class="slide-body">
+    <div class="section-title-bar">
+      <div class="sec-icon green">&#x2705;</div>
+      第三部まとめ
+    </div>
+
+    <div class="summary-banner">
+      <div class="summary-title">初診は売上の入口ではなく、LTVの入口である</div>
+    </div>
+
+    <div class="summary-approach-grid" style="margin-bottom:24px;">
+      <div class="summary-item green">
+        <div class="summary-item-icon">&#x1F4D6;</div>
+        <div class="summary-item-text"><strong>教育の場としての初診</strong><br>初診は単なる施術日ではありません。患者様の自身の体を正しく理解する「教育の日」です</div>
+      </div>
+      <div class="summary-item orange">
+        <div class="summary-item-icon">&#x1F91D;</div>
+        <div class="summary-item-text"><strong>信頼の獲得</strong><br>目の前の痛みを取ることよりも上に、「この先生なら任せられる」という深い信頼を得ることが真の目的です。</div>
+      </div>
+    </div>
+
+    <div class="big-message">
+      <div class="big-message-text">説明 ＞ 技術</div>
+      <div class="big-message-sub">リピート率を左右するのは技術の高さだけではありません。「説明の深さ」が継続を生みます。</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

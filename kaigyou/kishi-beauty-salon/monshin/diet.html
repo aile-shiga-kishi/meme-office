@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダイエット整体コース 専用問診 | KISHI BEAUTY SALON</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: #f7f7f5; color: #2a2a2a; line-height: 1.8; }
+    .header { background: #fff; border-bottom: 2px solid #e8e2d8; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .header h1 { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; }
+    .header p { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .back-btn { background: #f7f5f0; border: 1px solid #e0dcd4; color: #6a5a3a; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+    .container { max-width: 700px; margin: 0 auto; padding: 32px 20px 60px; }
+    .form-title { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; text-align: center; margin-bottom: 8px; }
+    .form-sub { text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 32px; }
+    .section { margin-bottom: 32px; }
+    .section-label { font-size: 0.78rem; font-weight: 700; color: #b8965a; letter-spacing: 1px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid #e8e2d8; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 6px; }
+    .field input[type="text"], .field input[type="number"], .field textarea {
+      width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.85rem; font-family: inherit; background: #fff;
+    }
+    .field textarea { height: 80px; resize: vertical; }
+    .radio-group, .check-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .radio-group label, .check-group label { font-size: 0.82rem; font-weight: 400; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .radio-group input, .check-group input { width: 18px; height: 18px; accent-color: #b8965a; }
+    .inline-fields { display: flex; gap: 12px; flex-wrap: wrap; }
+    .inline-fields .field { flex: 1; min-width: 120px; }
+    .submit-area { text-align: center; margin-top: 40px; }
+    .submit-btn { background: #b8965a; color: #fff; border: none; padding: 14px 48px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+    @media print { .header, .back-btn, .submit-area { display: none; } }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>ダイエット整体コース 専用問診</h1>
+    <p>KISHI BEAUTY SALON</p>
+  </div>
+  <a href="index.html" class="back-btn">&#8592; 問診一覧</a>
+</div>
+
+<div class="container">
+  <div class="form-title">ダイエット整体コース カウンセリングシート</div>
+  <div class="form-sub">DIET BODY COURSE</div>
+
+  <div class="section">
+    <div class="section-label">体型のお悩み</div>
+    <div class="field">
+      <label>気になる箇所はどこですか？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> ぽっこりお腹</label>
+        <label><input type="checkbox"> ウエストのくびれがない</label>
+        <label><input type="checkbox"> 背中・脇の肉</label>
+        <label><input type="checkbox"> 二の腕</label>
+        <label><input type="checkbox"> 太もも</label>
+        <label><input type="checkbox"> お尻の形</label>
+        <label><input type="checkbox"> 全体的に体重を落としたい</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>脂肪がつきやすいのはどこですか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="fat_area" value="upper"> 上半身（肩・背中・腕）</label>
+        <label><input type="radio" name="fat_area" value="lower"> 下半身（お腹・太もも・お尻）</label>
+        <label><input type="radio" name="fat_area" value="all"> 全体的に</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">身体データ（任意）</div>
+    <div class="inline-fields">
+      <div class="field">
+        <label>身長</label>
+        <input type="text" placeholder="cm">
+      </div>
+      <div class="field">
+        <label>現在の体重</label>
+        <input type="text" placeholder="kg">
+      </div>
+      <div class="field">
+        <label>目標体重（あれば）</label>
+        <input type="text" placeholder="kg">
+      </div>
+    </div>
+    <div class="field">
+      <label>体重の変化について</label>
+      <div class="radio-group">
+        <label><input type="radio" name="weight_change" value="increase"> 最近増えた</label>
+        <label><input type="radio" name="weight_change" value="stable"> ずっとこの体重</label>
+        <label><input type="radio" name="weight_change" value="yoyo"> 増減を繰り返す</label>
+        <label><input type="radio" name="weight_change" value="postpartum"> 産後から戻らない</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">食事パターン</div>
+    <div class="field">
+      <label>1日の食事回数は？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="meals" value="1"> 1食</label>
+        <label><input type="radio" name="meals" value="2"> 2食</label>
+        <label><input type="radio" name="meals" value="3"> 3食</label>
+        <label><input type="radio" name="meals" value="snack"> 3食＋間食</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>夕食の時間帯は？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="dinner" value="before7"> 19時前</label>
+        <label><input type="radio" name="dinner" value="7to9"> 19〜21時</label>
+        <label><input type="radio" name="dinner" value="after9"> 21時以降</label>
+        <label><input type="radio" name="dinner" value="irregular"> バラバラ</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>食事で気になることは？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 早食い</label>
+        <label><input type="checkbox"> 甘いものが好き</label>
+        <label><input type="checkbox"> 炭水化物が多い</label>
+        <label><input type="checkbox"> 野菜が少ない</label>
+        <label><input type="checkbox"> 水分をあまり摂らない</label>
+        <label><input type="checkbox"> お酒をよく飲む</label>
+        <label><input type="checkbox"> 特になし</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">運動・生活習慣</div>
+    <div class="field">
+      <label>現在の運動習慣は？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="exercise" value="none"> ほぼ運動しない</label>
+        <label><input type="radio" name="exercise" value="walk"> 散歩・ウォーキング程度</label>
+        <label><input type="radio" name="exercise" value="1week"> 週1回程度</label>
+        <label><input type="radio" name="exercise" value="3week"> 週2〜3回</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>冷え・むくみはありますか？</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 手足が冷える</label>
+        <label><input type="checkbox"> 夕方に足がむくむ</label>
+        <label><input type="checkbox"> 朝起きた時に顔がむくむ</label>
+        <label><input type="checkbox"> 便秘気味</label>
+        <label><input type="checkbox"> 特になし</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">過去のダイエット歴</div>
+    <div class="field">
+      <label>過去に試したダイエットは？（複数可）</label>
+      <div class="check-group">
+        <label><input type="checkbox"> 食事制限</label>
+        <label><input type="checkbox"> 糖質制限</label>
+        <label><input type="checkbox"> ファスティング</label>
+        <label><input type="checkbox"> ジム・筋トレ</label>
+        <label><input type="checkbox"> ランニング</label>
+        <label><input type="checkbox"> エステ</label>
+        <label><input type="checkbox"> サプリメント</label>
+        <label><input type="checkbox"> 特にない</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>上記の結果はいかがでしたか？</label>
+      <div class="radio-group">
+        <label><input type="radio" name="diet_result" value="success"> 成功して維持できた</label>
+        <label><input type="radio" name="diet_result" value="rebound"> 一時的に落ちたがリバウンド</label>
+        <label><input type="radio" name="diet_result" value="fail"> あまり変わらなかった</label>
+        <label><input type="radio" name="diet_result" value="quit"> 続けられなかった</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">目標・ご希望</div>
+    <div class="field">
+      <label>体型改善で一番叶えたいことは？</label>
+      <textarea placeholder="例：くびれを作りたい / 全体的にシルエットをスッキリさせたい / 代謝を上げたい"></textarea>
+    </div>
+    <div class="field">
+      <label>目標の期限はありますか？</label>
+      <input type="text" placeholder="例：3ヶ月後の旅行までに / 特になし">
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="submit-btn" onclick="window.print()">この内容で印刷する</button>
+  </div>
+</div>
+
+</body>
+</html>

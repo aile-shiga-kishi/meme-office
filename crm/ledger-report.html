@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AILE SHIGA | 台帳・日報統合管理</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1a6b3c;--primary-light:#e6f4ec;
+  --danger:#dc2626;--info:#2563eb;
+  --bg:#f0f2f5;--card:#fff;
+  --text:#1a1a2e;--text-sub:#6b7280;--text-muted:#9ca3af;
+  --border:#d0d0d0;--border-light:#e5e7eb;
+}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.4}
+
+/* Header */
+.header{background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#fff;padding:0 24px;height:50px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header-brand{display:flex;align-items:center;gap:10px}
+.header-logo{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,var(--primary),#2dd573);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
+.header-title{font-size:0.85rem;font-weight:800}
+.header-sub{font-size:0.5rem;color:rgba(255,255,255,0.4);letter-spacing:0.08em}
+.header-right{display:flex;align-items:center;gap:8px}
+.hbtn{padding:5px 14px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#fff;font-size:0.65rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s}
+.hbtn:hover{background:rgba(255,255,255,0.12)}
+.hbtn.green{background:var(--primary);border-color:var(--primary)}
+
+/* Tabs */
+.tabs-bar{display:flex;background:#fff;border-bottom:1px solid var(--border-light);position:sticky;top:50px;z-index:90}
+.tab{padding:10px 20px;font-size:0.75rem;font-weight:700;color:var(--text-sub);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.15s}
+.tab:hover{color:var(--text);background:#fafafa}
+.tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+
+/* Day bar */
+.day-bar{display:flex;align-items:center;gap:5px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--border-light);flex-wrap:wrap}
+.day-pill{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border-light);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;cursor:pointer;transition:all 0.12s;background:#fff;color:var(--text-sub);font-family:'Inter',sans-serif}
+.day-pill:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-light)}
+.day-pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.day-pill.has-data{border-color:#86efac;background:#f0fdf4;color:var(--primary)}
+.day-pill.today{box-shadow:0 0 0 2px #b8860b}
+.day-lbl{font-size:0.7rem;font-weight:800;margin-right:6px}
+
+.content{padding:16px 24px;max-width:1500px;margin:0 auto}
+.section{display:none}.section.active{display:block}
+
+/* ===== SPREADSHEET EXACT REPLICA ===== */
+.ss{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:2px solid #000}
+.ss td,.ss th{border:1px solid #000;padding:2px 4px;vertical-align:middle;height:28px}
+.ss .hdr{background:#e8eeda;font-weight:700;text-align:center}
+.ss .hdr2{background:#f5f0e0;font-weight:700;text-align:center}
+.ss .sumrow{background:#fffde0}
+.ss .label{font-weight:700;text-align:center;white-space:nowrap;font-size:11px}
+.ss .val-cell{text-align:right;font-weight:800;font-family:'Inter',monospace;font-size:13px;padding-right:6px;min-width:80px}
+.ss .yen{text-align:center;font-size:10px;color:#666}
+.ss .count-cell{text-align:center;font-weight:800;font-family:'Inter',monospace;font-size:13px}
+.ss .input-cell{padding:0}
+.ss input[type=text],
+.ss input[type=number]{width:100%;height:100%;min-height:26px;border:none;background:transparent;text-align:center;font-size:12px;font-family:inherit;padding:2px 4px;outline:none}
+.ss input[type=text]:focus,
+.ss input[type=number]:focus{background:#e8f5e9;outline:2px solid var(--primary);outline-offset:-2px}
+.ss input.money{text-align:right;padding-right:6px;font-family:'Inter',monospace}
+.ss input.name{text-align:left;font-weight:600;padding-left:4px}
+.ss select{width:100%;height:100%;min-height:26px;border:none;background:transparent;font-size:11px;font-family:inherit;text-align:center;outline:none;cursor:pointer}
+.ss select:focus{background:#e8f5e9}
+.ss input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--primary)}
+.ss .row-num{background:#f8f8f8;text-align:center;font-weight:800;color:#999;font-family:'Inter',monospace;font-size:11px;width:30px}
+.ss .data-row:hover{background:#f8fff8}
+.ss .data-row.filled{background:#fcfff8}
+.ss .menu-hdr{font-size:10px;width:38px;min-width:38px}
+.ss .name-display{text-align:left;padding-left:6px;font-weight:600;color:var(--text);min-width:120px;font-size:12px;background:#fafafa}
+
+/* Report */
+.rpt{background:#fff;border:1px solid var(--border-light);border-radius:8px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.rpt-hdr{padding:12px 16px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-bottom:1px solid #c7d2fe;display:flex;align-items:center;justify-content:space-between}
+.rpt-title{font-size:0.8rem;font-weight:800;color:#3730a3}
+.rpt-body{padding:16px}
+.rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rpt-sec{margin-bottom:12px}
+.rpt-sec-title{font-size:0.68rem;font-weight:800;margin-bottom:6px;padding-bottom:3px;border-bottom:2px solid var(--primary)}
+.rpt-tbl{width:100%;border-collapse:collapse;font-size:0.7rem}
+.rpt-tbl th{padding:5px 6px;text-align:left;font-weight:700;color:var(--text-sub);font-size:0.58rem;background:#f9fafb}
+.rpt-tbl td{padding:5px 6px;border-bottom:1px solid #f3f4f6}
+.rpt-tbl .v{text-align:right;font-weight:800;font-family:'Inter',sans-serif}
+.rpt-tbl .big{font-size:0.85rem;color:var(--primary)}
+.mini-kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.mini-kpi-card{padding:10px;border-radius:6px;background:#f9fafb;border:1px solid var(--border-light);text-align:center}
+.mini-kpi-label{font-size:0.5rem;color:var(--text-sub);font-weight:600}
+.mini-kpi-val{font-size:1.1rem;font-weight:900;font-family:'Inter',sans-serif;margin-top:1px}
+
+/* Dashboard */
+.dash-kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:16px}
+.dk{background:#fff;border:1px solid var(--border-light);border-radius:8px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.dk-icon{font-size:1.3rem;margin-bottom:6px}
+.dk-label{font-size:0.55rem;color:var(--text-sub);font-weight:700}
+.dk-val{font-size:1.4rem;font-weight:900;font-family:'Inter',sans-serif}
+.bar-chart{display:flex;align-items:flex-end;gap:3px;height:120px}
+.bar{flex:1;border-radius:3px 3px 0 0;min-height:2px;transition:height 0.3s;position:relative;background:linear-gradient(180deg,var(--primary),#34d399)}
+.bar-lbl{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--text-muted);white-space:nowrap}
+
+.toast{position:fixed;bottom:20px;right:20px;background:#1a1a2e;color:#fff;padding:10px 20px;border-radius:8px;font-size:0.72rem;font-weight:600;transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:900px){
+  .content{padding:10px 8px}
+  .rpt-grid{grid-template-columns:1fr}
+  .mini-kpi{grid-template-columns:repeat(3,1fr)}
+  .day-pill{width:28px;height:28px;font-size:0.6rem}
+}
+@media print{
+  .header,.tabs-bar,.day-bar{display:none!important}
+  .content{padding:0!important}
+  body{background:#fff!important}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">A</div>
+    <div><div class="header-title">AILE SHIGA</div><div class="header-sub">LEDGER & REPORT</div></div>
+  </div>
+  <div class="header-right">
+    <span style="font-size:0.65rem;color:rgba(255,255,255,0.5)" id="h-date"></span>
+    <select id="month-sel" class="hbtn" style="appearance:auto" onchange="chgMonth()"></select>
+    <button class="hbtn" onclick="doExport()">JSON</button>
+    <button class="hbtn" onclick="doImport()">読込</button>
+    <input type="file" id="imp-file" accept=".json" style="display:none" onchange="handleImport(event)">
+    <button class="hbtn green" onclick="doPrint()">印刷</button>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <div class="tab active" onclick="setMode('ledger')">台帳</div>
+  <div class="tab" onclick="setMode('report')">日報</div>
+  <div class="tab" onclick="setMode('dash')">月間ダッシュボード</div>
+</div>
+
+<div class="day-bar" id="day-bar"></div>
+
+<div class="content">
+  <div class="section active" id="sec-ledger"></div>
+  <div class="section" id="sec-report"></div>
+  <div class="section" id="sec-dash"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SK='aile_ledger_v2';
+const STAFF=['','井波','奥村','山口','中野','落合','岸'];
+const ROUTES=['','HP','既','紹','通','HPB','他','チラシ','Insta'];
+const ROWS=34;
+
+let mode='ledger',day=new Date().getDate(),month=new Date().toISOString().slice(0,7);
+let DB={}; try{DB=JSON.parse(localStorage.getItem(SK))||{}}catch{DB={}}
+// 顧客リスト (CRM index.htmlのIMPORT_CUSTOMERSから読み込み or localStorageから)
+let CUSTOMERS=[];
+try{
+  const crm=JSON.parse(localStorage.getItem('aile_crm_data'));
+  if(crm&&crm.customers)CUSTOMERS=crm.customers;
+}catch{}
+
+function save(){localStorage.setItem(SK,JSON.stringify(DB))}
+function dk(){return month+'-'+String(day).padStart(2,'0')}
+function dd(){if(!DB[dk()])DB[dk()]={p:[],m:{}};return DB[dk()]}
+function toN(v){if(!v&&v!==0)return 0;const n=Number(String(v).replace(/[¥,円\s]/g,''));return isNaN(n)?0:n}
+function yen(n){return n?'¥'+Math.round(n).toLocaleString():'¥0'}
+function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+
+// VLOOKUP: 番号 → 顧客名
+function vlookup(karteNo){
+  if(!karteNo)return '';
+  const k=String(karteNo).trim();
+  const c=CUSTOMERS.find(x=>String(x.karteNo)===k||String(x.id)===k);
+  return c?c.name:'';
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('h-date').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+  const sel=document.getElementById('month-sel');
+  const now=new Date();
+  for(let i=-6;i<=3;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    const k=d.toISOString().slice(0,7);
+    sel.innerHTML+=`<option value="${k}" ${k===month?'selected':''}>${d.getFullYear()}年${d.getMonth()+1}月</option>`;
+  }
+  renderDayBar();renderAll();
+});
+
+function chgMonth(){month=document.getElementById('month-sel').value;renderDayBar();renderAll()}
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['ledger','report','dash'][i]===m));
+  document.querySelectorAll('.section').forEach((s,i)=>s.classList.toggle('active',['sec-ledger','sec-report','sec-dash'][i]===s.id));
+  document.getElementById('day-bar').style.display=m==='dash'?'none':'';
+  renderAll();
+}
+
+function renderDayBar(){
+  const bar=document.getElementById('day-bar');
+  const [y,m]=month.split('-').map(Number);
+  const dim=new Date(y,m,0).getDate();
+  const today=new Date(),isThis=today.getFullYear()===y&&today.getMonth()+1===m,td=today.getDate();
+  let h='<span class="day-lbl">'+m+'月</span>';
+  for(let d=1;d<=dim;d++){
+    const k=month+'-'+String(d).padStart(2,'0');
+    const has=DB[k]&&DB[k].p&&DB[k].p.some(x=>x&&x.karteNo);
+    const cls=['day-pill'];
+    if(d===day)cls.push('active');if(has)cls.push('has-data');if(isThis&&d===td)cls.push('today');
+    h+=`<div class="${cls.join(' ')}" onclick="day=${d};renderDayBar();renderAll()">${d}</div>`;
+  }
+  bar.innerHTML=h;
+}
+
+function renderAll(){
+  if(mode==='ledger')renderLedger();
+  else if(mode==='report')renderReport();
+  else renderDash();
+}
+
+// ===== CALC (全関数) =====
+function calc(patients){
+  const s={visits:0,newP:0,kanrihi:0,cash:0,kaiinhi:0,kure:0,paypay:0,
+    kyo:0,hC:0,raku:0,bC:0,kaiin:0,ibC:0,
+    src:{HP:0,existing:0,shokai:0,tori:0,HPB:0,other:0}};
+  (patients||[]).forEach(p=>{
+    if(!p||!p.karteNo)return;
+    s.visits++;
+    const r=(p.route||'').trim();
+    if(r==='HP'){s.src.HP++;s.newP++}
+    else if(r==='既')s.src.existing++;
+    else if(r==='紹'){s.src.shokai++;s.newP++}
+    else if(r==='通'){s.src.tori++;s.newP++}
+    else if(r==='HPB'){s.src.HPB++;s.newP++}
+    else if(r&&r!=='既'){s.src.other++;s.newP++}
+    s.kanrihi+=toN(p.mgmt);s.cash+=toN(p.cash);s.kaiinhi+=toN(p.kaiinFee);
+    s.kure+=toN(p.cre);s.paypay+=toN(p.paypay);
+    if(p.kubi||p.koshi||p.neko)s.kyo++;
+    if(p.h)s.hC++;if(p.raku)s.raku++;if(p.biyou)s.bC++;if(p.kaiin)s.kaiin++;if(p.ib)s.ibC++;
+  });
+  // 関数再現
+  s.genkin=s.cash;           // 現金 = SUM(Q11:Q60)
+  s.souCredit=s.kure+s.paypay;   // 総クレジット = SUM(G5:H6) = クレ+PAYPAY
+  s.jihi=s.genkin+s.kaiinhi+s.kure+s.paypay; // 自費施術合計 = SUM(G3:H6)
+  s.ginko=s.kanrihi+s.genkin+s.kaiinhi;      // 銀行預け入れ = SUM(G2:H4)
+  s.goukei=s.kanrihi+s.genkin+s.kaiinhi+s.kure+s.paypay; // 合計売上 = SUM(G2:H6)
+  s.existP=s.visits-s.newP;
+  return s;
+}
+
+// ===== LEDGER (スプレッドシート完全再現) =====
+function renderLedger(){
+  const c=document.getElementById('sec-ledger');
+  const d=dd();const pts=d.p||[];
+  const s=calc(pts);
+  const [y,m]=month.split('-');
+  const dow=['日','月','火','水','木','金','土'][new Date(+y,+m-1,day).getDay()];
+  const dateStr=`${y}年${+m}月${day}日（${dow}）`;
+
+  let rows='';
+  for(let i=0;i<ROWS;i++){
+    const p=pts[i]||{};
+    const nm=vlookup(p.karteNo);
+    const filled=!!p.karteNo;
+    rows+=`<tr class="data-row${filled?' filled':''}">
+      <td class="row-num">${i+1}</td>
+      <td class="input-cell"><select onchange="up(${i},'route',this.value)">${ROUTES.map(r=>`<option${p.route===r?' selected':''}>${r}</option>`).join('')}</select></td>
+      <td class="input-cell"><input type="text" value="${esc(p.karteNo||'')}" onchange="up(${i},'karteNo',this.value);renderLedger()" placeholder="" style="font-family:Inter,monospace"></td>
+      <td class="name-display">${esc(nm||(p.karteNo?'#N/A':''))}</td>
+      <td class="input-cell"><select onchange="up(${i},'staff',this.value)">${STAFF.map(x=>`<option${p.staff===x?' selected':''}>${x}</option>`).join('')}</select></td>
+      <td class="input-cell"><input class="money" type="text" value="${p.mgmt||''}" onchange="up(${i},'mgmt',this.value);renderLedger()" placeholder="0"></td>
+      <td class="input-cell"><input type="text" value="${esc(p.gaku||'')}" onchange="up(${i},'gaku',this.value)" style="width:40px"></td>
+      <td class="input-cell"><input type="text" value="${esc(p.memo||'')}" onchange="up(${i},'memo',this.value)"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.kubi?'checked':''} onchange="up(${i},'kubi',this.checked);renderLedger()"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.koshi?'checked':''} onchange="up(${i},'koshi',this.checked);renderLedger()"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.neko?'checked':''} onchange="up(${i},'neko',this.checked);renderLedger()"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.h?'checked':''} onchange="up(${i},'h',this.checked);renderLedger()"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.raku?'checked':''} onchange="up(${i},'raku',this.checked);renderLedger()"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.biyou?'checked':''} onchange="up(${i},'biyou',this.checked);renderLedger()"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.kaiin?'checked':''} onchange="up(${i},'kaiin',this.checked);renderLedger()"></td>
+      <td style="text-align:center"><input type="checkbox" ${p.ib?'checked':''} onchange="up(${i},'ib',this.checked);renderLedger()"></td>
+      <td class="input-cell"><input class="money" type="text" value="${p.cash||''}" onchange="up(${i},'cash',this.value);renderLedger()" placeholder="0"></td>
+      <td class="input-cell"><input class="money" type="text" value="${p.kaiinFee||''}" onchange="up(${i},'kaiinFee',this.value);renderLedger()" placeholder="0"></td>
+      <td class="input-cell"><input class="money" type="text" value="${p.cre||''}" onchange="up(${i},'cre',this.value);renderLedger()" placeholder="0"></td>
+      <td class="input-cell"><input class="money" type="text" value="${p.paypay||''}" onchange="up(${i},'paypay',this.value);renderLedger()" placeholder="0"></td>
+    </tr>`;
+  }
+
+  c.innerHTML=`<table class="ss">
+    <!-- Row 1: 空ヘッダー -->
+    <tr style="height:20px"><td colspan="20" style="border:none;background:var(--bg)"></td></tr>
+    <!-- Row 2: 日付 | 管理費 | 自費施術合計 -->
+    <tr style="height:28px">
+      <td colspan="4" class="hdr" style="font-size:14px;text-align:left;padding-left:10px">${dateStr}</td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="label">管理費</td>
+      <td colspan="2" class="val-cell" style="background:#fffff0">${yen(s.kanrihi)}</td>
+      <td class="yen">円</td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td colspan="3" class="label">自費施術合計</td>
+      <td colspan="5" class="val-cell" style="background:#fffff0">${yen(s.jihi)}</td>
+      <td class="yen">円</td>
+      <td></td>
+    </tr>
+    <!-- Row 3: | 現金 | 総クレジット -->
+    <tr style="height:28px">
+      <td colspan="4" style="border:none;background:var(--bg)"></td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="label">現金</td>
+      <td colspan="2" class="val-cell" style="background:#fffff0">${yen(s.genkin)}</td>
+      <td class="yen">円</td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td colspan="3" class="label">総クレジット</td>
+      <td colspan="5" class="val-cell" style="background:#fffff0">${yen(s.souCredit)}</td>
+      <td class="yen">円</td>
+      <td></td>
+    </tr>
+    <!-- Row 4: 新患 No. | 会員費 | 銀行預入 -->
+    <tr style="height:28px">
+      <td class="label" style="background:#ffeaea;color:var(--danger)">新患</td>
+      <td class="count-cell" style="background:#ffeaea;color:var(--danger)">${s.newP}</td>
+      <td colspan="2" class="label" style="font-size:10px">No.</td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="label">会員費</td>
+      <td colspan="2" class="val-cell" style="background:#fffff0">${yen(s.kaiinhi)}</td>
+      <td class="yen">円</td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td colspan="3" class="label">銀行預け入れ</td>
+      <td colspan="5" class="val-cell" style="background:#fffff0">${yen(s.ginko)}</td>
+      <td class="yen">円</td>
+      <td></td>
+    </tr>
+    <!-- Row 5: | クレ | -->
+    <tr style="height:28px">
+      <td colspan="4" style="border:none;background:var(--bg)"></td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="label">クレ</td>
+      <td colspan="2" class="val-cell" style="background:#fffff0">${yen(s.kure)}</td>
+      <td class="yen">円</td>
+      <td colspan="11" style="border:none;background:var(--bg)"></td>
+    </tr>
+    <!-- Row 6: | PAYPAY | 構成比ラベル -->
+    <tr style="height:28px">
+      <td colspan="4" style="border:none;background:var(--bg)"></td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="label">PAYPAY</td>
+      <td colspan="2" class="val-cell" style="background:#fffff0">${yen(s.paypay)}</td>
+      <td class="yen">円</td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="hdr" style="font-size:10px">矯</td>
+      <td class="hdr" style="font-size:10px">H</td>
+      <td class="hdr" style="font-size:10px">楽</td>
+      <td class="hdr" style="font-size:10px">B</td>
+      <td class="hdr" style="font-size:10px">会員</td>
+      <td class="hdr" style="font-size:10px">IB</td>
+      <td colspan="4" style="border:none;background:var(--bg)"></td>
+    </tr>
+    <!-- Row 7: | 合計売上 | 構成比カウント -->
+    <tr class="sumrow" style="height:30px">
+      <td colspan="4" style="border:none;background:var(--bg)"></td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="label" style="background:#d4edda;font-size:12px">合計売上</td>
+      <td colspan="2" class="val-cell" style="background:#d4edda;font-size:15px;color:var(--primary)">${yen(s.goukei)}</td>
+      <td class="yen" style="background:#d4edda">円</td>
+      <td style="border:none;background:var(--bg)"></td>
+      <td class="count-cell" style="background:#e8eeda">${s.kyo}</td>
+      <td class="count-cell" style="background:#e8eeda">${s.hC}</td>
+      <td class="count-cell" style="background:#e8eeda">${s.raku}</td>
+      <td class="count-cell" style="background:#e8eeda">${s.bC}</td>
+      <td class="count-cell" style="background:#e8eeda">${s.kaiin}</td>
+      <td class="count-cell" style="background:#e8eeda">${s.ibC}</td>
+      <td colspan="4" style="border:none;background:var(--bg)"></td>
+    </tr>
+    <!-- 空行 -->
+    <tr><td colspan="20" style="height:6px;border:none;background:var(--bg)"></td></tr>
+    <!-- Row 10: ヘッダー -->
+    <tr>
+      <th class="hdr" style="width:30px">人数</th>
+      <th class="hdr" style="width:50px">経路</th>
+      <th class="hdr" style="width:55px">番号</th>
+      <th class="hdr" style="min-width:120px">名前</th>
+      <th class="hdr" style="width:55px">担当</th>
+      <th class="hdr" style="width:70px">管理費</th>
+      <th class="hdr" style="width:40px;font-size:9px">学<br>きんでん</th>
+      <th class="hdr" style="min-width:80px">メモ</th>
+      <th class="hdr menu-hdr">頸</th>
+      <th class="hdr menu-hdr">腰</th>
+      <th class="hdr menu-hdr">猫</th>
+      <th class="hdr menu-hdr">H</th>
+      <th class="hdr menu-hdr">楽</th>
+      <th class="hdr menu-hdr">美容</th>
+      <th class="hdr menu-hdr">会員</th>
+      <th class="hdr menu-hdr">IB</th>
+      <th class="hdr" style="min-width:70px">現金</th>
+      <th class="hdr" style="min-width:65px">会員費</th>
+      <th class="hdr" style="min-width:70px">クレ</th>
+      <th class="hdr" style="min-width:70px">PAYPAY</th>
+    </tr>
+    ${rows}
+  </table>`;
+}
+
+function up(i,f,v){
+  const d=dd();if(!d.p)d.p=[];
+  while(d.p.length<=i)d.p.push({});
+  d.p[i][f]=v;save();
+}
+
+// ===== REPORT =====
+function renderReport(){
+  const c=document.getElementById('sec-report');
+  const d=dd();const s=calc(d.p||[]);
+  const mt=calcMonth();
+  const [y,m]=month.split('-');
+  const dow=['日','月','火','水','木','金','土'][new Date(+y,+m-1,day).getDay()];
+  c.innerHTML=`<div class="rpt">
+    <div class="rpt-hdr"><div><div class="rpt-title">AILE 日報報告</div><div style="font-size:0.6rem;color:#6366f1;margin-top:2px">${y}年${+m}月${day}日（${dow}）</div></div><div style="font-size:0.55rem;padding:3px 10px;border-radius:20px;background:#818cf8;color:#fff;font-weight:700">自動連携</div></div>
+    <div class="rpt-body">
+      <div class="mini-kpi">
+        <div class="mini-kpi-card"><div class="mini-kpi-label">総来院数</div><div class="mini-kpi-val">${s.visits}</div></div>
+        <div class="mini-kpi-card"><div class="mini-kpi-label">新患</div><div class="mini-kpi-val" style="color:var(--danger)">${s.newP}</div></div>
+        <div class="mini-kpi-card"><div class="mini-kpi-label">既存</div><div class="mini-kpi-val">${s.existP}</div></div>
+        <div class="mini-kpi-card"><div class="mini-kpi-label">本日売上</div><div class="mini-kpi-val" style="color:var(--primary)">${yen(s.goukei)}</div></div>
+        <div class="mini-kpi-card"><div class="mini-kpi-label">当月累計</div><div class="mini-kpi-val" style="color:var(--info)">${yen(mt.goukei)}</div></div>
+      </div>
+      <div class="rpt-grid">
+        <div>
+          <div class="rpt-sec"><div class="rpt-sec-title">新患内訳 ー 本日</div>
+          <table class="rpt-tbl"><tr><th>合計</th><th>HP</th><th>既</th><th>紹介</th><th>通り</th><th>HPB</th><th>他</th></tr>
+          <tr><td class="v" style="color:var(--danger);font-weight:900">${s.newP}</td><td class="v">${s.src.HP}</td><td class="v">${s.src.existing}</td><td class="v">${s.src.shokai}</td><td class="v">${s.src.tori}</td><td class="v">${s.src.HPB}</td><td class="v">${s.src.other}</td></tr></table></div>
+          <div class="rpt-sec"><div class="rpt-sec-title">売上 ー 本日</div>
+          <table class="rpt-tbl">
+            <tr><td>管理費</td><td class="v">${yen(s.kanrihi)}</td></tr>
+            <tr><td>現金</td><td class="v">${yen(s.genkin)}</td></tr>
+            <tr><td>クレジット</td><td class="v">${yen(s.kure)}</td></tr>
+            <tr><td>会員費</td><td class="v">${yen(s.kaiinhi)}</td></tr>
+            <tr><td>PayPay</td><td class="v">${yen(s.paypay)}</td></tr>
+            <tr style="background:#f0fdf4"><td style="font-weight:900">合計</td><td class="v big">${yen(s.goukei)}</td></tr>
+          </table></div>
+          <div class="rpt-sec"><div class="rpt-sec-title">構成比 ー 本日</div>
+          <table class="rpt-tbl"><tr><th>矯正</th><th>H</th><th>楽トレ</th><th>美容</th><th>会員</th><th>IB</th></tr>
+          <tr><td class="v">${s.kyo}</td><td class="v">${s.hC}</td><td class="v">${s.raku}</td><td class="v">${s.bC}</td><td class="v">${s.kaiin}</td><td class="v">${s.ibC}</td></tr></table></div>
+        </div>
+        <div>
+          <div class="rpt-sec"><div class="rpt-sec-title" style="border-color:var(--info)">売上 ー 当月累計</div>
+          <table class="rpt-tbl">
+            <tr><td>管理費</td><td class="v">${yen(mt.kanrihi)}</td></tr>
+            <tr><td>現金</td><td class="v">${yen(mt.genkin)}</td></tr>
+            <tr><td>クレジット</td><td class="v">${yen(mt.kure)}</td></tr>
+            <tr><td>会員費</td><td class="v">${yen(mt.kaiinhi)}</td></tr>
+            <tr><td>PayPay</td><td class="v">${yen(mt.paypay)}</td></tr>
+            <tr style="background:#eff6ff"><td style="font-weight:900">合計</td><td class="v big" style="color:var(--info)">${yen(mt.goukei)}</td></tr>
+          </table></div>
+          <div class="rpt-sec"><div class="rpt-sec-title" style="border-color:var(--info)">KPI ー 当月</div>
+          <table class="rpt-tbl">
+            <tr><td>総来院数</td><td class="v">${mt.visits} 人</td></tr>
+            <tr><td>新患合計</td><td class="v" style="color:var(--danger)">${mt.newP} 人</td></tr>
+            <tr><td>稼働日数</td><td class="v">${mt.days} 日</td></tr>
+            <tr><td>1日平均売上</td><td class="v">${yen(mt.days?Math.round(mt.goukei/mt.days):0)}</td></tr>
+            <tr><td>客単価</td><td class="v">${yen(mt.visits?Math.round(mt.goukei/mt.visits):0)}</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div></div>`;
+}
+
+function calcMonth(){
+  const t={visits:0,newP:0,kanrihi:0,genkin:0,kaiinhi:0,kure:0,paypay:0,goukei:0,days:0,src:{HP:0,existing:0,shokai:0,tori:0,HPB:0,other:0}};
+  for(let d=1;d<=31;d++){
+    const k=month+'-'+String(d).padStart(2,'0');
+    const dd=DB[k];if(!dd||!dd.p)continue;
+    const s=calc(dd.p);if(!s.visits)continue;
+    t.days++;t.visits+=s.visits;t.newP+=s.newP;
+    t.kanrihi+=s.kanrihi;t.genkin+=s.genkin;t.kaiinhi+=s.kaiinhi;
+    t.kure+=s.kure;t.paypay+=s.paypay;t.goukei+=s.goukei;
+    Object.keys(s.src).forEach(k=>t.src[k]+=s.src[k]);
+  }
+  return t;
+}
+
+// ===== DASHBOARD =====
+function renderDash(){
+  const c=document.getElementById('sec-dash');
+  const mt=calcMonth();const [y,m]=month.split('-');
+  const dim=new Date(+y,+m,0).getDate();
+  let daily=[],mx=1;
+  for(let d=1;d<=dim;d++){
+    const k=month+'-'+String(d).padStart(2,'0');
+    const dd=DB[k];const s=dd&&dd.p?calc(dd.p):{goukei:0,visits:0};
+    daily.push(s);if(s.goukei>mx)mx=s.goukei;
+  }
+  c.innerHTML=`
+    <div style="font-size:0.95rem;font-weight:900;margin-bottom:14px">${+m}月 ダッシュボード</div>
+    <div class="dash-kpi">
+      <div class="dk"><div class="dk-icon">💰</div><div class="dk-label">月間売上</div><div class="dk-val" style="color:var(--primary)">${yen(mt.goukei)}</div></div>
+      <div class="dk"><div class="dk-icon">👥</div><div class="dk-label">総来院数</div><div class="dk-val">${mt.visits}</div></div>
+      <div class="dk"><div class="dk-icon">🆕</div><div class="dk-label">新患数</div><div class="dk-val" style="color:var(--danger)">${mt.newP}</div></div>
+      <div class="dk"><div class="dk-icon">💳</div><div class="dk-label">客単価</div><div class="dk-val">${yen(mt.visits?Math.round(mt.goukei/mt.visits):0)}</div></div>
+      <div class="dk"><div class="dk-icon">📊</div><div class="dk-label">日平均</div><div class="dk-val">${yen(mt.days?Math.round(mt.goukei/mt.days):0)}</div></div>
+    </div>
+    <div style="background:#fff;border:1px solid var(--border-light);border-radius:8px;padding:16px;margin-bottom:16px">
+      <div style="font-size:0.75rem;font-weight:800;margin-bottom:10px">日別売上</div>
+      <div class="bar-chart">${daily.map((d,i)=>{
+        const h=d.goukei>0?Math.max(3,Math.round(d.goukei/mx*110)):1;
+        return `<div class="bar" style="height:${h}px;${d.goukei===0?'background:#e5e7eb':''}"><div class="bar-lbl">${i+1}</div></div>`;
+      }).join('')}</div><div style="height:18px"></div>
+    </div>`;
+}
+
+// ===== EXPORT/IMPORT =====
+function doExport(){
+  const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='aile_ledger_'+month+'.json';a.click();
+  toast('保存しました');
+}
+function doImport(){document.getElementById('imp-file').click()}
+function handleImport(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);Object.assign(DB,d);save();renderDayBar();renderAll();toast('読み込みました');}catch{toast('読込エラー')}};
+  r.readAsText(f);e.target.value='';
+}
+function doPrint(){setMode('report');setTimeout(()=>window.print(),300)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+</script>
+</body>
+</html>

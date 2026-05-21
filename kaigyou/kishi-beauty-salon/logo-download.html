@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KISHI BEAUTY SALON - Logo Download</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #f5f3ef; color: #2a2a2a; padding: 40px 20px;
+    }
+    h1 {
+      text-align: center; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; letter-spacing: 8px; color: #b8965a; margin-bottom: 6px;
+    }
+    .subtitle { text-align: center; font-size: 0.8rem; color: #999; margin-bottom: 40px; letter-spacing: 2px; }
+    .cards { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+    .card {
+      background: white; border: 1px solid #e8e2d8; border-radius: 12px; overflow: hidden;
+    }
+    .card-header {
+      padding: 20px 28px; border-bottom: 1px solid #e8e2d8; background: #fdfbf7;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .card-title { font-size: 1rem; font-weight: 700; letter-spacing: 1px; }
+    .card-size { font-size: 0.75rem; color: #b8965a; letter-spacing: 2px; font-weight: 600; }
+    .card-use { font-size: 0.72rem; color: #999; }
+    .dl-btn {
+      display: inline-block; padding: 10px 24px; background: #b8965a; color: white;
+      border: none; border-radius: 6px; font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 2px; cursor: pointer; text-decoration: none; transition: background 0.2s;
+    }
+    .dl-btn:hover { background: #a07d3f; }
+    .preview-area {
+      padding: 24px; display: flex; justify-content: center; background: #fafafa;
+      overflow-x: auto;
+    }
+
+    /* ===== Canvas for rendering ===== */
+    .render-canvas { display: none; }
+
+    /* ===== 3000x600 横型プレビュー ===== */
+    .preview-wide {
+      width: 100%; max-width: 860px; aspect-ratio: 3000/600;
+      background: white; display: flex; align-items: center; justify-content: center;
+      border: 1px solid #e8e2d8;
+    }
+    .logo-h { display: flex; align-items: center; gap: 16px; }
+    .logo-h .wing-img { width: 60px; }
+    .logo-h .divider { width: 1px; height: 60px; background: #b8965a; opacity: 0.3; }
+    .logo-h .brand-tag {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px; color: #2a2a2a; letter-spacing: 3px; font-weight: 700; margin-bottom: 1px;
+    }
+    .logo-h .brand-tag span { color: #b8965a; }
+    .logo-h .brand-line { width: 100%; height: 1px; background: #b8965a; opacity: 0.3; margin: 4px 0; }
+    .logo-h .brand-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; color: #2a2a2a; letter-spacing: 6px; font-weight: 600;
+    }
+    .logo-h .brand-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; color: #b8965a; letter-spacing: 6px; font-weight: 600; margin-top: 1px;
+    }
+
+    /* ===== 364x515 縦型プレビュー ===== */
+    .preview-tall {
+      width: 280px; aspect-ratio: 364/515;
+      background: white; display: flex; align-items: center; justify-content: center;
+      border: 1px solid #e8e2d8;
+    }
+    .logo-v { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    .logo-v .wing-img { width: 60px; }
+    .logo-v .brand-tag {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px; color: #2a2a2a; letter-spacing: 3px; font-weight: 700;
+    }
+    .logo-v .brand-tag span { color: #b8965a; }
+    .logo-v .brand-line-v { width: 80px; height: 1px; background: #b8965a; opacity: 0.3; }
+    .logo-v .brand-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; color: #2a2a2a; letter-spacing: 8px; font-weight: 600;
+    }
+    .logo-v .brand-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; color: #b8965a; letter-spacing: 6px; font-weight: 600;
+    }
+
+    .loading { display: none; font-size: 0.75rem; color: #b8965a; margin-left: 12px; }
+  </style>
+</head>
+<body>
+
+<h1>LOGO DOWNLOAD</h1>
+<p class="subtitle">KISHI BEAUTY SALON - E1 Design</p>
+
+<div class="cards">
+
+  <!-- 3000x600 -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">横型ロゴ</div>
+        <div class="card-size">3000 × 600 px</div>
+        <div class="card-use">看板・横長バナー・Web用</div>
+      </div>
+      <div>
+        <button class="dl-btn" onclick="downloadWide()" id="btn-wide">PNG ダウンロード</button>
+        <span class="loading" id="loading-wide">生成中...</span>
+      </div>
+    </div>
+    <div class="preview-area">
+      <div class="preview-wide">
+        <div class="logo-h">
+          <img src="images/wing-logo.jpeg" alt="Wings" class="wing-img" crossorigin="anonymous">
+          <div class="divider"></div>
+          <div class="text-area">
+            <div class="brand-tag">小顔 <span>×</span> 姿勢改善</div>
+            <div class="brand-line"></div>
+            <div class="brand-main">KISHI</div>
+            <div class="brand-sub">BEAUTY SALON</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 364x515 -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">縦型ロゴ</div>
+        <div class="card-size">364 × 515 px</div>
+        <div class="card-use">SNS・名刺・ショップカード用</div>
+      </div>
+      <div>
+        <button class="dl-btn" onclick="downloadTall()" id="btn-tall">PNG ダウンロード</button>
+        <span class="loading" id="loading-tall">生成中...</span>
+      </div>
+    </div>
+    <div class="preview-area">
+      <div class="preview-tall">
+        <div class="logo-v">
+          <div class="brand-tag">小顔 <span>×</span> 姿勢改善</div>
+          <div class="brand-line-v"></div>
+          <img src="images/wing-logo.jpeg" alt="Wings" class="wing-img" crossorigin="anonymous">
+          <div class="brand-main">KISHI</div>
+          <div class="brand-sub">BEAUTY SALON</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Wing image preload
+const wingImg = new Image();
+wingImg.crossOrigin = 'anonymous';
+wingImg.src = 'images/wing-logo.jpeg';
+
+function downloadWide() {
+  const btn = document.getElementById('btn-wide');
+  const loading = document.getElementById('loading-wide');
+  btn.style.display = 'none';
+  loading.style.display = 'inline';
+
+  const W = 3000, H = 600;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // Center point
+  const cx = W / 2;
+  const cy = H / 2;
+
+  // Wing image
+  const wingW = 220, wingH = 220;
+  const startX = cx - 280;
+  ctx.drawImage(wingImg, startX, cy - wingH / 2, wingW, wingH);
+
+  // Divider
+  const divX = startX + wingW + 30;
+  ctx.strokeStyle = 'rgba(184,150,90,0.3)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(divX, cy - 110);
+  ctx.lineTo(divX, cy + 110);
+  ctx.stroke();
+
+  const textX = divX + 30;
+
+  // Tag: 小顔 × 姿勢改善
+  ctx.fillStyle = '#2a2a2a';
+  ctx.font = '700 46px "Noto Sans JP", sans-serif';
+  ctx.letterSpacing = '10px';
+  ctx.textBaseline = 'top';
+  const tagY = cy - 100;
+  // Draw with manual letter spacing
+  drawText(ctx, '小顔 ', textX, tagY, 10, '700 46px "Noto Sans JP"', '#2a2a2a');
+  const xAfter1 = measureText(ctx, '小顔 ', 10, '700 46px "Noto Sans JP"');
+  drawText(ctx, '×', textX + xAfter1, tagY, 10, '700 46px "Noto Sans JP"', '#b8965a');
+  const xAfter2 = measureText(ctx, '× ', 10, '700 46px "Noto Sans JP"');
+  drawText(ctx, ' 姿勢改善', textX + xAfter1 + xAfter2, tagY, 10, '700 46px "Noto Sans JP"', '#2a2a2a');
+
+  // Line
+  const lineY = tagY + 60;
+  ctx.strokeStyle = 'rgba(184,150,90,0.3)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(textX, lineY);
+  ctx.lineTo(textX + 500, lineY);
+  ctx.stroke();
+
+  // KISHI
+  const kishiY = lineY + 16;
+  drawText(ctx, 'KISHI', textX, kishiY, 18, '600 82px "Cormorant Garamond"', '#2a2a2a');
+
+  // BEAUTY SALON
+  const salonY = kishiY + 90;
+  drawText(ctx, 'BEAUTY SALON', textX, salonY, 20, '600 32px "Cormorant Garamond"', '#b8965a');
+
+  // Download
+  setTimeout(() => {
+    const link = document.createElement('a');
+    link.download = 'KISHI-BEAUTY-SALON-3000x600.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.style.display = 'inline-block';
+    loading.style.display = 'none';
+  }, 200);
+}
+
+function downloadTall() {
+  const btn = document.getElementById('btn-tall');
+  const loading = document.getElementById('loading-tall');
+  btn.style.display = 'none';
+  loading.style.display = 'inline';
+
+  const W = 364, H = 515;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  const cx = W / 2;
+
+  // Tag
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  const tagY = 100;
+  drawTextCenter(ctx, '小顔 × 姿勢改善', cx, tagY, 4, '700 18px "Noto Sans JP"', '#2a2a2a', '#b8965a');
+
+  // Line
+  const lineY = tagY + 32;
+  ctx.strokeStyle = 'rgba(184,150,90,0.3)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(cx - 70, lineY);
+  ctx.lineTo(cx + 70, lineY);
+  ctx.stroke();
+
+  // Wing
+  const wingSize = 110;
+  const wingY = lineY + 14;
+  ctx.drawImage(wingImg, cx - wingSize / 2, wingY, wingSize, wingSize);
+
+  // KISHI
+  const kishiY = wingY + wingSize + 14;
+  ctx.fillStyle = '#2a2a2a';
+  ctx.font = '600 42px "Cormorant Garamond", serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('K  I  S  H  I', cx, kishiY);
+
+  // BEAUTY SALON
+  const salonY = kishiY + 42;
+  ctx.fillStyle = '#b8965a';
+  ctx.font = '600 15px "Cormorant Garamond", serif';
+  ctx.fillText('B E A U T Y   S A L O N', cx, salonY);
+
+  setTimeout(() => {
+    const link = document.createElement('a');
+    link.download = 'KISHI-BEAUTY-SALON-364x515.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.style.display = 'inline-block';
+    loading.style.display = 'none';
+  }, 200);
+}
+
+// Helper: draw text with letter spacing (left aligned)
+function drawText(ctx, text, x, y, spacing, font, color) {
+  ctx.font = font;
+  ctx.fillStyle = color;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  let currentX = x;
+  for (let i = 0; i < text.length; i++) {
+    ctx.fillText(text[i], currentX, y);
+    currentX += ctx.measureText(text[i]).width + spacing;
+  }
+}
+
+function measureText(ctx, text, spacing, font) {
+  ctx.font = font;
+  let w = 0;
+  for (let i = 0; i < text.length; i++) {
+    w += ctx.measureText(text[i]).width + spacing;
+  }
+  return w;
+}
+
+// Helper: draw centered text with × in gold
+function drawTextCenter(ctx, text, cx, y, spacing, font, color, accentColor) {
+  ctx.font = font;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  // Measure total width
+  let totalW = 0;
+  for (let i = 0; i < text.length; i++) {
+    totalW += ctx.measureText(text[i]).width + spacing;
+  }
+  totalW -= spacing;
+  let currentX = cx - totalW / 2;
+  for (let i = 0; i < text.length; i++) {
+    ctx.fillStyle = text[i] === '\u00d7' || text[i] === '\xd7' ? accentColor : color;
+    if (text[i] === '×') ctx.fillStyle = accentColor;
+    ctx.fillText(text[i], currentX, y);
+    currentX += ctx.measureText(text[i]).width + spacing;
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会社案内 | 介護×鍼灸事業部</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f6af5;
+      --primary-dark: #3a52d4;
+      --primary-light: #eef1fd;
+      --accent: #764ba2;
+      --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-soft: linear-gradient(135deg, #f8faff 0%, #eef1fd 100%);
+      --text-dark: #1a1a2e;
+      --text-mid: #334155;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --bg: #f8faff;
+      --gold: #c9a227;
+      --gold-light: #fdf8ec;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    /* ===== COVER ===== */
+    .cover {
+      background: var(--gradient);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+      display: flex;
+      align-items: stretch;
+    }
+    .cover::before {
+      content: '';
+      position: absolute; top: -80px; left: 200px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .cover::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -40px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .cover-content {
+      flex: 1;
+      padding: 64px 60px 56px;
+      position: relative;
+      z-index: 2;
+    }
+    .cover-visual {
+      width: 600px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: #d4c9b8;
+      display: flex;
+      align-items: center;
+    }
+    .cover-visual svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+    }
+    .cover-inner { position: relative; z-index: 1; }
+    .cover-badge {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 4px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+    .cover-en {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      opacity: 0.7;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .cover-tagline {
+      font-size: 15px;
+      opacity: 0.85;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+    .cover-meta {
+      position: absolute;
+      bottom: 0; right: 0;
+      padding: 20px 24px;
+      text-align: right;
+      font-size: 11px;
+      opacity: 0.65;
+    }
+
+    /* ===== MAIN ===== */
+    main { max-width: 960px; margin: 0 auto; padding: 48px 40px 80px; }
+
+    /* ===== SECTION ===== */
+    .section { margin-bottom: 60px; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .section-label-bar {
+      width: 4px;
+      height: 28px;
+      background: var(--gradient);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .section-label-text {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    .section-header-block { margin-bottom: 28px; }
+
+    /* ===== GREETING ===== */
+    .greeting-box {
+      background: white;
+      border-radius: 12px;
+      padding: 36px 40px;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      position: relative;
+    }
+    .greeting-quote {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .greeting-quote::before {
+      content: '「';
+      font-size: 36px;
+      color: var(--primary);
+      opacity: 0.3;
+      line-height: 0;
+      vertical-align: -14px;
+      margin-right: 4px;
+    }
+    .greeting-body {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 2;
+    }
+    .greeting-sig {
+      margin-top: 24px;
+      text-align: right;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .greeting-sig strong {
+      display: block;
+      font-size: 16px;
+      color: var(--text-dark);
+      margin-top: 4px;
+    }
+
+    /* ===== OVERVIEW TABLE ===== */
+    .overview-table {
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .overview-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .overview-table th {
+      background: var(--gradient-soft);
+      width: 28%;
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .overview-table td {
+      padding: 14px 20px;
+      font-size: 14px;
+      color: var(--text-mid);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .overview-table tr:last-child th,
+    .overview-table tr:last-child td { border-bottom: none; }
+
+    /* ===== VMV ===== */
+    .vmv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .vmv-card {
+      background: white;
+      border-radius: 12px;
+      padding: 28px 28px;
+      border: 1px solid #e2e8f0;
+    }
+    .vmv-card.full { grid-column: 1 / -1; }
+    .vmv-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .vmv-label::after {
+      content: '';
+    }
+    .vmv-text {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    .vmv-values { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .vmv-value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--primary-light);
+      border-radius: 8px;
+    }
+    .vmv-value-num {
+      width: 24px; height: 24px;
+      background: var(--primary);
+      color: white;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .vmv-value-content strong { font-size: 14px; color: var(--text-dark); display: block; }
+    .vmv-value-content span { font-size: 12px; color: var(--text-light); }
+    .vmv-notice {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fef9ec;
+      border: 1px solid #f0d070;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #92720a;
+    }
+
+    /* ===== SERVICE OVERVIEW ===== */
+    .service-hero {
+      background: var(--gradient);
+      border-radius: 14px;
+      padding: 36px 40px;
+      color: white;
+      margin-bottom: 24px;
+    }
+    .service-hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .service-hero-body { font-size: 14px; line-height: 1.9; opacity: 0.9; }
+
+    .service-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--primary);
+    }
+    .feature-icon { font-size: 28px; margin-bottom: 12px; }
+    .feature-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .feature-body { font-size: 13px; color: var(--text-light); line-height: 1.8; }
+
+    /* ===== MERITS ===== */
+    .merits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .merit-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px 20px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .merit-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .merit-unit { font-size: 13px; color: var(--text-light); }
+    .merit-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+    .merit-desc { font-size: 12px; color: var(--text-light); line-height: 1.7; }
+
+    /* ===== PRICING ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .pricing-card {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      border: 1px solid #e2e8f0;
+    }
+    .pricing-card.highlight {
+      background: var(--gradient);
+      color: white;
+    }
+    .pricing-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .pricing-card.highlight .pricing-card-label { color: rgba(255,255,255,0.75); }
+    .pricing-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+    .pricing-card.highlight .pricing-card-title { color: white; }
+    .pricing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .pricing-card.highlight .pricing-row { border-bottom-color: rgba(255,255,255,0.2); }
+    .pricing-row:last-child { border-bottom: none; }
+    .pricing-amount {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .pricing-card.highlight .pricing-amount { color: white; font-size: 18px; }
+    .pricing-note {
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: var(--primary-light);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--primary-dark);
+    }
+    .pricing-card.highlight .pricing-note {
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    /* ===== FLOW ===== */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .flow-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 10%;
+      width: 80%;
+      height: 2px;
+      background: var(--border);
+    }
+    .flow-step {
+      text-align: center;
+      padding: 0 8px;
+      position: relative;
+    }
+    .flow-circle {
+      width: 72px; height: 72px;
+      background: #667eea;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 0 auto 14px;
+      position: relative;
+      z-index: 1;
+      border: 3px solid #764ba2;
+      padding-top: 14px;
+    }
+    .flow-circle-num {
+      font-size: 10px;
+      opacity: 0.75;
+      line-height: 1;
+    }
+    .flow-circle-icon { font-size: 22px; line-height: 1.2; }
+    .flow-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .flow-desc { font-size: 11px; color: var(--text-light); line-height: 1.6; }
+
+    /* ===== FAQ ===== */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .faq-q {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: var(--primary-light);
+    }
+    .faq-q-badge {
+      background: var(--primary);
+      color: white;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .faq-a {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 20px;
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+    .faq-a-badge {
+      background: var(--text-light);
+      color: white;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-box {
+      background: var(--gradient);
+      border-radius: 14px;
+      padding: 44px 48px;
+      color: white;
+      text-align: center;
+    }
+    .contact-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .contact-body { font-size: 14px; opacity: 0.85; margin-bottom: 28px; }
+    .contact-info {
+      display: inline-flex;
+      gap: 32px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 20px 36px;
+      margin-bottom: 24px;
+    }
+    .contact-item { text-align: center; }
+    .contact-item-label { font-size: 11px; opacity: 0.7; margin-bottom: 4px; }
+    .contact-item-value { font-size: 15px; font-weight: 700; }
+    .contact-note { font-size: 12px; opacity: 0.65; }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ===== BADGE ===== */
+    .draft-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef9ec;
+      border: 1px solid #f0d070;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #92720a;
+      margin-bottom: 12px;
+    }
+
+    /* ===== HIGHLIGHT BOX ===== */
+    .highlight-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 10px 10px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: var(--primary-dark);
+      line-height: 1.8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 28px;
+      font-size: 12px;
+    }
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    /* ===== [新規] 新旧比較図 ===== */
+    .comparison-section {
+      margin-bottom: 60px;
+    }
+    .comparison-svg-wrap {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 24px 20px 20px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .comparison-svg-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .comparison-panel {
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .comparison-panel.problem {
+      background: #fff5f5;
+      border: 1.5px solid #fecaca;
+    }
+    .comparison-panel.solution {
+      background: #f0fdf4;
+      border: 1.5px solid #bbf7d0;
+    }
+    .comparison-panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .comparison-panel.problem .comparison-panel-title { color: #dc2626; }
+    .comparison-panel.solution .comparison-panel-title { color: #16a34a; }
+    .comparison-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .comparison-list li {
+      font-size: 13px;
+      line-height: 1.7;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .comparison-panel.problem .comparison-list li { color: #7f1d1d; }
+    .comparison-panel.solution .comparison-list li { color: #14532d; }
+    .comparison-list li .ci {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ===== [新規] シーンカード ===== */
+    .scene-section {
+      margin-bottom: 60px;
+    }
+    .scene-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .scene-card {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      border: 1.5px solid #bfdbfe;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .scene-card-header {
+      background: #eff6ff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #bfdbfe;
+    }
+    .scene-card-time {
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 20px;
+      padding: 3px 12px;
+      letter-spacing: 0.05em;
+    }
+    .scene-card-svg {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8faff;
+      border-bottom: 1px solid #e0e7ff;
+    }
+    .scene-card-body {
+      padding: 16px 18px 20px;
+      flex: 1;
+    }
+    .scene-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .scene-card-desc {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* ===== [新規] ケアチーム連携図 ===== */
+    .careteam-section {
+      margin-bottom: 60px;
+    }
+    .careteam-svg-wrap {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 24px 20px 20px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+    .careteam-svg-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .careteam-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      padding: 8px 0;
+    }
+
+    /* ===== [新規] 統計カード ===== */
+    .stat-section {
+      margin-bottom: 60px;
+    }
+    .stat-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px 20px 22px;
+      border: 1px solid #e2e8f0;
+    }
+    .stat-num {
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .stat-desc {
+      font-size: 12px;
+      color: var(--text-mid);
+      line-height: 1.8;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      width: 100%;
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+      body { background: white; margin: 0; padding: 0; }
+      main { padding: 16px 24px; }
+      .cover { padding: 30px; }
+      /* 各セクションを1ページに収める */
+      .page-section {
+        page-break-before: always;
+        page-break-inside: avoid;
+      }
+      /* 表紙の後は改ページ不要（自然に次ページ） */
+      .cover + main .page-section:first-child {
+        page-break-before: auto;
+      }
+      /* divider非表示（改ページで代替） */
+      .divider { display: none !important; }
+      /* 画像 */
+      img { max-width: 100% !important; height: auto !important; image-rendering: -webkit-optimize-contrast; }
+      /* フロー5列を維持 */
+      .flow-steps { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; }
+      /* セクション間のマージン縮小 */
+      .section, .comparison-section, .scene-section, .careteam-section, .stat-section {
+        margin-bottom: 0 !important;
+        padding-bottom: 0;
+      }
+      .section-label { margin-bottom: 12px !important; }
+      /* VMVセクションをコンパクトに */
+      .vmv-grid { gap: 12px !important; margin-bottom: 0 !important; }
+      .vmv-card { padding: 16px 20px !important; }
+      .vmv-card.full { padding: 20px 28px !important; }
+      .vmv-value-item { padding: 6px 0 !important; }
+      /* 料金体系をコンパクトに */
+      .pricing-grid { gap: 12px !important; }
+      .pricing-card { padding: 16px 20px !important; }
+      /* メリットをコンパクトに */
+      .merits-grid { gap: 12px !important; }
+      .merit-card { padding: 16px !important; }
+      /* 比較セクションのグリッドをコンパクトに */
+      .comparison-grid { display: none !important; }
+      /* セクション内余白縮小 */
+      .section { margin-bottom: 0 !important; }
+      .comparison-section { margin-bottom: 0 !important; }
+      .highlight-box { margin-top: 8px !important; padding: 10px 16px !important; }
+      /* service-hero縮小 */
+      .service-hero { padding: 20px 28px !important; margin-bottom: 16px !important; }
+      /* メリット説明文を縮小 */
+      .merit-desc { font-size: 11px !important; line-height: 1.5 !important; }
+      .merit-num { font-size: 28px !important; }
+      /* FAQ縮小 */
+      .faq-item { margin-bottom: 6px !important; }
+      .faq-q { padding: 8px 16px !important; font-size: 13px !important; }
+      .faq-a { padding: 8px 16px !important; font-size: 12px !important; }
+    }
+    @media screen and (max-width: 768px) {
+      .cover-content { padding: 40px 24px; }
+      .cover-visual { display: none; }
+      .cover h1 { font-size: 26px; }
+      main { padding: 32px 20px; }
+      .vmv-grid, .service-features, .pricing-grid { grid-template-columns: 1fr; }
+      .merits-grid { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: 1fr; }
+      .flow-steps::before { display: none; }
+      .contact-info { flex-direction: column; gap: 16px; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .scene-cards { grid-template-columns: 1fr; }
+      .stat-cards { grid-template-columns: 1fr 1fr; }
+      .comparison-svg-wrap svg { min-width: 620px; }
+      .careteam-svg-wrap svg { min-width: 480px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== COVER ===== -->
+  <header class="cover">
+    <div class="cover-content">
+      <div class="cover-inner">
+        <div class="cover-badge">COMPANY PROFILE 2026</div>
+        <div class="cover-en">Care × Acupuncture Division</div>
+        <h1>介護×鍼灸事業部<br>会社案内</h1>
+        <p class="cover-tagline">高齢者が最期まで自分らしく動ける社会をつくるために。<br>訪問鍼灸で、施設のケアに新たな価値を加えます。</p>
+      </div>
+      <div class="cover-meta">
+        介護×鍼灸事業部<br>
+        2026年4月 発行
+      </div>
+    </div>
+
+    <!-- 右側：訪問鍼灸シーンイラスト -->
+    <div class="cover-visual">
+      <img src="../assets/pamphlet-images/cover-sharp15.png" style="width:100%; height:auto; display:block; image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges;" alt="訪問鍼灸施術シーン"/>
+      <svg viewBox="0 0 430 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="display:none;">
+        <defs>
+          <linearGradient id="cvWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ede5d5"/>
+            <stop offset="100%" stop-color="#d4c8b0"/>
+          </linearGradient>
+          <linearGradient id="cvFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c49060"/>
+            <stop offset="100%" stop-color="#a07040"/>
+          </linearGradient>
+          <linearGradient id="cvFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#764ba2" stop-opacity="1"/>
+            <stop offset="45%" stop-color="#764ba2" stop-opacity="0.45"/>
+            <stop offset="72%" stop-color="#764ba2" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 天井 -->
+        <rect x="0" y="0" width="430" height="22" fill="#c4b490"/>
+        <!-- 壁 -->
+        <rect x="0" y="22" width="430" height="185" fill="url(#cvWall)"/>
+        <!-- 床 -->
+        <rect x="0" y="207" width="430" height="93" fill="url(#cvFloor)"/>
+        <!-- 床板目（横） -->
+        <line x1="0" y1="220" x2="430" y2="220" stroke="#a87040" stroke-width="0.9"/>
+        <line x1="0" y1="235" x2="430" y2="235" stroke="#a87040" stroke-width="0.9"/>
+        <line x1="0" y1="251" x2="430" y2="251" stroke="#a87040" stroke-width="0.9"/>
+        <line x1="0" y1="268" x2="430" y2="268" stroke="#a87040" stroke-width="0.9"/>
+        <!-- 床板目（縦・互い違い） -->
+        <line x1="70"  y1="220" x2="70"  y2="235" stroke="#a87040" stroke-width="0.7"/>
+        <line x1="175" y1="220" x2="175" y2="235" stroke="#a87040" stroke-width="0.7"/>
+        <line x1="300" y1="220" x2="300" y2="235" stroke="#a87040" stroke-width="0.7"/>
+        <line x1="120" y1="235" x2="120" y2="251" stroke="#a87040" stroke-width="0.7"/>
+        <line x1="250" y1="235" x2="250" y2="251" stroke="#a87040" stroke-width="0.7"/>
+        <line x1="380" y1="235" x2="380" y2="251" stroke="#a87040" stroke-width="0.7"/>
+
+        <!-- ===== 窓（左奥） ===== -->
+        <!-- 窓枠・奥行き -->
+        <rect x="22" y="36" width="118" height="152" rx="4" fill="#7a9878"/>
+        <!-- ガラス（青空上半分） -->
+        <rect x="28" y="42" width="106" height="55" rx="3" fill="#c4dff0" opacity="0.9"/>
+        <!-- ガラス（庭・下半分） -->
+        <rect x="28" y="97" width="106" height="91" rx="3" fill="#a8c898" opacity="0.8"/>
+        <!-- 庭の地面 -->
+        <rect x="28" y="155" width="106" height="33" rx="2" fill="#78a870" opacity="0.7"/>
+        <!-- 松の木（シルエット） -->
+        <rect x="78" y="155" width="6" height="43" fill="#4a3020" opacity="0.8"/>
+        <polygon points="50,155 81,113 112,155" fill="#3a6a40" opacity="0.85"/>
+        <polygon points="54,143 81,106 108,143" fill="#4a7a50" opacity="0.8"/>
+        <polygon points="58,132 81,100 104,132" fill="#3a6a40" opacity="0.85"/>
+        <!-- 窓フレーム -->
+        <rect x="22" y="36" width="118" height="152" rx="4" fill="none" stroke="#8b6840" stroke-width="3"/>
+        <!-- 縦桟 -->
+        <line x1="81" y1="36" x2="81" y2="188" stroke="#8b6840" stroke-width="2.5"/>
+        <!-- 横桟 -->
+        <line x1="22" y1="112" x2="140" y2="112" stroke="#8b6840" stroke-width="2.5"/>
+
+        <!-- ===== 掛け軸 ===== -->
+        <!-- 紐 -->
+        <line x1="224" y1="22" x2="224" y2="32" stroke="#8b6840" stroke-width="1.5"/>
+        <!-- 上軸 -->
+        <rect x="202" y="32" width="44" height="8" rx="3" fill="#8b6840"/>
+        <circle cx="202" cy="36" r="4" fill="#6a5030"/>
+        <circle cx="246" cy="36" r="4" fill="#6a5030"/>
+        <!-- 本紙 -->
+        <rect x="204" y="40" width="40" height="98" fill="#f4efdf"/>
+        <rect x="207" y="43" width="34" height="92" fill="none" stroke="#d4b070" stroke-width="0.8"/>
+        <!-- 書 -->
+        <text x="224" y="84" text-anchor="middle" font-size="22" fill="#2c1f12" font-family="serif" font-weight="700">和</text>
+        <text x="224" y="114" text-anchor="middle" font-size="22" fill="#2c1f12" font-family="serif" font-weight="700">心</text>
+        <!-- 下軸 -->
+        <rect x="202" y="138" width="44" height="8" rx="3" fill="#8b6840"/>
+        <!-- 房 -->
+        <line x1="202" y1="146" x2="198" y2="158" stroke="#c4a050" stroke-width="1.5"/>
+        <line x1="246" y1="146" x2="250" y2="158" stroke="#c4a050" stroke-width="1.5"/>
+
+        <!-- ===== 施術用椅子 ===== -->
+        <!-- 背もたれ -->
+        <rect x="96" y="136" width="20" height="72" rx="6" fill="#7a6040"/>
+        <!-- 座面クッション -->
+        <rect x="82" y="195" width="90" height="18" rx="7" fill="#9a8060"/>
+        <rect x="84" y="195" width="86" height="8" rx="5" fill="#b09878"/>
+        <!-- 肘掛け -->
+        <rect x="80" y="174" width="16" height="24" rx="4" fill="#8b7050"/>
+        <rect x="154" y="174" width="16" height="24" rx="4" fill="#8b7050"/>
+        <!-- 脚 -->
+        <line x1="88"  y1="213" x2="82"  y2="245" stroke="#6a5030" stroke-width="6" stroke-linecap="round"/>
+        <line x1="162" y1="213" x2="168" y2="245" stroke="#6a5030" stroke-width="6" stroke-linecap="round"/>
+
+        <!-- ===== 患者（高齢女性、着座） ===== -->
+        <!-- 下半身（膝まわり） -->
+        <ellipse cx="132" cy="205" rx="46" ry="16" fill="#c4b090"/>
+        <!-- 上着（クリーム色） -->
+        <ellipse cx="132" cy="172" rx="42" ry="46" fill="#e8d4b0"/>
+        <!-- 衿もと -->
+        <path d="M110 154 Q132 149 154 154 Q151 164 132 160 Q113 164 110 154Z" fill="#d8c4a0"/>
+        <!-- 頭部 -->
+        <ellipse cx="132" cy="122" rx="27" ry="29" fill="#d4a070"/>
+        <!-- 白髪（ショート） -->
+        <path d="M105 114 Q132 92 159 114 Q162 98 132 93 Q102 98 105 114Z" fill="#a8a098"/>
+        <ellipse cx="107" cy="126" rx="7" ry="15" fill="#a8a098"/>
+        <ellipse cx="157" cy="126" rx="7" ry="15" fill="#a8a098"/>
+        <!-- 耳 -->
+        <ellipse cx="105" cy="122" rx="5" ry="8" fill="#c89060"/>
+        <!-- 表情（おだやか・うれしそう） -->
+        <path d="M118 114 Q125 111 132 113" stroke="#7a4828" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M132 113 Q139 111 146 114" stroke="#7a4828" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 目（細く微笑み） -->
+        <path d="M116 120 Q124 116 132 120" stroke="#7a4828" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M132 120 Q140 116 148 120" stroke="#7a4828" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- 笑顔 -->
+        <path d="M120 132 Q132 141 144 132" stroke="#9a5830" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <!-- 頬の赤み -->
+        <ellipse cx="116" cy="132" rx="8" ry="5" fill="#e89070" opacity="0.3"/>
+        <ellipse cx="148" cy="132" rx="8" ry="5" fill="#e89070" opacity="0.3"/>
+        <!-- 左腕（施術を受ける側） -->
+        <path d="M93 174 Q76 186 62 202" stroke="#d4a070" stroke-width="15" fill="none" stroke-linecap="round"/>
+        <ellipse cx="60" cy="206" rx="14" ry="9" fill="#d4a070"/>
+        <!-- 指のヒント -->
+        <line x1="52" y1="206" x2="48" y2="211" stroke="#c09060" stroke-width="3" stroke-linecap="round"/>
+        <line x1="57" y1="211" x2="54" y2="216" stroke="#c09060" stroke-width="3" stroke-linecap="round"/>
+        <line x1="63" y1="213" x2="61" y2="218" stroke="#c09060" stroke-width="3" stroke-linecap="round"/>
+        <line x1="68" y1="211" x2="67" y2="216" stroke="#c09060" stroke-width="3" stroke-linecap="round"/>
+        <!-- 右腕 -->
+        <path d="M166 172 Q178 186 174 202" stroke="#e8d4b0" stroke-width="15" fill="none" stroke-linecap="round"/>
+
+        <!-- ===== 鍼灸師（白衣、患者の横後ろ） ===== -->
+        <!-- 白衣ボディ -->
+        <ellipse cx="264" cy="178" rx="48" ry="46" fill="#edf4f9"/>
+        <!-- 白衣ラペル -->
+        <path d="M238 156 Q252 174 264 164 Q276 174 290 156" fill="#dceaf5" stroke="#c0d8e8" stroke-width="1.2"/>
+        <!-- ポケット -->
+        <rect x="240" y="174" width="30" height="22" rx="4" fill="#f4f9fc" stroke="#c0d8e8" stroke-width="1"/>
+        <!-- IDバッジ -->
+        <rect x="244" y="178" width="22" height="14" rx="2" fill="#e0ecf5" stroke="#a8c0d8" stroke-width="0.8"/>
+        <line x1="247" y1="183" x2="263" y2="183" stroke="#a0b8d0" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="247" y1="188" x2="260" y2="188" stroke="#a0b8d0" stroke-width="1" stroke-linecap="round"/>
+        <!-- 頭部 -->
+        <ellipse cx="264" cy="126" rx="25" ry="27" fill="#d4a070"/>
+        <!-- 黒髪（まとめ髪） -->
+        <path d="M239 118 Q264 98 289 118 Q291 103 264 98 Q237 103 239 118Z" fill="#281a10"/>
+        <ellipse cx="241" cy="129" rx="6" ry="14" fill="#281a10"/>
+        <ellipse cx="287" cy="129" rx="6" ry="14" fill="#281a10"/>
+        <!-- 耳 -->
+        <ellipse cx="239" cy="126" rx="5" ry="8" fill="#c89060"/>
+        <!-- 表情（真剣で温かみある） -->
+        <path d="M252 117 Q258 114 264 116" stroke="#7a4828" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M264 116 Q270 114 276 117" stroke="#7a4828" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- 目（患者を見つめる） -->
+        <ellipse cx="255" cy="124" rx="4.5" ry="3.5" fill="#5a3010"/>
+        <ellipse cx="273" cy="124" rx="4.5" ry="3.5" fill="#5a3010"/>
+        <path d="M251 121 Q255 118 259 121" stroke="#281a10" stroke-width="1.5" fill="none"/>
+        <path d="M269 121 Q273 118 277 121" stroke="#281a10" stroke-width="1.5" fill="none"/>
+        <!-- 微笑み -->
+        <path d="M254 133 Q264 139 274 133" stroke="#9a5830" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 施術腕（患者の腕に向かって） -->
+        <path d="M224 175 Q162 190 88 206" stroke="#d4a070" stroke-width="13" fill="none" stroke-linecap="round"/>
+        <!-- 施術する手 -->
+        <ellipse cx="90" cy="208" rx="15" ry="9" fill="#d4a070" opacity="0.9"/>
+        <!-- 鍼（細い線で表現） -->
+        <line x1="72" y1="198" x2="67" y2="188" stroke="#b0b0b0" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="67" cy="187" r="2.5" fill="#909090"/>
+        <line x1="84" y1="195" x2="79" y2="185" stroke="#b0b0b0" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="79" cy="184" r="2.5" fill="#909090"/>
+        <!-- もう一方の腕（右） -->
+        <path d="M294 175 Q308 188 316 206" stroke="#d4a070" stroke-width="13" fill="none" stroke-linecap="round"/>
+
+        <!-- ===== 道具箱（サイドテーブル） ===== -->
+        <!-- テーブル天板 -->
+        <rect x="306" y="192" width="76" height="9" rx="3" fill="#8b7050"/>
+        <!-- 箱本体 -->
+        <rect x="312" y="201" width="58" height="40" rx="5" fill="#7a6040"/>
+        <!-- 蓋 -->
+        <rect x="315" y="204" width="52" height="16" rx="4" fill="#9a8060"/>
+        <!-- 本体下部 -->
+        <rect x="315" y="220" width="52" height="18" rx="4" fill="#8a7050"/>
+        <!-- ハンドル -->
+        <rect x="328" y="195" width="20" height="8" rx="3" fill="#c4a860"/>
+        <!-- 留め金 -->
+        <rect x="330" y="201" width="16" height="5" rx="2" fill="#d4b870"/>
+        <!-- 飾り線 -->
+        <line x1="315" y1="212" x2="367" y2="212" stroke="#6a5030" stroke-width="0.8"/>
+        <!-- 案内カード -->
+        <rect x="320" y="222" width="44" height="24" rx="3" fill="white" opacity="0.92"/>
+        <text x="342" y="233" text-anchor="middle" font-size="6.5" fill="#2c1f12" font-family="sans-serif" font-weight="700">派遣鍼灸</text>
+        <text x="342" y="242" text-anchor="middle" font-size="6" fill="#2c1f12" font-family="sans-serif">マッサージ</text>
+
+        <!-- ===== 左側フェード（グラデーションとの融合） ===== -->
+        <rect x="0" y="0" width="430" height="300" fill="url(#cvFade)"/>
+      </svg>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ===== 1. ごあいさつ ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Greeting</div>
+          <div class="section-title">ごあいさつ</div>
+        </div>
+      </div>
+
+      <div class="greeting-box">
+        <p class="greeting-quote">鍼灸の力を、必要な人のもとへ届けたい</p>
+        <p class="greeting-body">
+          高齢化が急速に進む現代において、<span style="border-bottom: 1.5px solid #94a3b8;">「身体の痛み」「動きにくさ」「生活の活力の低下」</span>に悩む高齢者の方々は増え続けています。
+          しかし、治療院に通うことが難しい方、施設で生活する方々にとって、<span style="border-bottom: 1.5px solid #94a3b8;">専門的なケアを受ける機会は依然として限られています</span>。
+          <br><br>
+          私たちは、国家資格を持つ鍼灸師が施設・個人宅へ直接訪問するサービスを通じて、これまでリーチできなかった方々に東洋医学の恩恵をお届けします。
+          施設様にとっては<span style="color: #4f6af5; font-weight: 700; border-bottom: 2px solid #4f6af5;">「入居者様のQOL向上」</span>・<span style="color: #4f6af5; font-weight: 700; border-bottom: 2px solid #4f6af5;">「家族様からの信頼獲得」</span>・そして<span style="color: #4f6af5; font-weight: 700; border-bottom: 2px solid #4f6af5;">「施設の付加価値向上」</span>を実現できるパートナーとして、全力でサポートいたします。
+          <br><br>
+          本資料が、皆様との連携を深める第一歩となれば幸いです。
+        </p>
+        <div class="greeting-sig">
+          介護×鍼灸事業部<br>
+          <strong>担当：田口</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== [NEW 1] 新旧比較図 ===== -->
+    <section class="comparison-section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Problem &amp; Solution</div>
+          <div class="section-title">課題と解決策 — なぜ訪問鍼灸が必要か</div>
+        </div>
+      </div>
+
+      <table style="width:100%; border-collapse:separate; border-spacing:0; margin-bottom:20px; -webkit-print-color-adjust:exact; print-color-adjust:exact;">
+        <tr>
+          <td style="width:45%; background:linear-gradient(135deg, #fff5f5, #fee2e2); border-radius:14px 0 0 14px; padding:28px 24px; border:1.5px solid #fecaca; border-right:none; vertical-align:top;">
+            <div style="background:#dc2626; color:white; display:inline-block; padding:6px 18px; border-radius:6px; font-size:14px; font-weight:700; margin-bottom:20px;">従来の課題</div>
+            <table style="width:100%; border-collapse:collapse;">
+              <tr>
+                <td style="width:44px; padding:8px 12px 8px 0; vertical-align:top;">
+                  <div style="width:40px; height:40px; background:#fee2e2; border:2px solid #fca5a5; border-radius:10px; text-align:center; line-height:36px; font-size:18px;">&#128100;</div>
+                </td>
+                <td style="padding:8px 0; vertical-align:top;">
+                  <div style="font-size:14px; font-weight:700; color:#991b1b; margin-bottom:2px;">通院が困難</div>
+                  <div style="font-size:12px; color:#7f1d1d; line-height:1.6;">送迎に費用と手間がかかり、施設スタッフの負担も増大</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:44px; padding:8px 12px 8px 0; vertical-align:top;">
+                  <div style="width:40px; height:40px; background:#fee2e2; border:2px solid #fca5a5; border-radius:10px; text-align:center; line-height:36px; font-size:18px;">&#128683;</div>
+                </td>
+                <td style="padding:8px 0; vertical-align:top;">
+                  <div style="font-size:14px; font-weight:700; color:#991b1b; margin-bottom:2px;">距離の壁</div>
+                  <div style="font-size:12px; color:#7f1d1d; line-height:1.6;">治療院まで距離があり、治療自体を諦めてしまう</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:44px; padding:8px 12px 8px 0; vertical-align:top;">
+                  <div style="width:40px; height:40px; background:#fee2e2; border:2px solid #fca5a5; border-radius:10px; text-align:center; line-height:36px; font-size:18px;">&#10060;</div>
+                </td>
+                <td style="padding:8px 0; vertical-align:top;">
+                  <div style="font-size:14px; font-weight:700; color:#991b1b; margin-bottom:2px;">専門ケア不足</div>
+                  <div style="font-size:12px; color:#7f1d1d; line-height:1.6;">施設内に専門的な鍼灸・マッサージの機会がない</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+          <td style="width:60px; background:linear-gradient(135deg, #fee2e2, #dcfce7); text-align:center; vertical-align:middle; font-size:28px; color:#16a34a;">&#10145;</td>
+          <td style="width:45%; background:linear-gradient(135deg, #f0fdf4, #dcfce7); border-radius:0 14px 14px 0; padding:28px 24px; border:1.5px solid #bbf7d0; border-left:none; vertical-align:top;">
+            <div style="background:#16a34a; color:white; display:inline-block; padding:6px 18px; border-radius:6px; font-size:14px; font-weight:700; margin-bottom:20px;">訪問鍼灸による解決</div>
+            <table style="width:100%; border-collapse:collapse;">
+              <tr>
+                <td style="width:44px; padding:8px 12px 8px 0; vertical-align:top;">
+                  <div style="width:40px; height:40px; background:#dcfce7; border:2px solid #86efac; border-radius:10px; text-align:center; line-height:36px; font-size:18px;">&#127968;</div>
+                </td>
+                <td style="padding:8px 0; vertical-align:top;">
+                  <div style="font-size:14px; font-weight:700; color:#166534; margin-bottom:2px;">直接訪問</div>
+                  <div style="font-size:12px; color:#14532d; line-height:1.6;">国家資格者が施設・ご自宅へ直接訪問します</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:44px; padding:8px 12px 8px 0; vertical-align:top;">
+                  <div style="width:40px; height:40px; background:#dcfce7; border:2px solid #86efac; border-radius:10px; text-align:center; line-height:36px; font-size:18px;">&#9201;</div>
+                </td>
+                <td style="padding:8px 0; vertical-align:top;">
+                  <div style="font-size:14px; font-weight:700; color:#166534; margin-bottom:2px;">移動ゼロ</div>
+                  <div style="font-size:12px; color:#14532d; line-height:1.6;">その場で施術完結。送迎の手間も費用もかかりません</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:44px; padding:8px 12px 8px 0; vertical-align:top;">
+                  <div style="width:40px; height:40px; background:#dcfce7; border:2px solid #86efac; border-radius:10px; text-align:center; line-height:36px; font-size:18px;">&#128197;</div>
+                </td>
+                <td style="padding:8px 0; vertical-align:top;">
+                  <div style="font-size:14px; font-weight:700; color:#166534; margin-bottom:2px;">定期的ケア</div>
+                  <div style="font-size:12px; color:#14532d; line-height:1.6;">週3回の定期訪問で継続的なケアを実現</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <div class="comparison-grid">
+        <div class="comparison-panel problem">
+          <div class="comparison-panel-title">
+            <span>&#9888;&#65039;</span> 従来の課題
+          </div>
+          <ul class="comparison-list">
+            <li><span class="ci">&#10060;</span><span>通院が困難・送迎に費用と手間がかかる</span></li>
+            <li><span class="ci">&#10060;</span><span>治療院まで距離があり諦めてしまう</span></li>
+            <li><span class="ci">&#10060;</span><span>施設内に専門的なケアの機会がない</span></li>
+          </ul>
+        </div>
+        <div class="comparison-panel solution">
+          <div class="comparison-panel-title">
+            <span>&#10024;</span> 訪問鍼灸による解決
+          </div>
+          <ul class="comparison-list">
+            <li><span class="ci">&#9989;</span><span>国家資格者が施設・自宅へ直接訪問</span></li>
+            <li><span class="ci">&#9989;</span><span>その場で施術完結、移動ゼロ</span></li>
+            <li><span class="ci">&#9989;</span><span>週3回の定期訪問で継続的ケアを実現</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 2. 会社概要 ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Company Overview</div>
+          <div class="section-title">会社・事業概要</div>
+        </div>
+      </div>
+
+      <div class="overview-table">
+        <table>
+          <tr>
+            <th>事業名</th>
+            <td>介護×鍼灸事業部</td>
+          </tr>
+          <tr>
+            <th>事業内容</th>
+            <td>介護施設・個人宅への訪問鍼灸サービスの提供および鍼灸師の育成・派遣</td>
+          </tr>
+          <tr>
+            <th>対象エリア</th>
+            <td>※ 対応エリアは別途ご確認ください（順次拡大中）</td>
+          </tr>
+          <tr>
+            <th>サービス対象</th>
+            <td>介護施設入居者・個人宅にお住まいの高齢者の方々（要支援・要介護認定者）</td>
+          </tr>
+          <tr>
+            <th>資格・認定</th>
+            <td>国家資格（鍼師・灸師・あん摩マッサージ指圧師）保有者が施術を担当</td>
+          </tr>
+          <tr>
+            <th>保険対応</th>
+            <td>療養費（健康保険）適用。患者様ご負担は1割（約580円／回）</td>
+          </tr>
+          <tr>
+            <th>ビジネスモデル</th>
+            <td>B2B（施設との業務提携）/ B2C（個人宅への直接訪問）</td>
+          </tr>
+          <tr>
+            <th>担当者</th>
+            <td>田口（営業・施設開拓・スタッフマネジメント担当）</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 3. ビジョン・ミッション・バリュー ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Vision / Mission / Value</div>
+          <div class="section-title">ビジョン・ミッション・バリュー</div>
+          <div class="section-subtitle">私たちの存在意義と行動の拠り所</div>
+        </div>
+      </div>
+
+
+      <div class="vmv-grid">
+        <!-- ビジョン -->
+        <div class="vmv-card full" style="background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:white; padding:32px 36px;">
+          <div class="vmv-label" style="color:rgba(255,255,255,0.7);">ビジョン（目指す未来）</div>
+          <div class="vmv-text" style="color:white; font-size:20px;">
+            あなたの手が、誰かの今日と未来を支えている
+          </div>
+        </div>
+        <!-- ミッション -->
+        <div class="vmv-card">
+          <div class="vmv-label">ミッション（果たすべき使命）</div>
+          <div class="vmv-values">
+            <div class="vmv-value-item">
+              <div class="vmv-value-num">1</div>
+              <div class="vmv-value-content">
+                <strong>医療が届かない場所に、施術の力を届ける</strong>
+              </div>
+            </div>
+            <div class="vmv-value-item">
+              <div class="vmv-value-num">2</div>
+              <div class="vmv-value-content">
+                <strong>"生きる質"を高め、人生の時間に価値をつくる</strong>
+              </div>
+            </div>
+            <div class="vmv-value-item">
+              <div class="vmv-value-num">3</div>
+              <div class="vmv-value-content">
+                <strong style="white-space: nowrap;">その手で、誰かの人生に必要とされる存在になる</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- バリュー -->
+        <div class="vmv-card">
+          <div class="vmv-label">バリュー（行動指針）</div>
+          <div class="vmv-values">
+            <div class="vmv-value-item">
+              <div class="vmv-value-num">1</div>
+              <div class="vmv-value-content">
+                <strong>必要とされる場所に、自ら価値を届けに行く</strong>
+              </div>
+            </div>
+            <div class="vmv-value-item">
+              <div class="vmv-value-num">2</div>
+              <div class="vmv-value-content">
+                <strong>その手の価値で、目の前の結果に責任を持つ</strong>
+              </div>
+            </div>
+            <div class="vmv-value-item">
+              <div class="vmv-value-num">3</div>
+              <div class="vmv-value-content">
+                <strong>"ありがとう"を生む選択を、現場で積み重ねる</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 4. サービス内容 ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Our Service</div>
+          <div class="section-title">サービス内容</div>
+          <div class="section-subtitle">訪問鍼灸・あん摩マッサージ指圧サービス</div>
+        </div>
+      </div>
+
+      <div class="service-hero">
+        <div class="service-hero-title">国家資格者が施設・ご自宅へ直接訪問します</div>
+        <p class="service-hero-body">
+          鍼師・灸師・あん摩マッサージ指圧師の国家資格を持つ専門スタッフが、介護施設や個人宅へ定期的に訪問。
+          高齢者の方々が抱える「慢性的な痛み」「関節の硬直」「血行不良」「身体機能の低下」に対して、
+          東洋医学に基づく専門的な施術を提供します。通院の必要がなく、施設のお部屋または専用スペースで安心して受けていただけます。
+        </p>
+      </div>
+
+      <!-- サービス内容 写真付き4パネル -->
+      <div style="border-radius:14px; overflow:hidden; border:1px solid #e2e8f0; margin-bottom:24px;">
+        <img src="../assets/pamphlet-images/service-photos.png" style="width:100%; display:block; image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges;" alt="サービス内容：鍼灸施術・あん摩マッサージ指圧・施術記録・定期訪問"/>
+      </div>
+    </section>
+
+    <!-- サービス内容 詳細説明 -->
+    <section class="section page-section">
+      <div class="service-features">
+        <div class="feature-card">
+          <div class="feature-title">鍼灸施術（はり・きゅう）</div>
+          <div class="feature-body">経絡や経穴（ツボ・筋膜層・神経層など）に鍼灸施術。東洋医学に基づく経穴（ツボ）への施術で、身体本来の回復力を引き出します。保険療養費の対象です。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">あん摩マッサージ指圧</div>
+          <div class="feature-body">筋肉の緊張緩和・血行促進など、身体全体のコンディションを整えます。鍼灸と組み合わせることで、より高い施術効果が期待できます。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">施術記録・情報共有</div>
+          <div class="feature-body">施術内容・利用者様の状態変化を詳細に記録。施設スタッフ・ケアマネジャーとの情報連携を密に行い、チームケアを実現します。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">定期訪問・計画的ケア</div>
+          <div class="feature-body">週3回（月12回）の定期訪問を基本とし、利用者様1人ひとりに合わせた施術計画を立案。継続的なケアで身体機能の維持・改善を目指します。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== [NEW 2] サービスシーンイラスト ===== -->
+    <section class="scene-section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Daily Flow</div>
+          <div class="section-title">1回の訪問施術 — 当日の流れ</div>
+        </div>
+      </div>
+
+      <div style="border-radius:14px; overflow:hidden; border:1px solid #e2e8f0;">
+        <img src="../assets/pamphlet-images/scene-sharp12.png" style="width:100%; display:block; image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges;" alt="1回の訪問施術の流れ"/>
+      </div>
+      <div class="scene-cards" style="display:none;">
+        <!-- カード① 訪問・準備 -->
+        <div class="scene-card">
+          <div class="scene-card-header">
+            <span class="scene-card-time">09:00〜</span>
+            <span style="font-size:12px; color:#1e40af; font-weight:600;">訪問・準備</span>
+          </div>
+          <div class="scene-card-svg">
+            <svg width="150" height="120" viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, sans-serif">
+              <!-- 建物 -->
+              <rect x="90" y="45" width="50" height="55" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+              <polygon points="85,45 115,22 140,45" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5"/>
+              <!-- 窓 -->
+              <rect x="96" y="58" width="12" height="12" rx="2" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1"/>
+              <rect x="120" y="58" width="12" height="12" rx="2" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1"/>
+              <!-- ドア -->
+              <rect x="105" y="79" width="13" height="21" rx="2" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/>
+              <!-- ハート -->
+              <path d="M111 29 C111 27 113 26 114 28 C115 26 117 27 117 29 C117 31 114 34 114 34 C114 34 111 31 111 29Z" fill="#ec4899"/>
+              <!-- 鍼灸師（歩いている） -->
+              <circle cx="40" cy="40" r="13" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+              <!-- 顔 -->
+              <circle cx="36" cy="38" r="2" fill="#1e3a8a"/>
+              <circle cx="44" cy="38" r="2" fill="#1e3a8a"/>
+              <path d="M36 44 Q40 48 44 44" stroke="#1e3a8a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- 胴体 -->
+              <line x1="40" y1="53" x2="40" y2="82" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <!-- 腕（カバン持ち） -->
+              <line x1="40" y1="62" x2="24" y2="72" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="40" y1="62" x2="56" y2="70" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <!-- 脚（歩行） -->
+              <line x1="40" y1="82" x2="30" y2="105" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="40" y1="82" x2="52" y2="102" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <!-- カバン -->
+              <rect x="14" y="70" width="12" height="10" rx="3" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/>
+              <!-- 矢印 -->
+              <line x1="60" y1="65" x2="82" y2="65" stroke="#16a34a" stroke-width="2"/>
+              <polygon points="82,60 92,65 82,70" fill="#16a34a"/>
+            </svg>
+          </div>
+          <div class="scene-card-body">
+            <div class="scene-card-title">施設到着・ご挨拶</div>
+            <div class="scene-card-desc">当日の利用者様の状態を確認し、施術計画を調整します</div>
+          </div>
+        </div>
+
+        <!-- カード② 施術中 -->
+        <div class="scene-card">
+          <div class="scene-card-header">
+            <span class="scene-card-time">09:30〜</span>
+            <span style="font-size:12px; color:#1e40af; font-weight:600;">施術中</span>
+          </div>
+          <div class="scene-card-svg">
+            <svg width="150" height="120" viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, sans-serif">
+              <!-- ベッド -->
+              <rect x="20" y="72" width="110" height="16" rx="5" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+              <rect x="20" y="82" width="8" height="22" rx="3" fill="#bfdbfe" stroke="#93c5fd" stroke-width="1"/>
+              <rect x="122" y="82" width="8" height="22" rx="3" fill="#bfdbfe" stroke="#93c5fd" stroke-width="1"/>
+              <!-- 横たわる患者 -->
+              <ellipse cx="75" cy="68" rx="38" ry="7" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/>
+              <!-- 患者頭 -->
+              <circle cx="30" cy="62" r="12" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+              <!-- 患者顔（目閉じ＝リラックス） -->
+              <path d="M26 60 Q28 58 30 60" stroke="#14532d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M30 60 Q32 58 34 60" stroke="#14532d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M27 65 Q30 68 33 65" stroke="#14532d" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- 施術する鍼灸師 -->
+              <circle cx="118" cy="38" r="13" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+              <circle cx="114" cy="36" r="2" fill="#1e3a8a"/>
+              <circle cx="122" cy="36" r="2" fill="#1e3a8a"/>
+              <path d="M114 42 Q118 46 122 42" stroke="#1e3a8a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- 胴体 -->
+              <line x1="118" y1="51" x2="118" y2="75" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <!-- 施術腕（患者に向かって） -->
+              <line x1="118" y1="58" x2="90" y2="68" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="118" y1="58" x2="130" y2="66" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <!-- 鍼のイメージ -->
+              <line x1="88" y1="66" x2="75" y2="72" stroke="#1e40af" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="75" cy="72" r="2" fill="#3b82f6"/>
+              <!-- ZZZ（リラックス） -->
+              <text x="44" y="46" font-size="11" fill="#16a34a" font-weight="700" opacity="0.7">z</text>
+              <text x="52" y="38" font-size="13" fill="#16a34a" font-weight="700" opacity="0.7">z</text>
+              <text x="62" y="30" font-size="15" fill="#16a34a" font-weight="700" opacity="0.7">z</text>
+            </svg>
+          </div>
+          <div class="scene-card-body">
+            <div class="scene-card-title">専門施術の実施</div>
+            <div class="scene-card-desc">1人あたり約20〜30分の丁寧な施術。声かけをしながら安全・安心に進めます</div>
+          </div>
+        </div>
+
+        <!-- カード③ 記録・報告 -->
+        <div class="scene-card">
+          <div class="scene-card-header">
+            <span class="scene-card-time">17:00〜</span>
+            <span style="font-size:12px; color:#1e40af; font-weight:600;">記録・報告</span>
+          </div>
+          <div class="scene-card-svg">
+            <svg width="150" height="120" viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans JP, sans-serif">
+              <!-- タブレット/クリップボード -->
+              <rect x="20" y="28" width="52" height="70" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+              <rect x="27" y="38" width="38" height="6" rx="3" fill="#93c5fd"/>
+              <rect x="27" y="49" width="30" height="5" rx="2.5" fill="#bfdbfe"/>
+              <rect x="27" y="59" width="35" height="5" rx="2.5" fill="#bfdbfe"/>
+              <rect x="27" y="69" width="28" height="5" rx="2.5" fill="#bfdbfe"/>
+              <!-- クリップ -->
+              <rect x="36" y="23" width="20" height="10" rx="4" fill="#93c5fd" stroke="#3b82f6" stroke-width="1"/>
+              <!-- 施設スタッフ -->
+              <circle cx="110" cy="45" r="13" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+              <circle cx="106" cy="43" r="2" fill="#78350f"/>
+              <circle cx="114" cy="43" r="2" fill="#78350f"/>
+              <path d="M106 49 Q110 53 114 49" stroke="#78350f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- 胴体 -->
+              <line x1="110" y1="58" x2="110" y2="88" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              <line x1="110" y1="66" x2="95" y2="80" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              <line x1="110" y1="66" x2="125" y2="76" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              <line x1="110" y1="88" x2="100" y2="110" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              <line x1="110" y1="88" x2="120" y2="110" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              <!-- 鍼灸師（報告している人） -->
+              <circle cx="68" cy="42" r="11" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+              <circle cx="64" cy="40" r="1.8" fill="#1e3a8a"/>
+              <circle cx="72" cy="40" r="1.8" fill="#1e3a8a"/>
+              <path d="M64 46 Q68 49 72 46" stroke="#1e3a8a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <line x1="68" y1="53" x2="68" y2="78" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="68" y1="60" x2="56" y2="70" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="68" y1="60" x2="80" y2="68" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="68" y1="78" x2="60" y2="100" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <line x1="68" y1="78" x2="76" y2="100" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <!-- 矢印（報告） -->
+              <line x1="82" y1="60" x2="95" y2="60" stroke="#16a34a" stroke-width="1.8"/>
+              <polygon points="95,55 104,60 95,65" fill="#16a34a"/>
+            </svg>
+          </div>
+          <div class="scene-card-body">
+            <div class="scene-card-title">記録・情報共有</div>
+            <div class="scene-card-desc">施術内容と利用者様の状態を記録。施設スタッフへの申し送りを徹底します</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== [NEW 3] ケアチーム連携図 ===== -->
+    <section class="careteam-section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Care Team Network</div>
+          <div class="section-title">多職種連携によるトータルケア体制</div>
+          <div class="section-subtitle">鍼灸師は利用者様を中心とした連携チームの一員として機能します</div>
+        </div>
+      </div>
+
+      <div style="background:white; border-radius:14px; border:1px solid #e2e8f0; padding:32px 24px; overflow:hidden;">
+        <!-- 中央：利用者様 -->
+        <table style="width:100%; border-collapse:collapse;">
+          <tr>
+            <td style="text-align:center; padding-bottom:24px;">
+              <div style="width:96px; height:96px; background:#667eea; border-radius:50%; margin:0 auto 10px; line-height:96px; text-align:center; border:3px solid #764ba2;">
+                <span style="font-size:28px;">👤</span>
+              </div>
+              <div style="font-size:15px; font-weight:900; color:#1a1a2e;">利用者様</div>
+              <div style="font-size:11px; color:#64748b;">ケアの中心</div>
+            </td>
+          </tr>
+        </table>
+
+        <!-- 連携線 -->
+        <div style="text-align:center; margin-bottom:16px; font-size:12px; color:#64748b; letter-spacing:2px;">
+          ▼ ── 連携 ── ▼
+        </div>
+
+        <!-- 5つの連携先 -->
+        <table style="width:100%; border-collapse:separate; border-spacing:10px 0; table-layout:fixed;">
+          <tr>
+            <td style="text-align:center; padding:18px 8px; border-radius:12px; background:#e0f2fe; border:2px solid #7dd3fc; vertical-align:top;">
+              <div style="width:56px; height:56px; background:#0ea5e9; border-radius:50%; margin:0 auto 8px; line-height:56px; text-align:center; border:2px solid #0284c7;">
+                <span style="font-size:24px;">🩺</span>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:#0c4a6e;">鍼灸師</div>
+              <div style="font-size:10px; color:#0369a1; margin-top:4px; line-height:1.4;">定期訪問・施術</div>
+            </td>
+            <td style="text-align:center; padding:18px 8px; border-radius:12px; background:#ecfdf5; border:2px solid #86efac; vertical-align:top;">
+              <div style="width:56px; height:56px; background:#10b981; border-radius:50%; margin:0 auto 8px; line-height:56px; text-align:center; border:2px solid #059669;">
+                <span style="font-size:24px;">👨‍⚕️</span>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:#064e3b;">主治医</div>
+              <div style="font-size:10px; color:#047857; margin-top:4px; line-height:1.4;">同意書・医療連携</div>
+            </td>
+            <td style="text-align:center; padding:18px 8px; border-radius:12px; background:#f5f3ff; border:2px solid #c4b5fd; vertical-align:top;">
+              <div style="width:56px; height:56px; background:#8b5cf6; border-radius:50%; margin:0 auto 8px; line-height:56px; text-align:center; border:2px solid #7c3aed;">
+                <span style="font-size:24px;">🏠</span>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:#4c1d95;">介護施設</div>
+              <div style="font-size:10px; color:#6d28d9; margin-top:4px; line-height:1.4;">環境提供・連携</div>
+            </td>
+            <td style="text-align:center; padding:18px 8px; border-radius:12px; background:#fffbeb; border:2px solid #fcd34d; vertical-align:top;">
+              <div style="width:56px; height:56px; background:#f59e0b; border-radius:50%; margin:0 auto 8px; line-height:56px; text-align:center; border:2px solid #d97706;">
+                <span style="font-size:24px;">📋</span>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:#78350f;">ケアマネ</div>
+              <div style="font-size:10px; color:#92400e; margin-top:4px; line-height:1.4;">ケアプラン連携</div>
+            </td>
+            <td style="text-align:center; padding:18px 8px; border-radius:12px; background:#fdf2f8; border:2px solid #f9a8d4; vertical-align:top;">
+              <div style="width:56px; height:56px; background:#ec4899; border-radius:50%; margin:0 auto 8px; line-height:56px; text-align:center; border:2px solid #db2777;">
+                <span style="font-size:24px;">👨‍👩‍👦</span>
+              </div>
+              <div style="font-size:13px; font-weight:700; color:#831843;">ご家族</div>
+              <div style="font-size:10px; color:#9d174d; margin-top:4px; line-height:1.4;">情報共有・同意</div>
+            </td>
+          </tr>
+        </table>
+
+        <!-- 接続ライン -->
+        <div style="text-align:center; margin-top:16px; font-size:11px; color:#64748b;">
+          ─── 全員が利用者様を中心に連携 ───
+        </div>
+      </div>
+      <div class="careteam-note">田口が各関係者との連絡・調整窓口を担います</div>
+    </section>
+
+    <!-- ===== [NEW 4] 数字で見るサービス ===== -->
+    <section class="stat-section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Key Numbers</div>
+          <div class="section-title">数字で見る — 訪問鍼灸のポイント</div>
+        </div>
+      </div>
+
+      <div class="stat-cards">
+        <!-- カード1 -->
+        <div class="stat-card" style="border-top: 3px solid #4f6af5;">
+          <div class="stat-num" style="font-size:38px; color:#4f6af5;">¥580</div>
+          <div class="stat-label">/ 回（患者様ご負担）</div>
+          <div class="stat-desc">療養費（健康保険）適用。残り9割は保険が負担します。</div>
+        </div>
+        <!-- カード2 -->
+        <div class="stat-card" style="border-top: 3px solid #10b981;">
+          <div class="stat-num" style="font-size:38px; color:#10b981;">0円</div>
+          <div class="stat-label">施設様のご負担</div>
+          <div class="stat-desc">費用は保険＋患者様ご負担。施設への請求は一切ありません。</div>
+        </div>
+        <!-- カード3 -->
+        <div class="stat-card" style="border-top: 3px solid #f59e0b;">
+          <div class="stat-num" style="font-size:38px; color:#f59e0b;">週3回</div>
+          <div class="stat-label">定期訪問ペース（標準）</div>
+          <div class="stat-desc">月12回の定期訪問で、継続的な身体ケアを実現します。</div>
+        </div>
+        <!-- カード4 -->
+        <div class="stat-card" style="border-top: 3px solid #ec4899;">
+          <div class="stat-num" style="font-size:38px; color:#ec4899;">約40名</div>
+          <div class="stat-label">/ 施設（対応目安）</div>
+          <div class="stat-desc">1施設あたり最大40名程度の利用者様に対応できます。</div>
+        </div>
+        <!-- カード5 -->
+        <div class="stat-card" style="border-top: 3px solid #8b5cf6;">
+          <div class="stat-num" style="font-size:32px; color:#8b5cf6;">最短2週間</div>
+          <div class="stat-label">導入までの期間</div>
+          <div class="stat-desc">お問い合わせから施術開始まで、最短2週間で対応します。</div>
+        </div>
+        <!-- カード6 -->
+        <div class="stat-card" style="border-top: 3px solid #0ea5e9;">
+          <div class="stat-num" style="font-size:32px; color:#0ea5e9;">国家資格</div>
+          <div class="stat-label">全スタッフ保有</div>
+          <div class="stat-desc">鍼師・灸師・あん摩マッサージ指圧師の国家資格を保有したスタッフが施術します。</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 5. 施設様へのメリット ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Benefits for Facilities</div>
+          <div class="section-title">施設様にとってのメリット</div>
+          <div class="section-subtitle">導入によって生まれる3つの価値</div>
+        </div>
+      </div>
+
+      <div class="merits-grid">
+        <div class="merit-card">
+          <div class="merit-num">QOL</div>
+          <div class="merit-unit">Quality of Life</div>
+          <div class="merit-label">入居者様の生活の質向上</div>
+          <div class="merit-desc">慢性的な痛みや不調が改善されることで、日常の活動量・意欲・表情が変わります。施設全体の雰囲気の向上にも貢献します。</div>
+        </div>
+        <div class="merit-card">
+          <div class="merit-num">０円</div>
+          <div class="merit-unit">施設のご負担</div>
+          <div class="merit-label">施設側の費用負担なし</div>
+          <div class="merit-desc">費用は保険適用により患者様（ご家族）がご負担（1回あたり約580円）。施設様への請求は一切ございません。設備の用意も不要です。</div>
+        </div>
+        <div class="merit-card">
+          <div class="merit-num">+α</div>
+          <div class="merit-unit">Facility Value</div>
+          <div class="merit-label">施設の付加価値・差別化</div>
+          <div class="merit-desc">「訪問鍼灸あり」という実績が、施設選びの際の入居者獲得・ご家族への安心訴求につながります。他施設との差別化ポイントになります。</div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        💡 <strong>施設スタッフの負担は最小限</strong>：入退室のご案内のみお願いしております。施術前後の準備・片付けは鍼灸師が対応いたします。連絡・情報共有は担当者（田口）が窓口となって一元対応いたします。
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 6. 料金体系 ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Pricing</div>
+          <div class="section-title">料金体系</div>
+          <div class="section-subtitle">健康保険（療養費）適用 — 患者様負担は1割</div>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-card-label">鍼灸のみ</div>
+          <div class="pricing-card-title">はり・きゅう施術</div>
+          <div class="pricing-row">
+            <span>施術総額（保険適用）</span>
+            <span class="pricing-amount">¥2,000</span>
+          </div>
+          <div class="pricing-row">
+            <span>患者様ご負担（1割）</span>
+            <span class="pricing-amount">¥200〜</span>
+          </div>
+          <div class="pricing-row">
+            <span>保険負担（9割）</span>
+            <span style="font-size:13px; color:var(--text-light);">¥1,800〜</span>
+          </div>
+          <div class="pricing-note">鍼灸単独での施術。慢性疼痛・神経痛などに対応。</div>
+        </div>
+
+        <div class="pricing-card highlight">
+          <div class="pricing-card-label">あんま＋鍼灸（推奨）</div>
+          <div class="pricing-card-title">あん摩マッサージ指圧 ＋ 鍼灸</div>
+          <div class="pricing-row">
+            <span>施術総額（保険適用）</span>
+            <span class="pricing-amount">¥5,800</span>
+          </div>
+          <div class="pricing-row">
+            <span style="font-weight:700;">患者様ご負担（1割）</span>
+            <span class="pricing-amount" style="font-size:22px;">¥580</span>
+          </div>
+          <div class="pricing-row">
+            <span>保険負担（9割）</span>
+            <span style="font-size:13px; opacity:0.75;">¥5,220</span>
+          </div>
+          <div class="pricing-note">最も多くの症状に対応できる標準コース。<br>支払い：アプラスによる口座引き落とし（ご家族経由）</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; padding:16px 20px; background:white; border-radius:10px; border:1px solid var(--border); font-size:13px; color:var(--text-mid); line-height:1.9;">
+        <strong style="color:var(--primary-dark);">保険適用について：</strong>
+        療養費の支給には医師の同意書が必要です。初回時に手続きのご案内をいたします。
+        保険の種類・患者様の状態により負担額が変わる場合がございます。詳細は担当者（田口）へお問い合わせください。
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 7. 導入の流れ ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">Process</div>
+          <div class="section-title">導入の流れ</div>
+          <div class="section-subtitle">お問い合わせから施術開始まで、最短2週間</div>
+        </div>
+      </div>
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-circle">
+            <div class="flow-circle-num">STEP 1</div>
+            <div class="flow-circle-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.76a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+          </div>
+          <div class="flow-title">お問い合わせ</div>
+          <div class="flow-desc">まずはお気軽にご連絡ください。訪問・資料送付など柔軟に対応します</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">
+            <div class="flow-circle-num">STEP 2</div>
+            <div class="flow-circle-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          </div>
+          <div class="flow-title">施設訪問・ご説明</div>
+          <div class="flow-desc">施設の状況・ご要望をヒアリング。サービス内容・料金を詳しくご説明</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">
+            <div class="flow-circle-num">STEP 3</div>
+            <div class="flow-circle-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
+          </div>
+          <div class="flow-title">契約・利用者登録</div>
+          <div class="flow-desc">業務提携契約の締結。利用希望者様の情報登録・同意書の取得</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">
+            <div class="flow-circle-num">STEP 4</div>
+            <div class="flow-circle-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="18" y1="8" x2="18" y2="14"/><line x1="15" y1="11" x2="21" y2="11"/></svg></div>
+          </div>
+          <div class="flow-title">初回訪問・アセスメント</div>
+          <div class="flow-desc">担当鍼灸師が施設訪問。利用者様の状態確認と施術計画の立案</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-circle">
+            <div class="flow-circle-num">STEP 5</div>
+            <div class="flow-circle-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          </div>
+          <div class="flow-title">定期施術スタート</div>
+          <div class="flow-desc">週3回のペースで定期訪問開始。施術後は記録・報告を徹底</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 8. よくあるご質問 ===== -->
+    <section class="section page-section">
+      <div class="section-label">
+        <div class="section-label-bar"></div>
+        <div>
+          <div class="section-label-text">FAQ</div>
+          <div class="section-title">よくあるご質問</div>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">
+            <div class="faq-q-badge">Q</div>
+            施設として、何か準備が必要ですか？
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-badge">A</div>
+            特別なご準備は不要です。施術できるスペース（居室または共有スペース）をご案内いただけますと幸いです。備品・消耗品はすべて当事業部で用意いたします。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <div class="faq-q-badge">Q</div>
+            施設側に費用の負担はありますか？
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-badge">A</div>
+            施設様へのご請求は一切ございません。費用はすべて保険（療養費）および患者様（ご家族）のご負担となります。患者様1回あたりの自己負担額は約580円（1割）です。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <div class="faq-q-badge">Q</div>
+            何名から受け入れ可能ですか？
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-badge">A</div>
+            1名様からご利用いただけます。施設の規模・状況に合わせた柔軟な対応が可能です。まずはご要望をお聞かせください。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <div class="faq-q-badge">Q</div>
+            医師の同意書は必要ですか？
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-badge">A</div>
+            保険（療養費）適用には医師の同意書が必要です。主治医への手続き方法はこちらでご案内いたします。同意書の取得サポートも対応しております。
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">
+            <div class="faq-q-badge">Q</div>
+            急なキャンセルや予定変更は対応できますか？
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-badge">A</div>
+            はい、対応可能です。急なキャンセルや利用者様の体調変化による変更は、担当者（田口）に直接ご連絡ください。柔軟に対応いたします。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 9. お問い合わせ ===== -->
+    <section class="section page-section">
+      <div class="contact-box">
+        <div class="contact-title">まずはお気軽にご相談ください</div>
+        <p class="contact-body">
+          訪問鍼灸の導入についてご不明な点・ご要望は何でもお気軽にお問い合わせください。<br>
+          施設への直接訪問・オンライン説明会にも対応しております。
+        </p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-label">担当者</div>
+            <div class="contact-item-value">田口</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-label">所属</div>
+            <div class="contact-item-value">介護×鍼灸事業部</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-label">対応時間</div>
+            <div class="contact-item-value">平日 9:00〜18:00</div>
+          </div>
+        </div>
+        <div class="contact-note">※ 連絡先・電話番号・メールアドレスは別途名刺またはご案内資料をご参照ください</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>介護×鍼灸事業部</strong> 会社案内 2026年4月発行 &nbsp;|&nbsp;
+    本資料の内容は予告なく変更される場合があります。
+  </footer>
+
+</body>
+</html>

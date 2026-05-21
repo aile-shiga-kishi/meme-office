@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リールカバー生成ツール｜AILE SHIGA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Noto Sans JP',sans-serif;background:#1a0a14;color:#f0e0e8;min-height:100vh;}
+
+    /* ===== ヘッダー ===== */
+    .app-header{
+      background:linear-gradient(90deg,#3d1428,#6a2048);
+      padding:14px 28px;display:flex;align-items:center;justify-content:space-between;
+      border-bottom:2px solid #8b3878;
+    }
+    .app-title{font-size:1rem;font-weight:900;color:#f9c0d4;letter-spacing:0.05em;}
+    .app-sub{font-size:0.65rem;color:rgba(255,255,255,0.5);}
+    .nav-btns{display:flex;gap:8px;}
+    .nav-btn{
+      background:rgba(196,85,133,0.25);border:1px solid rgba(196,85,133,0.5);
+      color:#f9c0d4;font-size:0.68rem;font-weight:700;padding:6px 14px;
+      border-radius:6px;cursor:pointer;text-decoration:none;
+    }
+    .nav-btn:hover{background:rgba(196,85,133,0.45);}
+
+    /* ===== メインレイアウト ===== */
+    .app-body{display:flex;gap:0;height:calc(100vh - 56px);}
+
+    /* ===== 左サイドバー（コントロール） ===== */
+    .sidebar{
+      width:380px;flex-shrink:0;background:#28101e;
+      overflow-y:auto;border-right:1px solid #5a2040;
+      display:flex;flex-direction:column;
+    }
+    .sidebar::-webkit-scrollbar{width:4px;}
+    .sidebar::-webkit-scrollbar-track{background:#1a0a14;}
+    .sidebar::-webkit-scrollbar-thumb{background:#8b3878;border-radius:2px;}
+
+    .section{border-bottom:1px solid #3d1428;padding:18px 20px;}
+    .section-title{
+      font-size:0.62rem;font-weight:700;letter-spacing:3px;color:#c45585;
+      margin-bottom:14px;display:flex;align-items:center;gap:8px;
+    }
+    .section-title::after{content:'';flex:1;height:1px;background:#3d1428;}
+
+    /* テンプレート選択 */
+    .template-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .tpl-btn{
+      background:#1a0a14;border:2px solid #3d1428;border-radius:10px;
+      padding:12px 8px;cursor:pointer;text-align:center;transition:all 0.15s;
+    }
+    .tpl-btn:hover{border-color:#c45585;background:#2d1020;}
+    .tpl-btn.active{border-color:#f9c0d4;background:#3d1428;}
+    .tpl-thumb{
+      width:100%;aspect-ratio:9/16;border-radius:6px;
+      margin-bottom:6px;position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .tpl-name{font-size:0.62rem;font-weight:700;color:#f0c0d4;}
+
+    /* テンプレートサムネイルプレビュー */
+    .tpl-thumb.empathy{background:linear-gradient(160deg,#3d1428,#8b3878);}
+    .tpl-thumb.empathy::after{content:'共感型';font-size:0.5rem;color:#f9c0d4;font-weight:700;}
+    .tpl-thumb.beforeafter{background:linear-gradient(90deg,#2a2a2a 50%,#6a2048 50%);}
+    .tpl-thumb.beforeafter::after{content:'B/A型';font-size:0.5rem;color:#f9c0d4;font-weight:700;}
+    .tpl-thumb.impact{background:#0d0010;}
+    .tpl-thumb.impact::after{content:'常識破壊';font-size:0.5rem;color:#ff6090;font-weight:700;}
+    .tpl-thumb.howto{background:linear-gradient(160deg,#fdf5f2,#f0d8e4);}
+    .tpl-thumb.howto::after{content:'HowTo';font-size:0.5rem;color:#8b3878;font-weight:700;}
+
+    /* 入力フォーム */
+    label{display:block;font-size:0.65rem;font-weight:700;color:#d4a0b8;margin-bottom:5px;margin-top:12px;}
+    label:first-of-type{margin-top:0;}
+    input[type="text"],textarea,select{
+      width:100%;background:#1a0a14;border:1.5px solid #3d1428;
+      color:#f0e0e8;font-family:'Noto Sans JP',sans-serif;
+      font-size:0.78rem;padding:8px 12px;border-radius:8px;
+      outline:none;transition:border-color 0.15s;resize:vertical;
+    }
+    input[type="text"]:focus,textarea:focus,select:focus{border-color:#c45585;}
+    textarea{min-height:64px;}
+    select option{background:#1a0a14;color:#f0e0e8;}
+
+    .color-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+    .color-chip{
+      width:28px;height:28px;border-radius:50%;cursor:pointer;
+      border:2px solid transparent;transition:border-color 0.15s;
+    }
+    .color-chip.active{border-color:#fff;box-shadow:0 0 0 2px #c45585;}
+
+    /* コンテンツ登録 */
+    .content-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+    .content-item{
+      background:#1a0a14;border:1px solid #3d1428;border-radius:8px;
+      padding:8px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;
+      transition:border-color 0.15s;
+    }
+    .content-item:hover{border-color:#c45585;}
+    .content-item.selected{border-color:#f9c0d4;background:#2d1020;}
+    .ci-name{font-size:0.75rem;font-weight:700;color:#f0c0d4;flex:1;}
+    .ci-price{font-size:0.65rem;color:#c45585;}
+    .ci-del{
+      width:18px;height:18px;border-radius:50%;background:#5a2030;
+      color:#f9c0d4;font-size:0.6rem;display:flex;align-items:center;justify-content:center;
+      cursor:pointer;flex-shrink:0;
+    }
+    .add-content-form{
+      background:#1a0a14;border:1px dashed #5a2040;border-radius:8px;padding:12px;
+      display:none;
+    }
+    .add-content-form.open{display:block;}
+    .btn-add-toggle{
+      width:100%;background:transparent;border:1px dashed #5a2040;color:#c45585;
+      font-size:0.68rem;font-weight:700;padding:7px;border-radius:6px;cursor:pointer;
+    }
+    .btn-add-toggle:hover{background:#2d1020;}
+
+    /* 生成ボタン */
+    .gen-btn{
+      margin:18px 20px;padding:14px;border:none;border-radius:12px;
+      background:linear-gradient(135deg,#c45585,#8b3878);
+      color:#fff;font-size:0.9rem;font-weight:900;cursor:pointer;
+      letter-spacing:0.05em;transition:opacity 0.15s;width:calc(100% - 40px);
+    }
+    .gen-btn:hover{opacity:0.9;}
+    .dl-btn{
+      margin:0 20px 18px;padding:12px;border:none;border-radius:12px;
+      background:linear-gradient(135deg,#2a7040,#1a5030);
+      color:#fff;font-size:0.82rem;font-weight:700;cursor:pointer;
+      letter-spacing:0.05em;width:calc(100% - 40px);display:none;
+    }
+    .dl-btn.visible{display:block;}
+
+    /* ===== 右エリア（プレビュー） ===== */
+    .preview-area{
+      flex:1;display:flex;flex-direction:column;align-items:center;
+      justify-content:flex-start;padding:24px;overflow-y:auto;
+      background:#120810;
+    }
+    .preview-label{font-size:0.65rem;color:#8a4060;letter-spacing:2px;margin-bottom:14px;}
+    .canvas-wrapper{
+      position:relative;
+      box-shadow:0 8px 40px rgba(0,0,0,0.6);border-radius:12px;overflow:hidden;
+    }
+    #previewCanvas{display:block;border-radius:12px;}
+    .preview-info{
+      margin-top:14px;font-size:0.65rem;color:#6a3050;text-align:center;line-height:1.8;
+    }
+
+    /* ===== スクリプト出力エリア ===== */
+    .script-output{
+      width:100%;max-width:320px;margin-top:20px;
+      background:#1e0c18;border:1px solid #3d1428;border-radius:10px;padding:16px;
+    }
+    .so-title{font-size:0.65rem;font-weight:700;color:#c45585;letter-spacing:2px;margin-bottom:10px;}
+    .so-line{font-size:0.72rem;color:#d0a0b8;line-height:1.75;white-space:pre-wrap;}
+
+    /* スマホ */
+    @media(max-width:820px){
+      .app-body{flex-direction:column;height:auto;}
+      .sidebar{width:100%;height:auto;}
+      .preview-area{min-height:600px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<div class="app-header">
+  <div>
+    <div class="app-title">🎬 リールカバー生成ツール</div>
+    <div class="app-sub">AILE SHIGA ｜ Instagram Reel Cover Generator</div>
+  </div>
+  <div class="nav-btns">
+    <a class="nav-btn" href="../b2c-consul/chat-b2c-consul-v2.html">← 戦略マップ</a>
+    <a class="nav-btn" href="../strategy/strategy-05-reel-scripts.html">台本テンプレ</a>
+    <a class="nav-btn" href="../company-pamphlet/sales-document.html">営業資料</a>
+  </div>
+</div>
+
+<div class="app-body">
+
+  <!-- ===== 左コントロール ===== -->
+  <div class="sidebar">
+
+    <!-- テンプレート選択 -->
+    <div class="section">
+      <div class="section-title">テンプレート</div>
+      <div class="template-grid">
+        <div class="tpl-btn active" data-tpl="empathy" onclick="selectTpl(this,'empathy')">
+          <div class="tpl-thumb empathy"></div>
+          <div class="tpl-name">😔 共感型</div>
+        </div>
+        <div class="tpl-btn" data-tpl="beforeafter" onclick="selectTpl(this,'beforeafter')">
+          <div class="tpl-thumb beforeafter"></div>
+          <div class="tpl-name">📊 B/A型</div>
+        </div>
+        <div class="tpl-btn" data-tpl="impact" onclick="selectTpl(this,'impact')">
+          <div class="tpl-thumb impact"></div>
+          <div class="tpl-name">⚡ 常識破壊</div>
+        </div>
+        <div class="tpl-btn" data-tpl="howto" onclick="selectTpl(this,'howto')">
+          <div class="tpl-thumb howto"></div>
+          <div class="tpl-name">📋 How To</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- テキスト入力 -->
+    <div class="section">
+      <div class="section-title">テキスト設定</div>
+
+      <label>フックテキスト（大きく表示）</label>
+      <textarea id="hookText" rows="2" placeholder="例：これをやめたら3ヶ月で-5kg">これをやめたら
+3ヶ月で-5kg</textarea>
+
+      <label>サブテキスト（説明・詳細）</label>
+      <input type="text" id="subText" placeholder="例：35歳からでも遅くない" value="35歳からでも遅くない">
+
+      <label>数字・実績（任意）</label>
+      <input type="text" id="resultNum" placeholder="例：-6kg / 3ヶ月 / 89,000人" value="">
+
+      <label>ステップ番号（How To用）</label>
+      <input type="text" id="stepNum" placeholder="例：01 / STEP1 / ①" value="01">
+    </div>
+
+    <!-- カラーテーマ -->
+    <div class="section">
+      <div class="section-title">カラーテーマ</div>
+      <div class="color-row">
+        <div class="color-chip active" style="background:linear-gradient(145deg,#3d1428,#8b3878);" data-theme="rose" title="ローズ（ブランドカラー）" onclick="selectColor(this,'rose')"></div>
+        <div class="color-chip" style="background:linear-gradient(145deg,#0a1a30,#1a4070);" data-theme="navy" title="ネイビー" onclick="selectColor(this,'navy')"></div>
+        <div class="color-chip" style="background:linear-gradient(145deg,#0d2010,#1a4820);" data-theme="forest" title="フォレスト" onclick="selectColor(this,'forest')"></div>
+        <div class="color-chip" style="background:linear-gradient(145deg,#0d0d0d,#2a2a2a);" data-theme="black" title="ブラック" onclick="selectColor(this,'black')"></div>
+        <div class="color-chip" style="background:linear-gradient(145deg,#fdf5f2,#f0d8e4);" data-theme="light" title="ライト（明るい）" onclick="selectColor(this,'light')"></div>
+        <div class="color-chip" style="background:linear-gradient(145deg,#1a0a30,#4a1878);" data-theme="purple" title="パープル" onclick="selectColor(this,'purple')"></div>
+      </div>
+    </div>
+
+    <!-- コンテンツ登録 -->
+    <div class="section">
+      <div class="section-title">登録コンテンツ（CTAバッジ）</div>
+      <div class="content-list" id="contentList"></div>
+
+      <button class="btn-add-toggle" onclick="toggleAddForm()">＋ コンテンツを追加登録</button>
+      <div class="add-content-form" id="addContentForm">
+        <label>コンテンツ名</label>
+        <input type="text" id="newContentName" placeholder="例：🌺 松プラン">
+        <label>価格・期間</label>
+        <input type="text" id="newContentPrice" placeholder="例：¥498,000 / 6ヶ月">
+        <label>CTAテキスト</label>
+        <input type="text" id="newContentCta" placeholder="例：LINEで無料相談▶">
+        <button onclick="addContent()" style="margin-top:10px;width:100%;background:#c45585;border:none;color:#fff;padding:8px;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.75rem;">登録する</button>
+      </div>
+    </div>
+
+    <!-- CTA選択 -->
+    <div class="section">
+      <div class="section-title">表示するCTA</div>
+      <label>CTAテキスト（カバーに表示）</label>
+      <input type="text" id="ctaText" placeholder="例：LINEで無料相談▶" value="LINE登録で無料プレゼント🎁">
+      <label>ハッシュタグ（任意・小さく表示）</label>
+      <input type="text" id="hashtagText" placeholder="例：#ダイエット #35歳" value="#ダイエット #習慣改善 #リバウンドなし">
+    </div>
+
+    <!-- プロフィール -->
+    <div class="section">
+      <div class="section-title">プロフィール設定</div>
+      <label>アカウント名</label>
+      <input type="text" id="profileName" placeholder="例：岸 祐樹" value="岸 祐樹">
+      <label>ハンドル名</label>
+      <input type="text" id="handleName" placeholder="例：@aile_shiga_diet" value="@aile_shiga_diet">
+    </div>
+
+    <!-- 生成ボタン -->
+    <button class="gen-btn" onclick="generateCover()">🎬 カバーを生成する</button>
+    <button class="dl-btn" id="dlBtn" onclick="downloadCover()">⬇ PNG でダウンロード（1080×1920px）</button>
+
+  </div>
+
+  <!-- ===== 右プレビュー ===== -->
+  <div class="preview-area">
+    <div class="preview-label">PREVIEW — 9:16 Reel Cover</div>
+    <div class="canvas-wrapper">
+      <canvas id="previewCanvas" width="1080" height="1920" style="width:270px;height:480px;"></canvas>
+    </div>
+    <div class="preview-info">
+      プレビューサイズ: 270×480px（表示用）<br>
+      ダウンロードサイズ: 1080×1920px（Instagram推奨）
+    </div>
+
+    <!-- 台本ヒント -->
+    <div class="script-output" id="scriptHint">
+      <div class="so-title">📝 このテンプレートの台本ヒント</div>
+      <div class="so-line" id="scriptHintText">左のテンプレートを選ぶと台本のヒントが表示されます。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 状態管理 =====
+let currentTpl = 'empathy';
+let currentTheme = 'rose';
+const canvas = document.getElementById('previewCanvas');
+const ctx = canvas.getContext('2d');
+
+// カラーテーマ定義
+const THEMES = {
+  rose:   { bg1:'#2d0e20', bg2:'#8b3060', accent:'#f9c0d4', text:'#ffffff', sub:'rgba(255,255,255,0.7)', badge:'rgba(249,192,212,0.25)', badgeBorder:'rgba(249,192,212,0.6)' },
+  navy:   { bg1:'#050d1a', bg2:'#1a4070', accent:'#90c0f0', text:'#ffffff', sub:'rgba(255,255,255,0.7)', badge:'rgba(144,192,240,0.2)', badgeBorder:'rgba(144,192,240,0.5)' },
+  forest: { bg1:'#050d08', bg2:'#1a4820', accent:'#90e0a0', text:'#ffffff', sub:'rgba(255,255,255,0.7)', badge:'rgba(144,224,160,0.2)', badgeBorder:'rgba(144,224,160,0.5)' },
+  black:  { bg1:'#000000', bg2:'#1a1a1a', accent:'#ffffff', text:'#ffffff', sub:'rgba(255,255,255,0.6)', badge:'rgba(255,255,255,0.1)', badgeBorder:'rgba(255,255,255,0.3)' },
+  light:  { bg1:'#fdf5f2', bg2:'#f0c8d8', accent:'#8b3878', text:'#2a0a18', sub:'rgba(42,10,24,0.65)', badge:'rgba(139,56,120,0.12)', badgeBorder:'rgba(139,56,120,0.4)' },
+  purple: { bg1:'#0d051a', bg2:'#4a1878', accent:'#d0a0f8', text:'#ffffff', sub:'rgba(255,255,255,0.7)', badge:'rgba(208,160,248,0.2)', badgeBorder:'rgba(208,160,248,0.5)' },
+};
+
+// デフォルトコンテンツ
+const DEFAULT_CONTENTS = [
+  { name:'🌺 松プラン', price:'¥498,000 / 6ヶ月', cta:'詳細はLINEへ▶' },
+  { name:'🍃 竹プラン', price:'¥298,000 / 4ヶ月', cta:'詳細はLINEへ▶' },
+  { name:'🌸 梅プラン', price:'¥198,000 / 3ヶ月', cta:'詳細はLINEへ▶' },
+  { name:'🎁 LINE無料特典', price:'60,000円相当', cta:'LINE登録で受け取る▶' },
+];
+
+let contents = JSON.parse(localStorage.getItem('reelContents') || JSON.stringify(DEFAULT_CONTENTS));
+let selectedContentIdx = null;
+
+// ===== 初期化 =====
+function init(){
+  renderContentList();
+  drawInitialPreview();
+  updateScriptHint();
+}
+
+function renderContentList(){
+  const list = document.getElementById('contentList');
+  list.innerHTML = '';
+  contents.forEach((c,i)=>{
+    const div = document.createElement('div');
+    div.className = 'content-item' + (selectedContentIdx===i?' selected':'');
+    div.innerHTML = `<div><div class="ci-name">${c.name}</div><div class="ci-price">${c.price}</div></div><div class="ci-del" onclick="deleteContent(event,${i})">×</div>`;
+    div.onclick = ()=>selectContent(i);
+    list.appendChild(div);
+  });
+}
+
+function selectContent(i){
+  selectedContentIdx = (selectedContentIdx===i) ? null : i;
+  renderContentList();
+  if(selectedContentIdx!==null){
+    document.getElementById('ctaText').value = contents[i].cta;
+  }
+}
+
+function deleteContent(e,i){
+  e.stopPropagation();
+  contents.splice(i,1);
+  if(selectedContentIdx===i) selectedContentIdx=null;
+  saveContents();
+  renderContentList();
+}
+
+function toggleAddForm(){
+  const f = document.getElementById('addContentForm');
+  f.classList.toggle('open');
+}
+
+function addContent(){
+  const name  = document.getElementById('newContentName').value.trim();
+  const price = document.getElementById('newContentPrice').value.trim();
+  const cta   = document.getElementById('newContentCta').value.trim();
+  if(!name) return alert('コンテンツ名を入力してください');
+  contents.push({name, price: price||'', cta: cta||'詳細はLINEへ▶'});
+  saveContents();
+  renderContentList();
+  document.getElementById('newContentName').value='';
+  document.getElementById('newContentPrice').value='';
+  document.getElementById('newContentCta').value='';
+  document.getElementById('addContentForm').classList.remove('open');
+}
+
+function saveContents(){
+  localStorage.setItem('reelContents', JSON.stringify(contents));
+}
+
+function selectTpl(el, tpl){
+  document.querySelectorAll('.tpl-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  currentTpl = tpl;
+  updateScriptHint();
+  drawInitialPreview();
+}
+
+function selectColor(el, theme){
+  document.querySelectorAll('.color-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  currentTheme = theme;
+  drawInitialPreview();
+}
+
+// ===== Canvas ユーティリティ =====
+function wrapText(ctx, text, x, y, maxW, lineH){
+  const chars = text.split('');
+  let line = '';
+  let lines = [];
+  for(let i=0;i<chars.length;i++){
+    const c = chars[i];
+    if(c==='\n'){ lines.push(line); line=''; continue; }
+    const test = line+c;
+    if(ctx.measureText(test).width > maxW && line!==''){
+      lines.push(line); line=c;
+    } else { line=test; }
+  }
+  if(line) lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));
+  return lines.length;
+}
+
+function roundRect(ctx,x,y,w,h,r,fill,stroke){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke();}
+}
+
+// ===== テンプレート描画 =====
+function drawEmpathy(t){
+  const W=1080,H=1920;
+  // 背景グラデーション
+  const grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,t.bg1);grad.addColorStop(0.6,t.bg2);grad.addColorStop(1,t.bg1);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  // デコ円
+  ctx.globalAlpha=0.08;
+  ctx.fillStyle=t.accent;
+  ctx.beginPath();ctx.arc(W*0.85,H*0.15,320,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.arc(W*0.1,H*0.8,280,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=1;
+  // プロフィールバー（上部）
+  roundRect(ctx,60,80,960,110,55,'rgba(255,255,255,0.08)','rgba(255,255,255,0.15)');
+  ctx.beginPath();ctx.arc(148,135,42,0,Math.PI*2);
+  ctx.fillStyle=t.accent;ctx.fill();
+  ctx.font='bold 36px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.text;ctx.textAlign='left';
+  ctx.fillText(document.getElementById('profileName').value||'岸 祐樹',210,126);
+  ctx.font='28px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.sub;
+  ctx.fillText(document.getElementById('handleName').value||'@aile_shiga_diet',212,162);
+  // フックテキスト（中央上）
+  ctx.textAlign='center';
+  const hook=document.getElementById('hookText').value||'これをやめたら\n3ヶ月で-5kg';
+  ctx.font='900 116px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.accent;
+  ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=20;
+  const hookLines=hook.split('\n');
+  hookLines.forEach((l,i)=>ctx.fillText(l,W/2,600+i*130));
+  ctx.shadowBlur=0;
+  // サブテキスト
+  const sub=document.getElementById('subText').value||'35歳からでも遅くない';
+  ctx.font='54px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.sub;
+  ctx.fillText(sub,W/2,hookLines.length===1?740:870);
+  // 区切りライン
+  ctx.strokeStyle=t.accent;ctx.globalAlpha=0.3;ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(200,950+hookLines.length*10);ctx.lineTo(880,950+hookLines.length*10);ctx.stroke();
+  ctx.globalAlpha=1;
+  // 絵文字装飾
+  ctx.font='100px serif';
+  ctx.fillText('😔',W/2,1120);
+  // CTAバッジ
+  const cta=document.getElementById('ctaText').value||'LINE登録で無料プレゼント🎁';
+  roundRect(ctx,80,1700,920,100,50,'rgba(249,192,212,0.2)','rgba(249,192,212,0.6)');
+  ctx.font='bold 46px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.text;ctx.fillText(cta,W/2,1762);
+  // ハッシュタグ
+  ctx.font='28px Noto Sans JP, sans-serif';
+  ctx.fillStyle='rgba(255,255,255,0.3)';
+  ctx.fillText(document.getElementById('hashtagText').value||'#ダイエット',W/2,1870);
+}
+
+function drawBeforeAfter(t){
+  const W=1080,H=1920;
+  // 背景（ハーフ）
+  ctx.fillStyle=t.bg1==='#fdf5f2'?'#e8e8e8':'#1a1a1a';ctx.fillRect(0,0,W/2,H);
+  ctx.fillStyle=t.bg2;ctx.fillRect(W/2,0,W/2,H);
+  // 縦区切り線
+  ctx.strokeStyle=t.accent;ctx.lineWidth=6;
+  ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
+  // BEFORE ラベル
+  ctx.textAlign='center';
+  ctx.font='bold 56px Noto Sans JP, sans-serif';
+  ctx.fillStyle='rgba(150,150,150,0.9)';ctx.fillText('BEFORE',W/4,200);
+  ctx.font='bold 56px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.accent;ctx.fillText('AFTER',W*3/4,200);
+  // シルエット（BEFORE - 太め）
+  ctx.fillStyle='rgba(150,150,150,0.35)';
+  ctx.beginPath();ctx.arc(W/4,650,160,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(150,150,150,0.3)';
+  ctx.beginPath();ctx.ellipse(W/4,960,210,320,0,0,Math.PI*2);ctx.fill();
+  // シルエット（AFTER - スリム）
+  ctx.fillStyle=t.accent+'60';
+  ctx.beginPath();ctx.arc(W*3/4,650,160,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=t.accent+'50';
+  ctx.beginPath();ctx.ellipse(W*3/4,960,150,320,0,0,Math.PI*2);ctx.fill();
+  // 結果数値
+  const num=document.getElementById('resultNum').value||'-6kg';
+  roundRect(ctx,200,1160,680,280,30,t.bg1,'rgba(255,255,255,0.15)');
+  ctx.font='900 160px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.accent;ctx.textAlign='center';ctx.fillText(num,W/2,1390);
+  // フックテキスト
+  const hook=document.getElementById('hookText').value.replace(/\n/g,' ')||'6ヶ月で変わる';
+  ctx.font='bold 72px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.text;
+  const lnum=wrapText(ctx,hook,W/2,1550,880,84);
+  // サブテキスト
+  ctx.font='46px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.sub;
+  ctx.fillText(document.getElementById('subText').value||'食事制限なし',W/2,1550+lnum*84+60);
+  // プロフィール＆CTA
+  ctx.font='bold 40px Noto Sans JP, sans-serif';ctx.fillStyle=t.text;
+  ctx.fillText(document.getElementById('profileName').value||'岸 祐樹',W/2,1800);
+  roundRect(ctx,80,1830,920,80,40,t.badge+'80',t.badgeBorder);
+  ctx.font='bold 38px Noto Sans JP, sans-serif';ctx.fillStyle=t.text;
+  ctx.fillText(document.getElementById('ctaText').value||'LINE登録で無料プレゼント🎁',W/2,1882);
+}
+
+function drawImpact(t){
+  const W=1080,H=1920;
+  // 漆黒に近い背景
+  ctx.fillStyle='#050005';ctx.fillRect(0,0,W,H);
+  // 赤いグロー
+  const g=ctx.createRadialGradient(W/2,H*0.45,0,W/2,H*0.45,700);
+  g.addColorStop(0,'rgba(200,0,60,0.3)');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // ×マーク（大きく）
+  ctx.strokeStyle='#ff2060';ctx.lineWidth=28;ctx.lineCap='round';
+  ctx.globalAlpha=0.15;
+  ctx.beginPath();ctx.moveTo(W/2-220,H*0.15);ctx.lineTo(W/2+220,H*0.35);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(W/2+220,H*0.15);ctx.lineTo(W/2-220,H*0.35);ctx.stroke();
+  ctx.globalAlpha=1;
+  // 「間違い」バナー
+  roundRect(ctx,60,220,960,110,20,'rgba(200,0,60,0.85)',null);
+  ctx.textAlign='center';
+  ctx.font='bold 58px Noto Sans JP, sans-serif';ctx.fillStyle='#fff';
+  ctx.fillText('実は…これ、間違いです',W/2,294);
+  // フックテキスト（白＋グロー）
+  ctx.shadowColor='rgba(255,80,120,0.5)';ctx.shadowBlur=40;
+  const hook=document.getElementById('hookText').value||'ダイエット中の\nそのやり方、逆効果';
+  ctx.font='900 110px Noto Sans JP, sans-serif';ctx.fillStyle='#fff';
+  const hl=hook.split('\n');hl.forEach((l,i)=>ctx.fillText(l,W/2,600+i*125));
+  ctx.shadowBlur=0;
+  // サブ
+  ctx.font='54px Noto Sans JP, sans-serif';ctx.fillStyle='rgba(255,200,200,0.75)';
+  ctx.fillText(document.getElementById('subText').value||'整骨院12店舗が教える真実',W/2,hl.length===1?780:900);
+  // 区切り
+  ctx.strokeStyle='#ff2060';ctx.globalAlpha=0.4;ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(160,1000);ctx.lineTo(920,1000);ctx.stroke();
+  ctx.globalAlpha=1;
+  // 絵文字
+  ctx.font='120px serif';ctx.fillText('⚡',W/2,1160);
+  // 結果数値
+  const num=document.getElementById('resultNum').value;
+  if(num){
+    ctx.font='900 140px Noto Sans JP, sans-serif';ctx.fillStyle='#ff4080';
+    ctx.shadowColor='rgba(255,40,80,0.5)';ctx.shadowBlur=30;
+    ctx.fillText(num,W/2,1400);ctx.shadowBlur=0;
+  }
+  // CTAバッジ
+  roundRect(ctx,80,1700,920,100,50,'rgba(200,0,60,0.3)','rgba(255,80,120,0.6)');
+  ctx.font='bold 44px Noto Sans JP, sans-serif';ctx.fillStyle='#fff';
+  ctx.fillText(document.getElementById('ctaText').value||'LINE登録で無料プレゼント🎁',W/2,1762);
+  // プロフィール
+  ctx.font='36px Noto Sans JP, sans-serif';ctx.fillStyle='rgba(255,255,255,0.35)';
+  ctx.fillText(document.getElementById('profileName').value+'  '+document.getElementById('handleName').value,W/2,1860);
+}
+
+function drawHowTo(t){
+  const W=1080,H=1920;
+  const isLight=t.bg1==='#fdf5f2';
+  // 背景
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,t.bg1);grad.addColorStop(1,isLight?'#f8e8f0':t.bg2);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  // デコ円
+  ctx.globalAlpha=0.06;ctx.fillStyle=t.accent;
+  ctx.beginPath();ctx.arc(W*0.9,H*0.08,380,0,Math.PI*2);ctx.fill();
+  ctx.globalAlpha=1;
+  // ステップ大円
+  const step=document.getElementById('stepNum').value||'01';
+  ctx.beginPath();ctx.arc(W/2,400,240,0,Math.PI*2);
+  const cg=ctx.createLinearGradient(W/2-240,160,W/2+240,640);
+  cg.addColorStop(0,isLight?'#c45585':t.accent);cg.addColorStop(1,isLight?'#8b3878':t.bg2);
+  ctx.fillStyle=cg;ctx.fill();
+  ctx.font='900 200px Noto Sans JP, sans-serif';ctx.textAlign='center';
+  ctx.fillStyle=isLight?'#fff':t.bg1;ctx.fillText(step,W/2,480);
+  // STEP ラベル
+  roundRect(ctx,380,680,320,72,36,isLight?'#f0c8d8':t.accent+'40',isLight?'#c45585':t.accent);
+  ctx.font='bold 42px Noto Sans JP, sans-serif';
+  ctx.fillStyle=isLight?'#c45585':t.accent;ctx.fillText('STEP '+step,W/2,727);
+  // フックテキスト
+  ctx.shadowColor='rgba(0,0,0,0.15)';ctx.shadowBlur=10;
+  const hook=document.getElementById('hookText').value||'今日からできる\n習慣改善3選';
+  ctx.font='900 100px Noto Sans JP, sans-serif';
+  ctx.fillStyle=t.text;
+  const hl=hook.split('\n');hl.forEach((l,i)=>ctx.fillText(l,W/2,960+i*115));
+  ctx.shadowBlur=0;
+  // サブテキスト
+  ctx.font='54px Noto Sans JP, sans-serif';ctx.fillStyle=t.sub;
+  ctx.fillText(document.getElementById('subText').value||'35歳から体が変わる',W/2,hl.length===1?1100:1220);
+  // 結果
+  const num=document.getElementById('resultNum').value;
+  if(num){
+    ctx.font='bold 80px Noto Sans JP, sans-serif';ctx.fillStyle=isLight?'#c43060':t.accent;
+    ctx.fillText(num,W/2,1350);
+  }
+  // 箇条書き風デコ
+  const tips=['🔑 正しい知識を知る','📊 記録して数値を確認','💡 習慣に落とし込む'];
+  tips.forEach((tip,i)=>{
+    roundRect(ctx,100,1400+i*130,880,100,14,isLight?'rgba(196,85,133,0.08)':'rgba(255,255,255,0.07)',isLight?'rgba(196,85,133,0.25)':'rgba(255,255,255,0.12)');
+    ctx.font='40px Noto Sans JP, sans-serif';ctx.fillStyle=t.text;ctx.textAlign='left';
+    ctx.fillText(tip,140,1464+i*130);ctx.textAlign='center';
+  });
+  // CTAバッジ
+  roundRect(ctx,80,1820,920,88,44,isLight?'rgba(196,85,133,0.15)':t.badge,isLight?'#c45585':t.badgeBorder);
+  ctx.font='bold 42px Noto Sans JP, sans-serif';ctx.fillStyle=t.text;
+  ctx.fillText(document.getElementById('ctaText').value||'LINE登録で無料プレゼント🎁',W/2,1876);
+}
+
+// ===== プレビュー描画 =====
+function drawInitialPreview(){
+  const t=THEMES[currentTheme];
+  ctx.clearRect(0,0,1080,1920);
+  if(currentTpl==='empathy')     drawEmpathy(t);
+  else if(currentTpl==='beforeafter') drawBeforeAfter(t);
+  else if(currentTpl==='impact') drawImpact(t);
+  else if(currentTpl==='howto')  drawHowTo(t);
+}
+
+function generateCover(){
+  drawInitialPreview();
+  document.getElementById('dlBtn').classList.add('visible');
+}
+
+function downloadCover(){
+  const link=document.createElement('a');
+  const hook=document.getElementById('hookText').value.replace(/\n/g,'_').slice(0,20);
+  link.download=`reel-cover_${currentTpl}_${hook||'cover'}.png`;
+  link.href=canvas.toDataURL('image/png');
+  link.click();
+}
+
+// ===== 台本ヒント =====
+const SCRIPT_HINTS={
+  empathy:`【共感型リール】台本構成
+━━━━━━━━━━━━━━━━
+冒頭（0〜3秒）フック
+→ 「これ、やってない？」
+→ 視聴者が「え、私のこと？」
+と思うワードを使う
+
+中盤（3〜20秒）共感→解決
+→ 悩みを言語化して共感
+→「実は○○が原因でした」
+→ 解決策を1〜3個提示
+
+終盤（20〜30秒）CTA
+→「詳しくはプロフィールから」
+→「LINEで無料相談受付中」`,
+  beforeafter:`【ビフォーアフター型】台本構成
+━━━━━━━━━━━━━━━━
+冒頭（0〜3秒）結果提示
+→ 「〇ヶ月で-〇kg達成した方法」
+→ 数字を最初に見せる
+
+中盤（3〜20秒）プロセス紹介
+→ 「やったことは3つだけ」
+→ 具体的に1つずつ紹介
+→ Before状態も言語化
+
+終盤（20〜30秒）再現性の証明
+→「あなたでもできます」
+→「まずはLINEで相談を」`,
+  impact:`【常識破壊型】台本構成
+━━━━━━━━━━━━━━━━
+冒頭（0〜3秒）否定フック
+→「○○、実は逆効果です」
+→「その方法やばいです」
+
+中盤（3〜20秒）真実を語る
+→なぜ間違いなのか
+→整骨院の臨床データを根拠に
+→正しいやり方を提示
+
+終盤（20〜30秒）CTA
+→「正しい知識は→プロフへ」
+→「LINEで詳しく教えます」`,
+  howto:`【How To型】台本構成
+━━━━━━━━━━━━━━━━
+冒頭（0〜3秒）ベネフィット提示
+→「今日から使える○○術」
+→「3ステップで○○が変わる」
+
+中盤（3〜20秒）ステップ解説
+→ STEP1: 〇〇をする
+→ STEP2: 〇〇を意識する
+→ STEP3: 〇〇を継続する
+
+終盤（20〜30秒）まとめ＋CTA
+→「まとめると〇〇です」
+→「個別に相談したい方はLINEへ」`,
+};
+
+function updateScriptHint(){
+  document.getElementById('scriptHintText').textContent=SCRIPT_HINTS[currentTpl]||'';
+}
+
+// リアルタイム更新
+document.querySelectorAll('input,textarea').forEach(el=>{
+  el.addEventListener('input',()=>drawInitialPreview());
+});
+
+// ===== 起動 =====
+window.addEventListener('load',()=>{
+  // Google Fontsがcanvasで使えるようにwait
+  document.fonts.ready.then(()=>{ init(); });
+});
+</script>
+</body>
+</html>
